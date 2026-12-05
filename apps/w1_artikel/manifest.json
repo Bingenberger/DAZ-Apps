@@ -130,6 +130,24 @@
    "rp": "P"
   },
   {
+   "id": "memory",
+   "title": "Artikel-Memory",
+   "icon": "zeigen",
+   "profiles": [
+    "F",
+    "S"
+   ],
+   "nichtleser": true,
+   "levels": [
+    1,
+    2,
+    3
+   ],
+   "free": true,
+   "rp": "R",
+   "partner": true
+  },
+  {
    "id": "luecke",
    "title": "Welcher Artikel fehlt?",
    "icon": "lesen",
@@ -327,7 +345,8 @@
    "title": "Nomen mit dem richtigen Artikel (der, die, das)",
    "modes": [
     "garagen",
-    "luecke"
+    "luecke",
+    "memory"
    ],
    "weiter": [
     "k2",

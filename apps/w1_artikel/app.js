@@ -455,6 +455,85 @@
     pool: () => regelKeime()
   };
 
+  /* ---------- Form 2: Artikel-Memory (frei, zu zweit möglich) – Paar = zwei Karten mit gleichem Artikel ---------- */
+  /** 8 Karten {id, zahl, key}; key = m|f|n|pl. Stufe 1: 4 der + 4 die; Stufe 2: je 2 der/die/das + 2 von einem davon; Stufe 3: je 2 der/die/das/Mehrzahl. */
+  function memoryKarten(level, lp, rng) {
+    const alle = basis(lp).filter(id => W(id).genus && !W(id).nurMehrzahl), k = einst().kiste;
+    const plan = level === 1 ? { m: 4, f: 4 } : level === 2 ? { m: 2, f: 2, n: 2 } : { m: 2, f: 2, n: 2, pl: 2 };
+    if (level === 2) plan[rng.pick(['m', 'f', 'n'])] += 2;
+    const passt = (id, key) => (key === 'pl' ? !W(id).nurEinzahl : W(id).genus === key);
+    const ziehe = vorrat => {
+      const out = [], benutzt = new Set();
+      for (const [key, n] of Object.entries(plan)) {
+        rng.shuffle(vorrat.filter(id => !benutzt.has(id) && passt(id, key))).slice(0, n).forEach(id => { benutzt.add(id); out.push({ id, zahl: key === 'pl' ? 'pl' : 'sg', key }); });
+      }
+      return out;
+    };
+    let karten = k && k !== 'alle' ? ziehe(alle.filter(id => (W(id).kisten || []).includes(k))) : [];
+    if (karten.length < 8) karten = ziehe(alle);                // Kiste reicht nicht: alle Wörter
+    return rng.shuffle(karten);
+  }
+  function memory(box, ctx) {
+    const rng = LA.rng.mulberry32(Date.now() % 100000), mitStimme = stimme();
+    let zuZweit = false, dran = 0, punkte = [0, 0], zuege = 0, offen = [], gefunden = 0, sperre = false, karten = [];
+    const feld = h('div', { class: 'mem-feld' }), status = h('div', { class: 'mem-status', role: 'status' });
+    const zweiKnopf = h('button', { type: 'button', class: 'btn btn-small mem-zwei', onclick: () => { zuZweit = !zuZweit; neu(); } });
+    const kLabel = k => label(k.id, k.zahl === 'pl' ? 'pl' : undefined);
+    function vorn(k) {
+      const e = W(k.id), pl = k.zahl === 'pl';
+      const wort = mitStimme ? (ctx.lp === 'S' ? (pl ? e.plural : e.wort) : null) : kLabel(k);
+      return h('span', { class: 'mem-vorn' }, h('span', { class: 'mem-bilder' + (pl ? ' is-pl' : '') }, (pl ? [0, 1] : [0]).map(() => LA.symbol(e.bild, ''))),
+        wort ? h('span', { class: 'mem-unter', text: wort }) : null,
+        h('span', { class: 'mem-art art-' + k.key }, h('span', { text: t('garage.' + k.key) }), h('span', { class: 'garage-sym', 'aria-hidden': 'true', text: ' ' + SYM[k.key] })));
+    }
+    function zeigeStatus() {
+      status.textContent = zuZweit ? t('mem.zwei', { a: punkte[0], b: punkte[1], kind: dran ? 'B' : 'A' }) : t('mem.zuege', { n: zuege });
+      zweiKnopf.textContent = zuZweit ? t('mem.allein') : t('mem.zuzweit');
+    }
+    function neu() {
+      karten = memoryKarten(ctx.level, ctx.lp, rng);
+      dran = 0; punkte = [0, 0]; zuege = 0; offen = []; gefunden = 0; sperre = false;
+      feld.replaceChildren(...karten.map(k => {
+        const b = h('button', { type: 'button', class: 'mem-karte', 'data-key': k.key, 'data-id': k.id, 'aria-label': t('mem.verdeckt') },
+          h('span', { class: 'mem-rueck', 'aria-hidden': 'true', text: '?' }), vorn(k));
+        b.addEventListener('click', () => tippe(b, k));
+        return b;
+      }));
+      box.querySelectorAll('.mem-ende').forEach(x => x.remove());
+      zeigeStatus();
+    }
+    function zu(b) { b.classList.remove('is-offen'); b.setAttribute('aria-label', t('mem.verdeckt')); }
+    function tippe(b, k) {
+      if (sperre || b.classList.contains('is-offen')) return;
+      b.classList.add('is-offen'); b.setAttribute('aria-label', kLabel(k));
+      if (mitStimme) ctx.speech.speak(kLabel(k));
+      offen.push([b, k]);
+      if (offen.length < 2) return;
+      zuege++;
+      const [[b1, k1], [b2, k2]] = offen; offen = [];
+      if (k1.key === k2.key) {
+        b1.classList.add('is-paar'); b2.classList.add('is-paar'); gefunden++; punkte[dran]++;
+        zeigeStatus();
+        if (gefunden === karten.length / 2) ende();
+        return;
+      }
+      sperre = true;
+      setTimeout(() => { zu(b1); zu(b2); sperre = false; if (zuZweit) dran = 1 - dran; zeigeStatus(); }, 1400);
+      zeigeStatus();
+    }
+    function ende() {
+      const n = karten.length / 2, sterne = zuege <= n * 1.5 ? 3 : zuege <= n * 2.5 ? 2 : 1;
+      const s0 = LA.shell && LA.shell.session;
+      if (s0 && s0.pdata) { s0.pdata.stars += sterne; LA.shell.save(); }
+      status.textContent = zuZweit ? t('mem.ende.zwei', { a: punkte[0], b: punkte[1] }) : t('mem.ende', { n: zuege, sterne: '★'.repeat(sterne) });
+      feld.after(h('div', { class: 'mem-ende' }, h('button', { type: 'button', class: 'btn btn-primary', text: t('btn.nochmalspielen'), onclick: () => neu() })));
+    }
+    box.classList.add('mem-box');
+    stil(box, ctx);
+    box.append(h('p', { class: 'free-hint', text: t('p.memory') }), h('div', { class: 'mem-kopf' }, status, zweiKnopf), feld);
+    neu();
+  }
+
   /* ---------- Rahmen: Modus aus einer Form ---------- */
   function onResult(task, res) {
     if (res.result !== 'ok' && res.result !== 'solution') return;
@@ -481,9 +560,10 @@
   const FORMEN = { garagen, luecke, paare, kein, komposita, regel };
   const modes = {};
   for (const m of LA.data.manifest.modes || []) if (FORMEN[m.id]) modes[m.id] = modus(m.id, FORMEN[m.id]);
+  if (modes.memory === undefined) modes.memory = { free: memory };
 
   LA.app = {
     modes,
-    W1: { SYM, garagen: level => GARAGEN[level].slice(), pool, satz, REGELN, regelVon, ausnahmen, basis, stufePasst, reihenfolge }
+    W1: { SYM, garagen: level => GARAGEN[level].slice(), memoryKarten, pool, satz, REGELN, regelVon, ausnahmen, basis, stufePasst, reihenfolge }
   };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

@@ -114,6 +114,32 @@ async function run(browser, name) {
     }
   }
 
+  section('Artikel-Memory: Paar = gleicher Artikel, zu Ende spielen');
+  for (const [kind, level] of [['Mia', 1], ['Ben', 3]]) {
+    await zurStart(page, kind);
+    await waehle(page, 'memory', level);
+    await page.locator('.btn-go').click();
+    eq(await page.locator('.mem-karte').count(), 8, kind + ': acht Karten');
+    if (full) await shotAll(page, 'memory' + level);
+    const keys = await page.$$eval('.mem-karte', bs => bs.map(b => b.dataset.key));
+    if (level === 3) eq(keys.filter(k => k === 'pl').length, 2, 'Stufe 3: zwei Mehrzahlkarten');
+    // erst ein falsches Paar (wenn möglich), dann alle richtigen
+    const i0 = 0, j0 = keys.findIndex(k => k !== keys[0]);
+    await page.locator('.mem-karte').nth(i0).click(); await page.locator('.mem-karte').nth(j0).click();
+    await page.waitForTimeout(1600);
+    eq(await page.locator('.mem-karte.is-offen').count(), 0, 'falsches Paar wird wieder umgedreht');
+    const frei = keys.map((k, i) => i);
+    while (frei.length) {
+      const a = frei.shift(), b = frei.findIndex(i => keys[i] === keys[a]);
+      const bi = frei.splice(b, 1)[0];
+      await page.locator('.mem-karte').nth(a).click(); await page.locator('.mem-karte').nth(bi).click();
+    }
+    eq(await page.locator('.mem-karte.is-paar').count(), 8, 'alle Paare gefunden');
+    ok(/^Geschafft!/.test(await page.locator('.mem-status').textContent()), 'Ende mit Zügen und Sternen');
+    ok(await page.locator('.mem-karte.is-paar .mem-art').first().isVisible(), 'Artikel auf gefundenen Paaren sichtbar');
+    if (full && level === 3) await shotAll(page, 'memory_ende');
+  }
+
   section('Garagen per Tastatur');
   await zurStart(page, 'Ben');
   await startMode(page, 'garagen', 2);
@@ -152,6 +178,15 @@ async function run(browser, name) {
   ctx = await newContext(browser);
   await ctx.addInitScript(OHNE_STIMME);
   page = await newPage(ctx);
+  await page.goto(URL0 + '?nichtleser=1&profil=n1');
+  if (await page.locator('.profile-tile', { hasText: 'Gast' }).count()) await page.locator('.profile-tile', { hasText: 'Gast' }).click();
+  await page.locator('.top-btn[aria-label="Zurück"], .btn-back').first().click().catch(() => {});
+  await page.goto(URL0 + '?nichtleser=1&profil=n1');
+  if (await page.locator('.profile-tile', { hasText: 'Gast' }).count()) await page.locator('.profile-tile', { hasText: 'Gast' }).click();
+  await waehle(page, 'memory', 1);
+  await page.locator('.btn-go').click();
+  await page.locator('.mem-karte').first().click();
+  ok((await page.locator('.mem-karte.is-offen .mem-unter').textContent()).split(' ').length === 2, 'Memory ohne Stimme: Wort mit Artikel auf der Karte');
   await page.goto(URL0 + '?nichtleser=1&profil=n1');
   if (await page.locator('.profile-tile', { hasText: 'Gast' }).count()) await page.locator('.profile-tile', { hasText: 'Gast' }).click();
   await startMode(page, 'garagen', 1);

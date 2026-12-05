@@ -95,3 +95,24 @@
 .rg-endung { background: #ffe9a8; color: inherit; border-radius: 4px; padding: 0 .08em; text-decoration: underline 3px; text-underline-offset: 4px; }
 .rg-endung.is-hilfe { box-shadow: 0 0 0 4px #ffd25e; }
 .rg-knopf { min-width: 11rem; font-size: 1.45rem; }
+
+/* Artikel-Memory */
+.mem-box { display: flex; flex-direction: column; align-items: center; gap: .6rem; width: 100%; }
+.mem-kopf { display: flex; gap: 1rem; align-items: center; justify-content: center; flex-wrap: wrap; font-size: 1.25rem; font-weight: 700; }
+.mem-feld { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .5rem; width: min(100%, 40rem, calc((100vh - 17rem) * 2)); }
+.mem-karte { position: relative; aspect-ratio: 1; min-height: 4.5rem; border: 3px solid #c9cfd3; border-radius: 14px; background: var(--accent-soft, #e9e2f5); padding: .3rem; cursor: pointer; }
+.mem-rueck { font-size: 2rem; font-weight: 700; color: var(--accent-d, #5b3f8c); }
+.mem-vorn { display: none; }
+.mem-karte.is-offen { background: #fff; } .mem-karte.is-offen .mem-rueck { display: none; }
+.mem-karte.is-offen .mem-vorn { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .1rem; height: 100%; }
+.mem-karte.is-paar { border-color: #2f8a4a; box-shadow: 0 0 0 3px #cfead7; }
+.mem-bilder { display: flex; justify-content: center; flex: 1; min-height: 0; width: 100%; }
+.mem-bilder img { width: 70%; height: 100%; object-fit: contain; }
+.mem-bilder.is-pl img { width: 45%; }
+.mem-unter { font-size: 1.05rem; font-weight: 700; line-height: 1.15; }
+/* Artikel erst sichtbar, wenn das Paar gefunden ist */
+.mem-art { display: none; font-size: 1.15rem; font-weight: 700; }
+.mem-karte.is-paar .mem-art { display: block; }
+.mem-art.art-m { color: var(--art-der); } .mem-art.art-f { color: var(--art-die); } .mem-art.art-n { color: var(--art-das); } .mem-art.art-pl { color: #6b4e00; }
+.w1-ohnefarben .mem-art { color: #2f3437 !important; }
+.free-hint { font-size: 1.3rem; margin: 0; text-align: center; }

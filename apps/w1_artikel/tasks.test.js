@@ -282,6 +282,38 @@ test('Regel-Detektiv: Prüfung, Lob, Hilfen', () => {
   assert.strictEqual(m.praise(m.make('ausnahme|schere', 7, 'S', rng)), 'Richtig! Die Schere passt zur Regel.');
 });
 
+/* ---------- Artikel-Memory ---------- */
+test('Memory: 8 Karten, jede hat einen Partner mit gleichem Artikel, Stufe 3 mit genau 2 Mehrzahlkarten', () => {
+  assert.ok(manifest.modes.find(m => m.id === 'memory').free, 'freie Übung');
+  for (const lp of LPS) for (const level of [1, 2, 3]) for (let s = 0; s < 500; s++) {
+    const k = W1.memoryKarten(level, lp, LA.rng.mulberry32(s + 1));
+    assert.strictEqual(k.length, 8);
+    const schl = k.map(x => x.key), zaehl = {};
+    schl.forEach(x => { zaehl[x] = (zaehl[x] || 0) + 1; });
+    for (const x of schl) assert.ok(zaehl[x] >= 2 && zaehl[x] % 2 === 0, 'gerade Anzahl je Artikel: ' + JSON.stringify(zaehl));
+    assert.strictEqual(new Set(k.map(x => x.id + x.zahl)).size, 8, 'keine Karte doppelt');
+    for (const x of k) {
+      const e = woerter[x.id];
+      assert.ok(e.bild);
+      assert.strictEqual(x.key, x.zahl === 'pl' ? 'pl' : e.genus);
+      if (x.zahl === 'pl') assert.ok(!e.nurEinzahl);
+    }
+    if (level === 1) assert.deepStrictEqual(zaehl, { m: 4, f: 4 }, 'Stufe 1: der und die');
+    if (level === 2) assert.ok(!zaehl.pl && zaehl.m && zaehl.f && zaehl.n, 'Stufe 2: der, die, das');
+    if (level === 3) assert.strictEqual(zaehl.pl, 2, 'Stufe 3: zwei Mehrzahlkarten');
+    if (lp === 'F') assert.ok(k.every(x => woerter[x.id].niveau === 1));
+  }
+});
+
+test('Memory: Kisten-Filter, Rückfall auf alle Wörter, wenn die Kiste nicht reicht', () => {
+  setze({ kiste: 'k4' });
+  const k = W1.memoryKarten(1, 'S', LA.rng.mulberry32(1));
+  assert.ok(k.every(x => woerter[x.id].kisten.includes('k4')), 'Familie: ' + k.map(x => x.id).join(','));
+  setze({ kiste: 'k0' });
+  for (let s = 0; s < 50; s++) for (const level of [1, 2, 3]) assert.strictEqual(W1.memoryKarten(level, 'F', LA.rng.mulberry32(s)).length, 8);
+  zuruecksetzen();
+});
+
 /* ---------- Kisten-Filter (Review Focus 1) ---------- */
 test('Kisten-Filter: nur Wörter der Kiste, Rückfall bei zu wenigen', () => {
   setze({ kiste: 'k6' });

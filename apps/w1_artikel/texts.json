@@ -37,5 +37,14 @@
   "btn.regel": "passt zur Regel",
   "btn.ausnahme": "Ausnahme",
   "regel.ist.ausnahme": "{Label} ist eine Ausnahme.",
-  "regel.ist.regel": "{Label} passt zur Regel."
+  "regel.ist.regel": "{Label} passt zur Regel.",
+  "p.memory": "Finde zwei Karten mit dem gleichen Artikel.",
+  "mem.zuege": "Züge: {n}",
+  "mem.zwei": "Kind A: {a} · Kind B: {b} – Kind {kind} ist dran.",
+  "mem.allein": "Allein spielen",
+  "mem.zuzweit": "Zu zweit spielen",
+  "mem.ende": "Geschafft! {n} Züge {sterne}",
+  "mem.ende.zwei": "Geschafft! Kind A: {a} · Kind B: {b}",
+  "mem.verdeckt": "verdeckte Karte",
+  "btn.nochmalspielen": "Noch einmal spielen"
 }
