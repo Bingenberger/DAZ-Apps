@@ -1,0 +1,22 @@
+/* DaZ: neu – Satzstreifen: Verb gelb oval, Fragewort grün, Konjunktion grau, sonst weiß; Platz 2 gelb gerahmt */
+.ss { display: flex; flex-direction: column; gap: 1.2rem; width: 100%; }
+.ss-pool { display: flex; flex-wrap: wrap; gap: .6rem; justify-content: center; min-height: 4rem; padding: .6rem; border-radius: 16px; background: rgba(0,0,0,.03); }
+.ss-reihe { display: flex; align-items: flex-end; gap: .4rem; justify-content: center; }
+.ss-strip { display: flex; gap: .5rem; flex-wrap: wrap; justify-content: center; }
+.ss-platz { position: relative; min-width: 7rem; min-height: 4.2rem; padding: .35rem; box-sizing: border-box; border: 3px dashed #b8c0c6; border-radius: 14px;
+  display: flex; align-items: center; justify-content: center; }
+.ss-platz.platz2 { border: 3px solid var(--verb); background: #fffaf0; }
+.ss-ziffer { position: absolute; top: -.85rem; left: 50%; transform: translateX(-50%); min-width: 1.6rem; padding: 0 .3rem; border-radius: 1rem; background: var(--verb);
+  font-size: 1.25rem; font-weight: 700; text-align: center; line-height: 1.6rem; }
+.ss-ende { position: absolute; bottom: -1.7rem; right: .2rem; font-size: 1.25rem; color: #6b7378; }
+.ss-platz.ende { border-right-width: 6px; }
+.ss-platz.is-highlight { box-shadow: 0 0 0 4px #fff3c4; background: #fff3c4; }
+.ss-zeichen { font-size: 2.4rem; font-weight: 700; line-height: 1; padding-bottom: .5rem; }
+.ss-karte { padding: .55rem 1rem; min-height: 48px; min-width: 48px; box-sizing: border-box; font-size: 1.6rem; font-weight: 600; background: #fff;
+  border: 2px solid #c9cfd3; border-radius: 10px; display: inline-flex; align-items: center; justify-content: center; }
+.ss-karte.kt-verb, .ss-karte.kt-verb2 { background: var(--verb); border-color: #d9ad2e; border-radius: 999px; }
+.ss-karte.kt-frage { background: #d8f0dd; border-color: #2f8a4a; }
+.ss-karte.kt-konj { background: #e4e7ea; border-color: #9aa3a9; }
+.ss-karte.ss-wackeln { animation: ss-wackeln .6s; }
+@keyframes ss-wackeln { 20% { transform: rotate(-6deg); } 40% { transform: rotate(6deg); } 60% { transform: rotate(-4deg); } 80% { transform: rotate(3deg); } }
+@media (prefers-reduced-motion: reduce) { .ss-karte.ss-wackeln { animation: none; outline: 3px solid #f2a33a; } }

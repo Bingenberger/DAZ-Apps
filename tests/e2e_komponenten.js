@@ -189,6 +189,47 @@ async function tastatur(page) {
   }
 }
 
+async function satzstreifen(page) {
+  section('Satzstreifen');
+  const neu = opts => page.evaluate(o => {
+    if (window.kb) { window.kb.destroy(); window.kb = null; }
+    const app = document.getElementById('app'); app.replaceChildren();
+    const karten = [{ text: 'Ali', rolle: 'subj' }, { text: 'spielt', rolle: 'verb' }, { text: 'heute', rolle: 'zeit' }, { text: 'Fußball', rolle: 'obj' }];
+    window.changes = [];
+    window.ss = new LA.SentenceStrip(app, Object.assign({ karten, satzzeichen: '.', onChange: v => changes.push(v) }, o));
+  }, opts || {});
+  await neu({ ende: true, seed: 3 });
+  eq(await page.locator('.ss-platz').count(), 4, 'vier Plätze');
+  ok(await page.locator('.ss-platz').nth(1).evaluate(e => e.classList.contains('platz2')), 'Platz 2 hat Klasse platz2');
+  eq(await page.locator('.ss-platz.platz2 .ss-ziffer').innerText(), '2', 'Ziffer 2');
+  ok(await page.locator('.ss-platz').nth(3).evaluate(e => e.classList.contains('ende')), 'letzter Platz hat Markierung Ende');
+  ok(await page.locator('.ss-karte', { hasText: 'spielt' }).evaluate(e => e.classList.contains('kt-verb')), 'Verbkarte kt-verb');
+  eq(await page.locator('.ss-zeichen').innerText(), '.', 'Satzzeichen');
+  eq(await page.evaluate(() => ss.getValue()), null, 'unvollständig → null');
+  const plaetze = page.locator('.ss-platz');
+  for (const [i, w] of ['heute', 'spielt', 'Ali', 'Fußball'].entries()) {
+    await page.locator('.ss-karte', { hasText: w }).click();
+    await plaetze.nth(i).click();
+  }
+  eq(await page.evaluate(() => ss.getValue()), [2, 1, 0, 3], 'Antippen: heute spielt Ali Fußball');
+  eq(await page.evaluate(() => changes.slice(-1)[0]), [2, 1, 0, 3], 'onChange mit Reihenfolge');
+  // Karte zurück in den Vorrat
+  await page.locator('.ss-karte', { hasText: 'Ali' }).click(); await page.locator('.ss-pool').click();
+  eq(await page.evaluate(() => ss.getValue()), null, 'Karte zurück in den Vorrat → unvollständig');
+  // setValue, highlightPlatz, wackeln, lock
+  const r = await page.evaluate(() => { ss.setValue([0, 1, 2, 3]); const v = ss.getValue(); ss.highlightPlatz(2); const hl = document.querySelectorAll('.ss-platz')[1].classList.contains('is-highlight');
+    ss.wackeln(1); const w = [...document.querySelectorAll('.ss-karte')].find(e => e.textContent === 'spielt').classList.contains('ss-wackeln'); ss.lock();
+    return { v, hl, w }; });
+  eq(r, { v: [0, 1, 2, 3], hl: true, w: true }, 'setValue, highlightPlatz, wackeln');
+  // Vorrat gemischt, gleicher Seed → gleiche Reihenfolge
+  const a = await page.evaluate(() => [...document.querySelectorAll('.ss-pool .ss-karte')].map(e => e.textContent));
+  await neu({ seed: 3 }); const b1 = await page.evaluate(() => [...document.querySelectorAll('.ss-pool .ss-karte')].map(e => e.textContent));
+  await neu({ seed: 3 }); const b2 = await page.evaluate(() => [...document.querySelectorAll('.ss-pool .ss-karte')].map(e => e.textContent));
+  eq(b1, b2, 'gleicher Seed, gleiche Reihenfolge im Vorrat');
+  ok(a.length === 0, 'nach setValue ist der Vorrat leer');
+  ok(await page.locator('.ss-platz.ende').count() === 0, 'ohne ende keine Ende-Markierung');
+}
+
 main('komponenten', async (browser, name) => {
   for (const [w, h] of [[1024, 768], [768, 1024]]) {
     const ctx = await newContext(browser, { viewport: { width: w, height: h } });
@@ -200,6 +241,7 @@ main('komponenten', async (browser, name) => {
     await ablage(page); await page.evaluate(() => scrollTo(0, 0)); await page.waitForTimeout(250); await shot('ablage');
     await tastatur(page);
     for (const layout of ['anlaut', 'abc']) { await page.evaluate(l => { kb.destroy(); const a = document.getElementById('app'); a.replaceChildren(); window.kb = new LA.Keyboard(a, { layout: l, ersterGross: true, onOk() {} }); }, layout); await shot('tastatur_' + layout); }
+    await satzstreifen(page); await page.evaluate(() => { ss.destroy(); const a = document.getElementById('app'); a.replaceChildren(); window.ss = new LA.SentenceStrip(a, { karten: [{ text: 'Ali', rolle: 'subj' }, { text: 'spielt', rolle: 'verb' }, { text: 'heute', rolle: 'zeit' }, { text: 'Fußball', rolle: 'obj' }, { text: 'Warum', rolle: 'frage' }, { text: 'weil', rolle: 'konj' }], satzzeichen: '.', ende: true, seed: 1 }); ss.setValue([2, 1, 0]); }); await shot('satzstreifen');
     eq(page.errors, [], 'keine Fehler im Browser');
     await ctx.close();
   }

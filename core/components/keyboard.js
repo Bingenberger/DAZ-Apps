@@ -34,7 +34,7 @@
       const o = this.opts;
       if (o.layout === 'abc') return ABC.map(r => [...r]);
       if (o.layout === 'vorgabe') {
-        const rnd = o.rng || Math.random;
+        const rnd = o.rng ? (o.rng.next || o.rng) : Math.random;      // LA.rng-Generator oder Funktion
         const eigen = [...new Set((o.buchstaben || []).map(b => b.toLowerCase()))];
         const rest = [...ALLE].filter(b => !eigen.includes(b));
         const extra = [];
