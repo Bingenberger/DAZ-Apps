@@ -1532,13 +1532,10 @@
     "titel": "Mira und das Blatt",
     "saetze": [
      "Heute hat Mira ein Blatt mit vier Aufgaben.",
-     "Zuerst liest sie den Text.",
-     "Dann liest sie die Aufgabe: Unterstreiche die Wörter mit „die“.",
-     "Mira unterstreicht die Wörter im Text.",
+     "Zuerst liest sie den Text und unterstreicht die Wörter mit „die“.",
      "Bei der Aufgabe zwei ist eine Tabelle.",
      "Mira ergänzt die Tabelle.",
-     "Bei der Aufgabe drei sind Wörter und Bilder.",
-     "Mira verbindet das Wort mit dem Bild.",
+     "Bei der Aufgabe drei verbindet sie das Wort mit dem Bild.",
      "Bei der Aufgabe vier hat Mira eine Frage.",
      "Sie fragt Jonas: „Bitte erkläre mir die Aufgabe.“",
      "Jonas zeigt auf das Beispiel und erklärt die Aufgabe.",
@@ -1569,7 +1566,7 @@
       ],
       "richtig": "tabelle",
       "stelle": [
-       5
+       3
       ],
       "ebene": "lokal"
      },
@@ -1578,8 +1575,8 @@
       "art": "rf",
       "richtig": true,
       "stelle": [
-       8,
-       9
+       5,
+       6
       ],
       "ebene": "schluss"
      },
@@ -1593,7 +1590,7 @@
       ],
       "richtig": 0,
       "stelle": [
-       10
+       7
       ],
       "ebene": "lokal"
      },
@@ -1607,7 +1604,7 @@
       ],
       "richtig": 0,
       "stelle": [
-       11
+       8
       ],
       "ebene": "lokal"
      }
@@ -1624,14 +1621,12 @@
      "Noah hat eine Seite mit Aufgaben.",
      "Bei der Aufgabe eins sind fünf Bilder.",
      "Noah liest: Zähle die Bilder. Schreibe die Antwort in die Lücke.",
-     "Noah zählt: eins, zwei, drei, vier, fünf.",
-     "Er schreibt fünf in die Lücke.",
+     "Noah zählt die Bilder und schreibt fünf in die Lücke.",
      "Die Aufgabe zwei ist: Rechne und vergleiche.",
      "Noah rechnet zwei und drei.",
      "Dann vergleicht er seine Antwort mit der Antwort von Sara.",
      "Sara hat auch fünf.",
-     "Bei der Aufgabe drei malt Noah alle Bilder aus.",
-     "Noah ist froh."
+     "Bei der Aufgabe drei malt Noah alle Bilder aus."
     ],
     "fragen": [
      {
@@ -1659,7 +1654,7 @@
       ],
       "richtig": 0,
       "stelle": [
-       4
+       3
       ],
       "ebene": "lokal"
      },
@@ -1668,8 +1663,8 @@
       "art": "rf",
       "richtig": true,
       "stelle": [
-       7,
-       8
+       6,
+       7
       ],
       "ebene": "schluss"
      },
@@ -1683,8 +1678,8 @@
       ],
       "stelle": [
        3,
-       7,
-       9
+       6,
+       8
       ],
       "ebene": "global"
      }

@@ -509,11 +509,17 @@
       for (const b of G.belegungen(v, ids, WD())) {
         if (!pool.includes(b.n)) continue;
         if (feld === 'anweisungen' && (!szeneDinge().includes(b.n) || (b.o && !szeneOrte().includes(b.o)))) continue;    // ausführbar in der Szene
+        if (feld === 'luecken' && verschmolzen(v, b)) continue;                    // „ins Heft“: Artikel steckt in der Präposition → keine Lücke
         out.push({ v, b });
       }
     }
     if (!out.length && !ohneAbwahl) return (satzCache[key] = saetzeFuer(feld, lp, true));     // nach Abwahl kein Satz mehr → Abwahl greift hier nicht
     return (satzCache[key] = out);
+  }
+  /** Gesuchtes Wort mit Präposition, die mit dem Artikel verschmilzt (im, ins, zum …)? */
+  function verschmolzen(v, b) {
+    const i = v.teile.findIndex(x => x.slot === 'n'), t0 = v.teile[i];
+    return !!(t0 && t0.praep && !G.satz(v, b, WD()).karten[i].text.startsWith(t0.praep + ' '));
   }
   const hatSatz = feld => (id, lp) => saetzeFuer(feld, lp || 'S').some(e => e.b.n === id);
   /** Satz zu einem Wort (opt.vorlage / opt.belegung legen fest). */
@@ -531,10 +537,11 @@
   }
   const satzDaten = (e, extra) => Object.assign({ id: e.b.n, vorlage: e.v.id, belegung: e.b, karten: e.s.karten, satz: e.s.text, typ: e.s.typ, ende: e.s.ende, ablenker: [] }, extra);
   /** Satz als Text mit hervorhebbaren Satzgliedern (Lücke: index der leeren Karte). */
-  function satzZeile(karten, ende, luecke) {
+  function satzZeile(karten, ende, luecke, vor) {
     const z = h('div', { class: 'satz-zeile' });
     karten.forEach((k, i) => {
       const txt = i === 0 ? k.text.charAt(0).toUpperCase() + k.text.slice(1) : k.text;
+      if (i === luecke && vor) z.append(h('span', { class: 'satz-glied', text: i === 0 ? vor.charAt(0).toUpperCase() + vor.slice(1) : vor }), document.createTextNode(' '));
       z.append(i === luecke ? h('span', { class: 'satz-luecke', 'aria-label': 'Lücke', text: ' ' }) : h('span', { class: 'satz-glied' + (k.slot === 'n' ? ' is-wort' : ''), text: txt }));
       z.append(document.createTextNode(i < karten.length - 1 ? ' ' : ''));
     });
@@ -614,8 +621,9 @@
       const e = satzZu('luecken', id, lp, rng, opt), n = e.b.n, ew = W(n);
       if (ew.wortart === 'verb') return lueckeVerb(e, lp, rng);
       const idx = e.v.teile.findIndex(x => x.slot === 'n'), teil = e.v.teile[idx];
-      const tl = { kasus: teil.kasus || 'nom', art: teil.art || 'best', zahl: teil.zahl || 'sg', zahlwort: teil.zahlwort || null };
-      const solution = e.s.karten[idx].text;
+      const tl = { kasus: teil.kasus || 'nom', art: teil.art || 'best', zahl: teil.zahl || 'sg', zahlwort: teil.zahlwort || null, praep: teil.praep || null };
+      const ohneP = x => (tl.praep && x.startsWith(tl.praep + ' ') ? x.slice(tl.praep.length + 1) : x);       // Präposition bleibt im Satz stehen (K0: „Zeige auf ___.“)
+      const solution = ohneP(e.s.karten[idx].text);
       const data = satzDaten(e, { idx, teil: tl });
       let formen = '';
       if (tl.art === 'ohne') formen = t('h1.luecke.pl', { zahlwort: tl.zahlwort || '' });
@@ -623,13 +631,13 @@
       if (lp === 'F') {
         const andere = K.ablenker(n, 3, rng).filter(x => !(tl.zahl === 'pl' && !mitMehrzahl(x)));
         const choices = [solution];
-        if (andere[0]) choices.push(G.satz(e.v, Object.assign({}, e.b, { n: andere[0] }), WD()).karten[idx].text);
+        if (andere[0]) choices.push(ohneP(G.satz(e.v, Object.assign({}, e.b, { n: andere[0] }), WD()).karten[idx].text));
         let falsch;
         if (tl.art === 'ohne') falsch = (tl.zahlwort ? tl.zahlwort + ' ' : '') + ew.wort;
         else if (tl.kasus === 'akk' && ew.genus === 'm') falsch = G.np(ew, { kasus: 'nom', art: tl.art, zahl: tl.zahl });
         else falsch = GN.filter(gn => gn !== ew.genus).map(gn => G.np(Object.assign({}, ew, { genus: gn }), { kasus: tl.kasus, art: tl.art, zahl: tl.zahl })).find(x => x !== solution);
         if (falsch && !choices.includes(falsch)) choices.push(falsch);
-        for (const a of andere.slice(1)) if (choices.length < 3) { const x = G.satz(e.v, Object.assign({}, e.b, { n: a }), WD()).karten[idx].text; if (!choices.includes(x)) choices.push(x); }
+        for (const a of andere.slice(1)) if (choices.length < 3) { const x = ohneP(G.satz(e.v, Object.assign({}, e.b, { n: a }), WD()).karten[idx].text); if (!choices.includes(x)) choices.push(x); }
         data.choices = rng.shuffle(choices);
         data.ablenker = andere.filter(a => choices.some(c => c.endsWith(' ' + W(a).wort) || c.endsWith(' ' + W(a).plural)));
       } else data.sub = 'tippen';
@@ -659,7 +667,7 @@
       return { ok: false, errorCode: 'ART_GENUS' };
     },
     render(stage, task) {
-      stage.append(h('div', { class: 'stimmt-box' }, grossesBild(task.data.id), cur.zeile = satzZeile(task.data.karten, task.data.ende, task.data.idx)));
+      stage.append(h('div', { class: 'stimmt-box' }, grossesBild(task.data.id), cur.zeile = satzZeile(task.data.karten, task.data.ende, task.data.idx, task.data.teil && task.data.teil.praep)));
     },
     input(entry, task, submit, ctx) {
       const fuellen = txt => { const l = cur.zeile && cur.zeile.querySelector('.satz-luecke'); if (l) l.textContent = txt || ' '; };
@@ -824,9 +832,10 @@
       box.append(cur.zeile = satzZeile(task.data.karten, task.data.ende));
       stage.append(box);
     },
-    input(entry, task, submit) {
+    input(entry, task, submit, ctx) {
       const d = task.data;
       let wz = null, start = null;
+      const verbunden = [];                                // [Wort-ID, Bild-ID] – Linien werden bei jeder Größenänderung neu gezeichnet
       const leiste = h('div', { class: 'blatt-werkzeuge', role: 'toolbar', 'aria-label': t('blatt.werkzeuge') });
       const knopf = {};
       for (const a of d.werkzeuge) {
@@ -843,8 +852,10 @@
       linien.setAttribute('class', 'blatt-linien'); linien.setAttribute('aria-hidden', 'true');
       const seite = h('div', { class: 'blatt-seite' }, h('div', { class: 'blatt-woerter' }, d.dinge.map(zeile)), linien, h('div', { class: 'blatt-bilder' }, d.bilder.map(bild)));
       const el = (art, id) => seite.querySelector('.blatt-' + art + '[data-id="' + id + '"]');
-      /** Linie von der Wortzeile zum Bild. */
-      function linie(wid, bid) {
+      /** Linie von der Wortzeile zum Bild (gemerkt, damit sie beim Drehen des Geräts mitwandert). */
+      function linie(wid, bid) { verbunden.push([wid, bid]); zeichne(); }
+      function zeichne() { linien.replaceChildren(); for (const [w, b] of verbunden) strich(w, b); }
+      function strich(wid, bid) {
         const r0 = seite.getBoundingClientRect(), a = el('zeile', wid).getBoundingClientRect(), b = el('bild', bid).getBoundingClientRect();
         const l = document.createElementNS('http://www.w3.org/2000/svg', 'line');
         [['x1', a.right - r0.left], ['y1', a.top + a.height / 2 - r0.top], ['x2', b.left - r0.left], ['y2', b.top + b.height / 2 - r0.top]].forEach(([k, v]) => l.setAttribute(k, String(Math.round(v))));
@@ -873,9 +884,12 @@
         submit({ aktion: wz, ziel: id });
       }
       let gesperrt = false;
-      const leeren = () => { seite.querySelectorAll('.is-kreuz,.is-kreis,.is-strich,.is-farbe,.is-gezeigt,.is-start,.is-solution').forEach(x => x.classList.remove('is-kreuz', 'is-kreis', 'is-strich', 'is-farbe', 'is-gezeigt', 'is-start', 'is-solution')); linien.replaceChildren(); start = null; };
+      const leeren = () => { seite.querySelectorAll('.is-kreuz,.is-kreis,.is-strich,.is-farbe,.is-gezeigt,.is-start,.is-solution').forEach(x => x.classList.remove('is-kreuz', 'is-kreis', 'is-strich', 'is-farbe', 'is-gezeigt', 'is-start', 'is-solution')); verbunden.length = 0; linien.replaceChildren(); start = null; };
+      if (typeof ResizeObserver !== 'undefined') { const ro = new ResizeObserver(() => { if (verbunden.length) zeichne(); }); ro.observe(seite); if (ctx && ctx.onLeave) ctx.onLeave(() => ro.disconnect()); }
       cur.blatt = { leiste, knopf, seite };
-      entry.append(h('div', { class: 'blatt' }, leiste, seite));
+      const auftrag = entry.closest('.round') && entry.closest('.round').querySelector('.blatt-auftrag');
+      if (auftrag) auftrag.after(leiste);                // Werkzeuge unter der Anweisung (links bzw. oben), das Blatt rechts bzw. unten
+      entry.append(h('div', { class: 'blatt' }, auftrag ? null : leiste, seite));
       return {
         retry: () => { leeren(); waehle(null); },
         solution: tk => { leeren(); waehle(tk.solution.aktion); if (tk.solution.aktion === 'verbinden') linie(tk.solution.ziel, tk.solution.ziel); else markiere(tk.solution.aktion, tk.solution.ziel);

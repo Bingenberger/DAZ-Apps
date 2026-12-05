@@ -192,26 +192,31 @@
 }
 .round[data-kind="text"] .rd-neu { min-width: 48px; text-align: center; }
 
-/* Mini-Aufgaben (K0): Werkzeugleiste und Mini-Arbeitsblatt */
-.blatt-auftrag { display: flex; align-items: center; justify-content: center; gap: 1rem; flex-wrap: wrap; }
-.blatt-auftrag .hoer-btn { width: 4.5rem; height: 4.5rem; margin: 0; }
-.blatt { display: flex; flex-direction: column; gap: .7rem; width: 100%; max-width: 46rem; margin: 0 auto; }
-.blatt-werkzeuge { display: flex; flex-wrap: wrap; justify-content: center; gap: .45rem; }
-.blatt-wz { display: inline-flex; align-items: center; gap: .4rem; min-height: 3rem; padding: .3rem .8rem; font-size: 1.1rem; border: 3px solid var(--line); background: var(--card); color: var(--ink); }
+/* Mini-Aufgaben (K0): Anweisung und Werkzeuge links (Hochformat: oben), Mini-Arbeitsblatt rechts (unten) */
+.round[data-kind="blatt"] .stage { flex-direction: column; justify-content: center; gap: .8rem; }
+.round[data-kind="blatt"] .entry { flex-direction: column; align-items: stretch; }
+.blatt-auftrag { display: flex; align-items: center; justify-content: center; gap: .8rem; }
+.blatt-auftrag .hoer-btn { flex: none; width: 3.6rem; height: 3.6rem; margin: 0; }
+.blatt-auftrag .satz-zeile { font-size: clamp(1.4rem, 3.4vw, 1.9rem); }
+.blatt { display: flex; flex-direction: column; gap: .6rem; width: 100%; max-width: 32rem; margin: 0 auto; }
+.blatt-werkzeuge { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .4rem; width: 100%; max-width: 26rem; margin: 0 auto; }
+.blatt-wz { display: inline-flex; align-items: center; justify-content: flex-start; gap: .25rem; min-height: 3rem; padding: .25rem .35rem; font-size: 1rem; border: 3px solid var(--line); background: var(--card); color: var(--ink); }
 .blatt-wz.is-active { border-color: var(--accent-d); background: var(--accent-soft); box-shadow: 0 0 0 3px var(--accent-soft); }
 .blatt-wz.is-hl { border-color: var(--accent-d); }
-.blatt-sym { font-size: 1.5rem; line-height: 1; min-width: 1.6rem; text-align: center; }
+.blatt-sym { font-size: 1.3rem; line-height: 1; min-width: 1.3rem; text-align: center; }
+.blatt-wz-wort { white-space: nowrap; }
 .blatt-werkzeuge.is-wackeln, .blatt-wz.is-wackeln { animation: blatt-wackeln .5s ease-in-out 2; }
-@keyframes blatt-wackeln { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
-.blatt-seite { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 1rem 4rem; padding: 1rem 1.2rem; background: #fff;
-  border: 2px solid var(--line); border-radius: 6px; box-shadow: 0 3px 0 #e4e1ea; background-image: linear-gradient(transparent 95%, #eef1f7 95%); background-size: 100% 2.4rem; }
-.blatt-woerter, .blatt-bilder { display: flex; flex-direction: column; justify-content: space-around; gap: .6rem; position: relative; z-index: 1; }
-.blatt-zeile, .blatt-bild { position: relative; display: flex; align-items: center; gap: .7rem; border: 3px solid transparent; border-radius: 12px; background: transparent; padding: .25rem .5rem; cursor: pointer; font: inherit; color: var(--ink); }
-.blatt-bild { justify-content: center; align-self: flex-start; padding: .3rem; }
-.blatt-bild img { width: clamp(3.6rem, 13vh, 5.5rem); height: auto; display: block; }
-.blatt-wort { font-size: clamp(1.4rem, 4.5vw, 1.9rem); font-weight: 600; }
-.blatt-kasten { flex: none; width: 1.7rem; height: 1.7rem; border: 3px solid #6b7378; border-radius: 4px; background: #fff; display: grid; place-items: center; font-size: 1.4rem; font-weight: 700; line-height: 1; color: #1f5fa8; }
-.blatt-bild .blatt-kasten { position: absolute; right: -.4rem; bottom: -.4rem; width: 1.5rem; height: 1.5rem; }
+@keyframes blatt-wackeln { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-2deg); } 75% { transform: rotate(2deg); } }
+.blatt-seite { --bild: clamp(2.6rem, calc((100vh - 17rem) / 5.2), 5.5rem); position: relative; display: grid; grid-template-columns: 1fr auto; gap: .4rem 3rem; padding: .6rem 1rem;
+  background: #fff; border: 2px solid var(--line); border-radius: 6px; box-shadow: 0 3px 0 #e4e1ea; }
+.blatt-woerter, .blatt-bilder { display: flex; flex-direction: column; justify-content: space-around; gap: .35rem; position: relative; z-index: 1; }
+.blatt-zeile, .blatt-bild { position: relative; display: flex; align-items: center; gap: .6rem; border: 3px solid transparent; border-radius: 12px; background: transparent; padding: .15rem .45rem; cursor: pointer; font: inherit; color: var(--ink); }
+.blatt-zeile { min-height: calc(var(--bild) + .3rem); }
+.blatt-bild { justify-content: center; padding: .15rem; }
+.blatt-bild img { width: var(--bild); height: var(--bild); object-fit: contain; display: block; }
+.blatt-wort { font-size: clamp(1.3rem, 3.6vw, 1.8rem); font-weight: 600; }
+.blatt-kasten { flex: none; width: 1.6rem; height: 1.6rem; border: 3px solid #6b7378; border-radius: 4px; background: #fff; display: grid; place-items: center; font-size: 1.3rem; font-weight: 700; line-height: 1; color: #1f5fa8; }
+.blatt-bild .blatt-kasten { position: absolute; right: -.35rem; bottom: -.35rem; width: 1.4rem; height: 1.4rem; }
 .blatt-zeile:focus-visible, .blatt-bild:focus-visible { outline: 3px solid var(--accent-d); outline-offset: 2px; }
 .blatt-zeile.is-kreuz .blatt-kasten::after, .blatt-bild.is-kreuz .blatt-kasten::after { content: '✗'; }
 .blatt-zeile.is-kreis, .blatt-bild.is-kreis { border-color: #1f5fa8; border-radius: 50%; }
@@ -221,5 +226,13 @@
 .blatt-zeile.is-solution, .blatt-bild.is-solution { box-shadow: 0 0 0 4px #cfead7; }
 .blatt-linien { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
 .blatt-linien line { stroke: #1f5fa8; stroke-width: 4; stroke-linecap: round; }
-@media (max-width: 30rem) { .blatt-seite { gap: .6rem 2rem; padding: .7rem; } .blatt-wz-wort { font-size: .95rem; } }
+@media (orientation: landscape) {
+  .round.is-wide[data-kind="blatt"] { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); grid-template-areas: "p p" "w e"; }
+  .round.is-wide[data-kind="blatt"] .entry { justify-content: center; }
+}
+@media (orientation: portrait) {
+  .blatt-seite { --bild: clamp(2.6rem, calc((100vh - 36rem) / 5), 4.6rem); }
+  .blatt-werkzeuge { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 40rem; }
+  .blatt-auftrag .satz-zeile { font-size: 1.5rem; }
+}
 @media (prefers-reduced-motion: reduce) { .blatt-werkzeuge.is-wackeln, .blatt-wz.is-wackeln { animation: none; outline: 3px solid #f2a33a; } }

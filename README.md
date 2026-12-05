@@ -24,6 +24,14 @@ Wortliste `daten/woerter.json` (339 Einträge, Kisten K0–K7) mit Anlauttabelle
 Demo-App `z0_demo` (siehe `apps/z0_demo/README.md`). Alle Tests: `./test.sh z0_demo --shots --webkit`, dazu `tests/e2e_learningview.js`,
 `tests/e2e_baukasten.js`, `tests/e2e_komponenten.js`, `tests/e2e_regal.js` (jeweils mit `--webkit`).
 
+## Stand Auftrag 3 (2026-12-05)
+
+Themenkiste **K0 Arbeitsanweisungen** (`dist/k0_arbeitsanweisungen.html`): die erste Kiste mit Verben in den Wortpaketen (lesen, ankreuzen, unterstreichen …),
+Anweisungen als Satzübungen („Kreuze das Bild an.“, „Unterstreiche alle Nomen.“) und die neue Übung **Mini-Aufgaben** (Anweisung lesen oder hören und auf
+einem Mini-Arbeitsblatt ausführen). „Lies und mach“ (Szene) gibt es in K0 nicht. Die Kisten-Logik kann jetzt Verben, Aufforderungssätze und kisteneigene
+Übungen (siehe `apps/_kiste/README.md`). Text- und Vorlese-Liste: `dist/texte/k0_textliste.txt`, `dist/texte/k0_vorlesen.txt` – bitte gegenlesen.
+Tests: `./test.sh k0_arbeitsanweisungen --shots --webkit`.
+
 ## Stand Auftrag 2 (2026-12-05)
 
 Werkstatt **W1 Artikel-Werkstatt** (`dist/w1_artikel.html`, siehe `apps/w1_artikel/README.md`): Garagen-Spiel, Artikel-Memory,

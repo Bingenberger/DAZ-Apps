@@ -14,7 +14,8 @@ und ihrer Inhaltsdatei `daten/kisten/k<n>.json` (Wortpakete N1/N2, Satzvorlagen,
 | `app.js` | `K` (Wortvorrat, Pakete, Leitner-Auswahl, Ablenker), `FORMEN` (Rundenübungen: make/check/render/input/hint), `FREI` (entdecken, memory, zeigen), Wiederholung in anderer Form (`ALT`), Lehrkraft-Abschnitte |
 | `data.js` | `LA.kisteInhalt.vorlage()` – löst `kiste: true` und benannte Wortmengen in Satzvorlagen auf (App, Build, Werkzeuge) |
 | `texts.json`, `app.css` | Texte und Gestaltung aller Formen |
-| `tasks.test.js`, `testdaten.js` | Generator- und Prüffunktionstests (`node apps/_kiste/tasks.test.js k2_schulsachen`) |
+| `tasks.test.js`, `testdaten.js` | Generator- und Prüffunktionstests je Kiste (`node apps/_kiste/tasks.test.js k0_arbeitsanweisungen`); Tests mit festen K2-Wörtern nur für K2 |
+| `verben.test.js` | Test-Kiste (K2 mit Verben in den Paketen): Auffüllen der Runden, Lückensatz mit Verb, Aufforderungssätze, Mini-Aufgaben |
 
 ## Übungen (Phase · N1/N2)
 
@@ -33,6 +34,31 @@ Memory und „Ich sage – du zeigst“ werden als Beobachtung protokolliert, oh
 
 **Wörter abwählen:** Lehrkraftbereich → Einstellungen → „Wörter dieser Kiste“ (`settings.app.woerterAus`), Wortgruppen (`gruppenAus`).
 Abgewählte Wörter erscheinen in keiner Übung, auch nicht als Ablenker oder in Sätzen.
+
+## Kisten mit Verben, eigene Übungen (seit K0)
+
+- **`wortarten`** in der Inhaltsdatei (Voreinstellung `["nomen"]`): K0 hat `["nomen", "verb"]` – Verben mit Bild stehen dann in den Wortpaketen.
+  Nomen-Übungen (Was ist das?, Der/die/das, Eins oder viele?) füllen eine Runde mit Nomen anderer Pakete auf, wenn das Paket zu wenige hat (Stufenwörter zuerst).
+- **Verb-Slots** in Satzvorlagen: `{ "rolle": "verb", "slot": "n", "form": "imp" | "3" }` – Imperativ (Feld `imperativ` der Wortliste) bzw. 3. Person;
+  ein trennbares Präfix wird eine eigene Karte am Satzende („Kreuze das Bild **an**.“). Satztyp `imp`: Verb vorn (sonst `V2_FEHLT`), Präfix am Ende (sonst `KLAMMER_OFFEN`).
+  Wortmenge `"kiste": "verben"` = Verben der Kiste.
+- **Lückensatz mit Verb:** gesucht ist die Verbkarte („___ das Bild an.“); N1 drei Karten (Lösung, anderes Verb, Infinitiv), N2 tippen; Infinitiv → `KONJ_INF`, anderes Verb → `WORT_VERWECHSELT`.
+  Bei Nomen mit Präposition bleibt die Präposition im Satz stehen („Zeige auf ___.“); verschmolzene Formen (ins, im) werden nicht als Lücke gezeigt.
+- **Bildkarte eines Verbs:** Rückseite mit der Anweisung („Kreuze an.“).
+- **Kisten-Manifest:** `ohneModes` (z. B. `["liesmach"]` ohne Szene; die Freischalt-Einstellung fällt mit weg) und `zusatzModes` (Übungen nur dieser Kiste).
+- **18 Mini-Aufgaben** (`blatt`, Phase 4, nur über `zusatzModes`): Anweisung lesen/hören, Werkzeug wählen (zeigen, ankreuzen, einkreisen; N2 auch unterstreichen,
+  verbinden, ausmalen), auf dem Mini-Arbeitsblatt ausführen. Inhalt `blatt: { dinge, N1, N2 }`. Falsches Werkzeug → `WORT_VERWECHSELT` (Richtung im Protokoll),
+  falsches Ziel → `LV_WORT`. Nichtleser sehen die Übung nur mit Gerätestimme (`nichtleser: "stimme"`).
+
+## Abnahme K0 Arbeitsanweisungen (2026-12-05)
+
+B1-Abnahme:
+- [x] Jedes Nomen hat Artikel, Mehrzahl, Silben und ein freigegebenes Bild; jedes Verb hat Imperativ und Bild (nachsprechen ohne Bild bleibt außerhalb der Pakete)
+- [x] Jeder Satz grammatisch geprüft (Referenzgrammatik in `tests/kisten.test.js`, Textliste mit über 250 Sätzen) – **Gegenlesen durch eine Lehrkraft steht aus**
+- [x] Nichtleser-Modus: 🔇-Übungen ohne Lesen lösbar; Mini-Aufgaben nur mit Stimme (E2E)
+- [x] Datei < 1 MB (rund 820 KB, Ziel 700 KB verfehlt wie bei K2)
+
+T12: wie K2 (E2E `tests/e2e_k0.js` in Chromium + WebKit, vier Formate), zusätzlich Mini-Aufgaben mit allen Werkzeugen, Satzstreifen mit trennbarem Verb, Lückensatz mit Verb.
 
 ## Abnahme K2 Schulsachen (2026-12-05)
 
