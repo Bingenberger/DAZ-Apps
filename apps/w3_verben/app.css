@@ -1,0 +1,63 @@
+/* DaZ: neu – Verben-Werkstatt W3 */
+.w3-kopf { display: flex; align-items: center; justify-content: center; gap: 1.5rem; flex-wrap: wrap; margin: auto; text-align: center; }
+.w3-bild img { width: min(9rem, 16vh); height: min(9rem, 16vh); object-fit: contain; }
+.w3-verb { display: flex; flex-direction: column; align-items: center; gap: .2rem; }
+.w3-inf { font-size: 1.3rem; font-weight: 600; color: #5b6470; }
+.w3-person { display: flex; flex-direction: column; align-items: center; gap: .1rem; padding: .4rem .7rem; border: 3px solid #c9cfd6; border-radius: 16px; background: #fff; }
+.w3-person-bild svg { width: min(8rem, 15vh); height: auto; display: block; }
+.w3-person-text { font-size: 1.8rem; font-weight: 700; }
+.w3-hoeren { width: 5.5rem; height: 5.5rem; border-radius: 50%; display: grid; place-items: center; }
+.w3-hoeren svg { width: 2.6rem; height: 2.6rem; }
+.w3-lupe svg { width: 3.5rem; height: 3.5rem; opacity: .7; }
+.w3-satz { font-size: 1.8rem; font-weight: 600; margin: 0; }
+.w3-luecke { display: inline-block; min-width: 5.5rem; border-bottom: 3px solid #3d4650; padding: 0 .3rem; color: #6b4ca0; }
+.w3-luecke.klein { min-width: 2.2rem; }
+.w3-tabelle { border-collapse: collapse; font-size: 1.2rem; margin: 0 .5rem; }
+.w3-tabelle td { padding: .1rem .6rem; border-bottom: 1px solid #e3e6ea; text-align: left; }
+.w3-tabelle td.is-mark { background: #fff3c4; font-weight: 700; }
+.w3-tabelle td:nth-child(3) { padding-left: 1.4rem; }
+.w3-bau { display: flex; align-items: center; justify-content: center; gap: .8rem; flex-wrap: wrap; }
+.w3-vorschau { font-size: 1.8rem; font-weight: 700; min-width: 10rem; text-align: center; }
+.w3-gruppe { display: inline-flex; gap: .5rem; flex-wrap: wrap; justify-content: center; }
+.w3-knopf { min-width: 4rem; font-size: 1.6rem; font-weight: 700; padding: .4rem .9rem; }
+.w3-knopf.w3-endung, .w3-knopf.w3-hilfs { background: var(--verb, #f6d365); border-color: #d9ad2e; border-radius: 999px; }
+.w3-knopf.is-gewaehlt { outline: 4px solid #2e7d4f; }
+.w3-stamm-fest { font-size: 1.6rem; font-weight: 700; padding: .4rem .9rem; border-radius: 999px; background: var(--verb, #f6d365); }
+.w3-label { font-size: 1.2rem; color: #5b6470; }
+.w3-bilder { display: grid; grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr)); gap: .7rem; width: 100%; max-width: 40rem; margin: 0 auto; }
+.w3-pick { padding: .4rem; min-height: 7rem; }
+.w3-pick img { width: 100%; max-height: 16vh; object-fit: contain; }
+.w3-pick.is-solution, .w3-fkarte.is-solution { outline: 4px solid #2e7d4f; }
+.w3-forscher { display: flex; flex-direction: column; align-items: center; gap: .7rem; width: 100%; }
+.w3-fkarten { display: grid; grid-template-columns: repeat(3, minmax(6.5rem, 1fr)); gap: .6rem; width: 100%; max-width: 38rem; }
+.w3-fkarte { display: flex; flex-direction: column; align-items: center; gap: .2rem; padding: .3rem; font-size: 1.2rem; font-weight: 600; }
+.w3-fkarte img { width: 100%; max-height: 11vh; object-fit: contain; }
+.w3-fkarte.is-gewaehlt { background: #fff3c4; border-color: #d9ad2e; }
+.w3-pan { display: flex; flex-direction: column; gap: .8rem; align-items: center; }
+.w3-ruf { font-size: 1.4rem; font-weight: 600; min-height: 2rem; text-align: center; }
+.w3-pan-bild img { width: min(14rem, 30vh); height: min(14rem, 30vh); object-fit: contain; }
+@media (max-height: 820px) {
+  .w3-bild img { width: 14vh; height: 14vh; }
+  .w3-person-bild svg { width: 15vh; }
+  .w3-satz, .w3-vorschau { font-size: 1.4rem; }
+  .w3-pick { min-height: 5rem; }
+  .w3-pick img { max-height: 12vh; }
+}
+/* breites Layout: Eingabe unter dem Material */
+.round.is-wide .entry > .w3-tasten, .round.is-wide .entry > .w3-bilder, .round.is-wide .entry > .w3-forscher, .round.is-wide .entry > .w3-bau, .round.is-wide .entry > .w3-gruppe { flex: 1 1 100%; max-width: 46rem; }
+.w3-tasten { display: flex; flex-direction: column; align-items: center; width: 100%; }
+.round.is-wide .w3-bilder { grid-template-columns: repeat(4, 1fr); }
+.round.is-wide .w3-bilder.n3 { grid-template-columns: repeat(3, 1fr); max-width: 32rem; }
+.round.is-wide .w3-fkarten { grid-template-columns: repeat(6, 1fr); max-width: 46rem; }
+@media (max-width: 800px) { .round.is-wide .w3-fkarten { grid-template-columns: repeat(3, 1fr); } }
+@media (max-height: 820px) {
+  .w3-tabelle { font-size: 1rem; }
+  .w3-fkarte img { max-height: 8vh; }
+}
+/* Lückensatz getippt: im Querformat Satz links, Tastatur rechts (wie der Lückensatz der Kisten) */
+@media (orientation: landscape) {
+  .round.is-wide[data-sub="tippen"] { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); grid-template-rows: auto minmax(0, 1fr); grid-template-areas: "p p" "w e"; }
+  .round.is-wide[data-sub="tippen"] .entry { align-content: center; }
+}
+.round[data-kind="trennbar"] .w3-verb, .round[data-kind="modal"] .w3-verb { flex-direction: row; gap: .8rem; }
+.round[data-kind="trennbar"] .w3-bild img, .round[data-kind="modal"] .w3-bild img { width: min(6rem, 11vh); height: min(6rem, 11vh); }

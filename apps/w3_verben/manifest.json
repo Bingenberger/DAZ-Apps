@@ -53,15 +53,8 @@
     "sein",
     "haben",
     "springen",
-    "stehen",
-    "liegen",
     "werfen",
     "geben",
-    "bringen",
-    "weinen",
-    "sitzen",
-    "rechnen",
-    "antworten",
     "aufraeumen",
     "aufstehen",
     "anziehen",
@@ -263,7 +256,8 @@
     "HILFSV": "haben/sein verwechselt",
     "PART_FORM": "Partizip falsch (gelauft)",
     "V2_FEHLT": "Verb nicht an Platz 2",
-    "INVERSION_FEHLT": "Umstellung: Subjekt nicht direkt nach dem Verb"
+    "INVERSION_FEHLT": "Umstellung: Subjekt nicht direkt nach dem Verb",
+    "WORT_VERWECHSELT": "anderes Verb gewählt"
   },
   "competences": [
     {

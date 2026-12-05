@@ -117,4 +117,71 @@ test('Prüfung Perfekt: Hilfsverb falsch → HILFSV, Endung falsch → PART_FORM
 });
 
 /* ---------- Übungen (Task 2) ---------- */
+require('./app.js');
+const M = LA.app.modes, MF = manifest.modes.filter(m => !m.free);
+const levelsFor = (m, lp) => m.levels.filter(l => { const lv = manifest.levels.find(x => x.id === l); return m.profiles.includes(lp) && (!lv.profiles || lv.profiles.includes(lp)); });
+/** Falsche Antwort je Übung (typischer Fehler). */
+function falsch(tk) {
+  const d = tk.data, e = V(d.id || d.verb);
+  switch (tk.kind) {
+    case 'wastut': return d.choices.find(x => x !== tk.solution);
+    case 'ichdu': return d.formen ? { form: d.formen.find(f => f !== tk.solution.form) } : { stamm: tk.solution.stamm, endung: W3.ENDUNG.find(x => x !== tk.solution.endung) };
+    case 'luecke': return d.choices ? d.choices.find(x => x !== tk.solution) : W3.infinitiv(e) === tk.solution ? e.praesens[0] : W3.infinitiv(e);
+    case 'trennbar': case 'modal': return tk.solution.slice().reverse();
+    case 'perfekt': return { hilfs: tk.solution.hilfs === 'haben' ? 'sein' : 'haben', endung: tk.solution.endung };
+    case 'forscher': return tk.solution.slice(1);
+  }
+}
+test('Übungen: je Übung × Stufe × Lernweg 300 Aufgaben – Lösung richtig, typischer Fehler mit Code aus Anhang 1, Hilfen', () => {
+  const ALLE = /^(KONJ_PERSON|KONJ_INF|KONJ_VOKAL|TRENN_NICHT|KLAMMER_FALSCH|HILFSV|PART_FORM|V2_FEHLT|INVERSION_FEHLT|WORT_VERWECHSELT)$/;
+  for (const m of MF) for (const lp of ['F', 'S']) for (const level of levelsFor(m, lp)) {
+    const rng = LA.rng.mulberry32(level * 7 + (lp === 'F' ? 1 : 2));
+    for (let i = 0; i < 300; i++) {
+      const tk = M[m.id].generate(level, lp, rng), tag = m.id + ' ' + lp + ' S' + level + ' ' + tk.key;
+      assert.ok(/^w3\|/.test(tk.key), tag);
+      assert.ok(M[m.id].check(tk, tk.solution).ok, tag + ': Lösung richtig');
+      const r = M[m.id].check(tk, falsch(tk));
+      assert.ok(!r.ok && ALLE.test(r.errorCode), tag + ': Fehler ' + JSON.stringify(falsch(tk)) + ' → ' + r.errorCode);
+      assert.ok(tk.hints.length === 2 && tk.hints[1].stage === 2, tag + ': zwei Hilfen');
+      assert.ok(manifest.errorCodes[r.errorCode], tag + ': Code im Manifest: ' + r.errorCode);
+    }
+  }
+});
+test('Ich, du, er: S2 nur ich/du/er und regelmäßig, S3 alle Personen, S4 Vokalwechsel oder sein/haben; N1 nur bis S2', () => {
+  const rng = LA.rng.mulberry32(5), seen = { 3: new Set(), 4: new Set() };
+  for (let i = 0; i < 400; i++) {
+    const a = M.ichdu.generate(2, 'F', rng); assert.ok(a.data.p <= 2 && !W3.zerlege(V(a.data.id), a.data.p).vokal, a.key);
+    const b = M.ichdu.generate(3, 'S', rng); seen[3].add(b.data.p);
+    const c = M.ichdu.generate(4, 'S', rng); assert.ok(c.data.formen ? ['sein', 'haben'].includes(c.data.id) : W3.zerlege(V(c.data.id), c.data.p).vokal, c.key); seen[4].add(c.data.formen ? 'form' : 'vokal');
+  }
+  assert.strictEqual(seen[3].size, 6); assert.strictEqual(seen[4].size, 2);
+  assert.deepStrictEqual(levelsFor(manifest.modes.find(m => m.id === 'ichdu'), 'F'), [2]);
+  const t4 = M.ichdu.generate(4, 'S', LA.rng.mulberry32(9));
+  if (!t4.data.formen) { assert.strictEqual(M.ichdu.check(t4, { stamm: W3.zerlege(V(t4.data.id), t4.data.p).infStamm, endung: t4.solution.endung }).errorCode, 'KONJ_VOKAL'); }
+  const t2 = M.ichdu.generate(2, 'F', LA.rng.mulberry32(3));
+  if (t2.data.p !== 3 && t2.data.p !== 5) assert.strictEqual(M.ichdu.check(t2, { endung: 'en' }).errorCode, 'KONJ_INF');
+});
+test('Verb im Satz: N1 drei verschiedene Karten mit Lösung und Infinitiv, S2 nur ich/du/er; Perfekt S7 nur haben, S8 auch sein', () => {
+  const rng = LA.rng.mulberry32(11);
+  let sein = 0;
+  for (let i = 0; i < 300; i++) {
+    const a = M.luecke.generate(2, 'F', rng);
+    assert.strictEqual(new Set(a.data.choices).size, 3, a.key); assert.ok(a.data.choices.includes(a.solution) && a.data.choices.includes(V(a.data.id).wort), a.key);
+    assert.ok(a.data.p <= 2, a.key);
+    assert.strictEqual(V(M.perfekt.generate(7, 'S', rng).data.id).hilfsverb, 'haben');
+    if (V(M.perfekt.generate(8, 'S', rng).data.id).hilfsverb === 'sein') sein++;
+  }
+  assert.ok(sein > 120 && sein < 240, 'S8: etwa 60 % sein (' + sein + ')');
+});
+test('Verb-Forscher: drei Verben mit Vokalwechsel unter sechs; fehlt eins → KONJ_VOKAL', () => {
+  const tk = M.forscher.generate(9, 'S', LA.rng.mulberry32(2));
+  assert.strictEqual(tk.data.ids.length, 6); assert.strictEqual(tk.solution.length, 3);
+  for (const id of tk.solution) assert.ok(W3.hatVokalwechsel(V(id)), id);
+  for (const id of tk.data.ids.filter(x => !tk.solution.includes(x))) assert.ok(!W3.hatVokalwechsel(V(id)), id);
+  assert.strictEqual(M.forscher.check(tk, tk.solution.slice(0, 2)).errorCode, 'KONJ_VOKAL');
+});
+test('Personen-Kärtchen: eigenes Bild für alle acht Personen', () => {
+  for (const p of W3.PERSONEN) assert.ok(/^<svg[\s\S]*<circle/.test(LA.app.personBild(p.id)), p.id);
+  assert.strictEqual(new Set(W3.PERSONEN.map(p => LA.app.personBild(p.id))).size, 8, 'acht verschiedene Bilder');
+});
 console.log(n + ' Tests bestanden (Verben-Werkstatt W3).');

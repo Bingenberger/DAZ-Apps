@@ -24,6 +24,12 @@ Wortliste `daten/woerter.json` (339 Einträge, Kisten K0–K7) mit Anlauttabelle
 Demo-App `z0_demo` (siehe `apps/z0_demo/README.md`). Alle Tests: `./test.sh z0_demo --shots --webkit`, dazu `tests/e2e_learningview.js`,
 `tests/e2e_baukasten.js`, `tests/e2e_komponenten.js`, `tests/e2e_regal.js` (jeweils mit `--webkit`).
 
+## Stand Auftrag 8 (2026-12-05)
+
+Werkstatt **W3 Verben-Werkstatt** (`dist/w3_verben.html`, siehe `apps/w3_verben/README.md`): Was tut sie?, Tu es! (Pantomime zu zweit), Ich, du, er
+(Personen-Kärtchen + Stamm + Endung), Verb im Satz, trennbare Verben, Modalverben, Perfekt (*hat/ist* + Partizip), Verb-Forscher – 9 Stufen, N1: Stufen 1–2.
+Tests: `./test.sh w3_verben --shots --webkit`.
+
 ## Stand Auftrag 7 (2026-12-05)
 
 Themenkiste **K5 Mein Körper** (`dist/k5_koerper.html`): Körperteile und Sinne (*Das ist die Nase. Ich habe zwei Augen.* → *Heute tut mein Knie weh. Mit den Ohren höre ich die Musik.*).
