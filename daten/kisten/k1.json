@@ -1104,20 +1104,6 @@
   },
   {
    "woerter": [
-    "junge",
-    "mann",
-    "name",
-    "kind"
-   ],
-   "aus": "kind",
-   "grund": "artikel",
-   "niveau": [
-    1,
-    2
-   ]
-  },
-  {
-   "woerter": [
     "mann",
     "frau",
     "kind",
@@ -1132,13 +1118,13 @@
   },
   {
    "woerter": [
-    "frau",
-    "name",
-    "junge",
-    "mann"
+    "ja",
+    "nein",
+    "bitte",
+    "stuhl"
    ],
-   "aus": "frau",
-   "grund": "artikel",
+   "aus": "stuhl",
+   "grund": "fremd",
    "niveau": [
     1,
     2
@@ -1179,6 +1165,19 @@
    ],
    "aus": "tisch",
    "grund": "fremd",
+   "niveau": [
+    2
+   ]
+  },
+  {
+   "woerter": [
+    "freund",
+    "junge",
+    "mann",
+    "maedchen"
+   ],
+   "aus": "maedchen",
+   "grund": "artikel",
    "niveau": [
     2
    ]

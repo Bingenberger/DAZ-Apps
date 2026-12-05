@@ -178,6 +178,16 @@ test('K1: Verbformen ich/du/3pl, Adjektiv und Funktionswort im Slot, Satzzeichen
   assert.deepStrictEqual(G.belegungen(weil, Object.keys(W), W), [{ n: 'muede' }]);
 });
 
+test('Final K1: weil-Satz – Pronomen-Subjekt direkt nach weil; Nominal-Subjekt darf im Mittelfeld wandern', () => {
+  const k = t => t.split('|').map(x => { const [rolle, text] = x.split(':'); return { rolle, text }; });
+  const a = k('konj:weil|subj:ich|adv:wenig|verb:schlafe');
+  assert.ok(G.pruefeStellung(a, [0, 1, 2, 3], 'ns').ok);
+  assert.ok(!G.pruefeStellung(a, [0, 2, 1, 3], 'ns').ok, 'weil wenig ich schlafe');
+  const b = k('konj:weil|adv:heute|subj:mein Geburtstag|verb:ist');
+  assert.ok(G.pruefeStellung(b, [0, 1, 2, 3], 'ns').ok);
+  assert.ok(G.pruefeStellung(b, [0, 2, 1, 3], 'ns').ok, 'weil mein Geburtstag heute ist');
+});
+
 test('belegungen: Bedingungen über merkmale, nur, ohne, Mehrzahl; verschiedene Wörter je Slot', () => {
   const ids = Object.keys(W);
   assert.deepStrictEqual(G.belegungen(BRAUCHE, ids, W).map(b => b.n).sort(), ['auto', 'ball', 'heft', 'ranzen', 'schere']);

@@ -1088,7 +1088,10 @@
    "belebt",
    "person"
   ],
-  "verwechselbar": []
+  "verwechselbar": [
+   "junge",
+   "maedchen"
+  ]
  },
  "junge": {
   "wort": "Junge",
@@ -1117,7 +1120,10 @@
    "belebt",
    "person"
   ],
-  "verwechselbar": []
+  "verwechselbar": [
+   "kind",
+   "freund"
+  ]
  },
  "maedchen": {
   "wort": "Mädchen",
@@ -1146,7 +1152,10 @@
    "belebt",
    "person"
   ],
-  "verwechselbar": []
+  "verwechselbar": [
+   "kind",
+   "freundin"
+  ]
  },
  "frau": {
   "wort": "Frau",
@@ -1217,7 +1226,10 @@
   "niveau": 1,
   "haeufigkeit": 2,
   "bild": "froh",
-  "komparativ": "froher"
+  "komparativ": "froher",
+  "verwechselbar": [
+   "gluecklich"
+  ]
  },
  "traurig": {
   "wort": "traurig",
@@ -1404,7 +1416,10 @@
   "niveau": 2,
   "haeufigkeit": 3,
   "bild": "gluecklich-badd34d0",
-  "komparativ": "glücklicher"
+  "komparativ": "glücklicher",
+  "verwechselbar": [
+   "froh"
+  ]
  },
  "freund": {
   "wort": "Freund",
@@ -1432,7 +1447,9 @@
    "belebt",
    "person"
   ],
-  "verwechselbar": []
+  "verwechselbar": [
+   "junge"
+  ]
  },
  "freundin": {
   "wort": "Freundin",
@@ -1462,7 +1479,9 @@
    "belebt",
    "person"
   ],
-  "verwechselbar": []
+  "verwechselbar": [
+   "maedchen"
+  ]
  },
  "entschuldigen": {
   "wort": "entschuldigen",

@@ -85,6 +85,8 @@ function pruefeKiste(kiste, woerter) {
     const inKiste = id => (wort(id).kisten || []).includes(kiste.id);
     const kandidaten = p.grund === 'fremd' ? p.woerter.filter(id => !inKiste(id))
       : p.woerter.filter(id => p.woerter.filter(x => wort(x).genus === wort(id).genus).length === 1);
+    const person = id => (wort(id).merkmale || []).includes('person');      // K1: sonst zweite Lösung nach Bedeutung („der Name“ unter Personen)
+    if (p.grund === 'artikel' && new Set(p.woerter.map(person)).size > 1) f.push('Was passt nicht (' + p.woerter.join(',') + '): Personen und Dinge gemischt');
     if (p.grund === 'artikel' && !p.woerter.every(inKiste)) f.push('Was passt nicht (' + p.woerter.join(',') + '): bei „anderer Artikel“ alle aus der Kiste');
     if (kandidaten.length !== 1 || kandidaten[0] !== p.aus) f.push('Was passt nicht (' + p.woerter.join(',') + '): Lösung nicht eindeutig');
   }

@@ -111,6 +111,8 @@
       if (v !== last) return { ok: false, errorCode: 'NS_VERB' };
       if (v2 >= 0 && v2 !== last - 1) return { ok: false, errorCode: 'KLAMMER_OFFEN' };
       if (r(0) !== 'konj') return { ok: false };
+      const sp = pos('subj');                              // DaZ K1: Pronomen-Subjekt direkt nach der Konjunktion („weil ich wenig schlafe“)
+      if (sp > 1 && /^(ich|du|er|sie|es|wir|ihr)$/i.test(karten[order[sp]].text)) return { ok: false };
       return { ok: true };
     }
     if (v2 >= 0 && v2 !== last) return { ok: false, errorCode: 'KLAMMER_OFFEN' };

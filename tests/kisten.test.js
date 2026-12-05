@@ -141,6 +141,18 @@ test('KI.vorlage: kiste: true nimmt die Wörter der Kiste mit der Wortart des Sl
   assert.ok(v.slots.n.nur.every(id => woerter[id].wortart === 'adjektiv' && woerter[id].kisten.includes('k1')));
 });
 
+test('Final K1: Kind/Junge/Mädchen, Freund/Junge, Freundin/Mädchen, froh/glücklich sind gegenseitig verwechselbar', () => {
+  for (const [x, y] of [['kind', 'junge'], ['kind', 'maedchen'], ['freund', 'junge'], ['freundin', 'maedchen'], ['froh', 'gluecklich']]) {
+    assert.ok((woerter[x].verwechselbar || []).includes(y) && (woerter[y].verwechselbar || []).includes(x), x + '/' + y);
+  }
+});
+
+test('Final K1: „Was passt nicht?“ mit Artikel – alle Wörter Personen oder alle keine', () => {
+  const k = JSON.parse(JSON.stringify(KISTEN.find(x => x.id === 'k1')));
+  k.passtNicht = [{ woerter: ['junge', 'mann', 'name', 'kind'], aus: 'kind', grund: 'artikel', niveau: [1] }];
+  assert.ok(/Was passt nicht \(junge,mann,name,kind\): Personen und Dinge gemischt/.test(pruefeKiste(k, woerter).join(' | ')));
+});
+
 test('pruefeKiste: zwei Wörter mit demselben Bild nicht im selben Paket', () => {
   const k = JSON.parse(JSON.stringify(KISTEN.find(x => x.id === 'k2')));
   k.wortarten = ['nomen', 'adjektiv'];
