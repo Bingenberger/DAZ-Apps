@@ -70,7 +70,7 @@ test('Satzstellung: Beispiele aus dem Plan', () => {
 test('stellungen: zulässige Reihenfolgen', () => {
   const s = [K('Ali', 'subj'), K('spielt', 'verb'), K('heute', 'zeit'), K('Fußball', 'obj')];
   const st = G.stellungen(s, 'aussage').map(o => o.join(''));
-  assert.deepStrictEqual(st.sort(), ['0123', '2103', '3102', '3120']);   // Vorfeld frei; Mittelfeld in Vorlagenreihenfolge oder Zeit vor Rest
+  assert.deepStrictEqual(st.sort(), ['0123', '2103', '3102']);   // Vorfeld frei; Mittelfeld in Vorlagenreihenfolge oder Zeit vor Rest; Subjekt vorn oder direkt nach dem Verb (K3)
   for (const o of G.stellungen(s, 'aussage')) assert.ok(G.pruefeStellung(s, o, 'aussage').ok);
 });
 test('Satzstellung: 100+ Sätze', () => {
@@ -201,5 +201,18 @@ test('belegungen: Bedingungen über merkmale, nur, ohne, Mehrzahl; verschiedene 
   assert.ok(!G.belegungen(PL, Object.keys(W2), W2).some(b => b.n === 'geld'), 'Mehrzahl nur bei Nomen mit Mehrzahl');
   const F = { teile: [{ rolle: 'adv', slot: 'f' }], slots: { f: { werte: ['blau', 'rot'] } } };
   assert.deepStrictEqual(G.belegungen(F, ids, W), [{ f: 'blau' }, { f: 'rot' }]);
+});
+test('Satzstellung: Subjekt nicht vorn → direkt nach dem Verb (K3: „In der zweiten Stunde haben Sport wir.“ ist falsch)', () => {
+  const s = [K('in der zweiten Stunde', 'zeit'), K('haben', 'verb'), K('wir', 'subj'), K('Sport', 'obj')];
+  assert.deepStrictEqual(G.pruefeStellung(s, [0, 1, 2, 3], 'aussage'), { ok: true });
+  assert.deepStrictEqual(G.pruefeStellung(s, [2, 1, 0, 3], 'aussage'), { ok: true });
+  assert.strictEqual(G.pruefeStellung(s, [0, 1, 3, 2], 'aussage').errorCode, 'INVERSION_FEHLT');
+  const w = [K('wo', 'frage'), K('ist', 'verb'), K('die Lehrerin', 'subj'), K('jetzt', 'zeit')];
+  assert.deepStrictEqual(G.pruefeStellung(w, [0, 1, 2, 3], 'w'), { ok: true });
+  assert.strictEqual(G.pruefeStellung(w, [0, 1, 3, 2], 'w').errorCode, 'FRAGE_STELLUNG');
+  const jn = [K('hast', 'verb'), K('du', 'subj'), K('einen Stift', 'obj')];
+  assert.strictEqual(G.pruefeStellung(jn, [0, 2, 1], 'jn').errorCode, 'FRAGE_STELLUNG');
+  const kl = [K('ein Bild', 'obj'), K('will', 'verb'), K('Lea', 'subj'), K('malen', 'verb2')];
+  assert.deepStrictEqual(G.pruefeStellung(kl, [0, 1, 2, 3], 'aussage'), { ok: true }, 'Ein Bild will Lea malen.');
 });
 console.log(n + ' Tests bestanden (Grammatik).');

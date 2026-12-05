@@ -219,6 +219,8 @@
         return id !== task.data.id ? { ok: false, errorCode: 'WORT_VERWECHSELT' } : { ok: false, errorCode: 'ART_GENUS', data: { richtung: gn + '>' + e.genus } };
       }
       const m = /^\s*(der|die|das)\s+(.*)$/i.exec(String(a || '')), wort = (m ? m[2] : String(a || '')).trim();
+      const gleich = Object.keys(WD()).find(x => x !== task.data.id && W(x).wortart === 'nomen' && W(x).bild && W(x).bild === e.bild && W(x).wort === wort);      // DaZ K3: gleiches Bild (der Lehrer / die Lehrerin) – auch richtig
+      if (gleich && (!m || { der: 'm', die: 'f', das: 'n' }[m[1].toLowerCase()] === W(gleich).genus)) return { ok: true };
       const r = LA.schreibcheck.pruefe(wort, e.wort);
       if (!r.ok) return { ok: false, errorCode: r.codes[0] || 'RS_LAUT_FEHLT', stellen: r.stellen };
       const gn = m && { der: 'm', die: 'f', das: 'n' }[m[1].toLowerCase()];
@@ -638,7 +640,9 @@
       const solution = ohneP(e.s.karten[idx].text);
       const data = satzDaten(e, { idx, teil: tl });
       let formen = '';
-      if (tl.art === 'ohne') formen = t('h1.luecke.pl', { zahlwort: tl.zahlwort || '' });
+      const nurWort = tl.art === 'ohne' && !tl.zahlwort;                     // DaZ K3: Fach ohne Artikel („Wir haben ___.“) – weder Artikel noch Mehrzahl
+      if (nurWort) formen = t('h1.luecke.wort');
+      else if (tl.art === 'ohne') formen = t('h1.luecke.pl', { zahlwort: tl.zahlwort });
       else formen = t('h1.luecke', { formen: GN.map(gn => G.artikel(gn, tl.kasus, tl.art) + ' ' + { m: '●', f: '▲', n: '■' }[gn]).join('  ·  ') });
       if (lp === 'F') {
         const andere = K.ablenker(n, 3, rng).filter(x => !(tl.zahl === 'pl' && !mitMehrzahl(x)));
@@ -653,7 +657,7 @@
         data.choices = rng.shuffle(choices);
         data.ablenker = andere.filter(a => choices.some(c => c.endsWith(' ' + W(a).wort) || c.endsWith(' ' + W(a).plural)));
       } else data.sub = 'tippen';
-      return aufgabe('luecke', n, { prompt: t('p.luecke' + (lp === 'F' ? '' : '.tippen')), say: e.s.text, solution, key: 'luecke:' + e.s.text, data,
+      return aufgabe('luecke', n, { prompt: t((nurWort ? 'p.luecke.verb' : 'p.luecke') + (lp === 'F' ? '' : '.tippen')), say: e.s.text, solution, key: 'luecke:' + e.s.text, data,
         hints: [{ stage: 1, text: formen, action: 'h1' }, { stage: 2, text: t('h2.satz', { satz: e.s.text }), action: 'h2' }], praise: t('ok.satz', { satz: e.s.text }) });
     },
     check(task, a) {

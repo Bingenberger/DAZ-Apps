@@ -80,7 +80,8 @@
 .silb-zahl { display: flex; flex-direction: column; align-items: center; gap: .2rem; }
 .silb-zahl b { font-size: 2.2rem; }
 .silb-punkte { letter-spacing: .15em; color: #6b4ca0; font-size: 1rem; }
-.round.is-wide .entry > .ss { flex: 1 1 100%; max-width: 46rem; }
+.round.is-wide .entry > .ss { flex: 1 1 100%; max-width: 62rem; }      /* DaZ K3: lange Satzglieder („in der ersten Stunde“) brechen sonst schon auf dem Tablet um */
+@media (min-width: 1200px) { .round.is-wide .entry > .ss { max-width: calc(100% - 14rem); } }      /* breit: „Weiter“ bleibt neben dem Streifen */
 .round.is-wide .entry > .art-knoepfe { flex: 1 1 100%; }
 
 
@@ -239,3 +240,8 @@
 .vor-box { display: flex; align-items: center; justify-content: center; gap: 1.5rem; flex-wrap: wrap; margin: auto; }     /* K1: Bild und fester Hauptsatz vor dem weil-Satz nebeneinander */
 .vor-box .kiste-bild { margin: 0; }
 .satz-vor { font-size: 1.6rem; font-weight: 600; margin: 0; }
+/* DaZ K3: niedrige Bildschirme (Laptop 1366×768) – Satzkarten etwas kleiner, damit lange Satzglieder („in der zweiten Stunde“) in eine Zeile passen */
+@media (max-height: 820px) {
+  .round.is-wide .entry .ss-karte { font-size: 1.35rem; padding: .45rem .8rem; }
+  .round.is-wide .entry .ss-platz { min-width: 6rem; min-height: 3.8rem; }
+}

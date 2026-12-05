@@ -95,7 +95,8 @@
       const k = find('konj'), s = find('subj'), rest = all.filter(i => i !== k && i !== s && !VERBAL(karten[i].rolle));
       for (const m of mittelfeld(rest, karten)) out.push([k, s, ...m, ...tail, v]);
     }
-    return uniq(out);
+    const sj = find('subj');                             // DaZ K3: Subjekt vorn oder direkt nach dem Verb (wie pruefeStellung)
+    return uniq(out.filter(o => typ === 'ns' || typ === 'imp' || sj == null || o[0] === sj || o[o.indexOf(v) + 1] === sj));
   }
 
   /** Prüft eine gelegte Reihenfolge. Richtig ist jede Stellung mit korrekten Verbpositionen; das Mittelfeld darf beliebig geordnet sein
@@ -121,6 +122,8 @@
       if (r(0) !== 'subj' && r(1) === 'subj' && v === 2) return { ok: false, errorCode: 'INVERSION_FEHLT' };
       if (v !== 1) return { ok: false, errorCode: 'V2_FEHLT' };
     }
+    const sp = pos('subj');                                // DaZ K3: Subjekt nicht vorn → direkt nach dem Verb („In der zweiten Stunde haben wir Sport.“, nicht „… haben Sport wir.“)
+    if (typ !== 'imp' && sp > 0 && sp !== v + 1) return { ok: false, errorCode: typ === 'aussage' ? 'INVERSION_FEHLT' : 'FRAGE_STELLUNG' };
     return { ok: true };
   }
 

@@ -417,4 +417,26 @@ if (APP === 'k0_arbeitsanweisungen') test('K0 Mini-Aufgaben: je Stufe × Lernweg
   }
 });
 
+const testK3 = APP === 'k3_schulhaus' ? test : name => console.log('  – nur K3: ' + name);
+testK3('Final K3: Was ist das? (tippen) – Wort mit demselben Bild ist richtig (der Lehrer / die Lehrerin)', () => {
+  setApp();
+  const F = LA.app.FORMEN.wasistdas, rng = LA.rng.mulberry32(1);
+  for (const [id, anderes] of [['lehrer', 'die Lehrerin'], ['lehrerin', 'der Lehrer']]) {
+    const tk = F.make(id, 'S', rng);
+    if (tk.data.sub !== 'tippen') continue;
+    assert.ok(F.check(tk, anderes).ok, id + ': „' + anderes + '“ hat dasselbe Bild');
+    assert.ok(!F.check(tk, 'die Schule').ok);
+  }
+});
+testK3('Final K3: Lückensatz mit Fach (ohne Artikel, Einzahl) – Hinweis und Anweisung ohne Mehrzahl und Artikel', () => {
+  setApp();
+  const F = LA.app.FORMEN.luecke, rng = LA.rng.mulberry32(2);
+  for (const lp of ['F', 'S']) for (const n of ['sport', 'deutsch']) {
+    const tk = F.make(n, lp, rng, 3, { vorlage: lp === 'F' ? 'wir_haben' : 'stunde_2' });
+    assert.ok(/(Deutsch|Sport)$/.test(String(tk.solution)), tk.data.satz);
+    assert.ok(!/Mehrzahl|„“/.test(tk.hints[0].text), lp + ' H1: ' + tk.hints[0].text);
+    assert.ok(!/Artikel/.test(tk.prompt), lp + ' Anweisung: ' + tk.prompt);
+  }
+});
+
 console.log(n + ' Tests bestanden (Kisten-Logik ' + APP + ').');
