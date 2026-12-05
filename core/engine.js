@@ -224,6 +224,36 @@
       return out;
     },
 
+    /** DaZ: Lernzyklus (DAZ-LERNAPPS.md B1) – nur bei manifest.lernzyklus. Phase 1 und freie Übungen sind immer offen; Phase p öffnet je Stufe,
+        sobald in einer Übung der Phase p−1 eine Runde abgeschlossen ist (Phase 2 auch, wenn Phase 1 auf dieser Stufe geöffnet wurde);
+        „vernetzen“ folgt auf Phase 4. pdata.fertig = { modeId: [Stufen] }, pdata.entdeckt = { Stufe: true }. */
+    phaseOpen(manifest, pdata, modeId, level, settings) {
+      return engine.phaseBlock(manifest, pdata, modeId, level, settings, {}) === 0;
+    },
+    /** 0 = offen, sonst die Phase, die zuerst dran ist. params: Adresse/Vorgabe (modus, preset) heben die Sperre auf; verfuegbar = Übungen, die das Kind sieht. */
+    phaseBlock(manifest, pdata, modeId, level, settings, params) {
+      if (!manifest || manifest.lernzyklus !== true) return 0;
+      if (settings && settings.app && settings.app.phasenFrei) return 0;
+      if (params && (params.preset || params.modus === modeId)) return 0;
+      const mode = (manifest.modes || []).find(m => m.id === modeId);
+      if (!mode || mode.free || mode.phase === 1 || mode.phase == null) return 0;
+      const pd = pdata || {}, fertig = pd.fertig || {}, sichtbar = params && params.verfuegbar;
+      // vorige Phase mit mindestens einer Übung, die das Kind sieht (abgeschaltete oder für Nichtleser ausgeblendete Phasen werden übersprungen)
+      for (let v = mode.phase === 'vernetzen' ? 4 : mode.phase - 1; v >= 1; v--) {
+        const davor = (manifest.modes || []).filter(m => m.phase === v && (!sichtbar || sichtbar.includes(m.id)));
+        if (!davor.length) continue;
+        const erledigt = davor.some(m => (fertig[m.id] || []).includes(level)) || (v === 1 && !!(pd.entdeckt && pd.entdeckt[level]));
+        return erledigt ? 0 : v;
+      }
+      return 0;
+    },
+    markRound(pdata, modeId, level) {
+      pdata.fertig = pdata.fertig || {};
+      const l = pdata.fertig[modeId] = pdata.fertig[modeId] || [];
+      if (!l.includes(level)) l.push(level);
+    },
+    markEntdeckt(pdata, level) { pdata.entdeckt = pdata.entdeckt || {}; pdata.entdeckt[level] = true; },
+
     /** Modusfreigabe (W-A9): mode.freigabe = [{ level, nach: [Modus-IDs] }] – die Stufe wird erst angeboten, wenn sie in allen
         genannten Modi sicher ist (z. B. Relationszeichen erst, wenn „mehr/weniger/gleich viele“ als Wörter sitzen). */
     released(manifest, pdata, modeId, level) {

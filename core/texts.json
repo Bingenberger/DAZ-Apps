@@ -38,6 +38,11 @@
   "home.partner": "zu zweit",
   "home.timed": "mit Zeit",
   "home.done": "kannst du schon",
+  "home.erst": "Erst: {phase}",
+  "phase.1": "Entdecken",
+  "phase.2": "Erkennen",
+  "phase.3": "Erinnern",
+  "phase.4": "Anwenden",
   "help.none": "Hier gibt es gerade keine Hilfe.",
 
   "round.progress": "Aufgabe {i} von {n}",

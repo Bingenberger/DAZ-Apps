@@ -386,4 +386,35 @@ test('DaZ: Stufen mit profiles gelten nur für diesen Lernweg (Kisten: Pakete je
   const adv = LA.engine.levelAdvice({ pdata, manifest: m, modeId: 'h', level: 1, lp: 'F', settings: {}, locked: [] });
   assert.strictEqual(adv.up, 3, 'N1 springt über die N2-Stufe');
 });
+test('DaZ: Lernzyklus – Phasen 1→2→3→4→vernetzen je Stufe, phasenFrei, ohne lernzyklus unverändert, Vorgabe/Link hebt die Sperre auf', () => {
+  const E = LA.engine;
+  const m = { lernzyklus: true, modes: [{ id: 'ent', phase: 1, free: true }, { id: 'mem', phase: 2, free: true }, { id: 'hoer', phase: 2 }, { id: 'art', phase: 3 },
+    { id: 'satz', phase: 4 }, { id: 'pn', phase: 'vernetzen' }], levels: [{ id: 1 }, { id: 2 }] };
+  const pd = { log: [], cur: {} }, set = { app: {} };
+  const open = (id, l) => E.phaseOpen(m, pd, id, l || 1, set);
+  assert.ok(open('ent') && open('mem'), 'Phase 1 und freie Übungen immer offen');
+  assert.ok(!open('hoer') && !open('art') && !open('satz') && !open('pn'));
+  E.markEntdeckt(pd, 1);
+  assert.ok(open('hoer') && !open('art'), 'Phase 1 geöffnet → Phase 2 offen');
+  assert.ok(!open('hoer', 2), 'nur auf dieser Stufe');
+  E.markRound(pd, 'hoer', 1);
+  assert.ok(open('art') && !open('satz'));
+  E.markRound(pd, 'art', 1);
+  assert.ok(open('satz') && !open('pn'));
+  E.markRound(pd, 'satz', 1);
+  assert.ok(open('pn'), 'vernetzen nach Phase 4');
+  E.markRound(pd, 'hoer', 2);
+  assert.ok(open('art', 2), 'Runde in Phase 2 (z. B. über einen Link) öffnet Phase 3 auch ohne Entdecken');
+  assert.deepStrictEqual(E.phaseBlock(m, { log: [], cur: {} }, 'art', 1, set, {}), 2, 'Sperre nennt die vorige Phase');
+  assert.deepStrictEqual(E.phaseBlock(m, { log: [], cur: {} }, 'pn', 1, set, {}), 4);
+  assert.ok(E.phaseOpen(m, { log: [] }, 'pn', 1, { app: { phasenFrei: true } }), 'phasenFrei');
+  assert.strictEqual(E.phaseBlock(m, { log: [] }, 'art', 1, set, { modus: 'art' }), 0, 'Link auf die Übung');
+  assert.strictEqual(E.phaseBlock(m, { log: [] }, 'satz', 1, set, { preset: true }), 0, 'Vorgabe (Kursbaukasten)');
+  assert.strictEqual(E.phaseBlock(m, { log: [] }, 'hoer', 1, set, { verfuegbar: ['hoer', 'art'] }), 0, 'Phase 1 abgeschaltet (Lehrkraft, Nichtleser) → Phase 2 offen');
+  assert.strictEqual(E.phaseBlock(m, { log: [] }, 'satz', 1, set, { verfuegbar: ['ent', 'hoer', 'art', 'satz'] }), 3, 'nur sichtbare Übungen zählen, die Phase davor bleibt nötig');
+  assert.strictEqual(E.phaseBlock(m, { log: [] }, 'satz', 1, set, { verfuegbar: ['ent', 'hoer', 'satz'] }), 2, 'leere Phase wird übersprungen');
+  const mathe = { modes: [{ id: 'a', phase: 3 }, { id: 'b', phase: 4 }] };
+  assert.ok(E.phaseOpen(mathe, { log: [] }, 'b', 1, set), 'ohne lernzyklus alles offen');
+  assert.ok(E.phaseOpen(m, null, 'ent', 1, set) && !E.phaseOpen(m, {}, 'hoer', 1, set), 'alter Speicherstand ohne Felder');
+});
 console.log(n + ' Tests bestanden (Kern).');

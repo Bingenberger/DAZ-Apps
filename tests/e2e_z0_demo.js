@@ -158,7 +158,7 @@ async function run(browser, name, tmp) {
   await tab(page, 'Auswertung');
   await page.locator('.t-body select').first().selectOption({ label: 'Ben' });
   const comp = await page.locator('.t-body').innerText();
-  ok(/Weiter üben in: K2/.test(comp), '„Weiter üben in“ wird angezeigt');
+  ok(/Weiter üben in: Schulsachen/.test(comp), "„Weiter üben in“ nennt die Kiste K2 mit Titel");
   ok(await page.locator('.t-comp .amp-label').count() >= 1, 'Einstufung vorhanden');
   if (full) await shotAll(page, 'lehrkraft_auswertung');
   await tab(page, 'Daten');

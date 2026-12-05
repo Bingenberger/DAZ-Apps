@@ -1,5 +1,5 @@
 /* übernommen aus lernapps@d87fb1d */
-/* DaZ: Lernwege N1/N2, Vorlesetempo nach Lernweg, Nichtleser blendet Übungen mit nichtleser:false aus, Beispiel zeigt eigene Eingaben gelöst, Modus darf die Runde verkleinern */
+/* DaZ: Lernwege N1/N2, Vorlesetempo nach Lernweg, Nichtleser blendet Übungen mit nichtleser:false aus, Beispiel zeigt eigene Eingaben gelöst, Modus darf die Runde verkleinern, Lernzyklus sperrt Übungen der nächsten Phase */
 /* shell.js – App-Rahmen: Kopfzeile, Profilwahl, Startbildschirm mit Modus-Kacheln, Rundenansicht, Ergebnisansicht.
    Eine App meldet sich mit LA.app = { modes: { <id>: { generate, check, render, applyHint?, praise?, label?, variant?, example? } }, tool? }
    und wird über LA.shell.start() gestartet (siehe build.py). */
@@ -280,7 +280,9 @@
       if (missing) return shell.showSetup(missing);
       const s = shell.session, modes = shell.modes();
       shell.round = null;
-      let sel = modes.find(m => m.id === s.pdata.lastMode) || modes[0];
+      const sichtbar = Object.assign({}, shell.params, { verfuegbar: modes.map(m => m.id) });
+      const block = m => LA.engine.phaseBlock(shell.manifest, s.pdata, m.id, shell.levelFor(m.id), LA.profiles.settings, sichtbar);   // DaZ: Lernzyklus-Sperre
+      let sel = modes.find(m => m.id === s.pdata.lastMode && !block(m)) || modes.find(m => !block(m)) || modes[0];
       const anon = s.profile.guest || s.profile.anon;
       const hello = anon ? t('home.hello.guest') : t('home.hello', { name: s.profile.name });
       const helloSpoken = s.noread ? LA.ts(anon ? 'home.hello.guest' : 'home.hello', { name: s.profile.name }) : hello;
@@ -296,8 +298,11 @@
         shell.linkSel = sel ? { modeId: sel.id, level: shell.levelFor(sel.id) } : null;   // Vorauswahl für Link und QR-Code
         tiles.replaceChildren(...modes.map(m => {
           const offered = LA.engine.offered(shell.manifest, s.pdata, m.id, shell.levelFor(m.id));
-          const b = h('button', { type: 'button', class: 'mode-tile' + (m === sel ? ' is-sel' : '') + (offered ? '' : ' is-done'), role: 'radio', 'aria-checked': String(m === sel),
+          const zu = block(m), erst = zu ? t('home.erst', { phase: t('phase.' + zu) }) : '';
+          const b = h('button', { type: 'button', class: 'mode-tile' + (m === sel ? ' is-sel' : '') + (offered ? '' : ' is-done') + (zu ? ' is-locked' : ''), role: 'radio', 'aria-checked': String(m === sel),
+            'aria-disabled': zu ? 'true' : null,
             onclick: () => {
+              if (zu) { coach.say(erst, { speak: s.noread || shell.lp === 'F' }); return; }      // DaZ: gesperrt – sagt, was zuerst dran ist
               if (s.noread && armed === m) return shell.startRound(m.id, shell.levelFor(m.id));
               sel = m; armed = m; draw();
               if (s.noread) LA.speech.speak(m.spoken || m.title);
@@ -306,6 +311,7 @@
           if (m.partner) meta.append(h('span', { class: 'tag', html: LA.icon('partner') + '<span' + (modes.length > 12 ? ' class="sr-only"' : '') + '>' + t('home.partner') + '</span>', title: t('home.partner') }));
           if (m.timed) meta.append(h('span', { class: 'tag', html: LA.icon('timer') + '<span' + (modes.length > 12 ? ' class="sr-only"' : '') + '>' + t('home.timed') + '</span>', title: t('home.timed') }));
           if (!offered) meta.append(h('span', { class: 'tag', html: LA.icon('check') + '<span>' + t('home.done') + '</span>' }));
+          if (zu) meta.append(h('span', { class: 'tag tag-lock', html: LA.icon('lock') + '<span>' + LA.esc(erst) + '</span>' }));
           if (meta.childNodes.length) b.append(meta);
           return b;
         }));
@@ -324,7 +330,7 @@
               ...(shown.length < ls.length ? [h('button', { type: 'button', class: 'btn btn-small level-more', text: t('home.level.more'), onclick: () => { moreLevels = true; draw(); } })] : []));
           }
         }
-        go.disabled = !sel;
+        go.disabled = !sel || !!block(sel);
       };
       draw();
       const info = LA.data.symbole && Object.keys(LA.data.symbole).length ? LA.iconBtn('info', t('info.title'), () => shell.showCredits(), 'info-btn') : null;
@@ -568,6 +574,7 @@
       const r = shell.round, s = shell.session, sum = r.summary(), set = LA.profiles.settings;
       s.pdata.rounds++;
       s.pdata.stars += sum.stars;
+      LA.engine.markRound(s.pdata, r.modeId, r.level);                     // DaZ: Lernzyklus – Runde je Übung und Stufe abgeschlossen
       const adv = LA.engine.levelAdvice({ pdata: s.pdata, manifest: shell.manifest, modeId: r.modeId, level: r.level, lp: r.lp, settings: set, locked: s.profile.locked, summary: sum });
       if (adv.upBlocked) s.pdata.upReady[r.modeId] = r.level; else delete s.pdata.upReady[r.modeId];
       shell.save();
