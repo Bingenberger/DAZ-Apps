@@ -38,7 +38,7 @@ class KisteBuild(unittest.TestCase):
                    "buch": nomen("Buch", "n", "Bücher", "kx", 2, bild="buch"), "hund": nomen("Hund", "m", "Hunde", "k10", bild="hund"),
                    "katze": nomen("Katze", "f", "Katzen", "k10")}
         (self.tmp / "daten" / "woerter.json").write_text(json.dumps(woerter, ensure_ascii=False), encoding="utf-8")
-        self.inhalt = {"id": "kx", "pakete": {"N1": [["stift"], ["heft"]], "N2": [["stift", "buch"], ["heft"], ["stift", "heft", "buch"]]},
+        self.inhalt = {"id": "kx", "pakete": {"N1": [["stift"], ["heft"]], "N2": [["stift"], ["buch"], ["heft"]]},
                        "texte": {"N1": [{"id": "t1", "titel": "Der Hund", "saetze": ["Das ist ein Hund."], "fragen": [], "neu": {"Hund": "hund"}}], "N2": []}}
         self.write_inhalt()
         logik = self.tmp / "apps" / "_kiste"
@@ -49,6 +49,7 @@ class KisteBuild(unittest.TestCase):
             "competences": [{"id": "wortschatz", "title": "Wortschatz", "modes": ["hoeren"]}]}), encoding="utf-8")
         (logik / "texts.json").write_text('{"p.hoeren": "Hör zu. Tipp auf das Bild."}', encoding="utf-8")
         (logik / "app.js").write_text("LA.app = { modes: {} };\n", encoding="utf-8")
+        shutil.copy(ROOT / "apps" / "_kiste" / "data.js", logik / "data.js")      # Auflösen der Inhaltsdatei (auch für tools/kiste_pruefen.js)
         (logik / "app.css").write_text(".kiste-test { color: red; }\n", encoding="utf-8")
         kx = self.tmp / "apps" / "kx_test"
         kx.mkdir()
@@ -91,6 +92,14 @@ class KisteBuild(unittest.TestCase):
         d = self.data()[0]
         self.assertEqual(sorted(d["woerter"]), ["buch", "heft", "hund", "stift"])     # hund nur aus dem Lesetext, katze nicht
         self.assertEqual(sorted(d["symbole"]), ["buch", "heft", "hund", "stift"])
+
+    def test_inhalt_ungueltig(self):
+        self.inhalt["pakete"]["N1"] = [["stift"]]
+        self.write_inhalt()
+        r = self.build("kx_test")
+        self.assertNotEqual(r.returncode, 0)
+        self.assertIn("Inhalt ungültig", r.stdout + r.stderr)
+        self.assertIn("heft fehlt in den Paketen", r.stdout + r.stderr)
 
     def test_inhalt_fehlt(self):
         (self.tmp / "daten" / "kisten" / "kx.json").unlink()

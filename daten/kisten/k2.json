@@ -1,0 +1,125 @@
+{
+  "id": "k2",
+  "titel": "Schulsachen",
+  "pakete": {
+    "N1": [
+      ["stift", "heft", "buch", "schere", "lineal", "kleber"],
+      ["radiergummi", "spitzer", "schulranzen", "bleistift", "tisch", "stuhl"],
+      ["tafel", "buntstift", "papier", "blatt", "mappe"]
+    ],
+    "N2": [
+      ["stift", "heft", "buch", "schere", "lineal", "kleber", "radiergummi", "spitzer"],
+      ["schulranzen", "bleistift", "tisch", "stuhl", "tafel", "federmaeppchen", "fueller", "ordner"],
+      ["buntstift", "papier", "blatt", "mappe", "klebestift", "arbeitsblatt", "malkasten", "pinsel"],
+      ["regal", "kreide", "schwamm", "locher", "klebeband", "tasche", "computer"]
+    ]
+  },
+  "klein": ["stift", "bleistift", "buntstift", "fueller", "kleber", "klebestift", "radiergummi", "spitzer", "lineal", "schere", "pinsel", "kreide"],
+  "vorlagen": [
+    {"id": "das_ist", "typ": "aussage", "niveau": [1, 2], "teile": [{"rolle": "subj", "text": "das"}, {"rolle": "verb", "text": "ist"}, {"rolle": "obj", "slot": "n", "kasus": "nom", "art": "unbest"}],
+     "slots": {"n": {"wortart": "nomen", "kiste": true, "ohne": ["papier"]}}},
+    {"id": "das_sind", "typ": "aussage", "niveau": [2], "teile": [{"rolle": "subj", "text": "das"}, {"rolle": "verb", "text": "sind"}, {"rolle": "obj", "slot": "n", "kasus": "nom", "art": "ohne", "zahl": "pl", "zahlwort": "drei"}],
+     "slots": {"n": {"wortart": "nomen", "kiste": true, "ohne": ["papier"]}}},
+    {"id": "ich_brauche", "typ": "aussage", "niveau": [1, 2], "teile": [{"rolle": "subj", "text": "ich"}, {"rolle": "verb", "text": "brauche"}, {"rolle": "obj", "slot": "n", "kasus": "akk", "art": "unbest"}],
+     "slots": {"n": {"wortart": "nomen", "kiste": true, "ohne": ["papier"], "merkmale": ["tragbar"]}}},
+    {"id": "ich_habe", "typ": "aussage", "niveau": [1, 2], "teile": [{"rolle": "subj", "text": "ich"}, {"rolle": "verb", "text": "habe"}, {"rolle": "obj", "slot": "n", "kasus": "akk", "art": "unbest"}],
+     "slots": {"n": {"wortart": "nomen", "kiste": true, "ohne": ["papier"], "merkmale": ["tragbar"]}}},
+    {"id": "wo_ist", "typ": "w", "niveau": [1, 2], "teile": [{"rolle": "frage", "text": "wo"}, {"rolle": "verb", "text": "ist"}, {"rolle": "subj", "slot": "n", "kasus": "nom", "art": "best"}],
+     "slots": {"n": {"wortart": "nomen", "kiste": true}}},
+    {"id": "liegt_auf", "typ": "aussage", "niveau": [1, 2], "teile": [{"rolle": "subj", "slot": "n", "kasus": "nom", "art": "best"}, {"rolle": "verb", "verb": "liegen", "nach": "n"}, {"rolle": "ort", "text": "auf dem Tisch"}],
+     "slots": {"n": {"wortart": "nomen", "kiste": true, "merkmale": ["tragbar"], "ohne": ["schulranzen", "tasche", "computer"]}}},
+    {"id": "kann_ich", "typ": "jn", "niveau": [2], "teile": [{"rolle": "verb", "text": "kann"}, {"rolle": "subj", "text": "ich"}, {"rolle": "adv", "text": "bitte"}, {"rolle": "obj", "slot": "n", "kasus": "akk", "art": "best"}, {"rolle": "verb2", "text": "haben"}],
+     "slots": {"n": {"wortart": "nomen", "kiste": true, "merkmale": ["tragbar"]}}},
+    {"id": "liegt_im", "typ": "aussage", "niveau": [2], "teile": [{"rolle": "subj", "slot": "n", "kasus": "nom", "art": "best"}, {"rolle": "verb", "verb": "liegen", "nach": "n"}, {"rolle": "ort", "slot": "o", "praep": "in", "kasus": "dat", "art": "best"}],
+     "slots": {"n": {"wortart": "nomen", "nur": "klein"}, "o": {"wortart": "nomen", "nur": ["federmaeppchen", "schulranzen", "tasche"]}}},
+    {"id": "zwei_liegen", "typ": "aussage", "niveau": [2], "teile": [{"rolle": "subj", "slot": "n", "kasus": "nom", "art": "ohne", "zahl": "pl", "zahlwort": "zwei"}, {"rolle": "verb", "verb": "liegen", "nach": "n"}, {"rolle": "ort", "slot": "o", "praep": "auf", "kasus": "dat", "art": "best"}],
+     "slots": {"n": {"wortart": "nomen", "nur": "klein"}, "ohne": ["kreide"], "o": {"wortart": "nomen", "nur": ["heft", "buch", "tisch", "stuhl"]}}},
+    {"id": "ich_lege_in", "typ": "aussage", "niveau": [2], "teile": [{"rolle": "subj", "text": "ich"}, {"rolle": "verb", "text": "lege"}, {"rolle": "obj", "slot": "n", "kasus": "akk", "art": "best"}, {"rolle": "ort", "text": "in den Schulranzen"}],
+     "slots": {"n": {"wortart": "nomen", "nur": ["stift", "heft", "buch", "schere", "lineal", "kleber", "radiergummi", "spitzer", "bleistift", "federmaeppchen", "fueller", "ordner", "buntstift", "mappe", "klebestift", "arbeitsblatt", "malkasten", "pinsel"]}}},
+    {"id": "heute_brauche", "typ": "aussage", "niveau": [2], "teile": [{"rolle": "zeit", "text": "heute"}, {"rolle": "verb", "text": "brauche"}, {"rolle": "subj", "text": "ich"}, {"rolle": "obj", "slot": "n", "kasus": "akk", "art": "unbest"}],
+     "slots": {"n": {"wortart": "nomen", "kiste": true, "ohne": ["papier"], "merkmale": ["tragbar"]}}},
+    {"id": "leg_auf", "typ": "imp", "niveau": [2], "teile": [{"rolle": "verb", "text": "leg"}, {"rolle": "obj", "slot": "n", "kasus": "akk", "art": "best"}, {"rolle": "ort", "slot": "o", "praep": "auf", "kasus": "akk", "art": "best"}],
+     "slots": {"n": {"wortart": "nomen", "nur": "szene"}, "o": {"wortart": "nomen", "nur": ["tisch", "stuhl"]}}},
+    {"id": "leg_in", "typ": "imp", "niveau": [2], "teile": [{"rolle": "verb", "text": "leg"}, {"rolle": "obj", "slot": "n", "kasus": "akk", "art": "best"}, {"rolle": "ort", "slot": "o", "praep": "in", "kasus": "akk", "art": "best"}],
+     "slots": {"n": {"wortart": "nomen", "nur": "klein"}, "o": {"wortart": "nomen", "nur": ["federmaeppchen", "schulranzen"]}}},
+    {"id": "leg_ins_regal", "typ": "imp", "niveau": [2], "teile": [{"rolle": "verb", "text": "leg"}, {"rolle": "obj", "slot": "n", "kasus": "akk", "art": "best"}, {"rolle": "ort", "slot": "o", "praep": "in", "kasus": "akk", "art": "best"}],
+     "slots": {"n": {"wortart": "nomen", "nur": ["heft", "buch"]}, "o": {"wortart": "nomen", "nur": ["regal", "schulranzen"]}}},
+    {"id": "mal_farbe", "typ": "imp", "niveau": [2], "teile": [{"rolle": "verb", "text": "mal"}, {"rolle": "obj", "slot": "n", "kasus": "akk", "art": "best"}, {"rolle": "adv", "slot": "f"}],
+     "slots": {"n": {"wortart": "nomen", "nur": "szene"}, "f": {"werte": ["blau", "rot", "gelb", "grün"]}}}
+  ],
+  "aussagen": {"N1": ["das_ist"], "N2": ["das_ist", "das_sind"]},
+  "luecken": {"N1": ["das_ist", "ich_brauche", "ich_habe"], "N2": ["ich_brauche", "kann_ich", "liegt_im", "ich_lege_in", "zwei_liegen"]},
+  "satzbau": {"N1": ["ich_brauche", "ich_habe", "wo_ist"], "N2": ["kann_ich", "liegt_im", "ich_lege_in", "heute_brauche", "zwei_liegen", "wo_ist", "liegt_auf"]},
+  "anweisungen": {"N1": ["leg_auf", "leg_in"], "N2": ["leg_auf", "leg_in", "leg_ins_regal", "mal_farbe"]},
+  "szene": {
+    "orte": [
+      {"id": "tisch", "x": 4, "y": 52, "w": 44, "h": 40},
+      {"id": "stuhl", "x": 52, "y": 58, "w": 20, "h": 36},
+      {"id": "regal", "x": 76, "y": 6, "w": 22, "h": 60},
+      {"id": "schulranzen", "x": 52, "y": 6, "w": 20, "h": 34},
+      {"id": "federmaeppchen", "x": 4, "y": 10, "w": 26, "h": 24}
+    ],
+    "dinge": ["stift", "heft", "buch", "schere", "lineal", "kleber", "radiergummi", "spitzer", "bleistift", "buntstift", "fueller", "klebestift", "pinsel"]
+  },
+  "texte": {
+    "N1": [
+      {"id": "ranzen", "titel": "Was ist im Schulranzen?",
+       "saetze": ["Milan hat einen Schulranzen.", "Im Schulranzen ist ein Heft.", "Im Schulranzen ist auch ein Buch.", "Der Stift ist im Schulranzen.", "Die Schere ist nicht im Schulranzen."],
+       "fragen": [
+         {"frage": "Was hat Milan?", "art": "bild", "antworten": ["schulranzen", "stuhl", "tafel"], "richtig": "schulranzen", "stelle": [0], "ebene": "lokal"},
+         {"frage": "Was ist im Schulranzen?", "art": "bild", "antworten": ["heft", "tisch", "tafel"], "richtig": "heft", "stelle": [1], "ebene": "lokal"},
+         {"frage": "Was ist nicht im Schulranzen?", "art": "bild", "antworten": ["schere", "buch", "stift"], "richtig": "schere", "stelle": [4], "ebene": "lokal"}
+       ],
+       "neu": {}},
+      {"id": "kleber", "titel": "Mira sucht den Kleber",
+       "saetze": ["Mira sucht den Kleber.", "Der Kleber ist nicht auf dem Tisch.", "Der Kleber ist nicht im Schulranzen.", "Ali hat den Kleber.", "Mira ist froh."],
+       "fragen": [
+         {"frage": "Was sucht Mira?", "art": "bild", "antworten": ["kleber", "schere", "lineal"], "richtig": "kleber", "stelle": [0], "ebene": "lokal"},
+         {"frage": "Wo ist der Kleber nicht?", "art": "bild", "antworten": ["tisch", "stift", "heft"], "richtig": "tisch", "stelle": [1], "ebene": "lokal"},
+         {"frage": "Was hat Ali?", "art": "bild", "antworten": ["kleber", "buch", "schere"], "richtig": "kleber", "stelle": [3], "ebene": "lokal"}
+       ],
+       "neu": {"sucht": "suchen"}}
+    ],
+    "N2": [
+      {"id": "morgen", "titel": "Ein Morgen in der Klasse",
+       "saetze": ["Lea kommt in die Klasse.", "Sie legt ihren Schulranzen auf den Stuhl.", "Dann öffnet sie das Federmäppchen.", "Der Spitzer ist nicht im Federmäppchen.",
+                  "Lea fragt Noah: „Kann ich bitte deinen Spitzer haben?“", "Noah gibt ihr den Spitzer.", "Jetzt kann Lea mit dem Bleistift schreiben.",
+                  "Die Lehrerin schreibt ein Wort an die Tafel.", "Lea schreibt das Wort in ihr Heft.", "Lea ist froh."],
+       "fragen": [
+         {"frage": "Wohin legt Lea ihren Schulranzen?", "art": "auswahl", "antworten": ["auf den Stuhl", "auf den Tisch", "in das Regal"], "richtig": 0, "stelle": [1], "ebene": "lokal"},
+         {"frage": "Was ist nicht im Federmäppchen?", "art": "bild", "antworten": ["spitzer", "bleistift", "kleber"], "richtig": "spitzer", "stelle": [3], "ebene": "lokal"},
+         {"frage": "Noah gibt Lea den Spitzer.", "art": "rf", "richtig": true, "stelle": [5], "ebene": "lokal"},
+         {"frage": "Lea schreibt das Wort an die Tafel.", "art": "rf", "richtig": false, "stelle": [7, 8], "ebene": "lokal"},
+         {"frage": "Was passiert zuerst, was danach?", "art": "reihe", "antworten": ["Lea kommt in die Klasse.", "Lea fragt Noah.", "Lea schreibt in ihr Heft."], "stelle": [0, 4, 8], "ebene": "global"},
+         {"frage": "Warum fragt Lea Noah?", "art": "auswahl", "antworten": ["Ihr Spitzer ist nicht im Federmäppchen.", "Sie hat kein Heft.", "Sie will an die Tafel."], "richtig": 0, "stelle": [3, 4], "ebene": "schluss"}
+       ],
+       "neu": {"kommt": "kommen", "Klasse": "klasse", "öffnet": "oeffnen", "fragt": "fragen", "kann": "koennen", "gibt": "geben", "Lehrerin": "lehrerin"}},
+      {"id": "amina", "titel": "Die neue Schülerin",
+       "saetze": ["Heute kommt ein neues Kind in die Klasse.", "Das Mädchen heißt Amina.", "Amina hat noch kein Heft und keinen Stift.", "Elif zeigt ihr das Regal.",
+                  "Im Regal liegen Hefte, Bücher und Bleistifte.", "Amina nimmt ein Heft und einen Bleistift.", "Ben gibt ihr einen Radiergummi.", "Dann malt Amina ein Bild.", "Amina ist froh."],
+       "fragen": [
+         {"frage": "Wie heißt das neue Kind?", "art": "auswahl", "antworten": ["Amina", "Elif", "Ben"], "richtig": 0, "stelle": [1], "ebene": "lokal"},
+         {"frage": "Was liegt im Regal?", "art": "bild", "antworten": ["heft", "schere", "kleber"], "richtig": "heft", "stelle": [4], "ebene": "lokal"},
+         {"frage": "Ben gibt Amina einen Radiergummi.", "art": "rf", "richtig": true, "stelle": [6], "ebene": "lokal"},
+         {"frage": "Amina hat schon einen Stift.", "art": "rf", "richtig": false, "stelle": [2], "ebene": "lokal"},
+         {"frage": "Warum zeigt Elif Amina das Regal?", "art": "auswahl", "antworten": ["Amina hat noch kein Heft und keinen Stift.", "Amina will malen.", "Das Regal ist neu."], "richtig": 0, "stelle": [2, 3], "ebene": "schluss"}
+       ],
+       "neu": {"kommt": "kommen", "neues": "neu", "Klasse": "klasse", "liegen": "liegen", "nimmt": "nehmen", "gibt": "geben"}}
+    ]
+  },
+  "passtNicht": [
+    {"woerter": ["stift", "heft", "schere", "apfel"], "aus": "apfel", "grund": "fremd", "niveau": [1, 2]},
+    {"woerter": ["lineal", "kleber", "buch", "hose"], "aus": "hose", "grund": "fremd", "niveau": [1, 2]},
+    {"woerter": ["spitzer", "radiergummi", "tafel", "nase"], "aus": "nase", "grund": "fremd", "niveau": [1, 2]},
+    {"woerter": ["bleistift", "buntstift", "papier", "banane"], "aus": "banane", "grund": "fremd", "niveau": [1, 2]},
+    {"woerter": ["mappe", "schulranzen", "stuhl", "muetze"], "aus": "muetze", "grund": "fremd", "niveau": [1, 2]},
+    {"woerter": ["stift", "kleber", "spitzer", "heft"], "aus": "heft", "grund": "artikel", "niveau": [1, 2]},
+    {"woerter": ["schere", "tafel", "mappe", "buch"], "aus": "buch", "grund": "artikel", "niveau": [1, 2]},
+    {"woerter": ["heft", "buch", "lineal", "stuhl"], "aus": "stuhl", "grund": "artikel", "niveau": [1, 2]},
+    {"woerter": ["federmaeppchen", "fueller", "pinsel", "jacke"], "aus": "jacke", "grund": "fremd", "niveau": [2]},
+    {"woerter": ["ordner", "locher", "klebeband", "tomate"], "aus": "tomate", "grund": "fremd", "niveau": [2]},
+    {"woerter": ["fueller", "pinsel", "ordner", "kreide"], "aus": "kreide", "grund": "artikel", "niveau": [2]},
+    {"woerter": ["tasche", "kreide", "mappe", "regal"], "aus": "regal", "grund": "artikel", "niveau": [2]}
+  ],
+  "gruppen": {}
+}

@@ -91,4 +91,52 @@ test('Satzstellung: 100+ Sätze', () => {
   assert.ok(rows >= 100);
 });
 
+/* ---------- Satzvorlagen (T3.2) ---------- */
+const W = { ball: BALL, schere: SCHERE, kind: KIND, heft: HEFT, auto: AUTO, spielen: SPIELEN,
+  liegen: { wort: 'liegen', wortart: 'verb', praesens: ['liege', 'liegst', 'liegt', 'liegen', 'liegt', 'liegen'], partizip: 'gelegen', hilfsverb: 'haben' },
+  tisch: { wort: 'Tisch', wortart: 'nomen', genus: 'm', plural: 'Tische', merkmale: ['moebel'] },
+  ranzen: { wort: 'Ranzen', wortart: 'nomen', genus: 'm', plural: 'Ranzen', merkmale: ['tragbar'] } };
+['ball', 'schere', 'heft', 'auto'].forEach(id => { W[id] = Object.assign({ merkmale: ['tragbar'] }, W[id]); });
+W.kind = Object.assign({ merkmale: ['belebt'] }, KIND);
+const BRAUCHE = { id: 'ich_brauche', typ: 'aussage', teile: [{ rolle: 'subj', text: 'ich' }, { rolle: 'verb', text: 'brauche' }, { rolle: 'obj', slot: 'n', kasus: 'akk', art: 'unbest' }],
+  slots: { n: { wortart: 'nomen', merkmale: ['tragbar'] } } };
+test('satz: Akkusativ, großer Anfang, Satzzeichen, Karten = Satzglieder', () => {
+  const s = G.satz(BRAUCHE, { n: 'ball' }, W);
+  assert.strictEqual(s.text, 'Ich brauche einen Ball.');
+  assert.deepStrictEqual(s.karten, [{ text: 'ich', rolle: 'subj' }, { text: 'brauche', rolle: 'verb' }, { text: 'einen Ball', rolle: 'obj', slot: 'n' }]);
+  assert.strictEqual(G.satz(BRAUCHE, { n: 'schere' }, W).text, 'Ich brauche eine Schere.');
+  assert.strictEqual(G.satz(BRAUCHE, { n: 'heft' }, W).text, 'Ich brauche ein Heft.');
+});
+test('satz: Verb richtet sich nach der Zahl, Zahlwort ohne Artikel, Präposition mit Verschmelzung, Wahlwort', () => {
+  const ZWEI = { id: 'zwei', typ: 'aussage', ende: '.', teile: [{ rolle: 'subj', slot: 'n', kasus: 'nom', art: 'ohne', zahl: 'pl', zahlwort: 'zwei' },
+    { rolle: 'verb', verb: 'liegen', nach: 'n' }, { rolle: 'ort', slot: 'o', praep: 'auf', kasus: 'dat', art: 'best' }],
+    slots: { n: { wortart: 'nomen', merkmale: ['tragbar'] }, o: { wortart: 'nomen', nur: ['tisch', 'heft'] } } };
+  assert.strictEqual(G.satz(ZWEI, { n: 'ball', o: 'tisch' }, W).text, 'Zwei Bälle liegen auf dem Tisch.');
+  const LIEGT = Object.assign({}, ZWEI, { teile: [{ rolle: 'subj', slot: 'n', kasus: 'nom', art: 'best' }, { rolle: 'verb', verb: 'liegen', nach: 'n' }, { rolle: 'ort', slot: 'o', praep: 'in', kasus: 'dat', art: 'best' }],
+    slots: { n: { wortart: 'nomen', merkmale: ['tragbar'] }, o: { wortart: 'nomen', nur: ['ranzen', 'heft'] } } });
+  assert.strictEqual(G.satz(LIEGT, { n: 'schere', o: 'ranzen' }, W).text, 'Die Schere liegt im Ranzen.');
+  const LEG = { id: 'leg', typ: 'imp', ende: '.', teile: [{ rolle: 'verb', text: 'leg' }, { rolle: 'obj', slot: 'n', kasus: 'akk', art: 'best' }, { rolle: 'ort', slot: 'o', praep: 'in', kasus: 'akk', art: 'best' }],
+    slots: { n: { wortart: 'nomen', merkmale: ['tragbar'] }, o: { wortart: 'nomen', nur: ['ranzen', 'heft'] } } };
+  assert.strictEqual(G.satz(LEG, { n: 'heft', o: 'ranzen' }, W).text, 'Leg das Heft in den Ranzen.');
+  assert.strictEqual(G.satz(LEG, { n: 'ball', o: 'heft' }, W).text, 'Leg den Ball ins Heft.');
+  const MAL = { id: 'mal', typ: 'imp', ende: '.', teile: [{ rolle: 'verb', text: 'mal' }, { rolle: 'obj', slot: 'n', kasus: 'akk', art: 'best' }, { rolle: 'adv', slot: 'f' }],
+    slots: { n: { wortart: 'nomen', merkmale: ['tragbar'] }, f: { werte: ['blau', 'rot'] } } };
+  assert.strictEqual(G.satz(MAL, { n: 'auto', f: 'rot' }, W).text, 'Mal das Auto rot.');
+  const WO = { id: 'wo', typ: 'w', ende: '?', teile: [{ rolle: 'frage', text: 'wo' }, { rolle: 'verb', text: 'ist' }, { rolle: 'subj', slot: 'n', kasus: 'nom', art: 'best' }], slots: { n: { wortart: 'nomen' } } };
+  assert.strictEqual(G.satz(WO, { n: 'kind' }, W).text, 'Wo ist das Kind?');
+});
+test('belegungen: Bedingungen über merkmale, nur, ohne, Mehrzahl; verschiedene Wörter je Slot', () => {
+  const ids = Object.keys(W);
+  assert.deepStrictEqual(G.belegungen(BRAUCHE, ids, W).map(b => b.n).sort(), ['auto', 'ball', 'heft', 'ranzen', 'schere']);
+  const ZWEI = { teile: [{ rolle: 'subj', slot: 'n', kasus: 'nom', art: 'ohne', zahl: 'pl' }, { rolle: 'ort', slot: 'o', praep: 'auf', kasus: 'dat', art: 'best' }],
+    slots: { n: { wortart: 'nomen', merkmale: ['tragbar'], ohne: ['ranzen'] }, o: { wortart: 'nomen', nur: ['tisch', 'heft'] } } };
+  const bs = G.belegungen(ZWEI, ids, W);
+  assert.ok(bs.every(b => b.n !== b.o && b.n !== 'ranzen'));
+  assert.strictEqual(bs.length, 4 * 2 - 1);                           // heft auf heft fällt weg
+  const PL = { teile: [{ rolle: 'subj', slot: 'n', kasus: 'nom', art: 'best', zahl: 'pl' }], slots: { n: { wortart: 'nomen' } } };
+  const W2 = Object.assign({}, W, { geld: { wort: 'Geld', wortart: 'nomen', genus: 'n', nurEinzahl: true } });
+  assert.ok(!G.belegungen(PL, Object.keys(W2), W2).some(b => b.n === 'geld'), 'Mehrzahl nur bei Nomen mit Mehrzahl');
+  const F = { teile: [{ rolle: 'adv', slot: 'f' }], slots: { f: { werte: ['blau', 'rot'] } } };
+  assert.deepStrictEqual(G.belegungen(F, ids, W), [{ f: 'blau' }, { f: 'rot' }]);
+});
 console.log(n + ' Tests bestanden (Grammatik).');

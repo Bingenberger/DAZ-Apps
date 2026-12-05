@@ -118,6 +118,67 @@
     return { ok: true };
   }
 
-  LA.grammatik = { umlaut, bildePlural, artikel, adjEndung, np, konj, perfekt, HILFS, stellungen, pruefeStellung };
+  /* ---------- Satzvorlagen (T3.2) ----------
+     Vorlage: { id, typ: aussage|jn|w|imp, ende?, teile: [Teil], slots: { name: { wortart, merkmale?, nur?, ohne?, werte? } } }
+     Teil = eine Satzstreifen-Karte (Satzglied): { rolle, text } fest · { rolle, slot, kasus, art, zahl?, zahlwort?, praep? } Nominalgruppe
+     · { rolle, slot } Wahlwort (slot mit werte) · { rolle: 'verb', verb, nach } Verb in 3. Person, Zahl wie die Nominalgruppe im Slot „nach“. */
+  const VERSCHMELZ = { 'in dem': 'im', 'in das': 'ins', 'an dem': 'am', 'an das': 'ans', 'zu dem': 'zum', 'zu der': 'zur', 'von dem': 'vom', 'bei dem': 'beim' };
+  function ngruppe(e, t) {
+    const pl = t.zahl === 'pl', kasus = t.kasus || 'nom';
+    let text;
+    if (t.art === 'ohne') {
+      let nomen = pl ? e.plural : e.wort;
+      if (pl && kasus === 'dat' && !/[ns]$/.test(nomen)) nomen += 'n';
+      text = [t.zahlwort, nomen].filter(Boolean).join(' ');
+    } else text = np(e, { kasus, art: t.art || 'best', zahl: t.zahl });
+    if (t.praep) {
+      const [a1, ...rest] = text.split(' '), v = VERSCHMELZ[t.praep + ' ' + a1];
+      text = v ? [v, ...rest].join(' ') : t.praep + ' ' + text;
+    }
+    return text;
+  }
+  function satz(vorlage, belegung, woerter) {
+    const zahlVon = slot => ((vorlage.teile.find(t => t.slot === slot) || {}).zahl === 'pl' ? 'pl' : 'sg');
+    const karten = vorlage.teile.map(t => {
+      if (t.verb) return { text: woerter[t.verb].praesens[zahlVon(t.nach) === 'pl' ? 5 : 2], rolle: t.rolle };
+      if (!t.slot) return { text: t.text, rolle: t.rolle };
+      const def = vorlage.slots[t.slot], wert = belegung[t.slot];
+      return { text: def.werte ? wert : ngruppe(woerter[wert], t), rolle: t.rolle, slot: t.slot };
+    });
+    const roh = karten.map(k => k.text).join(' ');
+    const ende = vorlage.ende || (vorlage.typ === 'w' || vorlage.typ === 'jn' ? '?' : '.');
+    return { text: roh.charAt(0).toUpperCase() + roh.slice(1) + ende, karten, typ: vorlage.typ || 'aussage', ende, vorlage: vorlage.id, belegung };
+  }
+  /** Alle zulässigen Belegungen einer Vorlage mit Wörtern aus ids (Reihenfolge der Slots, verschiedene Wörter je Slot). */
+  function belegungen(vorlage, ids, woerter) {
+    const namen = Object.keys(vorlage.slots || {});
+    const plSlots = new Set(vorlage.teile.filter(t => t.slot && t.zahl === 'pl').map(t => t.slot));
+    const kandidaten = namen.map(n => {
+      const d = vorlage.slots[n];
+      if (d.werte) return d.werte.slice();
+      return ids.filter(id => {
+        const e = woerter[id];
+        if (!e || (d.wortart && e.wortart !== d.wortart)) return false;
+        if (d.nur && !d.nur.includes(id)) return false;
+        if (d.ohne && d.ohne.includes(id)) return false;
+        if (d.merkmale && !d.merkmale.every(m => (e.merkmale || []).includes(m))) return false;
+        if (plSlots.has(n) && (e.nurEinzahl || !e.plural)) return false;
+        if (e.wortart === 'nomen' && !plSlots.has(n) && e.nurMehrzahl) return false;
+        return true;
+      });
+    });
+    const out = [];
+    (function rec(i, b) {
+      if (i === namen.length) { out.push(Object.assign({}, b)); return; }
+      for (const k of kandidaten[i]) {
+        if (!vorlage.slots[namen[i]].werte && namen.slice(0, i).some(n => b[n] === k)) continue;
+        b[namen[i]] = k; rec(i + 1, b);
+      }
+      delete b[namen[i]];
+    })(0, {});
+    return out;
+  }
+
+  LA.grammatik = { umlaut, bildePlural, artikel, adjEndung, np, konj, perfekt, HILFS, stellungen, pruefeStellung, satz, belegungen };
   if (typeof module !== 'undefined' && module.exports) module.exports = LA.grammatik;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

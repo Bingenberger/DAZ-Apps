@@ -114,6 +114,15 @@ def load_manifest(app: str) -> tuple[dict, Path, dict | None]:
     if not ipath.exists():
         raise SystemExit(f"{app}: Inhalt fehlt: {m['inhalt']}")
     inhalt = json.loads(read(ipath))
+    try:
+        res = subprocess.run(["node", str(ROOT / "tools" / "kiste_pruefen.js"), str(ROOT / "daten" / "woerter.json"), str(ipath)],
+                             capture_output=True, text=True, check=True)
+        fehler = json.loads(res.stdout or "[]")
+    except FileNotFoundError:
+        fehler = []
+        print(f"HINWEIS {app}: node fehlt – Inhaltsdatei nicht geprüft")
+    if fehler:
+        raise SystemExit(f"{app}: Inhalt ungültig ({m['inhalt']}): " + "; ".join(fehler))
     merged = {**base, **m}
     merged["levels"] = paket_stufen(inhalt)
     alle = json.loads(read(ROOT / "daten" / "woerter.json"))

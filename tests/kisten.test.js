@@ -1,0 +1,104 @@
+/* DaZ: neu – Tests der Inhaltsdateien der Themenkisten (DAZ-LERNAPPS.md B1, B2, T3.2, T13.5): node tests/kisten.test.js
+   Prüfung der Inhaltsdatei (tools/kiste_pruefen.js), Satzvorlagen gegen eine unabhängige Referenzgrammatik (je Vorlage 1 000 Sätze),
+   Lesetext-Test (Satzzahl, Wortzahl, Antwortstellen, unbekannte Wörter nur mit Wort-Hilfe). */
+'use strict';
+const assert = require('assert');
+const fs = require('fs');
+const path = require('path');
+const ROOT = path.join(__dirname, '..');
+globalThis.LA_DATA = { manifest: {}, texts: {}, assets: { mascots: {}, icons: {} }, build: {} };
+['base.js', 'rng.js', 'grammatik.js'].forEach(f => require(path.join(ROOT, 'core', f)));
+require(path.join(ROOT, 'apps', '_kiste', 'data.js'));
+const { pruefeKiste, woerterImText, NAMEN } = require(path.join(ROOT, 'tools', 'kiste_pruefen.js'));
+const LA = globalThis.LA, G = LA.grammatik, KI = LA.kisteInhalt;
+const woerter = JSON.parse(fs.readFileSync(path.join(ROOT, 'daten', 'woerter.json'), 'utf8'));
+let n = 0;
+const test = (name, fn) => { fn(); n++; console.log('  ✔ ' + name); };
+const KISTEN = fs.readdirSync(path.join(ROOT, 'daten', 'kisten')).filter(f => f.endsWith('.json')).map(f => JSON.parse(fs.readFileSync(path.join(ROOT, 'daten', 'kisten', f), 'utf8')));
+
+/* Unabhängige Referenz (eigene Tabellen, nicht aus grammatik.js) */
+const REF_ART = { nom: { best: { m: 'der', f: 'die', n: 'das', pl: 'die' }, unbest: { m: 'ein', f: 'eine', n: 'ein' } },
+  akk: { best: { m: 'den', f: 'die', n: 'das', pl: 'die' }, unbest: { m: 'einen', f: 'eine', n: 'ein' } },
+  dat: { best: { m: 'dem', f: 'der', n: 'dem', pl: 'den' } } };
+const REF_PRAEP = { 'in dem': 'im', 'in das': 'ins' };
+function referenz(v, b) {
+  const teil = t => {
+    if (t.verb) { const e = woerter[t.verb]; const pl = (v.teile.find(x => x.slot === t.nach) || {}).zahl === 'pl'; return pl ? e.praesens[5] : e.praesens[2]; }
+    if (!t.slot) return t.text;
+    if (v.slots[t.slot].werte) return b[t.slot];
+    const e = woerter[b[t.slot]], pl = t.zahl === 'pl';
+    let nomen = pl ? e.plural : e.wort;
+    if (pl && t.kasus === 'dat' && !/[ns]$/.test(nomen)) nomen += 'n';
+    let s = t.art === 'ohne' ? (t.zahlwort ? t.zahlwort + ' ' : '') + nomen : REF_ART[t.kasus][t.art][pl ? 'pl' : e.genus] + ' ' + nomen;
+    if (t.praep) { const [a, ...r] = s.split(' '); s = REF_PRAEP[t.praep + ' ' + a] ? [REF_PRAEP[t.praep + ' ' + a], ...r].join(' ') : t.praep + ' ' + s; }
+    return s;
+  };
+  const roh = v.teile.map(teil).join(' ');
+  return roh[0].toUpperCase() + roh.slice(1) + (v.ende || (v.typ === 'w' || v.typ === 'jn' ? '?' : '.'));
+}
+
+for (const kiste of KISTEN) {
+  test(kiste.id + ': Inhaltsdatei gültig', () => assert.deepStrictEqual(pruefeKiste(kiste, woerter), []));
+
+  test(kiste.id + ': jede Vorlage – 1 000 Sätze gleich der Referenzgrammatik, nie leer', () => {
+    const rng = LA.rng.mulberry32(7);
+    for (const roh of kiste.vorlagen) {
+      const v = KI.vorlage(roh, kiste, woerter);
+      const bs = G.belegungen(v, Object.keys(woerter), woerter);
+      assert.ok(bs.length >= 3, roh.id + ': zu wenige Belegungen (' + bs.length + ')');
+      for (let i = 0; i < 1000; i++) {
+        const b = rng.pick(bs), s = G.satz(v, b, woerter);
+        assert.strictEqual(s.text, referenz(v, b), roh.id);
+        assert.ok(/^[A-ZÄÖÜ]/.test(s.text) && /[.?!]$/.test(s.text));
+        assert.strictEqual(s.karten.length, v.teile.length);
+      }
+    }
+  });
+
+  if (kiste.id === 'k2') test('k2: Bedingungen – nichts Unsinniges im Mäppchen, auf dem Tisch nur Tragbares', () => {
+    const v = KI.vorlage(kiste.vorlagen.find(x => x.id === 'liegt_im'), kiste, woerter);
+    for (const b of G.belegungen(v, Object.keys(woerter), woerter)) assert.ok(!['tisch', 'stuhl', 'tafel', 'regal', 'heft', 'buch', 'schulranzen'].includes(b.n), b.n);
+    const a = KI.vorlage(kiste.vorlagen.find(x => x.id === 'liegt_auf'), kiste, woerter);
+    for (const b of G.belegungen(a, Object.keys(woerter), woerter)) assert.ok((woerter[b.n].merkmale || []).includes('tragbar') && b.n !== 'tisch');
+  });
+
+  test(kiste.id + ': Lesetexte – Satz- und Wortzahl, Antwortstellen, Wort-Hilfen', () => {
+    for (const t of kiste.texte.N1) assert.ok(t.saetze.length >= 3 && t.saetze.length <= 6, t.id + ' N1: 3–6 Sätze');
+    for (const t of kiste.texte.N2) {
+      const w = t.saetze.join(' ').split(/\s+/).length;
+      assert.ok(w >= 40 && w <= 120, t.id + ' N2: 40–120 Wörter, hat ' + w);
+    }
+    for (const niv of ['N1', 'N2']) for (const t of kiste.texte[niv]) {
+      for (const f of t.fragen) {
+        assert.ok(f.stelle.length && f.stelle.every(i => i >= 0 && i < t.saetze.length), t.id + ': Antwortstelle');
+        const stelle = f.stelle.map(i => t.saetze[i]).join(' ');
+        if (f.art === 'bild') {
+          const e = woerter[f.richtig];
+          assert.ok(new RegExp('\\b(' + e.wort + '|' + e.plural + ')\\b').test(stelle), t.id + ': „' + e.wort + '“ steht an der Antwortstelle');
+          assert.ok(f.antworten.includes(f.richtig) && f.antworten.every(a => woerter[a] && woerter[a].bild), t.id + ': Bildantworten mit Bild');
+        }
+        if (f.art === 'auswahl' && f.ebene === 'lokal') assert.ok(stelle.includes(f.antworten[f.richtig].replace(/[.!?]$/, '')), t.id + ': Antwort steht im Text');
+        if (f.art === 'reihe') assert.strictEqual(f.antworten.length, f.stelle.length);
+        if (niv === 'N1') assert.strictEqual(f.art, 'bild', t.id + ': N1 nur Bildantworten');
+      }
+      const fremd = woerterImText(t, kiste, woerter).fremd;
+      assert.deepStrictEqual(fremd, [], t.id + ': Wörter ohne Wort-Hilfe');
+      for (const id of Object.values(t.neu)) assert.ok(woerter[id], t.id + ': Wort-Hilfe ' + id + ' fehlt in der Wortliste');
+      const namen = t.saetze.join(' ').match(/\b[A-ZÄÖÜ][a-zäöüß]+\b/g).filter(x => NAMEN.includes(x));
+      assert.ok(namen.every(x => NAMEN.includes(x)));
+    }
+  });
+}
+
+test('pruefeKiste meldet Fehler: Paket unvollständig, unbekanntes Wort, Frage ohne Stelle', () => {
+  const k = JSON.parse(JSON.stringify(KISTEN.find(x => x.id === 'k2')));
+  k.pakete.N1[0] = k.pakete.N1[0].slice(1);
+  k.passtNicht[0].woerter[0] = 'gibtsnicht';
+  k.texte.N1[0].fragen[0].stelle = [];
+  const f = pruefeKiste(k, woerter).join(' | ');
+  assert.ok(/N1: stift fehlt in den Paketen/.test(f), f);
+  assert.ok(/unbekanntes Wort gibtsnicht/.test(f), f);
+  assert.ok(/ohne Antwortstelle/.test(f), f);
+});
+
+console.log(n + ' Tests bestanden (Kisten).');
