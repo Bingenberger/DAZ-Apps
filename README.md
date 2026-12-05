@@ -24,6 +24,12 @@ Wortliste `daten/woerter.json` (339 Einträge, Kisten K0–K7) mit Anlauttabelle
 Demo-App `z0_demo` (siehe `apps/z0_demo/README.md`). Alle Tests: `./test.sh z0_demo --shots --webkit`, dazu `tests/e2e_learningview.js`,
 `tests/e2e_baukasten.js`, `tests/e2e_komponenten.js`, `tests/e2e_regal.js` (jeweils mit `--webkit`).
 
+## Stand Auftrag 2 (2026-12-05)
+
+Werkstatt **W1 Artikel-Werkstatt** (`dist/w1_artikel.html`, siehe `apps/w1_artikel/README.md`): Garagen-Spiel, Artikel-Memory,
+Welcher Artikel fehlt?, Ein/eine – der/die/das, Kein/keine, Wörter zusammensetzen, Regel-Detektiv in 7 Stufen (N1: Stufen 1–3).
+Die Wortliste hat jetzt Komposita mit `teile` und 11 Teilwörter ohne Bild. Tests: `./test.sh w1_artikel --shots --webkit`.
+
 ## Stand Auftrag 1 (2026-12-05)
 
 Themenkiste **K2 Schulsachen** (`dist/k2_schulsachen.html`) aus der gemeinsamen Kisten-Logik `apps/_kiste/` (siehe `apps/_kiste/README.md`):
@@ -32,7 +38,7 @@ Wörter abwählen. Text- und Vorlese-Liste: `dist/texte/k2_textliste.txt`, `dist
 Tests: `./test.sh k2_schulsachen --shots --webkit`.
 
 Offen:
-- Kisten K0, K1, K3–K19 und Werkstätten W1–W10 (Aufträge 2 ff.); die Wortliste deckt bisher K0–K7 ab, K8–K19 folgen mit den Kisten.
+- Kisten K0, K1, K3–K19 und Werkstätten W2–W10 (Aufträge 3 ff.); die Wortliste deckt bisher K0–K7 ab, K8–K19 folgen mit den Kisten.
 - „Weiter üben in“ nennt noch nicht gebaute Apps mit ihrem Kürzel (z. B. W1, W9) – der Build meldet das als HINWEIS.
 - Veröffentlichung: Repository und Web-Adresse (`WEB` in `build.py` ist ein Platzhalter).
 - Vorschaubilder für das Regal (`tests/vorschau.js` aus lernapps noch nicht übernommen) und `handbuch/grundlagen.md`.

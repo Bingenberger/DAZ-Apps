@@ -3,8 +3,9 @@
    mit richtig / falsch / Hilfe 1 (Garage blinkt) / Hilfe 2 (Karte in der richtigen Garage, „Das heißt: …“), Garagen per Tastatur,
    Einstellungen Artikelfarben/Symbole/Kiste, Nichtleser ohne Stimme, Layout in vier Formaten (Bildschirmfotos mit --shots). */
 'use strict';
+const fs = require('fs');
 const path = require('path');
-const { ROOT, ok, eq, section, newContext, newPage, openTeacher, closeTeacher, addChild, shotAll, main } = require('./e2e_lib.js');
+const { ROOT, ok, eq, section, newContext, newPage, openTeacher, closeTeacher, tab, addChild, shotAll, main } = require('./e2e_lib.js');
 
 const URL0 = 'file://' + path.join(ROOT, 'dist', 'w1_artikel.html');
 const MOCK = () => {
@@ -100,7 +101,11 @@ async function run(browser, name) {
   await addChild(page, 'Mia', 'F'); await addChild(page, 'Ben', 'S');
   await closeTeacher(page);
   await page.locator('.profile-tile', { hasText: 'Mia' }).click();
+  eq(await page.locator('.mode-tile .mode-title').allTextContents(), ['Garagen-Spiel', 'Artikel-Memory', 'Welcher Artikel fehlt?'], 'N1: drei Übungen');
   if (full) await shotAll(page, 'start_N1');
+  await zurStart(page, 'Ben');
+  eq(await page.locator('.mode-tile').count(), 7, 'N2: sieben Übungen');
+  if (full) await shotAll(page, 'start_N2');
 
   for (const [kind, lp] of [['Mia', 'F'], ['Ben', 'S']]) {
     for (const modeId of await page.evaluate(() => LA.data.manifest.modes.filter(m => !m.free).map(m => m.id))) {
@@ -162,7 +167,32 @@ async function run(browser, name) {
   if (full) await shotAll(page, 'ohne_farben');
   await page.evaluate(() => { LA.profiles.settings.app.farben = true; LA.profiles.save(); });
 
+  section('Einstellung: ohne Symbole bleibt das Artikelwort');
+  await page.evaluate(() => { LA.profiles.settings.app.symbole = false; LA.profiles.save(); });
+  await zurStart(page, 'Ben');
+  await startMode(page, 'garagen', 2);
+  eq(await page.locator('.garage-sym:visible').count(), 0, 'keine Symbole');
+  eq(await page.locator('.garage-art').allTextContents(), ['der', 'die', 'das'], 'Artikelwörter bleiben');
+  await page.evaluate(() => { LA.profiles.settings.app.symbole = true; LA.profiles.save(); });
+
+  section('Lehrkraftbereich: Einstellungen dieser App');
+  await page.goto(URL0);
+  await openTeacher(page);
+  await tab(page, 'Einstellungen');
+  const einst = await page.locator('.t-body').innerText();
+  for (const x of ['Nur Wörter aus Kiste', 'Artikelfarben', 'Artikel-Symbole', 'Silben auf der Wortkarte']) ok(einst.includes(x), 'Einstellung „' + x + '“');
+  if (full) await shotAll(page, 'lehrkraft_einstellungen');
+  await closeTeacher(page);
+
+  section('Bildnachweis, Netz, Fehler');
+  await zurStart(page, 'Ben');
+  await page.locator('.info-btn').click();
+  ok((await page.locator('.credits').innerText()).includes('symbole.urff.app (CC BY 4.0)'), 'Info-Seite nennt symbole.urff.app (CC BY 4.0)');
+  eq(ctx.network, [], 'keine Netzzugriffe');
+  eq(page.errors, [], 'keine Fehler im Browser');
+
   section('Einstellung: nur Wörter aus Kiste K6');
+  await page.goto(URL0);
   await page.evaluate(() => { LA.profiles.settings.app.kiste = 'k6'; LA.profiles.save(); });
   await zurStart(page, 'Ben');
   await startMode(page, 'garagen', 2);
@@ -193,7 +223,17 @@ async function run(browser, name) {
   t = await task(page);
   ok(await page.locator('.w1-karte img').count() >= 1 && (await page.locator('.w1-karte .k-wort').textContent()).length > 1, 'Bild und Wort sichtbar');
   await rundeFertig(page);
+  eq(await page.evaluate(() => document.querySelectorAll('.mode-tile').length), 0, 'Ergebnis erreicht');
+  await page.goto(URL0 + '?nichtleser=1&profil=n1');
+  if (await page.locator('.profile-tile', { hasText: 'Gast' }).count()) await page.locator('.profile-tile', { hasText: 'Gast' }).click();
+  eq(await page.locator('.mode-tile .mode-title').allTextContents(), ['Garagen-Spiel', 'Artikel-Memory'], 'Nichtleser: Lückensatz ausgeblendet');
+  eq(ctx.network, [], 'keine Netzzugriffe');
+  eq(page.errors, [], 'keine Fehler im Browser');
   await ctx.close();
+
+  section('Dateigröße');
+  const kb = fs.statSync(path.join(ROOT, 'dist', 'w1_artikel.html')).size / 1024;
+  ok(kb < 1024, 'w1_artikel.html < 1 MB (' + Math.round(kb) + ' KB, Ziel 700 KB)');
 }
 
 main('w1_artikel', run);
