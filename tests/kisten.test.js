@@ -27,19 +27,21 @@ function referenz(v, b) {
     if (t.form) {                                     // Verb-Slot (K0): Imperativ-Kopf bzw. 3. Person, Präfix ans Satzende
       const e = woerter[b[t.slot]], pl = (v.teile.find(x => x.slot === t.nach) || {}).zahl === 'pl';
       if (e.trennbar) klammer.push(e.trennbar);
-      return t.form === 'imp' ? e.imperativ.split(' ')[0] : e.praesens[pl ? 5 : 2];
+      return t.form === 'imp' ? e.imperativ.split(' ')[0] : t.form === 'ich' ? e.praesens[0] : t.form === 'du' ? e.praesens[1] : t.form === '3pl' ? e.praesens[5] : e.praesens[pl ? 5 : 2];
     }
     if (t.verb) { const e = woerter[t.verb]; const pl = (v.teile.find(x => x.slot === t.nach) || {}).zahl === 'pl'; return pl ? e.praesens[5] : e.praesens[2]; }
     if (!t.slot) return t.text;
-    if (v.slots[t.slot].werte) return b[t.slot];
+    if (v.slots[t.slot].werte) return b[t.slot] + (t.zeichen || '');
     const e = woerter[b[t.slot]], pl = t.zahl === 'pl';
+    if (e.wortart !== 'nomen') return e.wort + (t.zeichen || '');
     let nomen = pl ? e.plural : e.wort;
     if (pl && t.kasus === 'dat' && !/[ns]$/.test(nomen)) nomen += 'n';
     let s = t.art === 'ohne' ? (t.zahlwort ? t.zahlwort + ' ' : '') + nomen : REF_ART[t.kasus][t.art][pl ? 'pl' : e.genus] + ' ' + nomen;
     if (t.praep) { const [a, ...r] = s.split(' '); s = REF_PRAEP[t.praep + ' ' + a] ? [REF_PRAEP[t.praep + ' ' + a], ...r].join(' ') : t.praep + ' ' + s; }
-    return s;
+    return s + (t.zeichen || '');
   };
   const roh = v.teile.map(teil).concat(klammer).join(' ');
+  if (v.vor) { const vor = v.vor.replace('{n}', woerter[b.n].wort); return vor[0].toUpperCase() + vor.slice(1) + ' ' + roh + (v.ende || '.'); }
   return roh[0].toUpperCase() + roh.slice(1) + (v.ende || (v.typ === 'w' || v.typ === 'jn' ? '?' : '.'));
 }
 

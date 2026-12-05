@@ -125,7 +125,10 @@
   /* ---------- Satzvorlagen (T3.2) ----------
      Vorlage: { id, typ: aussage|jn|w|imp, ende?, teile: [Teil], slots: { name: { wortart, merkmale?, nur?, ohne?, werte? } } }
      Teil = eine Satzstreifen-Karte (Satzglied): { rolle, text } fest · { rolle, slot, kasus, art, zahl?, zahlwort?, praep? } Nominalgruppe
-     · { rolle, slot } Wahlwort (slot mit werte) · { rolle: 'verb', verb, nach } Verb in 3. Person, Zahl wie die Nominalgruppe im Slot „nach“. */
+     · { rolle, slot } Wahlwort (slot mit werte) · { rolle: 'verb', verb, nach } Verb in 3. Person, Zahl wie die Nominalgruppe im Slot „nach“
+     · { rolle: 'verb', slot, form: '3' | '3pl' | 'ich' | 'du' | 'imp', nach? } Verb-Slot (DaZ K0/K1); trennbares Präfix als Karte verb2 am Satzende
+     · Slot mit Adjektiv/Funktionswort: das Wort selbst · Teil zeichen: Satzzeichen an der Karte („hallo,“)
+     Vorlage typ imp (Aufforderung) · vor: fester Hauptsatz vor dem Satz, {n} = Wort im Slot n („Ich bin müde, weil …“). */
   const VERSCHMELZ = { 'in dem': 'im', 'in das': 'ins', 'an dem': 'am', 'an das': 'ans', 'zu dem': 'zum', 'zu der': 'zur', 'von dem': 'vom', 'bei dem': 'beim' };
   function ngruppe(e, t) {
     const pl = t.zahl === 'pl', kasus = t.kasus || 'nom';
@@ -148,17 +151,24 @@
       if (t.verb) return { text: woerter[t.verb].praesens[zahlVon(t.nach) === 'pl' ? 5 : 2], rolle: t.rolle };
       if (t.form) {                                      // Verb-Slot: form '3' = 3. Person (Zahl wie Slot „nach“), 'imp' = Imperativ (du)
         const e = woerter[belegung[t.slot]];
-        const text = t.form === 'imp' ? String(e.imperativ || e.wort).split(' ')[0] : e.praesens[zahlVon(t.nach) === 'pl' ? 5 : 2];
+        const PERSON = { ich: 0, du: 1, '3pl': 5 };            // DaZ K1: ich heiße, du heißt, die Kinder streiten
+        const text = t.form === 'imp' ? String(e.imperativ || e.wort).split(' ')[0] : t.form in PERSON ? e.praesens[PERSON[t.form]] : e.praesens[zahlVon(t.nach) === 'pl' ? 5 : 2];
         if (e.trennbar) klammer.push({ text: e.trennbar, rolle: 'verb2' });
         return { text, rolle: t.rolle, slot: t.slot };
       }
       if (!t.slot) return { text: t.text, rolle: t.rolle };
-      const def = vorlage.slots[t.slot], wert = belegung[t.slot];
-      return { text: def.werte ? wert : ngruppe(woerter[wert], t), rolle: t.rolle, slot: t.slot };
+      const def = vorlage.slots[t.slot], wert = belegung[t.slot], e = woerter[wert];
+      const text = def.werte ? wert : e.wortart !== 'nomen' ? e.wort : ngruppe(e, t);      // Adjektiv, Funktionswort: das Wort selbst (K1)
+      return { text: text + (t.zeichen || ''), rolle: t.rolle, slot: t.slot };
     });
     karten.push(...klammer);
     const roh = karten.map(k => k.text).join(' ');
     const ende = vorlage.ende || (vorlage.typ === 'w' || vorlage.typ === 'jn' ? '?' : '.');
+    if (vorlage.vor) {                                    // fester Hauptsatz vor dem Nebensatz (K1: „Ich bin traurig, weil …“)
+      const v0 = vorlage.vor.replace('{n}', belegung.n && woerter[belegung.n] ? woerter[belegung.n].wort : '');
+      const vor = v0.charAt(0).toUpperCase() + v0.slice(1);
+      return { text: vor + ' ' + roh + ende, vor, karten, typ: vorlage.typ || 'aussage', ende, vorlage: vorlage.id, belegung };
+    }
     return { text: roh.charAt(0).toUpperCase() + roh.slice(1) + ende, karten, typ: vorlage.typ || 'aussage', ende, vorlage: vorlage.id, belegung };
   }
   /** Alle zulässigen Belegungen einer Vorlage mit Wörtern aus ids (Reihenfolge der Slots, verschiedene Wörter je Slot). */
