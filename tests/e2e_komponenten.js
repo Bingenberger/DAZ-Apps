@@ -230,10 +230,114 @@ async function satzstreifen(page) {
   ok(await page.locator('.ss-platz.ende').count() === 0, 'ohne ende keine Ende-Markierung');
 }
 
+async function szene(page) {
+  section('Szene');
+  const neu = () => page.evaluate(() => {
+    const app = document.getElementById('app'); app.replaceChildren();
+    const host = LA.h('div', { style: 'width:640px' }); app.append(host);
+    const W = id => LA.woerter.get(id);
+    const orte = [{ id: 'tisch', x: 4, y: 52, w: 44, h: 40 }, { id: 'stuhl', x: 52, y: 58, w: 20, h: 36 }, { id: 'schulranzen', x: 52, y: 6, w: 20, h: 34 }]
+      .map(o => Object.assign(o, { bild: W(o.id).bild, label: LA.woerter.label(o.id) }));
+    const dinge = ['stift', 'heft', 'schere'].map(id => ({ id, bild: W(id).bild, label: LA.woerter.label(id) }));
+    window.changes = [];
+    window.sz = new LA.Scene(host, { orte, dinge, onChange: v => changes.push(v) });
+  });
+  const center = async sel => { const b = await page.locator(sel).boundingBox(); return [b.x + b.width / 2, b.y + b.height / 2]; };
+  await neu();
+  const box = await page.locator('.sz-flaeche').boundingBox();
+  ok(Math.abs(box.width / box.height - 4 / 3) < 0.02, 'Szene 4:3 (' + (box.width / box.height).toFixed(3) + ')');
+  eq(await page.locator('.sz-ort').count(), 3, 'drei Orte');
+  eq(await page.locator('.sz-ding').count(), 3, 'drei Dinge im Vorrat');
+  eq(await page.locator('.sz-ort[data-id="tisch"]').getAttribute('aria-label'), 'der Tisch', 'Ort mit Namen');
+  eq(await page.evaluate(() => sz.getValue()), { stift: null, heft: null, schere: null }, 'getValue: alles im Vorrat');
+  // Ziehen
+  const [ax, ay] = await center('.sz-ding[data-id="stift"]'), [bx, by] = await center('.sz-ort[data-id="tisch"]');
+  await page.mouse.move(ax, ay); await page.mouse.down();
+  for (let i = 1; i <= 8; i++) await page.mouse.move(ax + (bx - ax) * i / 8, ay + (by - ay) * i / 8);
+  await page.mouse.up();
+  eq(await page.evaluate(() => sz.getValue().stift), 'tisch', 'Ziehen: Stift auf den Tisch');
+  ok(await page.locator('.sz-ort[data-id="tisch"] .sz-ding[data-id="stift"]').count() === 1, 'Ding liegt auf dem Ort');
+  eq(await page.evaluate(() => changes.slice(-1)[0].stift), 'tisch', 'onChange');
+  // Antippen
+  await page.locator('.sz-ding[data-id="heft"]').click(); await page.locator('.sz-ort[data-id="schulranzen"]').click();
+  eq(await page.evaluate(() => sz.getValue().heft), 'schulranzen', 'Antippen: Heft in den Schulranzen');
+  // Tastatur
+  await page.locator('.sz-ding[data-id="schere"]').focus(); await page.keyboard.press('Enter');
+  for (let i = 0; i < 4 && !(await page.locator('.sz-ort[data-id="stuhl"].is-target').count()); i++) await page.keyboard.press('ArrowRight');
+  await page.keyboard.press('Enter');
+  eq(await page.evaluate(() => sz.getValue().schere), 'stuhl', 'Tastatur: Schere auf den Stuhl');
+  // setValue, faerben, highlight, lock
+  const r = await page.evaluate(() => {
+    sz.setValue({ stift: null, heft: 'tisch' }); const v = sz.getValue();
+    sz.faerben('heft', 'blau'); const f = document.querySelector('.sz-ding[data-id="heft"]').dataset.farbe;
+    sz.highlight('stuhl'); const hl = document.querySelector('.sz-ort[data-id="stuhl"]').classList.contains('is-highlight');
+    sz.lock(); return { v, f, hl };
+  });
+  eq(r, { v: { stift: null, heft: 'tisch', schere: null }, f: 'blau', hl: true }, 'setValue, faerben, highlight');
+  await page.locator('.sz-ding[data-id="stift"]').click({ force: true }); await page.locator('.sz-ort[data-id="tisch"]').click({ force: true });
+  eq(await page.evaluate(() => sz.getValue().stift), null, 'gesperrt: keine Ablage');
+  const klein = await page.evaluate(() => [...document.querySelectorAll('.sz-ding, .sz-ort')].map(e => e.getBoundingClientRect()).filter(b => b.width < 47.5 || b.height < 47.5).length);
+  eq(klein, 0, 'Dinge und Orte mindestens 48 px');
+  await page.evaluate(() => sz.destroy());
+  eq(await page.locator('.sz').count(), 0, 'destroy');
+}
+
+async function leseansicht(page) {
+  section('Leseansicht');
+  const neu = o => page.evaluate(o => {
+    LA.speech.init();
+    const app = document.getElementById('app'); app.replaceChildren();
+    window.hilfen = []; window.saetze = [];
+    window.rd = new LA.Reader(app, Object.assign({ saetze: ['Mira sucht den Kleber.', 'Der Kleber ist nicht auf dem Tisch.', 'Ali hat den Kleber.'], neu: { sucht: 'suchen' },
+      onWortHilfe: id => hilfen.push(id), onSatz: i => saetze.push(i) }, o));
+  }, o || {});
+  await neu();
+  eq(await page.locator('.rd-satz').count(), 3, 'drei Sätze');
+  const st = await page.locator('.rd-text').evaluate(e => { const c = getComputedStyle(e); return [parseFloat(c.fontSize), parseFloat(c.lineHeight) / parseFloat(c.fontSize), c.textAlign]; });
+  eq([st[0], Math.round(st[1] * 10) / 10, st[2]], [24, 1.6, 'left'], 'Schrift 24 px, Zeilenabstand 1,6, linksbündig');
+  // Wort-Hilfe
+  eq(await page.locator('.rd-neu').count(), 1, 'ein unbekanntes Wort markiert');
+  await page.locator('.rd-neu', { hasText: 'sucht' }).click();
+  ok(await page.locator('.rd-hilfe').isVisible(), 'Wort-Hilfe öffnet eine kleine Karte');
+  eq(await page.locator('.rd-hilfe .rd-hilfe-wort').innerText(), 'suchen', 'Karte zeigt das Wort');
+  ok(await page.locator('.rd-hilfe img').count() === 1, 'Karte mit Bild');
+  eq(await page.evaluate(() => hilfen), ['suchen'], 'onWortHilfe(suchen)');
+  ok((await page.evaluate(() => window.spoken)).includes('suchen'), 'Wort wird vorgelesen');
+  await page.locator('.rd-hilfe .rd-hilfe-zu').click();
+  ok(!(await page.locator('.rd-hilfe').isVisible()), 'Karte schließt');
+  // Vorlesen Satz für Satz mit Hervorhebung
+  await page.evaluate(() => { window.spoken = []; window.speechAuto = false; });
+  await page.locator('.rd-alle').click();
+  ok(await page.locator('.rd-satz').nth(0).evaluate(e => e.classList.contains('is-lesen')), 'erster Satz hervorgehoben');
+  eq(await page.evaluate(() => window.spoken), ['Mira sucht den Kleber.'], 'erster Satz vorgelesen');
+  await page.evaluate(() => window.endeSprechen());
+  ok(await page.locator('.rd-satz').nth(1).evaluate(e => e.classList.contains('is-lesen')), 'nach dem Ende: zweiter Satz hervorgehoben');
+  ok(!(await page.locator('.rd-satz').nth(0).evaluate(e => e.classList.contains('is-lesen'))), 'erster Satz nicht mehr');
+  await page.evaluate(() => { window.endeSprechen(); window.endeSprechen(); });
+  eq(await page.locator('.rd-satz.is-lesen').count(), 0, 'am Ende keine Hervorhebung');
+  eq(await page.evaluate(() => window.spoken.length), 3, 'alle drei Sätze vorgelesen');
+  await page.locator('.rd-satz').nth(2).click();
+  eq(await page.evaluate(() => [window.spoken.slice(-1)[0], saetze.slice(-1)[0]]), ['Ali hat den Kleber.', 2], 'Satz antippen liest ihn vor, onSatz(2)');
+  await page.evaluate(() => rd.markStelle([1]));
+  ok(await page.locator('.rd-satz').nth(1).evaluate(e => e.classList.contains('is-stelle')), 'markStelle');
+  await neu({ silben: 'boegen' });
+  eq(await page.locator('.rd-text').evaluate(e => parseFloat(getComputedStyle(e).fontSize)), 28, 'N1 (Silben): 28 px');
+  ok(await page.locator('.rd-text .silbe').count() >= 2, 'bekannte Wörter in Silben (Kleber)');
+  await page.evaluate(() => rd.destroy());
+  eq(await page.locator('.rd').count(), 0, 'destroy');
+}
+
 main('komponenten', async (browser, name) => {
   for (const [w, h] of [[1024, 768], [768, 1024]]) {
     const ctx = await newContext(browser, { viewport: { width: w, height: h } });
     await ctx.addInitScript(d => { window.LA_DATA = d; }, DATA);
+    await ctx.addInitScript(() => {                    // nachgebildete Sprachausgabe: merkt Texte, Ende auf Abruf (window.endeSprechen)
+      window.spoken = []; let offen = [];
+      window.SpeechSynthesisUtterance = function (text) { this.text = text; };
+      window.endeSprechen = () => { const u = offen.shift(); if (u && u.onend) u.onend(); };
+      Object.defineProperty(window, 'speechSynthesis', { value: { getVoices: () => [{ lang: 'de-DE', localService: true, name: 'Deutsch' }],
+        speak: u => { window.spoken.push(u.text); offen.push(u); }, cancel() { offen = []; }, addEventListener() {} } });
+    });
     const page = await newPage(ctx);
     await page.goto(URL);
     const shot = async teil => { if (args.includes('--shots')) { fs.mkdirSync(SHOTS, { recursive: true }); await page.screenshot({ path: path.join(SHOTS, 'komponenten_' + teil + '_' + w + 'x' + h + '_' + name + '.png') }); } };
@@ -241,6 +345,8 @@ main('komponenten', async (browser, name) => {
     await ablage(page); await page.evaluate(() => scrollTo(0, 0)); await page.waitForTimeout(250); await shot('ablage');
     await tastatur(page);
     for (const layout of ['anlaut', 'abc']) { await page.evaluate(l => { kb.destroy(); const a = document.getElementById('app'); a.replaceChildren(); window.kb = new LA.Keyboard(a, { layout: l, ersterGross: true, onOk() {} }); }, layout); await shot('tastatur_' + layout); }
+    await szene(page); await shot('szene');
+    await leseansicht(page); await page.evaluate(() => { const a = document.getElementById('app'); a.replaceChildren(); window.rd = new LA.Reader(a, { saetze: ['Mira sucht den Kleber.', 'Der Kleber ist nicht auf dem Tisch.'], neu: { sucht: 'suchen' }, silben: 'boegen' }); rd.markStelle([1]); }); await shot('leseansicht');
     await satzstreifen(page); await page.evaluate(() => { ss.destroy(); const a = document.getElementById('app'); a.replaceChildren(); window.ss = new LA.SentenceStrip(a, { karten: [{ text: 'Ali', rolle: 'subj' }, { text: 'spielt', rolle: 'verb' }, { text: 'heute', rolle: 'zeit' }, { text: 'Fußball', rolle: 'obj' }, { text: 'Warum', rolle: 'frage' }, { text: 'weil', rolle: 'konj' }], satzzeichen: '.', ende: true, seed: 1 }); ss.setValue([2, 1, 0]); }); await shot('satzstreifen');
     eq(page.errors, [], 'keine Fehler im Browser');
     await ctx.close();

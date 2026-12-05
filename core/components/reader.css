@@ -1,0 +1,15 @@
+/* DaZ: neu – Leseansicht */
+.rd { position: relative; width: 100%; max-width: 46rem; }
+.rd-leiste { display: flex; gap: .5rem; margin-bottom: .4rem; }
+.rd-text { font-size: 24px; line-height: 1.6; text-align: left; color: var(--ink, #2f3437); }
+.rd.is-n1 .rd-text { font-size: 28px; }
+.rd-satz { border-radius: 6px; cursor: pointer; transition: background .15s; box-decoration-break: clone; -webkit-box-decoration-break: clone; padding: 0 .1em; }
+.rd-satz.is-lesen { background: #fff1a8; }
+.rd-satz.is-stelle { background: #d6eedd; box-shadow: 0 0 0 2px #2f8a4a; }
+.rd-satz:focus-visible { outline: 3px solid var(--accent-d, #5b3f8c); }
+.rd-neu { font: inherit; color: inherit; background: none; border: 0; padding: 0; margin: 0; cursor: help; text-decoration: underline dotted #5b3f8c 3px; text-underline-offset: .2em; }
+.rd-hilfe { position: absolute; z-index: 5; display: flex; align-items: center; gap: .6rem; width: max-content; max-width: 220px; padding: .5rem .6rem; background: #fff; border: 2px solid #c9cfd3; border-radius: 14px; box-shadow: 0 6px 18px rgba(0, 0, 0, .15); }
+.rd-hilfe[hidden] { display: none; }
+.rd-hilfe img { width: 64px; height: 64px; object-fit: contain; }
+.rd-hilfe-wort { font-size: 1.4rem; font-weight: 700; }
+.rd-text .silben { display: inline; }

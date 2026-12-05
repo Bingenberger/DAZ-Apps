@@ -1,5 +1,5 @@
 /* übernommen aus lernapps@d87fb1d */
-/* DaZ: Vorlesetempo nach Lernweg, Silben langsam vorlesen */
+/* DaZ: Vorlesetempo nach Lernweg, Silben langsam vorlesen, Rückruf am Ende der Äußerung (Leseansicht Satz für Satz) */
 /* speech.js – Vorlesen (Web Speech API, de-DE) und Zahlwörter.
    Ist keine deutsche Stimme vorhanden, werden die Vorlese-Knöpfe ausgeblendet (body.no-speech). */
 (function (g) {
@@ -90,7 +90,7 @@
     setEnabled(on) { speech.enabled = !!on; if (!on) speech.stop(); speech._apply(); },
     /** DaZ: Vorlesetempo nach Lernweg (N1 langsamer) */
     rate(lp) { return lp === 'F' ? 0.85 : 0.95; },
-    /** opts: { lp, rate } – ohne Angabe gilt der Lernweg der laufenden Sitzung (LA.shell.lp), sonst N2 */
+    /** opts: { lp, rate, onend } – ohne Angabe gilt der Lernweg der laufenden Sitzung (LA.shell.lp), sonst N2; onend nach dem Vorlesen */
     speak(text, opts) {
       if (!(speech.available && speech.enabled) || !text) return false;
       try {
@@ -98,6 +98,7 @@
         const u = new g.SpeechSynthesisUtterance(sayable(text));
         u.lang = 'de-DE'; u.voice = speech.voice; u.rate = (opts && opts.rate) || speech.rate((opts && opts.lp) || (LA.shell && LA.shell.lp) || 'S');
         speech.last = u.text;
+        if (opts && opts.onend) u.onend = opts.onend;
         synth.speak(u);
         return true;
       } catch (e) { return false; }
