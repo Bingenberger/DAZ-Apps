@@ -24,6 +24,14 @@ Wortliste `daten/woerter.json` (339 Einträge, Kisten K0–K7) mit Anlauttabelle
 Demo-App `z0_demo` (siehe `apps/z0_demo/README.md`). Alle Tests: `./test.sh z0_demo --shots --webkit`, dazu `tests/e2e_learningview.js`,
 `tests/e2e_baukasten.js`, `tests/e2e_komponenten.js`, `tests/e2e_regal.js` (jeweils mit `--webkit`).
 
+## Stand Auftrag 4 (2026-12-05)
+
+Themenkiste **K1 Ich und du** (`dist/k1_ich_und_du.html`): begrüßen, sich vorstellen, Gefühle. Erste Kiste mit Adjektiven und Funktionswörtern
+in den Wortpaketen (hallo, danke, ja, froh, traurig, müde …); Sätze *Ich heiße Lea. Wie heißt du? Ich bin froh.* → *Ich bin traurig, weil mein Freund nicht kommt.*
+(Satzstreifen: Hauptsatz steht fest davor, Verb am Ende). Lesetexte: N1 Steckbriefe (Lea, Noah), N2 Briefe neuer Kinder (Ali, Sara).
+„Stimmt das?“ zeigt als falsches Bild jetzt nur Wörter, die in denselben Satz passen (gilt für alle Kisten).
+Text- und Vorlese-Liste: `dist/texte/k1_textliste.txt`, `dist/texte/k1_vorlesen.txt` – bitte gegenlesen. Tests: `./test.sh k1_ich_und_du --shots --webkit`.
+
 ## Stand Auftrag 3 (2026-12-05)
 
 Themenkiste **K0 Arbeitsanweisungen** (`dist/k0_arbeitsanweisungen.html`): die erste Kiste mit Verben in den Wortpaketen (lesen, ankreuzen, unterstreichen …),

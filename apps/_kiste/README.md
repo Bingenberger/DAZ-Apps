@@ -50,6 +50,28 @@ Abgewählte Wörter erscheinen in keiner Übung, auch nicht als Ablenker oder in
   verbinden, ausmalen), auf dem Mini-Arbeitsblatt ausführen. Inhalt `blatt: { dinge, N1, N2 }`. Falsches Werkzeug → `WORT_VERWECHSELT` (Richtung im Protokoll),
   falsches Ziel → `LV_WORT`. Nichtleser sehen die Übung nur mit Gerätestimme (`nichtleser: "stimme"`).
 
+## Adjektive, Funktionswörter, weil-Sätze (seit K1)
+
+- **`wortarten`** kann auch `adjektiv` und `funktion` enthalten (K1: alle vier). Nomen-Übungen nehmen in einer Stufe ganz ohne Nomen den passenden Vorrat.
+  Hinweis: aufgefüllte Wörter können auch aus späteren Paketen kommen.
+- **Satzvorlagen:** Slot mit Adjektiv/Funktionswort = das Wort selbst; `"kiste": true` nimmt die Wörter der Kiste mit der Wortart des Slots.
+  Verb-Slot `form`: `ich`, `du`, `3`, `3pl`, `imp`. Teil `zeichen` hängt ein Satzzeichen an die Karte („Hallo, Lea!“; im Lückensatz bleibt es nach der Lücke stehen).
+  Vorlage `vor`: fester Hauptsatz vor einem Nebensatz (`typ: "ns"`, `{n}` = Wort im Slot n) – der Satzstreifen legt nur den weil-Satz, Verb am Ende (`NS_VERB`).
+- **Lückensatz mit Adjektiv/Funktionswort:** N1 drei Karten derselben Wortart, N2 tippen; anderes Wort → `WORT_VERWECHSELT`.
+- **`ohneMehrzahl`** (Kistenfeld): Abstrakta ohne „Eins oder viele?“ und ohne Mehrzahl in „Hör genau“ (K1: das Gefühl, die Angst, die Sprache).
+- **Gleiches Bild:** zwei Wörter mit demselben BildWort-Bild (ängstlich / die Angst) dürfen nicht im selben Paket stehen (`kiste_pruefen`);
+  das Hör-Memory nimmt je Bild nur ein Wort.
+
+## Abnahme K1 Ich und du (2026-12-05)
+
+B1-Abnahme:
+- [x] Jedes Wort in den Paketen hat ein freigegebenes Bild (ich/du ohne Bild bleiben außerhalb); Nomen mit Artikel, Mehrzahl, Silben
+- [x] Jeder Satz grammatisch geprüft (Referenzgrammatik in `tests/kisten.test.js`, Textliste) – **Gegenlesen durch eine Lehrkraft steht aus**
+- [x] Nichtleser-Modus: 🔇-Übungen ohne Lesen lösbar (E2E)
+- [x] Datei < 1 MB (rund 820 KB, Ziel 700 KB verfehlt wie bei K0/K2)
+
+T12: wie K2 (E2E `tests/e2e_k1.js` in Chromium + WebKit, vier Formate), zusätzlich Bildkarten aller vier Wortarten, Satzstreifen mit weil, Lückensatz mit Adjektiv und Gruß.
+
 ## Abnahme K0 Arbeitsanweisungen (2026-12-05)
 
 B1-Abnahme:

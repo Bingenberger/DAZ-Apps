@@ -742,7 +742,7 @@
       return r.ok ? { ok: true } : { ok: false, errorCode: r.errorCode || 'V2_FEHLT' };
     },
     brief: (order, task) => (Array.isArray(order) ? order.map(i => task.data.karten[i].text).join(' ') : String(order)),
-    render(stage, task) { stage.append(grossesBild(task.data.id)); if (task.data.vor) stage.append(h('p', { class: 'satz-vor', text: task.data.vor + ' …' })); },
+    render(stage, task) { stage.append(task.data.vor ? h('div', { class: 'vor-box' }, grossesBild(task.data.id), h('p', { class: 'satz-vor', text: task.data.vor + ' …' })) : grossesBild(task.data.id)); },      // weil-Satz: Bild und Hauptsatz nebeneinander
     input(entry, task, submit) {
       const k = task.data.karten, typ = task.data.typ;
       cur.ss = new LA.SentenceStrip(entry, { karten: k.map(x => ({ text: x.text, rolle: x.rolle })), satzzeichen: task.data.ende, platz2: typ === 'aussage' || typ === 'w',
