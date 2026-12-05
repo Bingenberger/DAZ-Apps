@@ -13,6 +13,7 @@
   "partizip": "gelesen",
   "hilfsverb": "haben",
   "trennbar": false,
+  "imperativ": "lies",
   "silben": [
    "le",
    "sen"
@@ -38,6 +39,7 @@
   "partizip": "geschrieben",
   "hilfsverb": "haben",
   "trennbar": false,
+  "imperativ": "schreibe",
   "silben": [
    "schrei",
    "ben"
@@ -63,6 +65,7 @@
   "partizip": "gemalt",
   "hilfsverb": "haben",
   "trennbar": false,
+  "imperativ": "male",
   "silben": [
    "ma",
    "len"
@@ -88,6 +91,7 @@
   "partizip": "geschnitten",
   "hilfsverb": "haben",
   "trennbar": false,
+  "imperativ": "schneide",
   "silben": [
    "schnei",
    "den"
@@ -113,6 +117,7 @@
   "partizip": "geklebt",
   "hilfsverb": "haben",
   "trennbar": false,
+  "imperativ": "klebe",
   "silben": [
    "kle",
    "ben"
@@ -138,6 +143,7 @@
   "partizip": "gezeigt",
   "hilfsverb": "haben",
   "trennbar": false,
+  "imperativ": "zeige",
   "silben": [
    "zei",
    "gen"
@@ -163,6 +169,7 @@
   "partizip": "gehört",
   "hilfsverb": "haben",
   "trennbar": false,
+  "imperativ": "höre",
   "silben": [
    "hö",
    "ren"
@@ -188,6 +195,7 @@
   "partizip": "angekreuzt",
   "hilfsverb": "haben",
   "trennbar": "an",
+  "imperativ": "kreuze an",
   "silben": [
    "an",
    "kreu",
@@ -214,6 +222,7 @@
   "partizip": "eingekreist",
   "hilfsverb": "haben",
   "trennbar": "ein",
+  "imperativ": "kreise ein",
   "silben": [
    "ein",
    "krei",
@@ -240,6 +249,7 @@
   "partizip": "gesprochen",
   "hilfsverb": "haben",
   "trennbar": false,
+  "imperativ": "sprich",
   "silben": [
    "spre",
    "chen"
@@ -265,6 +275,7 @@
   "partizip": "gezählt",
   "hilfsverb": "haben",
   "trennbar": false,
+  "imperativ": "zähle",
   "silben": [
    "zäh",
    "len"
@@ -290,6 +301,7 @@
   "partizip": "gerechnet",
   "hilfsverb": "haben",
   "trennbar": false,
+  "imperativ": "rechne",
   "silben": [
    "rech",
    "nen"
@@ -525,6 +537,7 @@
   "partizip": "unterstrichen",
   "hilfsverb": "haben",
   "trennbar": false,
+  "imperativ": "unterstreiche",
   "silben": [
    "un",
    "ter",
@@ -552,6 +565,7 @@
   "partizip": "verbunden",
   "hilfsverb": "haben",
   "trennbar": false,
+  "imperativ": "verbinde",
   "silben": [
    "ver",
    "bin",
@@ -578,6 +592,7 @@
   "partizip": "ergänzt",
   "hilfsverb": "haben",
   "trennbar": false,
+  "imperativ": "ergänze",
   "silben": [
    "er",
    "gän",
@@ -604,6 +619,7 @@
   "partizip": "geordnet",
   "hilfsverb": "haben",
   "trennbar": false,
+  "imperativ": "ordne",
   "silben": [
    "ord",
    "nen"
@@ -629,6 +645,7 @@
   "partizip": "verglichen",
   "hilfsverb": "haben",
   "trennbar": false,
+  "imperativ": "vergleiche",
   "silben": [
    "ver",
    "glei",
@@ -655,6 +672,7 @@
   "partizip": "erklärt",
   "hilfsverb": "haben",
   "trennbar": false,
+  "imperativ": "erkläre",
   "silben": [
    "er",
    "klä",
@@ -681,6 +699,7 @@
   "partizip": "abgeschrieben",
   "hilfsverb": "haben",
   "trennbar": "ab",
+  "imperativ": "schreibe ab",
   "silben": [
    "ab",
    "schrei",
@@ -707,6 +726,7 @@
   "partizip": "ausgemalt",
   "hilfsverb": "haben",
   "trennbar": "aus",
+  "imperativ": "male aus",
   "silben": [
    "aus",
    "ma",
@@ -733,6 +753,7 @@
   "partizip": "nachgesprochen",
   "hilfsverb": "haben",
   "trennbar": "nach",
+  "imperativ": "sprich nach",
   "silben": [
    "nach",
    "spre",

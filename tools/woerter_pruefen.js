@@ -1,5 +1,5 @@
 /* DaZ: Prüfung eines Wortlisten-Eintrags (DAZ-LERNAPPS.md B4, T13.1) – genutzt von tests/woerter.test.js und build.py (über node).
-   pruefeEintrag(id, e, bildManifest) → Liste von Fehlermeldungen (leer = gültig). */
+   pruefeEintrag(id, e, bildManifest[, alle]) → Liste von Fehlermeldungen (leer = gültig). */
 'use strict';
 const path = require('path');
 globalThis.LA_DATA = globalThis.LA_DATA || { manifest: {}, texts: {}, assets: { mascots: {}, icons: {} }, build: {} };
@@ -41,6 +41,12 @@ function pruefeEintrag(id, e, bm, alle) {
     for (const t of e.teile) if (!alle[t]) f.push('teile: unbekanntes Wort ' + t);
     if (alle[letzt] && e.genus !== alle[letzt].genus) f.push('teile: Genus ≠ letztes Wort');
     if (alle[letzt] && !e.wort.toLowerCase().endsWith(alle[letzt].wort.toLowerCase())) f.push('teile: Wort endet nicht auf letztes Wort');
+  }
+  if (e.imperativ != null) {
+    const teile = String(e.imperativ).split(' ');
+    if (e.wortart !== 'verb') f.push('imperativ nur bei Verben');
+    else if (e.trennbar && teile[1] !== e.trennbar) f.push('imperativ: Präfix fehlt');
+    else if (!e.trennbar && teile.length > 1) f.push('imperativ: zu viele Wörter');
   }
   for (const m of e.merkmale || []) if (!MERKMALE.includes(m)) f.push('merkmal unbekannt: ' + m);
   if (e.bild !== null && e.bild !== undefined) {

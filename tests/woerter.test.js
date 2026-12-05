@@ -40,6 +40,20 @@ test('Prüfung erkennt Kompositum mit falschem Genus und unbekanntem Teil', () =
   assert.ok(pruefeEintrag('x', Object.assign({}, W.hausaufgabe, { genus: 'n' }), BM, W).includes('teile: Genus ≠ letztes Wort'));
   assert.ok(pruefeEintrag('x', Object.assign({}, W.hausaufgabe, { teile: ['haus', 'gibtsnicht'] }), BM, W).includes('teile: unbekanntes Wort gibtsnicht'));
 });
+test('Imperativ: alle Verben von K0, Präfix hinten, Form aus Stamm+e oder du-Stamm', () => {
+  const verben = Object.entries(W).filter(([, e]) => e.wortart === 'verb' && e.kisten.includes('k0'));
+  assert.ok(verben.length >= 20);
+  for (const [id, e] of verben) {
+    assert.ok(e.imperativ, id + ': imperativ fehlt');
+    const [kopf, praefix, ...rest] = e.imperativ.split(' ');
+    assert.strictEqual(rest.length, 0, id);
+    assert.strictEqual(praefix, e.trennbar || undefined, id + ': Präfix hinten');
+    const inf = e.trennbar ? e.wort.slice(e.trennbar.length) : e.wort, du = e.trennbar ? e.praesens[1].replace(new RegExp(' ?' + e.trennbar + '$'), '') : e.praesens[1];
+    const stamm = inf.replace(/e?n$/, '');
+    assert.ok([stamm + 'e', du.replace(/st$/, ''), du.replace(/t$/, '')].includes(kopf), id + ': ' + kopf + ' (Stamm ' + stamm + ', du ' + du + ')');
+  }
+  assert.ok(pruefeEintrag('x', Object.assign({}, W.ankreuzen, { imperativ: 'kreuze' }), BM, W).includes('imperativ: Präfix fehlt'));
+});
 test('label: Nomen mit Artikel, sonst Wort', () => {
   assert.strictEqual(LA.woerter.label('schere'), 'die Schere');
   assert.strictEqual(LA.woerter.label('stift'), 'der Stift');
