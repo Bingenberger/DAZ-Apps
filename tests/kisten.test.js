@@ -173,4 +173,18 @@ test('K0: Textliste mit Anweisungen und Mini-Aufgaben, Vorlese-Liste mit Verben 
   assert.ok(!/undefined|null|NaN/.test(l.textliste + l.vorlesen));
 });
 
+test('K3: Ordnungszahlen und Wörter ohne Bild (Stunde, klingeln) in Texten erlaubt, sonst nichts Neues', () => {
+  const k3 = { id: 'k3' };
+  assert.deepStrictEqual(woerterImText({ saetze: ['In der zweiten Stunde haben wir Sport.', 'In der fünften Stunde hat Lea Kunst.', 'Es klingelt.'] }, k3, woerter).fremd, []);
+  assert.deepStrictEqual(woerterImText({ saetze: ['In der zehnten Stunde haben wir Sport.'] }, k3, woerter).fremd, ['zehnten']);
+  assert.ok(woerter.klingeln && woerter.klingeln.wortart === 'verb' && !woerter.klingeln.bild && woerter.klingeln.praesens[2] === 'klingelt');
+  const f = pruefeKiste({ id: 'k3', wortarten: ['nomen', 'verb'], pakete: { N1: [['klingeln']], N2: [['klingeln']] } }, woerter).join(' | ');
+  assert.ok(/klingeln/.test(f), 'klingeln ohne Bild nicht in den Paketen: ' + f);
+});
+test('K3: ähnliche Bilder gegenseitig verwechselbar (kein Ablenker füreinander)', () => {
+  for (const [x, y] of [['schueler', 'melden'], ['lehrer', 'lernen'], ['lehrerin', 'lernen'], ['schulleiterin', 'sekretariat'], ['schule', 'schulhof']]) {
+    assert.ok((woerter[x].verwechselbar || []).includes(y) && (woerter[y].verwechselbar || []).includes(x), x + '/' + y);
+  }
+});
+
 console.log(n + ' Tests bestanden (Kisten).');

@@ -2758,7 +2758,9 @@
   "merkmale": [
    "ort"
   ],
-  "verwechselbar": []
+  "verwechselbar": [
+   "schulhof"
+  ]
  },
  "klasse": {
   "wort": "Klasse",
@@ -2875,7 +2877,9 @@
   "merkmale": [
    "ort"
   ],
-  "verwechselbar": [],
+  "verwechselbar": [
+   "schule"
+  ],
   "teile": [
    "schule",
    "hof"
@@ -2938,7 +2942,8 @@
    "person"
   ],
   "verwechselbar": [
-   "lehrer"
+   "lehrer",
+   "lernen"
   ]
  },
  "lehrer": {
@@ -2969,7 +2974,8 @@
    "person"
   ],
   "verwechselbar": [
-   "lehrerin"
+   "lehrerin",
+   "lernen"
   ]
  },
  "tuer": {
@@ -3173,7 +3179,11 @@
   ],
   "niveau": 1,
   "haeufigkeit": 2,
-  "bild": "lernen"
+  "bild": "lernen",
+  "verwechselbar": [
+   "lehrer",
+   "lehrerin"
+  ]
  },
  "fragen": {
   "wort": "fragen",
@@ -3284,7 +3294,9 @@
   "merkmale": [
    "ort"
   ],
-  "verwechselbar": []
+  "verwechselbar": [
+   "schulleiterin"
+  ]
  },
  "hausmeister": {
   "wort": "Hausmeister",
@@ -3528,7 +3540,9 @@
    "belebt",
    "person"
   ],
-  "verwechselbar": []
+  "verwechselbar": [
+   "sekretariat"
+  ]
  },
  "schueler": {
   "wort": "Schüler",
@@ -3557,7 +3571,9 @@
    "belebt",
    "person"
   ],
-  "verwechselbar": []
+  "verwechselbar": [
+   "melden"
+  ]
  },
  "schuelerin": {
   "wort": "Schülerin",
@@ -3697,7 +3713,10 @@
   ],
   "niveau": 2,
   "haeufigkeit": 3,
-  "bild": "melden"
+  "bild": "melden",
+  "verwechselbar": [
+   "schueler"
+  ]
  },
  "mama": {
   "wort": "Mama",
@@ -8777,7 +8796,8 @@
   ],
   "anlaut": "S",
   "kisten": [
-   "w1"
+   "w1",
+   "k3"
   ],
   "niveau": 2,
   "haeufigkeit": 3,
@@ -8967,5 +8987,30 @@
   "merkmale": [],
   "verwechselbar": [],
   "nurEinzahl": true
+ },
+ "klingeln": {
+  "wort": "klingeln",
+  "wortart": "verb",
+  "praesens": [
+   "klingle",
+   "klingelst",
+   "klingelt",
+   "klingeln",
+   "klingelt",
+   "klingeln"
+  ],
+  "partizip": "geklingelt",
+  "hilfsverb": "haben",
+  "trennbar": false,
+  "silben": [
+   "klin",
+   "geln"
+  ],
+  "kisten": [
+   "k3"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 3,
+  "bild": null
  }
 }
