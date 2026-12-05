@@ -439,4 +439,33 @@ testK3('Final K3: Lückensatz mit Fach (ohne Artikel, Einzahl) – Hinweis und A
   }
 });
 
+const testK5 = APP === 'k5_koerper' ? test : name => console.log('  – nur K5: ' + name);
+testK5('Final K5: Lückensatz in der Mehrzahl mit Artikel – Hinweis und Artikelknöpfe nennen die Mehrzahl, Fehler ART_PL', () => {
+  setApp();
+  const F = LA.app.FORMEN.luecke, rng = LA.rng.mulberry32(3);
+  for (const [lp, v, n, pl, falsch] of [['F', 'sehe_mit', 'auge', 'den', ['dem Augen', 'der Augen']], ['S', 'jetzt_wasche', 'arm', 'meine', ['meinen Arme', 'mein Arme']], ['S', 'jetzt_wasche', 'fuss', 'meine', ['meinen Füße', 'mein Füße']]]) {
+    const tk = F.make(n, lp, rng, 99, { vorlage: v });
+    assert.strictEqual(tk.data.vorlage, v);
+    assert.ok(tk.hints[0].text.includes(pl + ' '), v + ' H1 nennt „' + pl + '“: ' + tk.hints[0].text);
+    assert.ok(!/●|▲|■/.test(tk.hints[0].text), v + ' H1 ohne Einzahl-Zeichen: ' + tk.hints[0].text);
+    assert.ok(F.artikelKnoepfe(tk.data.teil).includes(pl), v + ': Knopf „' + pl + '“');
+    for (const f of falsch) assert.strictEqual(F.check(tk, f).errorCode, 'ART_PL', f);
+  }
+});
+testK5('Final K5: Lückensatz zur Auswahl – falsche Antworten nur aus Wörtern, die die Vorlage erlaubt (nie „zwei Münder“)', () => {
+  setApp();
+  const F = LA.app.FORMEN.luecke, PL = new Set(KISTE.vorlagen.flatMap(v => v.teile.filter(x => x.slot && x.zahl === 'pl').flatMap(x => v.slots[x.slot].nur || [])));
+  for (let seed = 1; seed < 400; seed++) for (const v of ['ich_habe_zwei', 'sehe_mit', 'tut_weh']) {
+    const vl = KISTE.vorlagen.find(x => x.id === v), nur = vl.slots.n.nur, rng = LA.rng.mulberry32(seed);
+    const id = nur.filter(K.erlaubt)[seed % nur.filter(K.erlaubt).length];
+    const tk = F.make(id, 'F', rng, 99, { vorlage: v });
+    if (tk.data.vorlage !== v) continue;
+    assert.strictEqual(new Set(tk.data.choices).size, 3, v + ': drei Karten ' + tk.data.choices);
+    for (const c of tk.data.choices) {
+      const nomen = c.split(' ').slice(-1)[0], e = Object.keys(W).find(x => W[x].wort === nomen || W[x].plural === nomen || W[x].plural + 'n' === nomen);      // Dativ Mehrzahl: „den Händen“
+      assert.ok((v === 'tut_weh' ? nur : [...PL]).includes(e), v + ': „' + c + '“ passt nicht zur Vorlage');
+    }
+  }
+});
+
 console.log(n + ' Tests bestanden (Kisten-Logik ' + APP + ').');

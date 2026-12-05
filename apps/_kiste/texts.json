@@ -84,6 +84,7 @@
   "h2.stimmt.nein": "Der Satz stimmt nicht. Richtig ist: {satz}",
   "h1.luecke": "Diese Wörter passen hier: {formen}",
   "h1.luecke.pl": "Nach „{zahlwort}“ kommt die Mehrzahl.",
+  "h1.luecke.plArt": "Hier steht die Mehrzahl: {art} …",
   "h1.saetze": "Das Verb steht auf Platz 2.",
   "h1.saetze.jn": "Bei dieser Frage steht das Verb vorn.",
   "h1.liesmach": "Hör den Satz. Schau auf den Platz.",

@@ -629,6 +629,17 @@
     const r = LA.schreibcheck.pruefe(ant, sol);
     return { ok: false, errorCode: r.codes[0] || 'RS_LAUT_FEHLT', stellen: r.stellen };
   }
+  /** DaZ K5: Wörter für falsche Antworten im Lückensatz – die erlaubten Wörter der Vorlage; reichen sie nicht (z. B. nur „Auge“),
+      alle Wörter, die die Kiste in derselben Zahl einsetzt. null = Vorlage ohne feste Liste (wie bisher alle Kistenwörter). */
+  function lueckePool(v, n, tl) {
+    const nur = v.slots.n && v.slots.n.nur;
+    if (!Array.isArray(nur)) return null;
+    const p = nur.filter(x => x !== n && K.erlaubt(x));
+    if (p.length >= 2) return p;
+    const zahl = tl.zahl === 'pl';
+    return [...new Set(KISTE.vorlagen.flatMap(w => w.teile.filter(x => x.slot && (x.zahl === 'pl') === zahl && Array.isArray((w.slots[x.slot] || {}).nur) && (w.slots[x.slot].wortart || 'nomen') === 'nomen')
+      .flatMap(x => w.slots[x.slot].nur)))].filter(x => x !== n && K.erlaubt(x) && W(x) && W(x).wortart === 'nomen');
+  }
   FORMEN.luecke = {
     passt: hatSatz('luecken'),
     make(id, lp, rng, level, opt) {
@@ -643,13 +654,16 @@
       const nurWort = tl.art === 'ohne' && !tl.zahlwort;                     // DaZ K3: Fach ohne Artikel („Wir haben ___.“) – weder Artikel noch Mehrzahl
       if (nurWort) formen = t('h1.luecke.wort');
       else if (tl.art === 'ohne') formen = t('h1.luecke.pl', { zahlwort: tl.zahlwort });
+      else if (tl.zahl === 'pl') formen = t('h1.luecke.plArt', { art: G.artikel('pl', tl.kasus, tl.art) });      // DaZ K5: „mit den Augen“, „meine Hände“ – Mehrzahl-Artikel statt der/die/das
       else formen = t('h1.luecke', { formen: GN.map(gn => G.artikel(gn, tl.kasus, tl.art) + ' ' + { m: '●', f: '▲', n: '■' }[gn]).join('  ·  ') });
       if (lp === 'F') {
-        const andere = K.ablenker(n, 3, rng).filter(x => !(tl.zahl === 'pl' && !mitMehrzahl(x)));
+        const pool = lueckePool(e.v, n, tl);                               // DaZ K5: falsche Antworten nur aus Wörtern, die die Vorlage erlaubt (nie „zwei Münder“)
+        const andere = (pool ? K.ablenker(n, 3, rng, pool) : K.ablenker(n, 3, rng)).filter(x => !(tl.zahl === 'pl' && !mitMehrzahl(x)));
         const choices = [solution];
         if (andere[0]) choices.push(ohneP(G.satz(e.v, Object.assign({}, e.b, { n: andere[0] }), WD()).karten[idx].text));
         let falsch;
         if (tl.art === 'ohne') falsch = (tl.zahlwort ? tl.zahlwort + ' ' : '') + ew.wort;
+        else if (tl.zahl === 'pl') falsch = G.np(ew, { kasus: tl.kasus, art: tl.art, zahl: 'sg' });      // DaZ K5: Einzahl statt Mehrzahl („mit dem Auge“)
         else if (tl.kasus === 'akk' && ew.genus === 'm') falsch = G.np(ew, { kasus: 'nom', art: tl.art, zahl: tl.zahl });
         else falsch = GN.filter(gn => gn !== ew.genus).map(gn => G.np(Object.assign({}, ew, { genus: gn }), { kasus: tl.kasus, art: tl.art, zahl: tl.zahl })).find(x => x !== solution);
         if (falsch && !choices.includes(falsch)) choices.push(falsch);
@@ -679,8 +693,13 @@
       if (tl.art === 'ohne') return { ok: true };
       const sollArt = sol.split(' ')[0].toLowerCase();
       if (art === sollArt) return { ok: true };
+      if (tl.zahl === 'pl') return { ok: false, errorCode: 'ART_PL' };      // DaZ K5: Einzahl-Artikel vor der Mehrzahl („meinen Füße“)
       if (tl.kasus === 'akk' && art === G.artikel(e.genus, 'nom', tl.art)) return { ok: false, errorCode: 'KASUS_AKK' };
       return { ok: false, errorCode: 'ART_GENUS' };
+    },
+    artikelKnoepfe(tl) {                                                     // DaZ K5: in der Mehrzahl auch den Mehrzahl-Artikel anbieten („den“, „meine“)
+      const f = GN.map(gn => G.artikel(gn, tl.kasus, tl.art)).concat(GN.map(gn => G.artikel(gn, 'nom', tl.art)));
+      return [...new Set(tl.zahl === 'pl' ? f.concat(G.artikel('pl', tl.kasus, tl.art)) : f)];
     },
     render(stage, task) {
       stage.append(h('div', { class: 'stimmt-box' }, grossesBild(task.data.id), cur.zeile = satzZeile(task.data.karten, task.data.ende, task.data.idx, task.data.teil && task.data.teil.praep)));
@@ -708,7 +727,7 @@
       cur.art = null;
       let arts = null;
       if (tl.art !== 'ohne') {
-        const formen = [...new Set(GN.map(gn => G.artikel(gn, tl.kasus, tl.art)).concat(GN.map(gn => G.artikel(gn, 'nom', tl.art))))];
+        const formen = FORMEN.luecke.artikelKnoepfe(tl);
         arts = h('div', { class: 'art-knoepfe' }, formen.map(f => h('button', { type: 'button', class: 'btn art-knopf', 'data-art': f, text: f,
           onclick: ev => { cur.art = f; ev.currentTarget.blur(); arts.querySelectorAll('button').forEach(b => b.classList.toggle('is-active', b === ev.currentTarget)); fuellen(f + ' …'); } })));
         box.append(arts);

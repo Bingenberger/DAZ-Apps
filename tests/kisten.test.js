@@ -257,4 +257,12 @@ test('K5: weitere ähnliche Körperbilder gegenseitig verwechselbar', () => {
   }
 });
 
+test('Final K5: Lesetext-Fragen mit Bildern – keine falsche Antwort mit gleichem oder ähnlichem Bild wie die richtige', () => {
+  for (const kiste of KISTEN) for (const lv of Object.keys(kiste.texte || {})) for (const tx of kiste.texte[lv]) for (const f of tx.fragen) {
+    if (f.art !== 'bild') continue;
+    const r = woerter[f.richtig];
+    for (const a of f.antworten) if (a !== f.richtig) assert.ok(woerter[a].bild !== r.bild && !(r.verwechselbar || []).includes(a), kiste.id + ' ' + tx.id + ' „' + f.frage + '“: ' + a + ' ähnelt ' + f.richtig);
+  }
+});
+
 console.log(n + ' Tests bestanden (Kisten).');
