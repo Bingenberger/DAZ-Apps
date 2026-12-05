@@ -8,7 +8,7 @@
 .ss-platz.platz2 { border: 3px solid var(--verb); background: #fffaf0; }
 .ss-ziffer { position: absolute; top: -.85rem; left: 50%; transform: translateX(-50%); min-width: 1.6rem; padding: 0 .3rem; border-radius: 1rem; background: var(--verb);
   font-size: 1.25rem; font-weight: 700; text-align: center; line-height: 1.6rem; }
-.ss-ende { position: absolute; bottom: -1.7rem; right: .2rem; font-size: 1.25rem; color: #6b7378; }
+.ss-ende { position: absolute; top: -.85rem; right: .3rem; padding: 0 .35rem; border-radius: 1rem; background: #eef0f1; font-size: 1.25rem; line-height: 1.6rem; color: #4f575c; }   /* oben wie die Ziffer: ragte unten aus der Seite */
 .ss-platz.ende { border-right-width: 6px; }
 .ss-platz.is-highlight { box-shadow: 0 0 0 4px #fff3c4; background: #fff3c4; }
 .ss-zeichen { font-size: 2.4rem; font-weight: 700; line-height: 1; padding-bottom: .5rem; }

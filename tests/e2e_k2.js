@@ -188,6 +188,14 @@ async function run(browser, name, tmp) {
     }
   }
 
+  section('Sätze bauen: Frage mit Satzklammer (Platz „Ende“) passt');
+  await page.goto(URL0 + '?profil=n2&modus=saetze');
+  if (await page.locator('.profile-tile').count()) await page.locator('.profile-tile').first().click();
+  let ende = false;
+  for (let i = 0; i < 40 && !ende; i++) { ende = await page.locator('.ss-platz.ende').count() > 0; if (!ende) await page.evaluate(() => LA.shell.nextTask()); }
+  ok(ende, 'Aufgabe mit Platz „Ende“ gefunden');
+  await shotAll(page, 'saetze_ende');
+
   section('Kleiner Text mit Wort-Hilfe');
   await zurStart(page, 'Ben');
   await startMode(page, 'text');
