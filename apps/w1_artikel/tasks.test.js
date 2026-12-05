@@ -218,6 +218,70 @@ test('Teilwörter ohne Bild erscheinen nie als Bildaufgabe (Review Focus 3)', ()
   }
 });
 
+/* ---------- Regel-Detektiv (Profi, Stufe 7) ---------- */
+test('Regeln und Ausnahmen aus der Wortliste', () => {
+  assert.deepStrictEqual(W1.REGELN.map(r => [r.id, r.genus]), [['chen', 'n'], ['ung', 'f'], ['in', 'f'], ['e', 'f']]);
+  assert.deepStrictEqual(W1.regelVon('lehrerin'), { regel: 'in', ausnahme: false });
+  assert.deepStrictEqual(W1.regelVon('cousin'), { regel: 'in', ausnahme: true });
+  assert.strictEqual(W1.regelVon('bein'), null, 'Bein ist keine Person: gehört nicht zur Regel');
+  assert.deepStrictEqual(W1.regelVon('maedchen'), { regel: 'chen', ausnahme: false });
+  assert.deepStrictEqual(W1.regelVon('knochen'), { regel: 'chen', ausnahme: true });
+  assert.deepStrictEqual(W1.regelVon('wohnung'), { regel: 'ung', ausnahme: false });
+  assert.deepStrictEqual(W1.regelVon('schere'), { regel: 'e', ausnahme: false });
+  assert.strictEqual(W1.regelVon('stift'), null);
+  assert.deepStrictEqual(W1.ausnahmen('e').sort(), ['auge', 'junge', 'kaese', 'knie', 'name']);
+  assert.deepStrictEqual(W1.ausnahmen('chen'), ['knochen']);
+  assert.deepStrictEqual(W1.ausnahmen('in'), ['cousin']);
+  assert.deepStrictEqual(W1.ausnahmen('ung'), []);
+});
+test('Regel-Detektiv: ' + N + ' Aufgaben, drei Unterformen, nie eine Ausnahme als Regelbeispiel (Review Focus 5)', () => {
+  const m = mode('regel'), rng = LA.rng.mulberry32(7), zahl = { wort: 0, regel: 0, ausnahme: 0 };
+  assert.deepStrictEqual(levelsOf('regel', 'S'), [7]);
+  assert.deepStrictEqual(levelsOf('regel', 'F'), []);
+  let aus = 0;
+  for (let i = 0; i < N; i++) {
+    const t = m.generate(7, 'S', rng), r = W1.REGELN.find(x => x.id === t.data.regel);
+    zahl[t.data.sub]++;
+    assert.ok(t.prompt && !placeholder(t.prompt) && t.hints.every(x => !placeholder(x.text)), t.prompt);
+    if (t.data.sub === 'wort') {
+      assert.deepStrictEqual(W1.regelVon(t.data.id), { regel: r.id, ausnahme: false });
+      assert.strictEqual(t.solution, r.genus);
+      assert.strictEqual(t.data.stamm + t.data.endung, woerter[t.data.id].wort);
+    }
+    if (t.data.sub === 'regel') {
+      assert.strictEqual(t.solution, { m: 'der', f: 'die', n: 'das' }[r.genus]);
+      for (const b of t.data.beispiele) assert.deepStrictEqual(W1.regelVon(b), { regel: r.id, ausnahme: false }, 'Beispiel ' + b);
+    }
+    if (t.data.sub === 'ausnahme') {
+      const ist = W1.regelVon(t.data.id).ausnahme;
+      assert.strictEqual(t.solution, ist ? 'ausnahme' : 'regel');
+      if (ist) aus++;
+    }
+  }
+  assert.ok(zahl.wort && zahl.regel && zahl.ausnahme, JSON.stringify(zahl));
+  assert.ok(aus / zahl.ausnahme >= 0.4 && aus / zahl.ausnahme <= 0.6, 'Anteil Ausnahmen ' + (aus / zahl.ausnahme).toFixed(2));
+});
+test('Regel-Detektiv: Prüfung, Lob, Hilfen', () => {
+  const m = mode('regel'), rng = LA.rng.mulberry32(8);
+  const w = m.make('wort|maedchen', 7, 'S', rng);
+  assert.deepStrictEqual([w.data.stamm, w.data.endung], ['Mäd', 'chen']);
+  assert.deepStrictEqual(m.check(w, 'n'), { ok: true });
+  assert.deepStrictEqual(m.check(w, 'f'), { ok: false, errorCode: 'ART_GENUS', data: { richtung: 'f>n' } });
+  assert.strictEqual(m.praise(w), 'Richtig! Das ist das Mädchen.');
+  assert.strictEqual(w.hints[0].text, 'Schau auf das Ende: -chen.');
+  const r = m.make('regel|ung', 7, 'S', rng);
+  assert.strictEqual(r.prompt, 'Wörter mit -ung haben den Artikel …');
+  assert.deepStrictEqual(m.check(r, 'die'), { ok: true });
+  assert.deepStrictEqual(m.check(r, 'das'), { ok: false, errorCode: 'ART_GENUS', data: { richtung: 'n>f' } });
+  assert.strictEqual(m.praise(r), 'Richtig! Wörter mit -ung haben den Artikel die.');
+  const a = m.make('ausnahme|junge', 7, 'S', rng);
+  assert.strictEqual(a.prompt, 'Wörter mit -e haben meist den Artikel die. Und der Junge?');
+  assert.deepStrictEqual(m.check(a, 'ausnahme'), { ok: true });
+  assert.deepStrictEqual(m.check(a, 'regel'), { ok: false, errorCode: 'ART_GENUS', data: { regel: 'e' } });
+  assert.strictEqual(m.praise(a), 'Richtig! Der Junge ist eine Ausnahme.');
+  assert.strictEqual(m.praise(m.make('ausnahme|schere', 7, 'S', rng)), 'Richtig! Die Schere passt zur Regel.');
+});
+
 /* ---------- Kisten-Filter (Review Focus 1) ---------- */
 test('Kisten-Filter: nur Wörter der Kiste, Rückfall bei zu wenigen', () => {
   setze({ kiste: 'k6' });

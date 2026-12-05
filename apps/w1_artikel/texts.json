@@ -26,5 +26,16 @@
   "p.kein": "Das Bild ist durchgestrichen. Welches Wort fehlt?",
   "p.komposita": "Welcher Artikel passt? Zieh das Wort in die Garage.",
   "h1.komposita": "Schau auf das letzte Wort: {letzt}.",
-  "btn.zurueck": "Zurück"
+  "btn.zurueck": "Zurück",
+  "regel.satz": "Wörter mit -{endung} haben den Artikel {art}.",
+  "regel.satz.meist": "Wörter mit -{endung} haben meist den Artikel {art}.",
+  "regel.und": "Und {label}?",
+  "p.regel.wort": "Schau auf das Ende. Zieh das Wort in die Garage.",
+  "h1.regel.wort": "Schau auf das Ende: -{endung}.",
+  "h1.regel.regel": "Denk an diese Wörter: {bsp}.",
+  "h1.regel.ausnahme": "Sagt man {label}? Passt das zu {art}?",
+  "btn.regel": "passt zur Regel",
+  "btn.ausnahme": "Ausnahme",
+  "regel.ist.ausnahme": "{Label} ist eine Ausnahme.",
+  "regel.ist.regel": "{Label} passt zur Regel."
 }

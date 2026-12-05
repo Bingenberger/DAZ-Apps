@@ -348,6 +348,113 @@
     pool: (level, lp) => pool(lp, 6, id => !!W(id).teile)
   };
 
+  /* ---------- Form 6: Regel-Detektiv (Profi, Stufe 7) ---------- */
+  /* Regeln in der Reihenfolge der Prüfung; -in gilt nur für Personen (die Lehrerin), Ausnahme der Cousin. */
+  const REGELN = [
+    { id: 'chen', genus: 'n', endung: 'chen', gilt: e => /chen$/.test(e.wort) },
+    { id: 'ung', genus: 'f', endung: 'ung', gilt: e => /ung$/.test(e.wort) },
+    { id: 'in', genus: 'f', endung: 'in', gilt: e => /in$/.test(e.wort) && (e.merkmale || []).includes('person') },
+    { id: 'e', genus: 'f', endung: 'e', meist: true, gilt: e => /e$/.test(e.wort) }
+  ];
+  function regelVon(id) {
+    const e = W(id);
+    if (!e || e.wortart !== 'nomen' || !e.genus) return null;
+    const r = REGELN.find(x => x.gilt(e));
+    return r ? { regel: r.id, ausnahme: e.genus !== r.genus } : null;
+  }
+  const mitRegel = (rid, aus) => nomenMitBild().filter(id => { const r = regelVon(id); return r && r.regel === rid && r.ausnahme === aus; });
+  const ausnahmen = rid => mitRegel(rid, true);
+  /** Aufgaben-Keime: jedes Regelwort (wort|id), jede Regel (regel|rid), jede Ausnahme und gleich viele Regelwörter derselben Regel (ausnahme|id). */
+  function regelKeime() {
+    const out = [];
+    for (const r of REGELN) {
+      const reg = mitRegel(r.id, false), aus = ausnahmen(r.id);
+      reg.forEach(id => out.push('wort|' + id));
+      if (reg.length >= 2) out.push('regel|' + r.id);
+      aus.forEach((id, i) => { out.push('ausnahme|' + id); if (reg[i]) out.push('ausnahme|' + reg[i]); });
+    }
+    return out;
+  }
+  const regelSatz = (r, art2) => t(r.meist ? 'regel.satz.meist' : 'regel.satz', { endung: r.endung, art: art2 });
+  const ARTIKEL = { m: 'der', f: 'die', n: 'das' };
+  function geteilt(id) {
+    const e = W(id), r = REGELN.find(x => x.gilt(e)), n = r ? r.endung.length : 0;
+    return { stamm: e.wort.slice(0, e.wort.length - n), endung: e.wort.slice(e.wort.length - n) };
+  }
+  const markiert = id => { const g2 = geteilt(id); return h('span', { class: 'rg-wort' }, g2.stamm, h('mark', { class: 'rg-endung', text: g2.endung })); };
+  const regel = {
+    make(keim, level) {
+      const [sub, x] = keim.split('|');
+      const base = { kind: 'regel', answerType: 'component', wide: true, level, meta: { competence: 'regeln' } };
+      if (sub === 'regel') {
+        const r = REGELN.find(y => y.id === x), bsp = mitRegel(x, false).slice(0, 3), sol = ARTIKEL[r.genus];
+        const satzOhne = regelSatz(r, '…').replace(/\.$/, ''), satzMit = regelSatz(r, sol);
+        return Object.assign(base, { key: 'regel:regel:' + x, prompt: satzOhne, say: satzOhne, spoken: satzOhne, solution: sol, loesung: satzMit.slice(0, -1),
+          data: { id: bsp[0], sub, regel: x, level, beispiele: bsp, wahl: ['der', 'die', 'das'] },
+          hints: [{ stage: 1, text: t('h1.regel.regel', { bsp: bsp.map(b => label(b)).join(', ') }), action: 'h1' }, { stage: 2, text: t('h2', { label: satzMit.slice(0, -1) }), action: 'h2' }] });
+      }
+      const e = W(x), rv = regelVon(x), r = REGELN.find(y => y.id === rv.regel), g2 = geteilt(x);
+      if (sub === 'wort') {
+        return Object.assign(base, { key: 'regel:wort:' + x, prompt: t('p.regel.wort'), say: e.wort, spoken: t('p.regel.wort') + ' ' + e.wort, solution: e.genus, loesung: label(x),
+          data: { id: x, sub, regel: r.id, level, stamm: g2.stamm, endung: g2.endung },
+          hints: [{ stage: 1, text: t('h1.regel.wort', { endung: r.endung }), action: 'h1' }, { stage: 2, text: t('h2', { label: label(x) }), action: 'h2' }] });
+      }
+      const frage = regelSatz(r, ARTIKEL[r.genus]).replace(/\.$/, '') + '. ' + t('regel.und', { label: label(x) });
+      const sol = rv.ausnahme ? 'ausnahme' : 'regel', antwort = t(rv.ausnahme ? 'regel.ist.ausnahme' : 'regel.ist.regel', { Label: gross(label(x)) });
+      return Object.assign(base, { key: 'regel:ausnahme:' + x, prompt: frage, say: frage, spoken: frage, solution: sol, loesung: antwort.slice(0, -1),
+        data: { id: x, sub, regel: r.id, level, stamm: g2.stamm, endung: g2.endung, wahl: ['regel', 'ausnahme'] },
+        hints: [{ stage: 1, text: t('h1.regel.ausnahme', { label: label(x), art: ARTIKEL[r.genus] }), action: 'h1' }, { stage: 2, text: t('h2', { label: antwort.slice(0, -1) }), action: 'h2' }] });
+    },
+    check(task, a) {
+      if (a === task.solution) return { ok: true };
+      if (task.data.sub === 'ausnahme') return { ok: false, errorCode: 'ART_GENUS', data: { regel: task.data.regel } };
+      const gv = v => GENUS_VON[v] || v;
+      return { ok: false, errorCode: 'ART_GENUS', data: { richtung: gv(a) + '>' + gv(task.solution) } };
+    },
+    praise(task) {
+      if (task.data.sub === 'wort') return t('ok', { label: task.loesung });
+      return t('ok.satz', { satz: task.loesung });
+    },
+    render(stage, task, ctx) {
+      cur = { task };
+      const rd = stage.closest('.round'); if (rd) rd.dataset.kind = task.kind;
+      stil(stage, ctx);
+      if (rd) rd.dataset.sub = task.data.sub;
+      const d = task.data, karte2 = (id, mitArt) => h('div', { class: 'rg-karte' }, LA.symbol(W(id).bild, ''), h('span', { class: 'rg-zeile' }, mitArt ? art(W(id).genus, 'best') + ' ' : '', markiert(id)));
+      if (d.sub === 'regel') stage.append(h('div', { class: 'rg-box' }, h('div', { class: 'rg-reihe' }, d.beispiele.map(b => karte2(b, false)))));
+      else stage.append(h('div', { class: 'rg-box' }, karte2(d.id, d.sub === 'ausnahme')));
+    },
+    input(entry, task, submit) {
+      const d = task.data;
+      if (d.sub === 'wort') {
+        const c = chip(d.id), { reihe, els } = garagenReihe(['m', 'f', 'n']);
+        cur.garagen = els;
+        entry.append(h('div', { class: 'art-pool' }, c), reihe);
+        cur.dz = new LA.DropZones(entry, { items: [{ id: 'w', el: c }], zones: Object.keys(els).map(z => ({ id: z, el: els[z] })), onDrop: (i, z) => { cur.lastZ = z; submit(z); } });
+        return {
+          mark: k => { if (k === 'ok' && cur.garagen[cur.lastZ]) cur.garagen[cur.lastZ].classList.add('is-ok'); },
+          retry: () => cur.dz.setValue({}),
+          solution: tk => { cur.dz.setValue({ w: tk.solution }); cur.garagen[tk.solution].classList.add('is-solution'); },
+          lock: () => cur.dz.lock()
+        };
+      }
+      const reihe = h('div', { class: 'lk-wahl' });
+      cur.wahl = d.wahl.map(a => {
+        const b = h('button', { type: 'button', class: 'btn lk-art' + (d.sub === 'ausnahme' ? ' rg-knopf' : ''), 'data-id': a, text: d.sub === 'ausnahme' ? t('btn.' + a) : a, onclick: () => { b.blur(); cur.last = b; submit(a); } });
+        reihe.append(b);
+        return b;
+      });
+      entry.append(reihe);
+      return {
+        mark: k => { if (k === 'ok' && cur.last) cur.last.classList.add('is-ok'); },
+        solution: tk => cur.wahl.forEach(b => b.classList.toggle('is-solution', b.dataset.id === tk.solution)),
+        lock: () => cur.wahl.forEach(b => { b.disabled = true; })
+      };
+    },
+    applyHint(hint) { if (hint.action === 'h1') document.querySelectorAll('.rg-endung').forEach(m => m.classList.add('is-hilfe')); },
+    pool: () => regelKeime()
+  };
+
   /* ---------- Rahmen: Modus aus einer Form ---------- */
   function onResult(task, res) {
     if (res.result !== 'ok' && res.result !== 'solution') return;
@@ -371,12 +478,12 @@
     };
   }
 
-  const FORMEN = { garagen, luecke, paare, kein, komposita };
+  const FORMEN = { garagen, luecke, paare, kein, komposita, regel };
   const modes = {};
   for (const m of LA.data.manifest.modes || []) if (FORMEN[m.id]) modes[m.id] = modus(m.id, FORMEN[m.id]);
 
   LA.app = {
     modes,
-    W1: { SYM, garagen: level => GARAGEN[level].slice(), pool, satz, basis, stufePasst, reihenfolge }
+    W1: { SYM, garagen: level => GARAGEN[level].slice(), pool, satz, REGELN, regelVon, ausnahmen, basis, stufePasst, reihenfolge }
   };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

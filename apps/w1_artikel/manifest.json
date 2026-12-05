@@ -185,6 +185,19 @@
     6
    ],
    "rp": "P"
+  },
+  {
+   "id": "regel",
+   "title": "Regel-Detektiv",
+   "icon": "lesen",
+   "profiles": [
+    "S"
+   ],
+   "nichtleser": false,
+   "levels": [
+    7
+   ],
+   "rp": "R"
   }
  ],
  "levels": [
@@ -337,6 +350,16 @@
    "title": "Zusammengesetzte Wörter: Artikel vom letzten Wort",
    "modes": [
     "komposita"
+   ],
+   "weiter": [
+    "w2"
+   ]
+  },
+  {
+   "id": "regeln",
+   "title": "Genus-Regeln entdecken (-chen, -ung, -in, -e) und Ausnahmen erkennen",
+   "modes": [
+    "regel"
    ],
    "weiter": [
     "w2"

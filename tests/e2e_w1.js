@@ -19,7 +19,7 @@ const task = page => page.evaluate(() => { const t = LA.shell.task; return t && 
 const bubble = page => page.locator('.bubble-text').textContent();
 const weiter = page => page.locator('.confirm-box .btn-go').click();
 async function answer(page, t, right) {
-  if (t.kind === 'garagen' || t.kind === 'komposita') {
+  if (t.kind === 'garagen' || t.kind === 'komposita' || (t.kind === 'regel' && t.data.sub === 'wort')) {
     const z = right ? t.solution : await page.locator('.garage:visible:not([data-z="' + t.solution + '"])').first().getAttribute('data-z');
     await page.locator('.art-pool .art-chip').click();
     return page.locator('.garage[data-z="' + z + '"]').click();
@@ -29,7 +29,7 @@ async function answer(page, t, right) {
     await page.locator('.lk-art[data-id="' + u + '"]').click();
     return page.locator('.lk-art[data-id="' + b + '"]').click();
   }
-  if (t.kind === 'luecke' || t.kind === 'kein') {
+  if (t.kind === 'luecke' || t.kind === 'kein' || t.kind === 'regel') {
     const a = right ? t.solution : t.data.wahl.find(x => x !== t.solution);
     return page.locator('.lk-art[data-id="' + a + '"]').click();
   }
@@ -78,6 +78,7 @@ async function fullRound(page, full, label) {
   eq(await bubble(page), 'Das heißt: ' + t.loesung + '.', label + ': Hilfe 2 nennt die Lösung');
   if (t.kind === 'garagen' || t.kind === 'komposita') eq(await page.locator('.garage[data-z="' + t.solution + '"] .art-chip').count(), 1, label + ': Hilfe 2 – Karte in der richtigen Garage');
   if (t.kind === 'komposita') eq(await page.locator('.ko-teil.is-letzt').count(), 1, label + ': Hilfe 1 – letztes Wort markiert');
+  if (t.kind === 'regel') ok(await page.locator('.rg-endung.is-hilfe').count() >= 1, label + ': Hilfe 1 – Endung hervorgehoben');
   await weiter(page);
   const e = await page.evaluate(() => LA.shell.round.entries[1]);
   eq(e.err.length, 3, label + ': drei Fehler protokolliert (' + e.err.join(',') + ')');
