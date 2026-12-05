@@ -104,6 +104,8 @@
         c: (task.meta && task.meta.competence) || this.competence || null
       };
       if (task.rep) entry.rep = 1;
+      if (task.w != null) entry.w = task.w;                                   // DaZ: Wort-ID (Wortliste je Kind)
+      if (task.wh != null) entry.wh = task.wh;                                // DaZ: Wiederholung in anderer Übungsform (Zähler)
       if (st.obs.length) entry.obs = st.obs.slice();
       if (task.gesture) entry.gesture = task.gesture;
       if (st.data) entry.data = st.data;

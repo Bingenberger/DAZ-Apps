@@ -175,4 +175,36 @@ test('Nichtleser: Was ist das? als Selbsteinschätzung – nochmal ist kein Fehl
   delete LA.shell;
 });
 
+/* ---------- Task 6: Wiederholung in anderer Form ---------- */
+function wiederholung(lp, noread, fertig, seed) {
+  LA.shell = { noread, lp, params: {}, session: { pdata: { log: [], cur: {}, fertig: fertig || {} } }, save() {} };
+  const r = round('hoeren', 1, lp, seed || 11, 3);
+  const first = r.next();
+  r.submit('falsch'); r.submit('falsch'); r.submit('falsch');                // Hilfe 2 → Lösung
+  assert.strictEqual(r.last.w, first.data.id, 'entry.w');
+  let t;
+  while ((t = r.next()) && !t.rep) r.submit(t.solution);
+  delete LA.shell;
+  return { first, t };
+}
+test('Wiederholung am Rundenende: selbes Wort in anderer Form, nur sichtbare und freigeschaltete Übungen', () => {
+  setApp();
+  const kinds = new Set();
+  for (let s = 0; s < 40; s++) {
+    const { first, t } = wiederholung('S', false, { hoeren: [1] }, s + 1);
+    assert.ok(t && t.rep, 'Wiederholung kommt');
+    assert.strictEqual(t.data.id, first.data.id, 'selbes Wort');
+    assert.strictEqual(t.wh, 1);
+    kinds.add(t.kind);
+  }
+  assert.deepStrictEqual([...kinds].sort(), ['lesen', 'wasistdas']);
+  for (let s = 0; s < 10; s++) assert.strictEqual(wiederholung('S', false, {}, s + 1).t.kind, 'lesen', 'Phase 3 noch gesperrt → nur lesen');
+  for (let s = 0; s < 10; s++) { const t = wiederholung('F', true, { hoeren: [1] }, s + 1).t; assert.strictEqual(t.kind, 'wasistdas'); assert.strictEqual(t.data.sub, 'selbst'); }
+  setApp({ phasenFrei: true });
+  LA.profiles.settings.modesOff = ['lesen', 'wasistdas'];
+  assert.strictEqual(wiederholung('S', false, {}).t.kind, 'hoeren', 'keine andere Form sichtbar → dieselbe Form');
+  LA.profiles.settings.modesOff = [];
+  setApp();
+});
+
 console.log(n + ' Tests bestanden (Kisten-Logik ' + APP + ').');

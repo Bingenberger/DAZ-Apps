@@ -417,4 +417,15 @@ test('DaZ: Lernzyklus – Phasen 1→2→3→4→vernetzen je Stufe, phasenFrei,
   assert.ok(E.phaseOpen(mathe, { log: [] }, 'b', 1, set), 'ohne lernzyklus alles offen');
   assert.ok(E.phaseOpen(m, null, 'ent', 1, set) && !E.phaseOpen(m, {}, 'hoer', 1, set), 'alter Speicherstand ohne Felder');
 });
+test('DaZ: Protokoll – Wort (w) und Wiederholungsform (wh) nur, wenn die Aufgabe sie nennt', () => {
+  let i = 0;
+  const mode = { generate: () => ({ key: 'k' + (i++), solution: 1, w: 'stift', wh: 1 }), check: (t, a) => ({ ok: a === 1 }) };
+  const r = new LA.engine.Round({ appId: 't', modeId: 'a', mode, level: 1, lp: 'S', size: 1, rng: LA.rng.mulberry32(1) });
+  r.next(); r.submit(1);
+  assert.strictEqual(r.last.w, 'stift'); assert.strictEqual(r.last.wh, 1);
+  const m2 = { generate: () => ({ key: 'x' + (i++), solution: 1 }), check: (t, a) => ({ ok: a === 1 }) };
+  const r2 = new LA.engine.Round({ appId: 't', modeId: 'a', mode: m2, level: 1, lp: 'S', size: 1, rng: LA.rng.mulberry32(1) });
+  r2.next(); r2.submit(1);
+  assert.ok(!('w' in r2.last) && !('wh' in r2.last), 'Mathe-Modi unverändert');
+});
 console.log(n + ' Tests bestanden (Kern).');

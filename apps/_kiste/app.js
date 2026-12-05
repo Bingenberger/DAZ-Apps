@@ -476,6 +476,27 @@
     LA.shell.save();
   }
 
+  /* ---------- Wiederholung in anderer Form (T6) ---------- */
+  const ALT = { hoeren: ['lesen', 'wasistdas'], lesen: ['hoeren', 'wasistdas'], einsviele: ['artikel', 'hoeren'], wasistdas: ['artikel', 'merkwort'],
+    artikel: ['einsviele', 'wasistdas'], merkwort: ['wasistdas', 'silben'], silben: ['merkwort', 'hoeren'], blitz: ['lesen', 'wasistdas'] };
+  /** Übungen, die das Kind gerade sieht und die auf dieser Stufe freigeschaltet sind. */
+  function sichtbar(lp, level) {
+    const M = LA.data.manifest, set = (LA.profiles && LA.profiles.root && LA.profiles.settings) || { app: {} };
+    let ms = LA.engine.modesFor(M, lp, set).filter(m => FORMEN[m.id]);
+    if (nichtleser()) ms = ms.filter(m => m.nichtleser !== false);
+    const ids = ms.map(m => m.id), sh = LA.shell || {}, pdata = sh.session && sh.session.pdata;
+    const params = Object.assign({}, sh.params || {}, { verfuegbar: ids });
+    return ids.filter(id => LA.engine.phaseBlock(M, pdata, id, level, set, params) === 0);
+  }
+  function andereForm(task, rng, lp) {
+    const id = task.w || task.data.id, level = task.level || 1, ok = sichtbar(lp, level);
+    const alt = (ALT[task.kind] || []).filter(k => ok.includes(k) && (!FORMEN[k].passt || FORMEN[k].passt(id)));
+    const kind = alt.length ? rng.pick(alt) : task.kind;
+    const t2 = FORMEN[kind].make(id, lp, rng, level);
+    t2.wh = (task.wh || 0) + 1;
+    return t2;
+  }
+
   /* ---------- Modi ---------- */
   const praise = task => (task.praise ? task.praise : W(task.w || task.data.id).wortart === 'nomen' ? t('ok', { label: label(task.w || task.data.id) }) : t('ok.wort', { Wort: W(task.w || task.data.id).wort }));
   const F = task => FORMEN[task.kind];
@@ -484,7 +505,7 @@
     return {
       make,
       generate: (level, lp, rng) => make(K.naechstes(kind, level, lp, rng, FORMEN[kind].passt), lp, rng, level),
-      variant: (task, rng, lp) => make(K.naechstes(kind, task.level || 1, lp, rng, FORMEN[kind].passt), lp, rng, task.level || 1),
+      variant: (task, rng, lp) => (task.w ? andereForm(task, rng, lp) : make(K.naechstes(kind, task.level || 1, lp, rng, FORMEN[kind].passt), lp, rng, task.level || 1)),
       example: (level, lp, rng) => make(K.stufe(level, lp).find(FORMEN[kind].passt || (() => true)) || K.stufe(level, lp)[0], lp, rng, level),
       roundSize: (level, lp, size) => K.rundengroesse(level, lp, size),
       check: (task, a) => F(task).check(task, a),
@@ -500,5 +521,5 @@
 
   const modes = {};
   for (const m of LA.data.manifest.modes || []) if (FORMEN[m.id]) modes[m.id] = modus(m.id);
-  LA.app = { kiste: K, FORMEN, modes, pluralFehler, fehlformen, _intern: { aufgabe, hinweise, bildKnoepfe, aufZwei, leseWort, modus, nichtleser, stimme, silbenModus, setPrompt, artikelWort, appSet, get cur() { return cur; }, set cur(v) { cur = v; } } };
+  LA.app = { kiste: K, FORMEN, ALT, modes, pluralFehler, fehlformen, _intern: { aufgabe, hinweise, bildKnoepfe, aufZwei, leseWort, modus, nichtleser, stimme, silbenModus, setPrompt, artikelWort, appSet, get cur() { return cur; }, set cur(v) { cur = v; } } };
 })(typeof globalThis !== 'undefined' ? globalThis : this);
