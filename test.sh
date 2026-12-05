@@ -19,6 +19,7 @@ node tests/baukasten.test.js | tail -1
 logik=$(python3 -c "import json,sys; print(json.load(open('apps/$app/manifest.json')).get('logik',''))")
 if [ -n "$logik" ]; then
   node "apps/$logik/tasks.test.js" "$app" | tail -1
+  if [ -f "apps/$logik/verben.test.js" ]; then node "apps/$logik/verben.test.js" | tail -1; fi
   node tests/kisten.test.js | tail -1
   python3 tests/kiste_build_test.py 2>&1 | tail -1
 else

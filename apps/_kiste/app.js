@@ -15,6 +15,7 @@
   const appSet = () => (LA.profiles && LA.profiles.root && LA.profiles.settings.app) || {};
 
   /* ---------- Wortvorrat, Pakete, Stufen ---------- */
+  const RUNDE = { F: 5, S: 8 };                         // übliche Rundengröße je Lernweg
   const K = {
     /** Wort darf erscheinen: nicht abgewählt, keine abgewählte Wortgruppe. */
     erlaubt(id) {
@@ -26,8 +27,17 @@
     pool(lp) { return K.pakete(lp).flat(); },
     /** Paket der Stufe; ganz abgewählt → alle übrigen Wörter. */
     stufe(level, lp) { const p = K.pakete(lp), s = level <= p.length ? p[level - 1] : p.flat(); return s.length ? s : p.flat(); },
-    /** Runde nie größer als die Wörter der Stufe (kein Wort zweimal als Lösung). */
-    rundengroesse(level, lp, size) { return Math.max(1, Math.min(size, K.stufe(level, lp).length)); },
+    /** Runde nie größer als die Wörter der Stufe (kein Wort zweimal als Lösung); mit Filter nie größer als die passenden Wörter (Stufe + Auffüllung). */
+    rundengroesse(level, lp, size, filter) {
+      const n = Math.min(size, K.stufe(level, lp).length);
+      return Math.max(1, filter ? Math.min(n, K.passend(level, lp, filter).length || n) : n);
+    },
+    /** Passende Wörter einer Stufe; sind es weniger als eine Runde (K0: Nomen-Übung in einem Paket mit Verben), aufgefüllt aus dem passenden Vorrat. */
+    passend(level, lp, f) {
+      const st = K.stufe(level, lp), ids = st.filter(f);
+      if (!ids.length || ids.length >= Math.min(st.length, RUNDE[lp])) return ids;
+      return ids.concat(K.pool(lp).filter(id => f(id) && !st.includes(id)));
+    },
     /** Ablenker: gleiche Wortart, nie verwechselbar oder Bild-Doppelgänger, nur erlaubte Wörter der Kiste. */
     ablenker(id, n, rng, pool) { return LA.woerter.ablenker(id, n, rng, { pool: (pool || K.pool('S')).filter(K.erlaubt) }); },
     kasten() { const s = LA.shell && LA.shell.session; return s && s.pdata ? new LA.engine.Leitner(s.pdata.leitner) : null; },
@@ -48,10 +58,11 @@
     if (!s || s.sig !== sig || !s.q.length) {
       const f = filter || (() => true);
       // Stufe ohne passendes Wort (z. B. kein Satz nach Abwahl) → ganzer erlaubter Vorrat → ganzer Vorrat ohne Abwahl
-      let ids = K.stufe(level, lp).filter(f);
+      let ids = K.stufe(level, lp).filter(f), mehr = [];
+      if (ids.length) { const p = K.passend(level, lp, f); mehr = p.slice(ids.length); }        // Stufenwörter zuerst, dann Auffüllung
       if (!ids.length) ids = K.pool(lp).filter(f);
       if (!ids.length) ids = KISTE.pakete[NIV[lp]].flat().filter(f);
-      s = { sig, q: K.reihenfolge(ids.length ? ids : K.stufe(level, lp), K.kasten(), rng) };
+      s = { sig, q: K.reihenfolge(ids.length ? ids : K.stufe(level, lp), K.kasten(), rng).concat(K.reihenfolge(mehr, K.kasten(), rng)) };
       stapel.set(rng, s);
     }
     return s.q.shift();
@@ -564,10 +575,44 @@
   /* 13 Lückensatz: Nominalgruppe fehlt – N1 drei Karten, N2 Artikel-Knopf + Tastatur. */
   const GN = ['m', 'f', 'n'];
   const ohneGross = s => s.charAt(0).toLowerCase() + s.slice(1);
+  const gross1 = s => s.charAt(0).toUpperCase() + s.slice(1);
+  const ohnePraefix = e => (e.trennbar ? e.wort.slice(e.trennbar.length) : e.wort);
+  /** Lückensatz mit Verb (K0: „___ das Bild an.“): gesucht ist die Verbkarte; N1 drei Karten (Lösung, anderes Verb, Infinitiv), N2 tippen. */
+  function lueckeVerb(e, lp, rng) {
+    const n = e.b.n, ew = W(n), idx = e.v.teile.findIndex(x => x.slot === 'n');
+    const form = x => (idx === 0 ? gross1(x) : x);
+    const solution = form(e.s.karten[idx].text);
+    const data = satzDaten(e, { idx, verb: true, inf: form(ohnePraefix(ew)) });
+    if (lp === 'F') {
+      const andere = K.ablenker(n, 6, rng);
+      andere.sort((a, b) => (!!W(b).trennbar - !!W(a).trennbar) || (W(b).trennbar === ew.trennbar) - (W(a).trennbar === ew.trennbar));
+      const choices = [solution];
+      for (const a of andere) {
+        const x = form(G.satz(e.v, Object.assign({}, e.b, { n: a }), WD()).karten[idx].text);
+        if (!choices.includes(x) && x !== data.inf) { choices.push(x); data.ablenker = [a]; break; }
+      }
+      if (data.inf !== solution) choices.push(data.inf);
+      data.choices = rng.shuffle(choices);
+    } else data.sub = 'tippen';
+    return aufgabe('luecke', n, { prompt: t('p.luecke.verb' + (lp === 'F' ? '' : '.tippen')), say: e.s.text, solution, key: 'luecke:' + e.s.text, data,
+      hints: [{ stage: 1, text: t('h1.luecke.verb'), action: 'h1' }, { stage: 2, text: t('h2.satz', { satz: e.s.text }), action: 'h2' }], praise: t('ok.satz', { satz: e.s.text }) });
+  }
+  function pruefeVerb(task, a) {
+    const ant = String(a || '').trim(), sol = task.solution;
+    if (ant === sol) return { ok: true };
+    const low = ant.toLowerCase();
+    if (low === task.data.inf.toLowerCase()) return { ok: false, errorCode: 'KONJ_INF' };
+    const anderes = Object.keys(WD()).find(x => x !== task.data.id && WD()[x].wortart === 'verb'
+      && [ohnePraefix(WD()[x]), String(WD()[x].imperativ || '').split(' ')[0], ...(WD()[x].praesens || [])].some(f => f && f.toLowerCase() === low));
+    if (anderes) return { ok: false, errorCode: 'WORT_VERWECHSELT' };
+    const r = LA.schreibcheck.pruefe(ant, sol);
+    return { ok: false, errorCode: r.codes[0] || 'RS_LAUT_FEHLT', stellen: r.stellen };
+  }
   FORMEN.luecke = {
     passt: hatSatz('luecken'),
     make(id, lp, rng, level, opt) {
       const e = satzZu('luecken', id, lp, rng, opt), n = e.b.n, ew = W(n);
+      if (ew.wortart === 'verb') return lueckeVerb(e, lp, rng);
       const idx = e.v.teile.findIndex(x => x.slot === 'n'), teil = e.v.teile[idx];
       const tl = { kasus: teil.kasus || 'nom', art: teil.art || 'best', zahl: teil.zahl || 'sg', zahlwort: teil.zahlwort || null };
       const solution = e.s.karten[idx].text;
@@ -592,6 +637,7 @@
         hints: [{ stage: 1, text: formen, action: 'h1' }, { stage: 2, text: t('h2.satz', { satz: e.s.text }), action: 'h2' }], praise: t('ok.satz', { satz: e.s.text }) });
     },
     check(task, a) {
+      if (task.data.verb) return pruefeVerb(task, a);
       const sol = task.solution, tl = task.data.teil, e = W(task.data.id);
       const ant = String(a || '').trim().replace(/\s+/g, ' ');
       if (ant === sol) return { ok: true };
@@ -622,6 +668,17 @@
         const sol = k.solution;
         k.solution = tk => { sol(tk); fuellen(tk.solution); };
         return k;
+      }
+      if (task.data.verb) {                             // Verb tippen: nur Tastatur
+        const vb = h('div', { class: 'merk-box' });
+        cur.kb = new LA.Keyboard(vb, { layout: 'abc', ersterGross: task.data.idx === 0, maxLen: task.solution.length + 6, onOk: tx => { if (tx) { fuellen(tx); submit(tx); } } });
+        ctx.onLeave(() => cur.kb && cur.kb.destroy());
+        entry.append(vb);
+        return {
+          mark: k => { cur.kb.mark(k); if (k === 'again' && cur.stellen) cur.kb.markStellen(cur.stellen); },
+          solution: tk => { cur.kb.clear(); cur.kb.type(tk.solution, true); cur.kb.mark(''); fuellen(tk.solution); },
+          lock: () => cur.kb.lock()
+        };
       }
       const tl = task.data.teil, e = W(task.data.id), box = h('div', { class: 'merk-box' });
       cur.art = null;
@@ -654,9 +711,9 @@
     passt: hatSatz('satzbau'),
     make(id, lp, rng, level, opt) {
       const e = satzZu('satzbau', id, lp, rng, opt);
-      return aufgabe('saetze', e.b.n, { prompt: t('p.saetze' + (e.s.typ === 'aussage' ? '' : '.frage')), say: e.s.text, solution: e.s.karten.map((k, i) => i), key: 'saetze:' + e.s.text,
+      return aufgabe('saetze', e.b.n, { prompt: t('p.saetze' + (e.s.typ === 'aussage' ? '' : e.s.typ === 'imp' ? '.imp' : '.frage')), say: e.s.text, solution: e.s.karten.map((k, i) => i), key: 'saetze:' + e.s.text,
         data: satzDaten(e, { seed: Math.floor(rng.next() * 1e6) }),
-        hints: [{ stage: 1, text: t(e.s.typ === 'jn' ? 'h1.saetze.jn' : 'h1.saetze'), action: 'h1' }, { stage: 2, text: t('h2.satz', { satz: e.s.text }), action: 'h2' }],
+        hints: [{ stage: 1, text: t(e.s.typ === 'jn' ? 'h1.saetze.jn' : e.s.typ === 'imp' ? 'h1.saetze.imp' : 'h1.saetze'), action: 'h1' }, { stage: 2, text: t('h2.satz', { satz: e.s.text }), action: 'h2' }],
         praise: t('ok.satz', { satz: e.s.text }) });
     },
     check(task, order) {
@@ -676,7 +733,7 @@
     hint(hint, task) {
       if (hint.action !== 'h1' || !cur.ss) return;
       cur.ss.setValue([]);
-      cur.ss.highlightPlatz(task.data.typ === 'jn' ? 1 : 2);
+      cur.ss.highlightPlatz(task.data.typ === 'jn' || task.data.typ === 'imp' ? 1 : 2);
       cur.ss.wackeln(task.data.karten.findIndex(x => x.rolle === 'verb'));
     }
   };
@@ -1041,7 +1098,7 @@
       generate: (level, lp, rng) => (FM.generate ? FM.generate(level, lp, rng) : make(K.naechstes(kind, level, lp, rng, passt(lp)), lp, rng, level)),
       variant: (task, rng, lp) => (F(task).variant ? F(task).variant(task, rng, lp) : task.w ? andereForm(task, rng, lp) : make(K.naechstes(kind, task.level || 1, lp, rng, passt(lp)), lp, rng, task.level || 1)),
       example: (level, lp, rng) => (FM.generate ? FM.generate(level, lp, rng) : make(K.stufe(level, lp).find(passt(lp) || (() => true)) || K.stufe(level, lp)[0], lp, rng, level)),
-      roundSize: (level, lp, size) => (FM.roundSize ? FM.roundSize(level, lp, size) : K.rundengroesse(level, lp, size)),
+      roundSize: (level, lp, size) => (FM.roundSize ? FM.roundSize(level, lp, size) : K.rundengroesse(level, lp, size, passt(lp))),
       check: (task, a) => F(task).check(task, a),
       render: (stage, task, ctx) => { cur = { task }; const rd = stage.closest && stage.closest('.round'); if (rd) { rd.dataset.kind = task.kind; rd.dataset.sub = task.data.sub || ''; } F(task).render(stage, task, ctx); },
       input: (entry, task, submit, ctx) => F(task).input(entry, task, submit, ctx),

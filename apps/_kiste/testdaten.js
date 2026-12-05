@@ -1,15 +1,25 @@
 /* DaZ: neu – Testdaten einer Kiste wie im Build (build.py load_manifest): verschmolzenes Manifest, Wörter der Kiste und der Inhaltsdatei.
-   Nur für Node-Tests: require('./testdaten.js')('k2_schulsachen') setzt globalThis.LA_DATA und lädt Kern und Kisten-Logik. */
+   Nur für Node-Tests: require('./testdaten.js')('k2_schulsachen'[, { kiste: k => …, app: {…} }]) setzt globalThis.LA_DATA und lädt Kern und Kisten-Logik. */
 'use strict';
 const fs = require('fs');
 const path = require('path');
 const ROOT = path.join(__dirname, '..', '..');
 const json = f => JSON.parse(fs.readFileSync(path.join(ROOT, f), 'utf8'));
 
+/** Wie build.py: Kisten-Manifest über das Grundmanifest; ohneModes entfernt Übungen (auch aus den Kompetenzen), zusatzModes fügt Übungen an. */
+function verschmelzen(base, km) {
+  const m = Object.assign({}, base, km), ohne = new Set(km.ohneModes || []);
+  m.modes = base.modes.filter(x => !ohne.has(x.id)).concat(km.zusatzModes || []);
+  m.competences = (km.competences || base.competences).map(c => Object.assign({}, c, { modes: c.modes.filter(x => !ohne.has(x)) }));
+  delete m.ohneModes; delete m.zusatzModes;
+  return m;
+}
+
 module.exports = function laden(app, opts) {
   const km = json('apps/' + app + '/manifest.json');
   const base = json('apps/' + km.logik + '/manifest.base.json');
-  const kiste = json('daten/' + km.inhalt);
+  let kiste = json('daten/' + km.inhalt);
+  if (opts && opts.kiste) kiste = opts.kiste(kiste);                       // Test-Kiste: Inhalt abgewandelt
   const alle = json('daten/woerter.json');
   const n1 = kiste.pakete.N1.length, n2 = kiste.pakete.N2.length, n = Math.max(n1, n2);
   const levels = Array.from({ length: n }, (_, i) => ({ id: i + 1, title: 'Wörter ' + (i + 1), profiles: [['F', n1], ['S', n2]].filter(([, c]) => i + 1 <= c).map(([p]) => p) }))
@@ -19,7 +29,7 @@ module.exports = function laden(app, opts) {
   const woerter = {};
   for (const id of ids) woerter[id] = alle[id];
   const texts = Object.assign({}, json('core/texts.json'), json('apps/' + km.logik + '/texts.json'));
-  globalThis.LA_DATA = { manifest: Object.assign({}, base, km, { levels }), woerter, kiste, texts, assets: { mascots: {}, icons: {} }, build: {}, symbole: {} };
+  globalThis.LA_DATA = { manifest: Object.assign({}, verschmelzen(base, km), { levels }), woerter, kiste, texts, assets: { mascots: {}, icons: {} }, build: {}, symbole: {} };
   ['base', 'rng', 'grammatik', 'woerter', 'schreibcheck', 'speech', 'storage', 'profiles', 'log', 'engine'].forEach(f => require(path.join(ROOT, 'core', f + '.js')));
   require(path.join(__dirname, 'data.js'));
   require(path.join(__dirname, 'app.js'));

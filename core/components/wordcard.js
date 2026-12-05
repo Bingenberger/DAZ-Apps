@@ -53,7 +53,15 @@
       if (this.hasBack) tools.append(LA.iconBtn('again', 'Karte umdrehen', () => this.flip(), 'wc-flip'));
       front.append(tools);
       this.el.replaceChildren(front);
-      if (this.hasBack) {
+      if (this.hasBack && !nomen) {                    // DaZ K0: Verb – Rückseite mit der Anweisung (Imperativ)
+        const back = LA.h('div', { class: 'wc-back', hidden: true });
+        back.append(this._bild(e, 1) || LA.h('div', { class: 'wc-grosswort', text: e.wort }), LA.h('div', { class: 'wc-anweisung', text: this._anweisung() }));
+        const bt = LA.h('div', { class: 'wc-tools' });
+        if (LA.speech) bt.append(LA.iconBtn('speaker', 'Vorlesen', () => LA.speech.speak(this._anweisung()), 'speak wc-speak'));
+        bt.append(LA.iconBtn('back', 'Karte zurückdrehen', () => this.flip(), 'wc-flip'));
+        back.append(bt);
+        this.el.append(back);
+      } else if (this.hasBack) {
         const back = LA.h('div', { class: 'wc-back', hidden: true });
         back.append(this._bild(e, 3) || LA.h('div', { class: 'wc-grosswort', text: e.plural }));
         const pl = LA.h('div', { class: 'wc-plural' }, this._artikel(e, 'pl'), ' ', LA.Silben.render(e.plSilben || [e.plural], this.opts.silben));
@@ -74,14 +82,17 @@
       this.el.querySelector('.wc-front').hidden = this.flipped;
       this.el.querySelector('.wc-back').hidden = !this.flipped;
       this.el.classList.toggle('is-flipped', this.flipped);
-      this.el.setAttribute('aria-label', LA.woerter.label(this.id, this.flipped ? 'pl' : undefined));
+      const verb = this.entry.wortart === 'verb';
+      this.el.setAttribute('aria-label', verb ? (this.flipped ? 'Anweisung: ' + this._anweisung() : this.entry.wort) : LA.woerter.label(this.id, this.flipped ? 'pl' : undefined));
       return this.flipped;
     }
+    /** Anweisung zum Verb: „Kreuze an.“ (DaZ K0) */
+    _anweisung() { const a = String(this.entry.imperativ || ''); return a.charAt(0).toUpperCase() + a.slice(1) + '.'; }
     setValue(id) {
       const e = LA.woerter.get(id);
       if (!e) throw new Error('Wort fehlt: ' + id);
       this.id = id; this.entry = e; this.flipped = false;
-      this.hasBack = !!(this.opts.rueckseite && e.wortart === 'nomen' && e.plural && !e.nurEinzahl && !e.nurMehrzahl);
+      this.hasBack = !!(this.opts.rueckseite && (e.wortart === 'nomen' ? e.plural && !e.nurEinzahl && !e.nurMehrzahl : e.wortart === 'verb' && e.imperativ));     // DaZ: Verb mit Anweisung
       this.el.classList.remove('is-flipped');
       this._render();
     }

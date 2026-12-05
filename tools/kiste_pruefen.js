@@ -35,7 +35,7 @@ function pruefeKiste(kiste, woerter) {
   kiste = Object.assign({ vorlagen: [], szene: { orte: [], dinge: [] }, texte: {}, passtNicht: [] }, kiste);
   const f = [], wort = id => woerter[id];
   const bekannt = (id, wo) => { if (!wort(id)) f.push(wo + ': unbekanntes Wort ' + id); return !!wort(id); };
-  const nomen = KI.nomenDerKiste(kiste, woerter).filter(id => wort(id).bild);
+  const nomen = KI.woerterDerKiste(kiste, woerter).filter(id => wort(id).bild);     // DaZ K0: auch Verben, wenn kiste.wortarten sie nennt
   for (const [niv, soll] of [['N1', nomen.filter(id => wort(id).niveau === 1)], ['N2', nomen]]) {
     const alle = (kiste.pakete[niv] || []).flat();
     alle.forEach(id => bekannt(id, 'pakete ' + niv));

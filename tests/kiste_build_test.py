@@ -121,6 +121,19 @@ class KisteBuild(unittest.TestCase):
         self.assertIn("der Hund", vl)                                                                       # Wort-Hilfe des Lesetexts
         self.assertIn("Das ist ein Stift.", vl)
 
+    def test_ohne_und_zusatz_modes(self):
+        km = json.loads((self.tmp / "apps" / "kx_test" / "manifest.json").read_text(encoding="utf-8"))
+        km["ohneModes"] = ["hoeren"]
+        km["zusatzModes"] = [{"id": "blatt", "title": "Mini-Aufgaben", "phase": 4}]
+        (self.tmp / "apps" / "kx_test" / "manifest.json").write_text(json.dumps(km), encoding="utf-8")
+        r = self.build("kx_test")
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        m = self.data()[0]["manifest"]
+        self.assertEqual([x["id"] for x in m["modes"]], ["blatt"])
+        self.assertEqual(m["competences"][0]["modes"], [])
+        self.assertNotIn("ohneModes", m)
+        self.assertNotIn("zusatzModes", m)
+
     def test_all_mit_kisten(self):
         r = self.build("--all")
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)

@@ -101,6 +101,19 @@ test('pruefeKiste meldet Fehler: Paket unvollständig, unbekanntes Wort, Frage o
   assert.ok(/ohne Antwortstelle/.test(f), f);
 });
 
+test('pruefeKiste: Verben in den Paketen nur mit wortarten [nomen, verb]; Verb-Slots über kiste: "verben"', () => {
+  const mitBild = (niv) => Object.keys(woerter).filter(id => (woerter[id].kisten || []).includes('k0') && woerter[id].bild && (niv === 2 || woerter[id].niveau === 1) && ['nomen', 'verb'].includes(woerter[id].wortart));
+  const k = { id: 'k0', wortarten: ['nomen', 'verb'], pakete: { N1: [mitBild(1)], N2: [mitBild(2)] } };
+  assert.ok(mitBild(1).some(id => woerter[id].wortart === 'verb'));
+  assert.deepStrictEqual(pruefeKiste(k, woerter), []);
+  const ohne = pruefeKiste(Object.assign({}, k, { wortarten: undefined }), woerter).join(' | ');
+  assert.ok(/lesen gehört nicht in die Pakete/.test(ohne), ohne);
+  assert.deepStrictEqual(KI.woerterDerKiste(k, woerter).sort(), mitBild(2).concat(Object.keys(woerter).filter(id => (woerter[id].kisten || []).includes('k0') && !woerter[id].bild && ['nomen', 'verb'].includes(woerter[id].wortart))).sort());
+  const v = KI.vorlage({ id: 'x', teile: [], slots: { n: { kiste: 'verben' }, o: { kiste: true } } }, k, woerter);
+  assert.ok(v.slots.n.nur.includes('ankreuzen') && v.slots.n.nur.every(id => woerter[id].wortart === 'verb'));
+  assert.ok(v.slots.o.nur.includes('bild') && v.slots.o.nur.every(id => woerter[id].wortart === 'nomen'));
+});
+
 test('K2: Textliste mit mindestens 200 Sätzen, alle Lesetexte vollständig, Vorlese-Liste mit Mehrzahl', () => {
   const { listen } = require('../tools/kiste_texte.js');
   const k = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'daten', 'kisten', 'k2.json'), 'utf8'));

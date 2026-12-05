@@ -16,6 +16,7 @@
 .wc-artsym { font-size: .7em; }
 .art-m { color: var(--art-der); } .art-f { color: var(--art-die); } .art-n { color: var(--art-das); } .art-pl { color: var(--art-pl); }
 .wc-satz { font-size: 1.25rem; text-align: center; }
+.wc-anweisung { font-size: clamp(1.75rem, 6vw, 2.5rem); font-weight: 700; text-align: center; }     /* DaZ K0 */
 .wc-tools { display: flex; gap: .5rem; margin-top: auto; }
 .wc-tools .ibtn { min-width: 48px; min-height: 48px; }
 .wordcard .is-hl { background: #fff3c4; border-radius: 6px; box-shadow: 0 0 0 3px #fff3c4; }

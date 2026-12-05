@@ -20,6 +20,7 @@
   "p.luecke.tippen": "Was fehlt? Tipp den Artikel. Schreib das Wort.",
   "p.saetze": "Bau den Satz.",
   "p.saetze.frage": "Bau die Frage.",
+  "p.saetze.imp": "Leg die Anweisung.",
   "p.liesmach": "Lies und mach.",
   "p.passtnicht": "Was passt nicht? Tipp darauf.",
   "p.passtnicht.warum": "Warum?",
@@ -102,5 +103,9 @@
   "res.3": "Super! Du kennst die Wörter.",
   "res.2": "Gut gemacht!",
   "res.1": "Du hast schon viel geschafft.",
-  "res.0": "Üb noch einmal. Du schaffst das."
+  "res.0": "Üb noch einmal. Du schaffst das.",
+  "p.luecke.verb": "Welches Wort fehlt? Tipp auf die Karte.",
+  "p.luecke.verb.tippen": "Welches Wort fehlt? Schreib es.",
+  "h1.luecke.verb": "Es fehlt das Verb. Hör den Satz noch einmal.",
+  "h1.saetze.imp": "Das Verb steht vorn."
 }

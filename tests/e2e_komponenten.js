@@ -22,7 +22,7 @@ async function wortkarte(page) {
   await page.evaluate(() => {
     const app = document.getElementById('app');
     window.karten = {};
-    for (const id of ['schere', 'stift', 'apfel', 'ich', 'spielen']) {
+    for (const id of ['schere', 'stift', 'apfel', 'ich', 'spielen', 'ankreuzen']) {
       const host = LA.h('div', { class: 'k-' + id }); app.append(host);
       window.karten[id] = new LA.WordCard(host, { id });
     }
@@ -52,6 +52,16 @@ async function wortkarte(page) {
   // Verb: kein Artikel, keine Rückseite
   const sp = page.locator('.k-spielen .wordcard');
   eq(await sp.locator('.wc-artikel').count(), 0, 'Verb ohne Artikel');
+  eq(await sp.locator('.wc-flip').count(), 0, 'Verb ohne Anweisung: keine Rückseite');
+  // DaZ K0: Verb mit Imperativ – Rückseite „Anweisung: Kreuze an.“, Bild einmal
+  const ak = page.locator('.k-ankreuzen .wordcard');
+  await page.evaluate(() => window.karten.ankreuzen.flip());
+  ok(await ak.locator('.wc-back').isVisible(), 'Verb: Rückseite sichtbar');
+  eq(await ak.locator('.wc-back .wc-anweisung').innerText(), 'Kreuze an.', 'Verb: Anweisung');
+  eq(await ak.locator('.wc-back img').count(), 1, 'Verb: Rückseite ein Bild');
+  eq(await ak.getAttribute('aria-label'), 'Anweisung: Kreuze an.', 'Verb: aria-label Rückseite');
+  await page.evaluate(() => window.karten.ankreuzen.flip());
+  eq(await ak.getAttribute('aria-label'), 'ankreuzen', 'Verb: aria-label Vorderseite');
   // setValue / getValue / highlight / cover
   const r = await page.evaluate(() => {
     const k = window.karten.stift; k.setValue('apfel'); const v = k.getValue();
