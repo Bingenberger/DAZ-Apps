@@ -468,4 +468,15 @@ testK5('Final K5: Lückensatz zur Auswahl – falsche Antworten nur aus Wörtern
   }
 });
 
+test('K6: Tippen nur mit Wörtern, die die Tastatur schreiben kann (nie „T-Shirt“ tippen)', () => {
+  setApp();
+  for (const mode of ['wasistdas', 'einsviele', 'luecke']) for (const lp of ['F', 'S']) for (const l of LA.engine.levels(M, mode, lp)) {
+    const rng = LA.rng.mulberry32(l.id * 7 + lp.length);
+    for (let i = 0; i < 150; i++) {
+      const t = LA.app.modes[mode].generate(l.id, lp, rng);
+      if (t.data.sub === 'tippen') assert.ok(/^[A-Za-zÄÖÜäöüß ]+$/.test(t.solution), mode + ' ' + lp + ' ' + l.id + ': „' + t.solution + '“ ist mit der Tastatur nicht schreibbar');
+    }
+  }
+});
+
 console.log(n + ' Tests bestanden (Kisten-Logik ' + APP + ').');

@@ -24,6 +24,12 @@ Wortliste `daten/woerter.json` (339 Einträge, Kisten K0–K7) mit Anlauttabelle
 Demo-App `z0_demo` (siehe `apps/z0_demo/README.md`). Alle Tests: `./test.sh z0_demo --shots --webkit`, dazu `tests/e2e_learningview.js`,
 `tests/e2e_baukasten.js`, `tests/e2e_komponenten.js`, `tests/e2e_regal.js` (jeweils mit `--webkit`).
 
+## Stand Auftrag 9 (2026-12-06)
+
+Themenkiste **K6 Kleidung** (`dist/k6_kleidung.html`, Inhalt `daten/kisten/k6.json`): Kleidung N1/N2, *Ich trage eine Hose.* → *Heute ziehe ich eine Mütze an.*,
+Lesetexte „Was ziehe ich an?“ und „Der verlorene Handschuh“. Kisten-Logik: Wörter mit Bindestrich (*T-Shirt*) werden gewählt statt getippt.
+Tests: `./test.sh k6_kleidung --shots --webkit`.
+
 ## Stand Auftrag 8 (2026-12-05)
 
 Werkstatt **W3 Verben-Werkstatt** (`dist/w3_verben.html`, siehe `apps/w3_verben/README.md`): Was tut sie?, Tu es! (Pantomime zu zweit), Ich, du, er

@@ -135,3 +135,15 @@ Eine Präposition am Satzanfang bleibt im Satz stehen („Mit ___ schmecke ich d
 - `node tests/kisten.test.js`: Zahl passt zum Körperteil (*zwei* nur bei paarigen, *zehn* bei Fingern/Zehen), Sinn passt zum Organ, *weh* am Ende, *mein* richtig dekliniert; ähnliche Körperbilder gegenseitig verwechselbar.
 - `node apps/_kiste/tasks.test.js k5_koerper`: alle Übungen N1/N2.
 - `./test.sh k5_koerper --shots --webkit`: alle Übungen, Satzstreifen mit *weh*, Lückensatz mit *mein* und mit Präposition am Satzanfang, Nichtleser, Layout in vier Formaten.
+
+## Wörter mit Bindestrich (seit K6)
+
+Die Tastatur hat keinen Bindestrich. Wörter wie *T-Shirt* kommen deshalb in Tipp-Übungen nicht als Tippaufgabe: *Was ist das?* und der Lückensatz
+zeigen dann Karten, *Mehrzahl* lässt wählen statt tippen, das *Merkwort* lässt sie aus (wie bisher).
+
+## Abnahme K6 Kleidung (2026-12-06)
+
+- `node tests/kisten.test.js`: *an/aus* als Satzklammer am Ende, Mehrzahl-Kleidung (Schuhe, Socken, Stiefel …) nur in der Mehrzahl, *anziehen/tragen* nur mit Kleidung (nicht Brille, Knopf, Ärmel), Satzbau N1 3 / N2 4–6 Karten, ähnliche Kleidungsbilder gegenseitig verwechselbar.
+- `node apps/_kiste/tasks.test.js k6_kleidung`: alle Übungen N1/N2, Tippen nur mit schreibbaren Wörtern.
+- `./test.sh k6_kleidung --shots --webkit`: alle Übungen, Satzstreifen „Heute ziehe ich eine Mütze an.“, „Ich trage Schuhe.“ (N1), Lückensatz mit Akkusativ und Mehrzahl, Nichtleser, Layout in vier Formaten.
+- [ ] Gegenlesen von `dist/texte/k6_textliste.txt` durch eine Lehrkraft (Satzmuster *heute* statt *im Winter*: *Winter* kommt erst mit K15).

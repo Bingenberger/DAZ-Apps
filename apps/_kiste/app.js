@@ -198,7 +198,7 @@
     make(id, lp, rng) {
       const e = W(id);
       if (nichtleser()) return aufgabe('wasistdas', id, { key: 'wasistdas:' + id + ':selbst', prompt: t('p.wasistdas.sag'), solution: 'gut', data: { id, sub: 'selbst', ablenker: [] }, hints: hinweise('wasistdas', id, t('h1.wasistdas.sag')) });
-      if (lp === 'F') {
+      if (lp === 'F' || !NUR_BUCHSTABEN.test(e.wort)) {      // DaZ K6: Wörter mit Bindestrich („T-Shirt“) kann die Tastatur nicht schreiben → Karten
         const abl = nimmAblenker(id, 2, rng, nomenEinzahl);
         const falsch = rng.pick(GENUS.filter(gn => gn !== e.genus));
         const zweite = rng.next() < 0.5 || abl.length < 2 ? id + '|' + falsch : abl[1] + '|' + W(abl[1]).genus;
@@ -346,7 +346,7 @@
           key: 'einsviele:' + id + ':' + zahl, data: { id, zahl, sub: 'zeigen', choices, ablenker: anderes }, hints: hinweise('einsviele', id, t('h1.einsviele')),
           praise: zahl === 'pl' ? t('ok.pl', { label: say }) : undefined });
       }
-      const tippen = istLetzteStufe(level || 1, lp);
+      const tippen = istLetzteStufe(level || 1, lp) && NUR_BUCHSTABEN.test(e.plural);      // DaZ K6: „T-Shirts“ wählen statt tippen
       const data = { id, zahl: 'pl', sub: tippen ? 'tippen' : 'waehlen', ablenker: [] };
       if (!tippen) data.choices = rng.shuffle([e.plural].concat(fehlformen(e, rng)));
       return aufgabe('einsviele', id, { prompt: t('p.einsviele.bilden'), say: label(id), solution: e.plural, key: 'einsviele:' + id + ':bilden', data,
@@ -656,7 +656,8 @@
       else if (tl.art === 'ohne') formen = t('h1.luecke.pl', { zahlwort: tl.zahlwort });
       else if (tl.zahl === 'pl') formen = t('h1.luecke.plArt', { art: G.artikel('pl', tl.kasus, tl.art) });      // DaZ K5: „mit den Augen“, „meine Hände“ – Mehrzahl-Artikel statt der/die/das
       else formen = t('h1.luecke', { formen: GN.map(gn => G.artikel(gn, tl.kasus, tl.art) + ' ' + { m: '●', f: '▲', n: '■' }[gn]).join('  ·  ') });
-      if (lp === 'F') {
+      const karten = lp === 'F' || !/^[A-Za-zÄÖÜäöüß ]+$/.test(solution);      // DaZ K6: „das T-Shirt“ nicht tippbar → Karten
+      if (karten) {
         const pool = lueckePool(e.v, n, tl);                               // DaZ K5: falsche Antworten nur aus Wörtern, die die Vorlage erlaubt (nie „zwei Münder“)
         const andere = (pool ? K.ablenker(n, 3, rng, pool) : K.ablenker(n, 3, rng)).filter(x => !(tl.zahl === 'pl' && !mitMehrzahl(x)));
         const choices = [solution];
@@ -671,7 +672,7 @@
         data.choices = rng.shuffle(choices);
         data.ablenker = andere.filter(a => choices.some(c => c.endsWith(' ' + W(a).wort) || c.endsWith(' ' + W(a).plural)));
       } else data.sub = 'tippen';
-      return aufgabe('luecke', n, { prompt: t((nurWort ? 'p.luecke.verb' : 'p.luecke') + (lp === 'F' ? '' : '.tippen')), say: e.s.text, solution, key: 'luecke:' + e.s.text, data,
+      return aufgabe('luecke', n, { prompt: t((nurWort ? 'p.luecke.verb' : 'p.luecke') + (karten ? '' : '.tippen')), say: e.s.text, solution, key: 'luecke:' + e.s.text, data,
         hints: [{ stage: 1, text: formen, action: 'h1' }, { stage: 2, text: t('h2.satz', { satz: e.s.text }), action: 'h2' }], praise: t('ok.satz', { satz: e.s.text }) });
     },
     check(task, a) {

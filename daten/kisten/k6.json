@@ -13,15 +13,15 @@
     "hose",
     "pullover",
     "t-shirt",
-    "kleid",
-    "hemd",
+    "schuh",
+    "socke",
     "anziehen"
    ],
    [
     "jacke",
     "muetze",
-    "schuh",
-    "socke",
+    "kleid",
+    "hemd",
     "turnschuh",
     "sandale",
     "ausziehen"
@@ -40,8 +40,8 @@
     "hose",
     "pullover",
     "t-shirt",
-    "kleid",
-    "hemd",
+    "schuh",
+    "socke",
     "rock",
     "guertel",
     "anziehen"
@@ -58,8 +58,8 @@
     "knopf"
    ],
    [
-    "schuh",
-    "socke",
+    "kleid",
+    "hemd",
     "turnschuh",
     "sandale",
     "stiefel",
