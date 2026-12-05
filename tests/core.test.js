@@ -428,4 +428,25 @@ test('DaZ: Protokoll – Wort (w) und Wiederholungsform (wh) nur, wenn die Aufga
   r2.next(); r2.submit(1);
   assert.ok(!('w' in r2.last) && !('wh' in r2.last), 'Mathe-Modi unverändert');
 });
+test('DaZ: Wortliste je Kind (wortStats) – erkennt / ruft ab / schreibt, sicher = letzte 2 ohne Hilfe richtig', () => {
+  const e = (task, w, ok, hint) => ({ task, w, ok, hint: hint || 0, mode: task.split(':')[0], level: 1 });
+  const pd = { log: [
+    e('hoeren:stift', 'stift', true), e('lesen:stift', 'stift', true),                      // erkennt sicher
+    e('wasistdas:stift:karten', 'stift', true), e('artikel:stift:best', 'stift', false, 2),  // ruft ab: zuletzt Fehler → geübt
+    e('merkwort:heft', 'heft', true), e('wasistdas:heft:tippen', 'heft', true),             // schreibt sicher (und ruft ab: nur 1 Versuch)
+    e('einsviele:heft:bilden', 'heft', true),                                               // Mehrzahl bilden = abrufen
+    e('memory:buch', 'buch', true), e('text:t1:0', undefined, true), { task: 'x', ok: true }] };
+  const st = LA.log.wortStats(pd);
+  const by = Object.fromEntries(st.map(x => [x.w, x]));
+  assert.deepStrictEqual(Object.keys(by).sort(), ['buch', 'heft', 'stift']);
+  assert.deepStrictEqual([by.stift.erkannt, by.stift.abgerufen, by.stift.geschrieben], ['sicher', 'geuebt', null]);
+  assert.deepStrictEqual([by.heft.erkannt, by.heft.abgerufen, by.heft.geschrieben], [null, 'sicher', 'sicher']);
+  assert.deepStrictEqual([by.buch.erkannt, by.buch.abgerufen, by.buch.geschrieben], [null, null, null], 'Memory ist Beobachtung, keine Einstufung');
+  const csv = LA.log.toCSV([{ profile: { name: 'Ben', lp: 'S' }, pdata: Object.assign({ agg: {} }, pd) }], { lernzyklus: true, competences: [{ id: 'a', title: 'A', modes: [] }] });
+  const [kopf, zeile] = csv.replace('﻿', '').trim().split('\r\n');
+  assert.ok(kopf.split(';').includes('Wörter sicher (erkennen/abrufen/schreiben)'));
+  assert.strictEqual(zeile.split(';')[kopf.split(';').indexOf('Wörter sicher (erkennen/abrufen/schreiben)')], '1/1/1');
+  const ohne = LA.log.toCSV([{ profile: { name: 'Ben', lp: 'S' }, pdata: Object.assign({ agg: {} }, pd) }], { competences: [{ id: 'a', title: 'A', modes: [] }] });
+  assert.ok(!ohne.includes('Wörter sicher'), 'Mathe-Apps: CSV unverändert');
+});
 console.log(n + ' Tests bestanden (Kern).');

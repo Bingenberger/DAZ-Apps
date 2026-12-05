@@ -176,17 +176,17 @@
     passt: nomenEinzahl,
     make(id, lp, rng) {
       const e = W(id);
-      if (nichtleser()) return aufgabe('wasistdas', id, { prompt: t('p.wasistdas.sag'), solution: 'gut', data: { id, sub: 'selbst', ablenker: [] }, hints: hinweise('wasistdas', id, t('h1.wasistdas.sag')) });
+      if (nichtleser()) return aufgabe('wasistdas', id, { key: 'wasistdas:' + id + ':selbst', prompt: t('p.wasistdas.sag'), solution: 'gut', data: { id, sub: 'selbst', ablenker: [] }, hints: hinweise('wasistdas', id, t('h1.wasistdas.sag')) });
       if (lp === 'F') {
         const abl = nimmAblenker(id, 2, rng, nomenEinzahl);
         const falsch = rng.pick(GENUS.filter(gn => gn !== e.genus));
         const zweite = rng.next() < 0.5 || abl.length < 2 ? id + '|' + falsch : abl[1] + '|' + W(abl[1]).genus;
         const choices = rng.shuffle([id + '|' + e.genus, zweite].concat(abl.slice(0, 1).map(a => a + '|' + W(a).genus)));
-        return aufgabe('wasistdas', id, { prompt: t('p.wasistdas'), solution: id + '|' + e.genus,
+        return aufgabe('wasistdas', id, { key: 'wasistdas:' + id + ':karten', prompt: t('p.wasistdas'), solution: id + '|' + e.genus,
           data: { id, sub: 'karten', choices, ablenker: choices.map(c => c.split('|')[0]).filter(x => x !== id) }, hints: hinweise('wasistdas', id) });
       }
       const n = e.silben.length;
-      return aufgabe('wasistdas', id, { prompt: t('p.wasistdas.tippen'), solution: label(id), data: { id, sub: 'tippen', ablenker: [] },
+      return aufgabe('wasistdas', id, { key: 'wasistdas:' + id + ':tippen', prompt: t('p.wasistdas.tippen'), solution: label(id), data: { id, sub: 'tippen', ablenker: [] },
         hints: hinweise('wasistdas', id, t(n === 1 ? 'h1.wasistdas.1' : 'h1.wasistdas.n', { anlaut: anlautVon(e), n })) });
     },
     check(task, a) {
@@ -826,6 +826,173 @@
     hint() {}
   };
 
+  /* ---------- Freie Formen (ohne Runde) ---------- */
+  const FREI = {};
+  const merkeRunde = (ctx, modeId) => { const s0 = LA.shell && LA.shell.session; if (s0 && s0.pdata) { LA.engine.markRound(s0.pdata, modeId, ctx.level); LA.shell.save(); } };
+  /** Beobachtung ins Protokoll (Wort, richtig/falsch) – ohne Kompetenz, zählt nicht für die Einstufung. */
+  function beobachte(modeId, level, id, ok) {
+    const s0 = LA.shell && LA.shell.session;
+    if (!s0 || !s0.pdata) return;
+    LA.log.add(s0.pdata, { t: Math.floor(Date.now() / 1000), app: LA.data.manifest.id, mode: modeId, level, task: modeId + ':' + id, q: label(id), answer: [], ok: !!ok, tries: 1, hint: 0, ms: 0, err: [], c: null, w: id });
+    LA.shell.save();
+  }
+
+  /* 1 Bildkarten entdecken: Karten des Pakets blättern, antippen = vorlesen, umdrehen = Mehrzahl; öffnet Phase 2 dieser Stufe. */
+  FREI.entdecken = function (box, ctx) {
+    const ids = K.stufe(ctx.level, ctx.lp), s0 = LA.shell && LA.shell.session;
+    if (s0 && s0.pdata) { LA.engine.markEntdeckt(s0.pdata, ctx.level); LA.shell.save(); }
+    let i = 0;
+    const kartenPlatz = h('div', { class: 'ent-karte' }), zahl = h('div', { class: 'ent-zahl' });
+    const leiste = h('div', { class: 'ent-leiste' }, ids.map((id, k) => h('button', { type: 'button', class: 'ent-mini', 'data-id': id, 'aria-label': label(id), onclick: () => zeige(k) }, LA.symbol(W(id).bild, ''))));
+    const zurueck = LA.iconBtn('back', t('btn.zurueck'), () => zeige((i - 1 + ids.length) % ids.length), 'ent-nav');
+    const weiter = LA.iconBtn('play', t('btn.weiter'), () => zeige((i + 1) % ids.length), 'ent-nav');
+    const aufnahme = h('div', { class: 'ent-aufnahme' });
+    function zeige(k) {
+      i = k;
+      kartenPlatz.replaceChildren();
+      new LA.WordCard(kartenPlatz, { id: ids[i], silben: silbenModus(ctx), onTap: id => { if (stimme()) ctx.speech.speak(label(id)); } });
+      zahl.textContent = (i + 1) + ' / ' + ids.length;
+      leiste.querySelectorAll('.ent-mini').forEach((b, k2) => b.classList.toggle('is-sel', k2 === i));
+      if (stimme()) ctx.speech.speak(label(ids[i]));
+      aufnahme.replaceChildren();
+      if (appSet().aufnahme && LA.recorder && LA.recorder.supported) aufnahme.append(LA.recorder.button({ mode: 'entdecken', task: 'entdecken:' + ids[i], q: label(ids[i]), label: t('btn.nachsprechen') }));
+    }
+    box.classList.add('ent-box');
+    box.append(h('p', { class: 'free-hint', text: t('p.entdecken') }), h('div', { class: 'ent-reihe' }, zurueck, kartenPlatz, weiter), zahl, aufnahme, leiste);
+    if (ids.length) zeige(0);
+  };
+
+  /* 3 Hör-Memory: N1 Bild–Bild (Ton beim Aufdecken), N2 Bild–Wort; ohne Stimme Bild–Bild mit Wort. Zu zweit möglich. */
+  FREI.memory = function (box, ctx) {
+    const rng = LA.rng.mulberry32(Date.now() % 100000), alle = istLetzteStufe(ctx.level, ctx.lp);
+    const n = Math.min(alle ? 8 : ctx.lp === 'F' ? 4 : 6, K.stufe(ctx.level, ctx.lp).length);
+    const art = !stimme() ? 'bildwort' : ctx.lp === 'F' ? 'bild' : 'wort';
+    let zuZweit = false, dran = 0, punkte = [0, 0], zuege = 0, offen = [], gefunden = 0, sperre = false;
+    const feld = h('div', { class: 'mem-feld n' + n * 2 }), status = h('div', { class: 'mem-status' });
+    const zweiKnopf = h('button', { type: 'button', class: 'btn btn-small mem-zwei', onclick: () => { zuZweit = !zuZweit; neu(); } });
+    function karteInhalt(id, seite) {
+      if (seite === 'wort') return h('span', { class: 'mem-wort', text: label(id) });
+      return h('span', { class: 'mem-bild' }, LA.symbol(W(id).bild, ''), art === 'bildwort' ? h('span', { class: 'mem-unter', text: label(id) }) : null);
+    }
+    function zeigeStatus() {
+      status.textContent = zuZweit ? t('mem.zwei', { a: punkte[0], b: punkte[1], kind: dran ? 'B' : 'A' }) : t('mem.zuege', { n: zuege });
+      zweiKnopf.textContent = zuZweit ? t('mem.allein') : t('mem.zuzweit');
+    }
+    function neu() {
+      const ids = rng.shuffle(K.stufe(ctx.level, ctx.lp).slice()).slice(0, n);
+      const karten = rng.shuffle(ids.flatMap(id => [{ id, seite: 'bild' }, { id, seite: art === 'wort' ? 'wort' : 'bild' }]));
+      dran = 0; punkte = [0, 0]; zuege = 0; offen = []; gefunden = 0; sperre = false;
+      feld.className = 'mem-feld n' + karten.length;
+      feld.replaceChildren(...karten.map(k => {
+        const b = h('button', { type: 'button', class: 'mem-karte', 'data-id': k.id, 'aria-label': t('mem.verdeckt') }, h('span', { class: 'mem-rueck', 'aria-hidden': 'true', text: '?' }), h('span', { class: 'mem-vorn' }, karteInhalt(k.id, k.seite)));
+        b.addEventListener('click', () => tippe(b));
+        return b;
+      }));
+      zeigeStatus();
+    }
+    function tippe(b) {
+      if (sperre || b.classList.contains('is-offen')) return;
+      b.classList.add('is-offen'); b.setAttribute('aria-label', label(b.dataset.id));
+      if (stimme()) ctx.speech.speak(label(b.dataset.id));
+      offen.push(b);
+      if (offen.length < 2) return;
+      zuege++;
+      const [a, c] = offen; offen = [];
+      if (a.dataset.id === c.dataset.id) {
+        a.classList.add('is-paar'); c.classList.add('is-paar'); gefunden++; punkte[dran]++;
+        beobachte('memory', ctx.level, a.dataset.id, true);
+        zeigeStatus();
+        if (gefunden === n) ende();
+        return;
+      }
+      sperre = true;
+      setTimeout(() => { a.classList.remove('is-offen'); c.classList.remove('is-offen'); a.setAttribute('aria-label', t('mem.verdeckt')); c.setAttribute('aria-label', t('mem.verdeckt')); sperre = false; if (zuZweit) dran = 1 - dran; zeigeStatus(); }, 1100);
+      zeigeStatus();
+    }
+    function ende() {
+      const sterne = zuege <= n * 1.5 ? 3 : zuege <= n * 2.5 ? 2 : 1;
+      merkeRunde(ctx, 'memory');
+      const s0 = LA.shell && LA.shell.session;
+      if (s0 && s0.pdata) { s0.pdata.stars += sterne; LA.shell.save(); }
+      status.textContent = zuZweit ? t('mem.ende.zwei', { a: punkte[0], b: punkte[1] }) : t('mem.ende', { n: zuege, sterne: '★'.repeat(sterne) });
+      feld.after(h('div', { class: 'mem-ende' }, h('button', { type: 'button', class: 'btn btn-primary', text: t('btn.nochmalspielen'), onclick: ev => { ev.currentTarget.parentNode.remove(); neu(); } })));
+    }
+    box.classList.add('mem-box');
+    box.append(h('div', { class: 'mem-kopf' }, status, zweiKnopf), feld);
+    neu();
+  };
+
+  /* 4 Ich sage – du zeigst (zu zweit): Kind A sieht das Bild und sagt das Wort, Kind B tippt das Bild. Rollen wechseln nach jeder Aufgabe. */
+  FREI.zeigen = function (box, ctx) {
+    const rng = LA.rng.mulberry32(Date.now() % 100000), wahl = ctx.lp === 'F' ? 4 : 6, runde = Math.min(ctx.lp === 'F' ? 6 : 8, K.stufe(ctx.level, ctx.lp).length * 2);
+    let nr = 0, richtig = 0;
+    const q = [];
+    const naechstes = () => { if (!q.length) q.push(...rng.shuffle(K.stufe(ctx.level, ctx.lp).slice())); return q.shift(); };
+    const platz = h('div', { class: 'zg-platz' }), kopf = h('div', { class: 'zg-kopf' });
+    function aufgabeZeigen() {
+      const id = naechstes(), A = nr % 2 ? 'B' : 'A', B = nr % 2 ? 'A' : 'B';
+      kopf.textContent = t('zg.runde', { nr: nr + 1, n: runde });
+      const tuch = h('button', { type: 'button', class: 'zg-tuch', text: t('zg.nurA', { kind: A }) });
+      platz.replaceChildren(tuch);
+      tuch.addEventListener('click', () => {
+        const fertig = h('button', { type: 'button', class: 'btn btn-primary', text: t('btn.fertiggesagt') });
+        platz.replaceChildren(h('div', { class: 'zg-bild' }, grossesBild(id), h('p', { class: 'zg-sag', text: t('zg.sag', { kind: A }) })), fertig);
+        fertig.addEventListener('click', () => {
+          const ids = rng.shuffle([id].concat(K.ablenker(id, wahl - 1, rng)));
+          const grid = h('div', { class: 'pick-grid n' + ids.length });
+          platz.replaceChildren(h('p', { class: 'zg-sag', text: t('zg.zeig', { kind: B }) }), grid);
+          ids.forEach(x => grid.append(h('button', { type: 'button', class: 'pick', 'data-id': x, 'aria-label': W(x).wort, onclick: ev => {
+            const ok = x === id;
+            if (ok) richtig++;
+            beobachte('zeigen', ctx.level, id, ok);
+            grid.querySelectorAll('.pick').forEach(b => { b.disabled = true; b.classList.toggle('is-solution', b.dataset.id === id); });
+            if (!ok) ev.currentTarget.classList.add('is-falsch');
+            if (stimme()) ctx.speech.speak(label(id));
+            nr++;
+            platz.append(h('p', { class: 'zg-ergebnis', text: ok ? t('zg.ok', { label: label(id) }) : t('zg.nein', { label: label(id) }) }),
+              h('button', { type: 'button', class: 'btn btn-primary', text: nr < runde ? t('zg.wechsel') : t('btn.fertig'), onclick: () => (nr < runde ? aufgabeZeigen() : ende()) }));
+          } }, LA.symbol(W(x).bild, ''))));
+        });
+      });
+    }
+    function ende() {
+      merkeRunde(ctx, 'zeigen');
+      platz.replaceChildren(h('p', { class: 'zg-ergebnis', text: t('zg.ende', { r: richtig, n: runde }) }),
+        h('button', { type: 'button', class: 'btn btn-primary', text: t('btn.nochmalspielen'), onclick: () => { nr = 0; richtig = 0; aufgabeZeigen(); } }));
+    }
+    box.classList.add('zg-box');
+    box.append(kopf, platz);
+    aufgabeZeigen();
+  };
+
+  /* ---------- Lehrkraftbereich: Wortliste je Kind, Wörter und Wortgruppen abwählen ---------- */
+  function listeUmschalten(key, id, aus) {
+    const a = LA.profiles.settings.app, l = (a[key] || []).filter(x => x !== id);
+    if (aus) l.push(id);
+    a[key] = l;
+    if (LA.profiles.save) try { LA.profiles.save(); } catch (e) { /* Tests ohne Speicher */ }
+  }
+  const wortAus = (id, aus) => listeUmschalten('woerterAus', id, aus);
+  const gruppeAus = (gr, aus) => listeUmschalten('gruppenAus', gr, aus);
+  const alleWoerter = () => KISTE.pakete.N2.flat().concat(KISTE.pakete.N1.flat().filter(id => !KISTE.pakete.N2.flat().includes(id)));
+  const SYMB = { sicher: '✓', geuebt: '~' };
+  function teacherView(sec, pd, p) {
+    const st = Object.fromEntries(LA.log.wortStats(pd).map(x => [x.w, x]));
+    const ids = (p && p.lp === 'F' ? KISTE.pakete.N1.flat() : alleWoerter()).filter(id => W(id));
+    sec.append(h('h3', { text: 'Wörter' }), h('div', { class: 't-scroll' }, h('table', { class: 't-table t-woerter' },
+      h('thead', {}, h('tr', {}, ['Wort', 'erkennt', 'ruft ab', 'schreibt'].map(x => h('th', { text: x })))),
+      h('tbody', {}, ids.map(id => { const x = st[id] || {}; return h('tr', { class: K.erlaubt(id) ? '' : 't-mute' }, h('td', { text: label(id) }),
+        ['erkannt', 'abgerufen', 'geschrieben'].map(b => h('td', { class: 't-w-' + (x[b] || 'leer'), text: SYMB[x[b]] || '' }))); })))),
+      h('p', { class: 't-mute', text: '✓ sicher (die letzten zwei Versuche ohne Hilfe richtig) · ~ geübt · leer: noch nicht geübt. Erkennen: hören, lesen, zeigen. Abrufen: Wort selbst sagen oder wählen, Artikel, Mehrzahl, Lückensatz. Schreiben: Merkwort, Wort schreiben.' }));
+  }
+  function teacherSettings(sec, ui) {
+    sec.append(h('h3', { text: 'Wörter dieser Kiste' }), h('p', { class: 't-mute', text: 'Abgewählte Wörter kommen in keiner Übung mehr vor (auch nicht als Ablenker).' }),
+      h('div', { class: 't-modes t-woerter-aus' }, alleWoerter().filter(id => W(id)).map(id => ui.check(label(id), () => !(appSet().woerterAus || []).includes(id), v => wortAus(id, !v)))));
+    const gruppen = Object.keys(KISTE.gruppen || {});
+    if (gruppen.length) sec.append(h('h3', { text: 'Wortgruppen' }),
+      h('div', { class: 't-modes' }, gruppen.map(gr => ui.check(KISTE.gruppen[gr] || gr, () => !(appSet().gruppenAus || []).includes(gr), v => gruppeAus(gr, !v)))));
+  }
+
   /* ---------- Wiederholung in anderer Form (T6) ---------- */
   const ALT = { hoeren: ['lesen', 'wasistdas'], lesen: ['hoeren', 'wasistdas'], einsviele: ['artikel', 'hoeren'], wasistdas: ['artikel', 'merkwort'],
     artikel: ['einsviele', 'wasistdas'], merkwort: ['wasistdas', 'silben'], silben: ['merkwort', 'hoeren'], blitz: ['lesen', 'wasistdas'],
@@ -873,6 +1040,6 @@
   }
 
   const modes = {};
-  for (const m of LA.data.manifest.modes || []) if (FORMEN[m.id]) modes[m.id] = modus(m.id);
-  LA.app = { kiste: K, FORMEN, ALT, modes, pluralFehler, fehlformen, _intern: { aufgabe, hinweise, bildKnoepfe, aufZwei, leseWort, modus, nichtleser, stimme, silbenModus, setPrompt, artikelWort, appSet, get cur() { return cur; }, set cur(v) { cur = v; } } };
+  for (const m of LA.data.manifest.modes || []) if (FORMEN[m.id]) modes[m.id] = modus(m.id); else if (FREI[m.id]) modes[m.id] = { free: FREI[m.id] };
+  LA.app = { kiste: K, FORMEN, FREI, ALT, modes, pluralFehler, fehlformen, wortAus, gruppeAus, teacherView, teacherSettings, _intern: { aufgabe, hinweise, bildKnoepfe, aufZwei, leseWort, modus, nichtleser, stimme, silbenModus, setPrompt, artikelWort, appSet, get cur() { return cur; }, set cur(v) { cur = v; } } };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

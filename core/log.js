@@ -1,5 +1,5 @@
 /* übernommen aus lernapps@d87fb1d */
-/* DaZ: Weiter-üben-Verweise statt Heftverweisen */
+/* DaZ: Weiter-üben-Verweise statt Heftverweisen, Wortliste je Kind (wortStats) und Zähler im CSV */
 /* log.js – Protokoll je Aufgabe (T5.3) und Auswertung für den Lehrkraftbereich (T10).
    Eintrag (Kurzschlüssel): { t, app, mode, level, task, q, answer:[…], ok, tries, hint, ms, err:[…], c, rep, gesture }
      ok   = vom Kind selbst gelöst (bevor die Lösung gezeigt wurde)
@@ -96,17 +96,40 @@
       return Object.values(map).map(m => Object.assign(m, { title: names[m.code] || (m.code === 'SONST' ? 'sonstiger Fehler' : m.code) })).sort((a, b) => b.n - a.n);
     },
 
+    /** DaZ: Wortliste je Kind aus Einträgen mit w (Themenkisten). Form = Anfang des Aufgabenschlüssels (kind:wort:unterform).
+        erkannt = hoeren/lesen/einsviele N1/stimmt/blitz · abgerufen = wasistdas/artikel/einsviele N2 (bilden)/luecke · geschrieben = merkwort/wasistdas N2 (tippen).
+        Je Bereich: 'sicher' (letzte 2 Versuche ohne Hilfe richtig), 'geuebt' (versucht), null (noch nicht). */
+    WORT_FORM: {
+      erkannt: k => ['hoeren', 'lesen', 'stimmt', 'blitz'].includes(k[0]) || (k[0] === 'einsviele' && k[2] !== 'bilden'),
+      abgerufen: k => (k[0] === 'wasistdas' && k[2] !== 'selbst') || k[0] === 'artikel' || k[0] === 'luecke' || (k[0] === 'einsviele' && k[2] === 'bilden'),
+      geschrieben: k => k[0] === 'merkwort' || (k[0] === 'wasistdas' && k[2] === 'tippen')
+    },
+    wortStats(pdata) {
+      const by = {}, order = [];
+      for (const e of (pdata && pdata.log) || []) {
+        if (!e.w) continue;
+        const k = String(e.task || '').split(':');
+        if (!by[e.w]) { by[e.w] = { erkannt: [], abgerufen: [], geschrieben: [] }; order.push(e.w); }
+        for (const [b, f] of Object.entries(log.WORT_FORM)) if (f(k)) by[e.w][b].push(noHelp(e));
+      }
+      const stufe = l => (!l.length ? null : l.length >= 2 && l.slice(-2).every(Boolean) ? 'sicher' : 'geuebt');
+      return order.map(w => ({ w, erkannt: stufe(by[w].erkannt), abgerufen: stufe(by[w].abgerufen), geschrieben: stufe(by[w].geschrieben) }));
+    },
+
     /** CSV der Auswertung (Semikolon, für Tabellenprogramme mit deutscher Einstellung). */
     /** DaZ: Titel der Apps aus competences[].weiter (Daten aus LA.data.related, vom Build eingebettet) */
     weiterTitles(ids) { const rel = LA.data.related || []; return (ids || []).map(id => (rel.find(r => r.id === id) || {}).title || String(id).toUpperCase()); },     // DaZ: noch nicht gebaute App → Kürzel
     toCSV(rows, manifest) {
       const cell = v => { const s = v == null ? '' : String(v); return /[";\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
       const lines = [['Kind', 'Lernprofil', 'Kompetenz', 'Aufgaben gesamt', 'ohne Hilfe richtig', 'Prozent gesamt', 'Prozent letzte 20', 'Einstufung', 'Zeit je Aufgabe (s)', 'Häufige Fehler', 'Weiter üben in']];
+      const woerter = !!manifest.lernzyklus;                                     // DaZ: Themenkisten – Zähler sicherer Wörter
+      if (woerter) lines[0].push('Wörter sicher (erkennen/abrufen/schreiben)');
       for (const { profile, pdata } of rows) {
         const errs = log.errorStats(pdata, manifest).slice(0, 3).map(e => e.title + ' (' + e.n + '×)').join(', ');
+        const ws = woerter ? log.wortStats(pdata) : [], zahl = b => ws.filter(x => x[b] === 'sicher').length;
         for (const c of log.competenceStats(pdata, manifest)) {
           lines.push([profile.name, profile.lp, c.title, c.n, c.ok0, c.pct, c.recentPct, CLASSES[c.cls].label, c.avgSec == null ? '' : String(c.avgSec).replace('.', ','), errs,
-            log.weiterTitles(c.weiter).join(', ')]);
+            log.weiterTitles(c.weiter).join(', ')].concat(woerter ? [zahl('erkannt') + '/' + zahl('abgerufen') + '/' + zahl('geschrieben')] : []));
         }
       }
       return '﻿' + lines.map(l => l.map(cell).join(';')).join('\r\n') + '\r\n';

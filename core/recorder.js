@@ -1,5 +1,5 @@
 /* übernommen aus lernapps@d87fb1d */
-/* DaZ: Speicherschlüssel, Export-, Ergebnis- und Datenbanknamen ggs-daz */
+/* DaZ: Speicherschlüssel, Export-, Ergebnis- und Datenbanknamen ggs-daz; Beschriftung des Knopfs wählbar (meta.label, z. B. Nachsprechen) */
 /* recorder.js – Sprachaufnahme für Begründungen (Q8, KANN-Funktion).
    Nur wenn die Lehrkraft es einschaltet (Einstellung „recordings“, Voreinstellung aus, X6).
    Höchstens 30 Sekunden; die Aufnahme bleibt auf dem Gerät (IndexedDB), ist im Lehrkraftbereich anhörbar und löschbar
@@ -44,7 +44,7 @@
     button(meta, onSaved) {
       const h = LA.h;
       const b = h('button', { type: 'button', class: 'btn rec-btn' });
-      const label = on => LA.symLabel(b, on ? 'Aufnahme beenden' : 'Erklären (aufnehmen)', on ? 'stop' : 'mic');
+      const label = on => LA.symLabel(b, on ? 'Aufnahme beenden' : (meta && meta.label) || 'Erklären (aufnehmen)', on ? 'stop' : 'mic');
       let mr = null, chunks = [], t0 = 0, timer = null, stream = null;
       const stop = () => { if (mr && mr.state === 'recording') mr.stop(); };
       label(false);

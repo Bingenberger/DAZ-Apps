@@ -1,6 +1,6 @@
 /* übernommen aus lernapps@d87fb1d */
 /* DaZ: Lernwege N1/N2 */
-/* DaZ: Weiter-üben-Verweise statt Heftverweisen, Lernwege N1/N2 */
+/* DaZ: Weiter-üben-Verweise statt Heftverweisen, Lernwege N1/N2, eigene Einstellungen der App (teacherSettings) */
 /* teacher.js – Lehrkraftbereich (T10).
    Zugang: Zahnrad 3 Sekunden gedrückt halten → kleine Rechenaufgabe (Kindersicherung, kein Passwortschutz).
    Reiter: Kinder · Auswertung · Klasse · Einstellungen · Daten */
@@ -240,6 +240,7 @@
         h('p', { class: 't-mute', text: 'Stufen je Kind sperren oder freigeben: Reiter „Kinder“.' }),
         lockIf(h('div', { class: 't-modes' }, (m.modes || []).map(mo => check(mo.title, () => !s.modesOff.includes(mo.id), v => { s.modesOff = s.modesOff.filter(x => x !== mo.id); if (!v) s.modesOff.push(mo.id); }))), fixed('modes')));
 
+      if (LA.app && LA.app.teacherSettings) { const sec = h('div', { class: 't-app' }); LA.app.teacherSettings(sec, { check, save }); box.append(sec); }     // DaZ: eigene Einstellungen der App (Kiste: Wörter abwählen)
       const info = m.settingsInfo || {};
       const keys = Object.keys(m.settings || {}).filter(k => info[k]);
       if (keys.length) {

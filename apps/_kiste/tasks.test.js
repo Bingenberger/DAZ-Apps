@@ -337,4 +337,26 @@ test('Was passt nicht? – Lösung eindeutig, Begründung nötig, Code WORTFELD_
   }
 });
 
+/* ---------- Task 9: Abwahl, Schlüssel für die Wortliste ---------- */
+test('Wörter abwählen: steht in settings.app.woerterAus und fehlt im Wortvorrat; Wortgruppen ebenso', () => {
+  setApp();
+  LA.app.wortAus('heft', true);
+  assert.deepStrictEqual(LA.profiles.settings.app.woerterAus, ['heft']);
+  assert.ok(!K.pool('F').includes('heft') && !K.pool('S').includes('heft'));
+  const rng = LA.rng.mulberry32(8);
+  for (let i = 0; i < 300; i++) assert.notStrictEqual(LA.app.modes.luecke.generate(1, 'S', rng).data.id, 'heft', 'auch Satzübungen');
+  LA.app.wortAus('heft', false);
+  assert.deepStrictEqual(LA.profiles.settings.app.woerterAus, []);
+  assert.ok(K.pool('F').includes('heft'));
+  W.stift.gruppen = ['test']; LA.app.gruppeAus('test', true);
+  assert.ok(!K.pool('S').includes('stift')); LA.app.gruppeAus('test', false); W.stift.gruppen = [];
+  setApp();
+});
+test('Schlüssel der Aufgaben zeigen die Form (Wortliste: erkennen / abrufen / schreiben)', () => {
+  const F = LA.app.FORMEN, rng = LA.rng.mulberry32(1);
+  assert.ok(/^wasistdas:schere:karten$/.test(F.wasistdas.make('schere', 'F', rng, 1).key));
+  assert.ok(/^wasistdas:schere:tippen$/.test(F.wasistdas.make('schere', 'S', rng, 1).key));
+  assert.ok(/^einsviele:stift:bilden$/.test(F.einsviele.make('stift', 'S', rng, 1).key));
+});
+
 console.log(n + ' Tests bestanden (Kisten-Logik ' + APP + ').');
