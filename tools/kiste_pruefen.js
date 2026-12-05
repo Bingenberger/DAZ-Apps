@@ -7,7 +7,7 @@ require(path.join(__dirname, '..', 'apps', '_kiste', 'data.js'));
 const KI = globalThis.LA.kisteInhalt;
 
 /** Namen in Texten (B2): vielfältig, kurz, gut lesbar. */
-const NAMEN = ['Ali', 'Lea', 'Mira', 'Jonas', 'Elif', 'Milan', 'Sara', 'Noah', 'Amina', 'Ben'];
+const NAMEN = ['Ali', 'Lea', 'Mira', 'Jonas', 'Elif', 'Milan', 'Sara', 'Noah', 'Amina', 'Ben', 'Simon'];      // Simon: Spiel „Simon sagt“ (K5)
 /** Grundwortschatz (Funktionswörter und häufigste Formen), den Lesetexte ohne Wort-Hilfe benutzen dürfen. */
 const GRUNDWORTSCHATZ = ('der die das den dem des ein eine einen einem einer eines kein keine keinen keinem keiner ' +
   'ich du er sie es wir ihr mich dich ihn uns euch mir dir ihm ihnen mein meine meinen meinem meiner dein deine deinen deinem ihre ihren ihrem sein seine seinen ' +
@@ -15,7 +15,7 @@ const GRUNDWORTSCHATZ = ('der die das den dem des ein eine einen einem einer ein
   'und oder aber dann jetzt heute auch nicht noch schon nur sehr hier da dort wo was wer wie warum wohin zuerst danach ja nein oh alle viele weil ' +      // weil: Satzmuster K1 N2
   'bin bist ist sind seid habe hast hat haben habt eins zwei drei vier fünf ' +
   'erste ersten zweite zweiten dritte dritten vierte vierten fünfte fünften ' +
-  'tut tun weh zehn').split(' ');      // K5: „Mein Knie tut weh.“, „Ich habe zehn Finger.“      // Ordnungszahlen: Stundenplan K3 N2
+  'tut tun weh zehn').split(' ');      // Ordnungszahlen: Stundenplan K3 N2; tut/weh/zehn: K5 („Mein Knie tut weh.“, „Ich habe zehn Finger.“)
 const GRUNDKISTEN = ['k0', 'k1'];
 /** Aktionen der Mini-Aufgaben (apps/_kiste/app.js FORMEN.blatt). */
 const AKTIONEN = ['zeigen', 'ankreuzen', 'einkreisen', 'unterstreichen', 'verbinden', 'ausmalen'];

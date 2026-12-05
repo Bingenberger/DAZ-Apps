@@ -1,0 +1,1132 @@
+{
+ "id": "k5",
+ "titel": "Mein Körper",
+ "gruppe": "Mein Körper",
+ "grundFremd": "Das passt nicht zu „Mein Körper“.",
+ "wortarten": [
+  "nomen",
+  "verb"
+ ],
+ "pakete": {
+  "N1": [
+   [
+    "kopf",
+    "auge",
+    "ohr",
+    "nase",
+    "mund",
+    "sehen",
+    "riechen"
+   ],
+   [
+    "hand",
+    "arm",
+    "bein",
+    "fuss",
+    "finger",
+    "fuehlen",
+    "waschen"
+   ],
+   [
+    "bauch",
+    "haar",
+    "zahn",
+    "hals",
+    "koerper",
+    "schmecken"
+   ]
+  ],
+  "N2": [
+   [
+    "kopf",
+    "auge",
+    "ohr",
+    "nase",
+    "mund",
+    "zahn",
+    "sehen",
+    "riechen",
+    "schmecken"
+   ],
+   [
+    "gesicht",
+    "haar",
+    "lippe",
+    "zunge",
+    "hals",
+    "schulter",
+    "ruecken",
+    "bauch",
+    "herz"
+   ],
+   [
+    "hand",
+    "finger",
+    "daumen",
+    "arm",
+    "ellenbogen",
+    "haut",
+    "fuehlen",
+    "waschen",
+    "wange"
+   ],
+   [
+    "bein",
+    "knie",
+    "fuss",
+    "zeh",
+    "koerper",
+    "knochen",
+    "stirn",
+    "bewegen"
+   ]
+  ]
+ },
+ "klein": [],
+ "ohneMehrzahl": [
+  "haut"
+ ],
+ "vorlagen": [
+  {
+   "id": "das_ist",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "subj",
+     "text": "das"
+    },
+    {
+     "rolle": "verb",
+     "text": "ist"
+    },
+    {
+     "rolle": "obj",
+     "slot": "n",
+     "kasus": "nom",
+     "art": "best"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "kiste": true,
+     "ohne": [
+      "haar"
+     ]
+    }
+   }
+  },
+  {
+   "id": "ich_habe_zwei",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "subj",
+     "text": "ich"
+    },
+    {
+     "rolle": "verb",
+     "text": "habe"
+    },
+    {
+     "rolle": "obj",
+     "slot": "n",
+     "kasus": "akk",
+     "art": "ohne",
+     "zahl": "pl",
+     "zahlwort": "zwei"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "auge",
+      "ohr",
+      "hand",
+      "arm",
+      "bein",
+      "fuss",
+      "knie",
+      "ellenbogen",
+      "schulter",
+      "wange"
+     ]
+    }
+   }
+  },
+  {
+   "id": "ich_habe_zehn",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "subj",
+     "text": "ich"
+    },
+    {
+     "rolle": "verb",
+     "text": "habe"
+    },
+    {
+     "rolle": "obj",
+     "slot": "n",
+     "kasus": "akk",
+     "art": "ohne",
+     "zahl": "pl",
+     "zahlwort": "zehn"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "finger",
+      "zeh"
+     ]
+    }
+   }
+  },
+  {
+   "id": "ich_habe_einen",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "subj",
+     "text": "ich"
+    },
+    {
+     "rolle": "verb",
+     "text": "habe"
+    },
+    {
+     "rolle": "obj",
+     "slot": "n",
+     "kasus": "akk",
+     "art": "unbest"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "kopf",
+      "nase",
+      "mund",
+      "bauch",
+      "hals",
+      "koerper",
+      "herz",
+      "gesicht"
+     ]
+    }
+   }
+  },
+  {
+   "id": "sehe_mit",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "subj",
+     "text": "ich"
+    },
+    {
+     "rolle": "verb",
+     "text": "sehe"
+    },
+    {
+     "rolle": "adv",
+     "slot": "n",
+     "kasus": "dat",
+     "art": "best",
+     "zahl": "pl",
+     "praep": "mit"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "auge"
+     ]
+    }
+   }
+  },
+  {
+   "id": "hoere_mit",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "subj",
+     "text": "ich"
+    },
+    {
+     "rolle": "verb",
+     "text": "höre"
+    },
+    {
+     "rolle": "adv",
+     "slot": "n",
+     "kasus": "dat",
+     "art": "best",
+     "zahl": "pl",
+     "praep": "mit"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "ohr"
+     ]
+    }
+   }
+  },
+  {
+   "id": "rieche_mit",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "subj",
+     "text": "ich"
+    },
+    {
+     "rolle": "verb",
+     "text": "rieche"
+    },
+    {
+     "rolle": "adv",
+     "slot": "n",
+     "kasus": "dat",
+     "art": "best",
+     "praep": "mit"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "nase"
+     ]
+    }
+   }
+  },
+  {
+   "id": "fuehle_mit",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "subj",
+     "text": "ich"
+    },
+    {
+     "rolle": "verb",
+     "text": "fühle"
+    },
+    {
+     "rolle": "adv",
+     "slot": "n",
+     "kasus": "dat",
+     "art": "best",
+     "zahl": "pl",
+     "praep": "mit"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "hand"
+     ]
+    }
+   }
+  },
+  {
+   "id": "tut_weh",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "subj",
+     "slot": "n",
+     "kasus": "nom",
+     "art": "mein"
+    },
+    {
+     "rolle": "verb",
+     "text": "tut"
+    },
+    {
+     "rolle": "verb2",
+     "text": "weh"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "kopf",
+      "bauch",
+      "zahn",
+      "hals",
+      "ohr",
+      "fuss",
+      "arm",
+      "bein",
+      "hand",
+      "auge",
+      "finger",
+      "knie",
+      "ruecken",
+      "schulter",
+      "ellenbogen",
+      "zeh",
+      "daumen"
+     ]
+    }
+   }
+  },
+  {
+   "id": "heute_tut",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "zeit",
+     "text": "heute"
+    },
+    {
+     "rolle": "verb",
+     "text": "tut"
+    },
+    {
+     "rolle": "subj",
+     "slot": "n",
+     "kasus": "nom",
+     "art": "mein"
+    },
+    {
+     "rolle": "verb2",
+     "text": "weh"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "knie",
+      "ruecken",
+      "schulter",
+      "ellenbogen",
+      "zeh",
+      "daumen",
+      "kopf",
+      "bauch",
+      "zahn",
+      "hals",
+      "fuss",
+      "arm",
+      "bein"
+     ]
+    }
+   }
+  },
+  {
+   "id": "jetzt_wasche",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "zeit",
+     "text": "jetzt"
+    },
+    {
+     "rolle": "verb",
+     "text": "wasche"
+    },
+    {
+     "rolle": "subj",
+     "text": "ich"
+    },
+    {
+     "rolle": "obj",
+     "slot": "n",
+     "kasus": "akk",
+     "art": "mein",
+     "zahl": "pl"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "hand",
+      "fuss",
+      "haar",
+      "ohr",
+      "arm",
+      "bein"
+     ]
+    }
+   }
+  },
+  {
+   "id": "jetzt_bewege",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "zeit",
+     "text": "jetzt"
+    },
+    {
+     "rolle": "verb",
+     "text": "bewege"
+    },
+    {
+     "rolle": "subj",
+     "text": "ich"
+    },
+    {
+     "rolle": "obj",
+     "slot": "n",
+     "kasus": "akk",
+     "art": "mein"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "kopf",
+      "arm",
+      "bein",
+      "fuss",
+      "hand",
+      "finger",
+      "schulter",
+      "knie",
+      "daumen",
+      "ellenbogen"
+     ]
+    }
+   }
+  },
+  {
+   "id": "mit_augen",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "adv",
+     "slot": "n",
+     "kasus": "dat",
+     "art": "best",
+     "zahl": "pl",
+     "praep": "mit"
+    },
+    {
+     "rolle": "verb",
+     "text": "sehe"
+    },
+    {
+     "rolle": "subj",
+     "text": "ich"
+    },
+    {
+     "rolle": "obj",
+     "text": "die Tafel"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "auge"
+     ]
+    }
+   }
+  },
+  {
+   "id": "mit_ohren",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "adv",
+     "slot": "n",
+     "kasus": "dat",
+     "art": "best",
+     "zahl": "pl",
+     "praep": "mit"
+    },
+    {
+     "rolle": "verb",
+     "text": "höre"
+    },
+    {
+     "rolle": "subj",
+     "text": "ich"
+    },
+    {
+     "rolle": "obj",
+     "text": "die Musik"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "ohr"
+     ]
+    }
+   }
+  },
+  {
+   "id": "mit_nase",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "adv",
+     "slot": "n",
+     "kasus": "dat",
+     "art": "best",
+     "praep": "mit"
+    },
+    {
+     "rolle": "verb",
+     "text": "rieche"
+    },
+    {
+     "rolle": "subj",
+     "text": "ich"
+    },
+    {
+     "rolle": "obj",
+     "text": "das Brot"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "nase"
+     ]
+    }
+   }
+  },
+  {
+   "id": "mit_zunge",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "adv",
+     "slot": "n",
+     "kasus": "dat",
+     "art": "best",
+     "praep": "mit"
+    },
+    {
+     "rolle": "verb",
+     "text": "schmecke"
+    },
+    {
+     "rolle": "subj",
+     "text": "ich"
+    },
+    {
+     "rolle": "obj",
+     "text": "die Suppe"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "zunge"
+     ]
+    }
+   }
+  },
+  {
+   "id": "mit_haenden",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "adv",
+     "slot": "n",
+     "kasus": "dat",
+     "art": "best",
+     "zahl": "pl",
+     "praep": "mit"
+    },
+    {
+     "rolle": "verb",
+     "text": "fühle"
+    },
+    {
+     "rolle": "subj",
+     "text": "ich"
+    },
+    {
+     "rolle": "obj",
+     "text": "das Papier"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "hand"
+     ]
+    }
+   }
+  }
+ ],
+ "aussagen": {
+  "N1": [
+   "das_ist"
+  ],
+  "N2": [
+   "das_ist"
+  ]
+ },
+ "luecken": {
+  "N1": [
+   "das_ist",
+   "ich_habe_zwei",
+   "ich_habe_einen",
+   "tut_weh",
+   "sehe_mit"
+  ],
+  "N2": [
+   "ich_habe_zwei",
+   "ich_habe_zehn",
+   "heute_tut",
+   "jetzt_wasche",
+   "jetzt_bewege",
+   "mit_zunge"
+  ]
+ },
+ "satzbau": {
+  "N1": [
+   "ich_habe_zwei",
+   "ich_habe_einen",
+   "sehe_mit",
+   "hoere_mit",
+   "rieche_mit",
+   "fuehle_mit",
+   "tut_weh"
+  ],
+  "N2": [
+   "heute_tut",
+   "jetzt_wasche",
+   "jetzt_bewege",
+   "mit_augen",
+   "mit_ohren",
+   "mit_nase",
+   "mit_zunge",
+   "mit_haenden"
+  ]
+ },
+ "anweisungen": {
+  "N1": [],
+  "N2": []
+ },
+ "szene": {
+  "orte": [],
+  "dinge": []
+ },
+ "texte": {
+  "N1": [
+   {
+    "id": "simon",
+    "titel": "Simon sagt …",
+    "saetze": [
+     "Lea spielt mit den Kindern.",
+     "Lea sagt: „Simon sagt: Zeigt auf die Nase!“",
+     "Alle Kinder zeigen auf die Nase.",
+     "Dann sagt Lea: „Simon sagt: Zeigt auf den Bauch!“",
+     "Ben zeigt auf den Kopf.",
+     "Oh nein, Ben!"
+    ],
+    "fragen": [
+     {
+      "frage": "Worauf zeigen alle Kinder?",
+      "art": "bild",
+      "antworten": [
+       "nase",
+       "ohr",
+       "mund"
+      ],
+      "richtig": "nase",
+      "stelle": [
+       2
+      ],
+      "ebene": "lokal"
+     },
+     {
+      "frage": "Worauf zeigt Ben?",
+      "art": "bild",
+      "antworten": [
+       "kopf",
+       "bauch",
+       "hand"
+      ],
+      "richtig": "kopf",
+      "stelle": [
+       4
+      ],
+      "ebene": "lokal"
+     },
+     {
+      "frage": "Worauf soll Ben zeigen?",
+      "art": "bild",
+      "antworten": [
+       "bauch",
+       "kopf",
+       "bein"
+      ],
+      "richtig": "bauch",
+      "stelle": [
+       3,
+       4,
+       5
+      ],
+      "ebene": "schluss"
+     }
+    ],
+    "neu": {
+     "spielt": "spielen",
+     "kindern": "kind"
+    }
+   },
+   {
+    "id": "ich",
+    "titel": "Das bin ich",
+    "saetze": [
+     "Ich bin Noah.",
+     "Ich habe zwei Augen und zwei Ohren.",
+     "Ich habe eine Nase und einen Mund.",
+     "Mit den Augen sehe ich.",
+     "Mit den Ohren höre ich.",
+     "Heute tut mein Bauch weh."
+    ],
+    "fragen": [
+     {
+      "frage": "Womit sieht Noah?",
+      "art": "bild",
+      "antworten": [
+       "auge",
+       "ohr",
+       "mund"
+      ],
+      "richtig": "auge",
+      "stelle": [
+       3
+      ],
+      "ebene": "lokal"
+     },
+     {
+      "frage": "Womit hört Noah?",
+      "art": "bild",
+      "antworten": [
+       "ohr",
+       "auge",
+       "nase"
+      ],
+      "richtig": "ohr",
+      "stelle": [
+       4
+      ],
+      "ebene": "lokal"
+     },
+     {
+      "frage": "Was tut Noah heute weh?",
+      "art": "bild",
+      "antworten": [
+       "bauch",
+       "kopf",
+       "zahn"
+      ],
+      "richtig": "bauch",
+      "stelle": [
+       5
+      ],
+      "ebene": "lokal"
+     }
+    ],
+    "neu": {}
+   }
+  ],
+  "N2": [
+   {
+    "id": "sport",
+    "titel": "Beim Sport",
+    "saetze": [
+     "Heute haben die Kinder Sport in der Turnhalle.",
+     "Zuerst bewegen sie die Arme und die Schultern.",
+     "Dann laufen alle Kinder schnell.",
+     "Ali springt und sagt: „Oh, mein Knie tut weh!“",
+     "Die Lehrerin hilft Ali.",
+     "Ali sitzt und bewegt das Knie nicht.",
+     "Nach der Pause tut das Knie nicht weh.",
+     "Jetzt läuft Ali mit den Kindern."
+    ],
+    "fragen": [
+     {
+      "frage": "Wo haben die Kinder Sport?",
+      "art": "bild",
+      "antworten": [
+       "turnhalle",
+       "schulhof",
+       "klasse"
+      ],
+      "richtig": "turnhalle",
+      "stelle": [
+       0
+      ],
+      "ebene": "lokal"
+     },
+     {
+      "frage": "Was bewegen die Kinder zuerst?",
+      "art": "auswahl",
+      "antworten": [
+       "die Arme und die Schultern",
+       "den Kopf und den Hals",
+       "die Finger und die Zehen"
+      ],
+      "richtig": 0,
+      "stelle": [
+       1
+      ],
+      "ebene": "lokal"
+     },
+     {
+      "frage": "Was tut Ali weh?",
+      "art": "bild",
+      "antworten": [
+       "knie",
+       "ellenbogen",
+       "ruecken"
+      ],
+      "richtig": "knie",
+      "stelle": [
+       3
+      ],
+      "ebene": "lokal"
+     },
+     {
+      "frage": "Warum sitzt Ali?",
+      "art": "auswahl",
+      "antworten": [
+       "Das Knie tut weh.",
+       "Ali hat Pause.",
+       "Ali hat Mathe."
+      ],
+      "richtig": 0,
+      "stelle": [
+       3,
+       5
+      ],
+      "ebene": "schluss"
+     }
+    ],
+    "neu": {
+     "laufen": "laufen",
+     "schnell": "schnell",
+     "springt": "springen",
+     "hilft": "helfen",
+     "sitzt": "sitzen",
+     "bewegt": "bewegen",
+     "läuft": "laufen",
+     "kindern": "kind",
+     "sport": "sport",
+     "turnhalle": "turnhalle",
+     "lehrerin": "lehrerin",
+     "pause": "pause"
+    }
+   },
+   {
+    "id": "sinne",
+    "titel": "Unsere Sinne",
+    "saetze": [
+     "Wir sehen, hören, riechen, schmecken und fühlen.",
+     "Mit den Augen sehen wir.",
+     "Mit den Ohren hören wir.",
+     "Mit der Nase riechen wir.",
+     "Mit der Zunge schmecken wir.",
+     "Mit der Haut fühlen wir.",
+     "Die Haut ist auf dem Arm, auf dem Bauch und auf dem Bein."
+    ],
+    "fragen": [
+     {
+      "frage": "Womit sehen wir?",
+      "art": "bild",
+      "antworten": [
+       "auge",
+       "ohr",
+       "mund"
+      ],
+      "richtig": "auge",
+      "stelle": [
+       1
+      ],
+      "ebene": "lokal"
+     },
+     {
+      "frage": "Womit riechen wir?",
+      "art": "bild",
+      "antworten": [
+       "nase",
+       "mund",
+       "ohr"
+      ],
+      "richtig": "nase",
+      "stelle": [
+       3
+      ],
+      "ebene": "lokal"
+     },
+     {
+      "frage": "Womit schmecken wir?",
+      "art": "bild",
+      "antworten": [
+       "zunge",
+       "zahn",
+       "lippe"
+      ],
+      "richtig": "zunge",
+      "stelle": [
+       4
+      ],
+      "ebene": "lokal"
+     },
+     {
+      "frage": "Lea hört Musik. Was braucht sie?",
+      "art": "bild",
+      "antworten": [
+       "ohr",
+       "auge",
+       "haut"
+      ],
+      "richtig": "ohr",
+      "stelle": [
+       2
+      ],
+      "ebene": "schluss"
+     },
+     {
+      "frage": "Womit fühlen wir?",
+      "art": "bild",
+      "antworten": [
+       "haut",
+       "knochen",
+       "herz"
+      ],
+      "richtig": "haut",
+      "stelle": [
+       5
+      ],
+      "ebene": "lokal"
+     }
+    ],
+    "neu": {
+     "braucht": "brauchen"
+    }
+   }
+  ]
+ },
+ "passtNicht": [
+  {
+   "woerter": [
+    "auge",
+    "ohr",
+    "nase",
+    "banane"
+   ],
+   "aus": "banane",
+   "grund": "fremd",
+   "niveau": [
+    1,
+    2
+   ]
+  },
+  {
+   "woerter": [
+    "hand",
+    "arm",
+    "bein",
+    "stift"
+   ],
+   "aus": "stift",
+   "grund": "fremd",
+   "niveau": [
+    1,
+    2
+   ]
+  },
+  {
+   "woerter": [
+    "sehen",
+    "riechen",
+    "schmecken",
+    "tisch"
+   ],
+   "aus": "tisch",
+   "grund": "fremd",
+   "niveau": [
+    1,
+    2
+   ]
+  },
+  {
+   "woerter": [
+    "kopf",
+    "bauch",
+    "hals",
+    "hose"
+   ],
+   "aus": "hose",
+   "grund": "fremd",
+   "niveau": [
+    1,
+    2
+   ]
+  },
+  {
+   "woerter": [
+    "mund",
+    "zahn",
+    "haar",
+    "fenster"
+   ],
+   "aus": "fenster",
+   "grund": "fremd",
+   "niveau": [
+    1,
+    2
+   ]
+  },
+  {
+   "woerter": [
+    "knie",
+    "zeh",
+    "schulter",
+    "apfel"
+   ],
+   "aus": "apfel",
+   "grund": "fremd",
+   "niveau": [
+    2
+   ]
+  },
+  {
+   "woerter": [
+    "herz",
+    "knochen",
+    "haut",
+    "schule"
+   ],
+   "aus": "schule",
+   "grund": "fremd",
+   "niveau": [
+    2
+   ]
+  }
+ ],
+ "gruppen": {}
+}

@@ -4735,7 +4735,8 @@
   "verwechselbar": [
    "gesicht",
    "stirn",
-   "haar"
+   "haar",
+   "wange"
   ]
  },
  "auge": {
@@ -4849,7 +4850,8 @@
    "koerper"
   ],
   "verwechselbar": [
-   "lippe"
+   "lippe",
+   "zunge"
   ]
  },
  "hand": {
@@ -5081,7 +5083,8 @@
    "koerper"
   ],
   "verwechselbar": [
-   "hand"
+   "hand",
+   "daumen"
   ]
  },
  "koerper": {
@@ -5357,7 +5360,8 @@
    "koerper"
   ],
   "verwechselbar": [
-   "arm"
+   "arm",
+   "haut"
   ]
  },
  "schulter": {
@@ -5445,7 +5449,8 @@
   ],
   "verwechselbar": [
    "kopf",
-   "stirn"
+   "stirn",
+   "wange"
   ]
  },
  "lippe": {
@@ -5475,7 +5480,8 @@
    "koerper"
   ],
   "verwechselbar": [
-   "mund"
+   "mund",
+   "zunge"
   ]
  },
  "zunge": {
@@ -5504,7 +5510,10 @@
   "merkmale": [
    "koerper"
   ],
-  "verwechselbar": []
+  "verwechselbar": [
+   "mund",
+   "lippe"
+  ]
  },
  "stirn": {
   "wort": "Stirn",
@@ -5533,7 +5542,8 @@
   ],
   "verwechselbar": [
    "kopf",
-   "gesicht"
+   "gesicht",
+   "wange"
   ]
  },
  "wange": {
@@ -5562,7 +5572,11 @@
   "merkmale": [
    "koerper"
   ],
-  "verwechselbar": []
+  "verwechselbar": [
+   "gesicht",
+   "kopf",
+   "stirn"
+  ]
  },
  "herz": {
   "wort": "Herz",
@@ -5617,7 +5631,8 @@
    "koerper"
   ],
   "verwechselbar": [
-   "arm"
+   "arm",
+   "ellenbogen"
   ]
  },
  "daumen": {
@@ -5647,7 +5662,8 @@
    "koerper"
   ],
   "verwechselbar": [
-   "hand"
+   "hand",
+   "finger"
   ]
  },
  "knochen": {

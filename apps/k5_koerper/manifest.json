@@ -1,0 +1,13 @@
+{
+  "index": true,
+  "id": "k5",
+  "file": "k5_koerper.html",
+  "title": "Mein Körper",
+  "subtitle": "Themenkiste: Körperteile und Sinne",
+  "logik": "_kiste",
+  "inhalt": "kisten/k5.json",
+  "regal": "themen",
+  "ohneModes": [
+    "liesmach"
+  ]
+}

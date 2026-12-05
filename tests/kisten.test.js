@@ -222,4 +222,39 @@ test('K5: tut/weh/zehn und sagen (ohne Bild) in Texten erlaubt; ähnliche Körpe
   }
 });
 
+test('k5: Zahl passt zum Körperteil, Sinn passt zum Organ, weh am Satzende, mein richtig', () => {
+  const k5 = KISTEN.find(k => k.id === 'k5');
+  assert.ok(k5, 'daten/kisten/k5.json fehlt');
+  const PAARIG = ['auge', 'ohr', 'hand', 'arm', 'bein', 'fuss', 'knie', 'ellenbogen', 'schulter', 'wange', 'lippe'], ZEHN = ['finger', 'zeh'];
+  const SINN = { sehe: ['auge'], höre: ['ohr'], rieche: ['nase'], schmecke: ['zunge'], fühle: ['hand', 'haut'] };
+  for (const v of k5.vorlagen) {
+    for (const t of v.teile) {
+      if (!t.slot || !t.zahlwort) continue;
+      const nur = v.slots[t.slot].nur;
+      assert.ok(Array.isArray(nur), v.id + ': Zahlwort nur mit fester Liste');
+      for (const id of nur) assert.ok((t.zahlwort === 'zwei' ? PAARIG : t.zahlwort === 'zehn' ? ZEHN : []).includes(id), v.id + ': ' + t.zahlwort + ' ' + id);
+    }
+    const verb = (v.teile.find(t => t.rolle === 'verb' && t.text) || {}).text;
+    const mit = v.teile.find(t => t.praep === 'mit' && t.slot);
+    if (mit) for (const id of v.slots[mit.slot].nur) assert.ok((SINN[verb] || []).includes(id), v.id + ': ' + verb + ' mit ' + id);
+    if (v.teile.some(t => t.text === 'weh')) {
+      assert.strictEqual(v.teile[v.teile.length - 1].text, 'weh', v.id + ': weh am Ende');
+      assert.strictEqual(v.teile[v.teile.length - 1].rolle, 'verb2', v.id + ': weh ist Satzklammer');
+    }
+  }
+  const ref = id => { const v = k5.vorlagen.find(x => x.id === id); return referenz(v, { n: v.slots.n.nur[0] }); };
+  assert.strictEqual(ref('tut_weh'), 'Mein Kopf tut weh.');
+  assert.strictEqual(ref('heute_tut'), 'Heute tut mein Knie weh.');
+  assert.strictEqual(ref('jetzt_wasche'), 'Jetzt wasche ich meine Hände.');
+  assert.strictEqual(ref('jetzt_bewege'), 'Jetzt bewege ich meinen Kopf.');
+  assert.strictEqual(ref('ich_habe_zwei'), 'Ich habe zwei Augen.');
+  assert.strictEqual(ref('mit_augen'), 'Mit den Augen sehe ich die Tafel.');
+});
+
+test('K5: weitere ähnliche Körperbilder gegenseitig verwechselbar', () => {
+  for (const [x, y] of [['wange', 'gesicht'], ['wange', 'kopf'], ['wange', 'stirn'], ['mund', 'zunge'], ['lippe', 'zunge'], ['finger', 'daumen'], ['ellenbogen', 'haut']]) {
+    assert.ok((woerter[x].verwechselbar || []).includes(y) && (woerter[y].verwechselbar || []).includes(x), x + '/' + y);
+  }
+});
+
 console.log(n + ' Tests bestanden (Kisten).');
