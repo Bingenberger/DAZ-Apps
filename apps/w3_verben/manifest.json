@@ -1,0 +1,323 @@
+{
+  "index": true,
+  "id": "w3",
+  "file": "w3_verben.html",
+  "title": "Verben-Werkstatt",
+  "subtitle": "Tätigkeiten · ich, du, er · trennbare Verben · Modalverben · Perfekt",
+  "klassen": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "regal": "sprache",
+  "bereich": "Sprache und Sprachgebrauch untersuchen · Verben",
+  "components": [
+    "sentencestrip",
+    "dropzones",
+    "keyboard"
+  ],
+  "woerter": [
+    "spielen",
+    "kochen",
+    "kaufen",
+    "machen",
+    "suchen",
+    "holen",
+    "lernen",
+    "malen",
+    "trinken",
+    "schwimmen",
+    "lachen",
+    "singen",
+    "tanzen",
+    "schreiben",
+    "fragen",
+    "zeigen",
+    "hoeren",
+    "gehen",
+    "finden",
+    "oeffnen",
+    "kommen",
+    "fahren",
+    "laufen",
+    "schlafen",
+    "waschen",
+    "lesen",
+    "essen",
+    "sehen",
+    "nehmen",
+    "helfen",
+    "tragen",
+    "sprechen",
+    "sein",
+    "haben",
+    "springen",
+    "stehen",
+    "liegen",
+    "werfen",
+    "geben",
+    "bringen",
+    "weinen",
+    "sitzen",
+    "rechnen",
+    "antworten",
+    "aufraeumen",
+    "aufstehen",
+    "anziehen",
+    "ausziehen",
+    "ankreuzen",
+    "einkreisen",
+    "abschreiben",
+    "ausmalen",
+    "ausleihen",
+    "aufpassen",
+    "koennen",
+    "wollen",
+    "muessen"
+  ],
+  "levels": [
+    {
+      "id": 1,
+      "title": "Verben erkennen"
+    },
+    {
+      "id": 2,
+      "title": "ich, du, er – regelmäßig"
+    },
+    {
+      "id": 3,
+      "title": "Alle Personen",
+      "profiles": [
+        "S"
+      ]
+    },
+    {
+      "id": 4,
+      "title": "sein, haben, unregelmäßig",
+      "profiles": [
+        "S"
+      ]
+    },
+    {
+      "id": 5,
+      "title": "Trennbare Verben",
+      "profiles": [
+        "S"
+      ]
+    },
+    {
+      "id": 6,
+      "title": "Modalverben",
+      "profiles": [
+        "S"
+      ]
+    },
+    {
+      "id": 7,
+      "title": "Perfekt mit haben",
+      "profiles": [
+        "S"
+      ]
+    },
+    {
+      "id": 8,
+      "title": "Perfekt mit sein",
+      "profiles": [
+        "S"
+      ]
+    },
+    {
+      "id": 9,
+      "title": "Profi",
+      "profiles": [
+        "S"
+      ]
+    }
+  ],
+  "modes": [
+    {
+      "id": "wastut",
+      "title": "Was tut sie?",
+      "icon": "hoeren",
+      "profiles": [
+        "F",
+        "S"
+      ],
+      "nichtleser": "stimme",
+      "levels": [
+        1
+      ],
+      "rp": "R"
+    },
+    {
+      "id": "pantomime",
+      "title": "Tu es! (Pantomime)",
+      "icon": "partner",
+      "profiles": [
+        "F",
+        "S"
+      ],
+      "nichtleser": true,
+      "levels": [
+        1
+      ],
+      "free": true,
+      "partner": true,
+      "rp": "R"
+    },
+    {
+      "id": "ichdu",
+      "title": "Ich, du, er",
+      "icon": "ziehen",
+      "profiles": [
+        "F",
+        "S"
+      ],
+      "nichtleser": false,
+      "levels": [
+        2,
+        3,
+        4
+      ],
+      "rp": "P"
+    },
+    {
+      "id": "luecke",
+      "title": "Verb im Satz",
+      "icon": "schreiben",
+      "profiles": [
+        "F",
+        "S"
+      ],
+      "nichtleser": false,
+      "levels": [
+        2,
+        3,
+        4
+      ],
+      "rp": "P"
+    },
+    {
+      "id": "trennbar",
+      "title": "Trennbare Verben",
+      "icon": "ziehen",
+      "profiles": [
+        "S"
+      ],
+      "nichtleser": false,
+      "levels": [
+        5
+      ],
+      "rp": "P"
+    },
+    {
+      "id": "modal",
+      "title": "Können, wollen, müssen",
+      "icon": "ziehen",
+      "profiles": [
+        "S"
+      ],
+      "nichtleser": false,
+      "levels": [
+        6
+      ],
+      "rp": "P"
+    },
+    {
+      "id": "perfekt",
+      "title": "Was hast du gemacht?",
+      "icon": "sprechen",
+      "profiles": [
+        "S"
+      ],
+      "nichtleser": false,
+      "levels": [
+        7,
+        8
+      ],
+      "rp": "P"
+    },
+    {
+      "id": "forscher",
+      "title": "Verb-Forscher (Profi)",
+      "icon": "eye",
+      "profiles": [
+        "S"
+      ],
+      "nichtleser": false,
+      "levels": [
+        9
+      ],
+      "rp": "P"
+    }
+  ],
+  "settings": {},
+  "settingsInfo": {},
+  "errorCodes": {
+    "KONJ_PERSON": "Endung passt nicht zur Person",
+    "KONJ_INF": "Infinitiv statt Personalform",
+    "KONJ_VOKAL": "Vokalwechsel fehlt (fahrt statt fährt)",
+    "TRENN_NICHT": "trennbares Verb nicht getrennt",
+    "KLAMMER_FALSCH": "zweiter Verbteil nicht am Ende",
+    "HILFSV": "haben/sein verwechselt",
+    "PART_FORM": "Partizip falsch (gelauft)",
+    "V2_FEHLT": "Verb nicht an Platz 2",
+    "INVERSION_FEHLT": "Umstellung: Subjekt nicht direkt nach dem Verb"
+  },
+  "competences": [
+    {
+      "id": "erkennen",
+      "title": "Tätigkeiten erkennen und benennen",
+      "modes": [
+        "wastut",
+        "pantomime"
+      ],
+      "weiter": [
+        "k1"
+      ]
+    },
+    {
+      "id": "konj",
+      "title": "Verben konjugieren (Person, Endung, Vokalwechsel)",
+      "modes": [
+        "ichdu",
+        "luecke"
+      ],
+      "weiter": [
+        "w5"
+      ]
+    },
+    {
+      "id": "klammer",
+      "title": "Trennbare Verben und Modalverben: zweiter Verbteil am Ende",
+      "modes": [
+        "trennbar",
+        "modal"
+      ],
+      "weiter": [
+        "w5"
+      ]
+    },
+    {
+      "id": "perfekt",
+      "title": "Perfekt mit haben und sein",
+      "modes": [
+        "perfekt"
+      ],
+      "weiter": [
+        "w8"
+      ]
+    },
+    {
+      "id": "forscher",
+      "title": "Regeln an Verben entdecken",
+      "modes": [
+        "forscher"
+      ],
+      "weiter": [
+        "w8"
+      ]
+    }
+  ]
+}
