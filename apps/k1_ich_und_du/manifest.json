@@ -1,0 +1,13 @@
+{
+  "index": true,
+  "id": "k1",
+  "file": "k1_ich_und_du.html",
+  "title": "Ich und du",
+  "subtitle": "Themenkiste: begrüßen, sich vorstellen, Gefühle",
+  "logik": "_kiste",
+  "inhalt": "kisten/k1.json",
+  "regal": "themen",
+  "ohneModes": [
+    "liesmach"
+  ]
+}

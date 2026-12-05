@@ -115,7 +115,7 @@
   /* ---------- Übungsformen ---------- */
   const FORMEN = {};
   const nichtleser = () => !!(LA.shell && LA.shell.noread);
-  const mitMehrzahl = id => { const e = W(id); return !!e && e.wortart === 'nomen' && !!e.plural && !e.nurMehrzahl && !!e.bild; };
+  const mitMehrzahl = id => { const e = W(id); return !!e && e.wortart === 'nomen' && !!e.plural && !e.nurMehrzahl && !!e.bild && !(KISTE.ohneMehrzahl || []).includes(id); };      // ohneMehrzahl: Abstrakta (K1: die Angst)
   const nomenEinzahl = id => W(id).wortart === 'nomen' && !W(id).nurMehrzahl;
   const istLetzteStufe = (level, lp) => level > K.pakete(lp).length;
   /** Bild einmal oder dreimal (Mehrzahl). */
@@ -546,7 +546,8 @@
     karten.forEach((k, i) => {
       const txt = i === 0 ? k.text.charAt(0).toUpperCase() + k.text.slice(1) : k.text;
       if (i === luecke && vor) z.append(h('span', { class: 'satz-glied', text: i === 0 ? vor.charAt(0).toUpperCase() + vor.slice(1) : vor }), document.createTextNode(' '));
-      z.append(i === luecke ? h('span', { class: 'satz-luecke', 'aria-label': 'Lücke', text: ' ' }) : h('span', { class: 'satz-glied' + (k.slot === 'n' ? ' is-wort' : ''), text: txt }));
+      if (i === luecke) { z.append(h('span', { class: 'satz-luecke', 'aria-label': 'Lücke', text: ' ' })); const m = /[,;:]$/.exec(k.text); if (m) z.append(document.createTextNode(m[0])); }      // Satzzeichen der Karte bleibt nach der Lücke
+      else z.append(h('span', { class: 'satz-glied' + (k.slot === 'n' ? ' is-wort' : ''), text: txt }));
       z.append(document.createTextNode(i < karten.length - 1 ? ' ' : ''));
     });
     z.append(document.createTextNode(ende));
@@ -560,7 +561,9 @@
     make(id, lp, rng, level, opt) {
       const e = satzZu('aussagen', id, lp, rng, opt), n = e.b.n, idx = e.v.teile.findIndex(x => x.slot === 'n'), zahl = e.v.teile[idx].zahl === 'pl' ? 'pl' : 'sg';
       let stimmt = opt && 'stimmt' in opt ? opt.stimmt : rng.next() < 0.5;
-      const andere = stimmt ? [] : K.ablenker(n, 1, rng).filter(x => zahl !== 'pl' || mitMehrzahl(x));
+      const inVorlage = G.belegungen(e.v, Object.keys(WD()).filter(K.erlaubt), WD()).filter(b => b.n !== n && Object.keys(e.b).every(k => k === 'n' || b[k] === e.b[k])).map(b => b.n);
+      const imLp = inVorlage.filter(x => K.pool(lp).includes(x)), passend = imLp.length ? imLp : inVorlage.filter(x => K.pool('S').includes(x));      // falsches Bild ergibt in der Vorlage einen gültigen Satz (Tipp nennt ihn)
+      const andere = stimmt ? [] : K.ablenker(n, 1, rng, passend).filter(x => zahl !== 'pl' || mitMehrzahl(x));
       if (!andere.length) stimmt = true;
       const bild = stimmt ? n : andere[0];
       const richtig = G.satz(e.v, Object.assign({}, e.b, { n: bild }), WD()).text;
@@ -592,9 +595,10 @@
       N1 drei Karten (Verb: Lösung, anderes Verb, Infinitiv; sonst: Lösung und zwei Wörter gleicher Wortart), N2 tippen. */
   function lueckeWort(e, lp, rng) {
     const n = e.b.n, ew = W(n), idx = e.v.teile.findIndex(x => x.slot === 'n'), verb = ew.wortart === 'verb';
-    const form = x => (idx === 0 ? gross1(x) : x);
+    const zeichen = e.v.teile[idx].zeichen || '';                // „___, Lea!“: Komma bleibt im Satz, nicht in der Lücke
+    const form = x => { const y = zeichen && x.endsWith(zeichen) ? x.slice(0, -zeichen.length) : x; return idx === 0 ? gross1(y) : y; };
     const solution = form(e.s.karten[idx].text);
-    const data = satzDaten(e, { idx, verb: true, inf: verb ? form(ohnePraefix(ew)) : null });
+    const data = satzDaten(e, { idx, verb: true, zeichen: zeichen || null, inf: verb ? form(ohnePraefix(ew)) : null });
     if (lp === 'F') {
       const andere = K.ablenker(n, 6, rng);
       if (verb) andere.sort((a, b) => (!!W(b).trennbar - !!W(a).trennbar) || (W(b).trennbar === ew.trennbar) - (W(a).trennbar === ew.trennbar));

@@ -12,7 +12,7 @@ const NAMEN = ['Ali', 'Lea', 'Mira', 'Jonas', 'Elif', 'Milan', 'Sara', 'Noah', '
 const GRUNDWORTSCHATZ = ('der die das den dem des ein eine einen einem einer eines kein keine keinen keinem keiner ' +
   'ich du er sie es wir ihr mich dich ihn uns euch mir dir ihm ihnen mein meine meinen meinem meiner dein deine deinen deinem ihre ihren ihrem sein seine seinen ' +
   'in im ins an am ans auf unter über vor hinter neben zwischen mit bei von vom zu zum zur aus nach für ' +
-  'und oder aber dann jetzt heute auch nicht noch schon nur sehr hier da dort wo was wer wie warum wohin zuerst danach ja nein oh alle viele ' +
+  'und oder aber dann jetzt heute auch nicht noch schon nur sehr hier da dort wo was wer wie warum wohin zuerst danach ja nein oh alle viele weil ' +      // weil: Satzmuster K1 N2
   'bin bist ist sind seid habe hast hat haben habt eins zwei drei vier fünf').split(' ');
 const GRUNDKISTEN = ['k0', 'k1'];
 /** Aktionen der Mini-Aufgaben (apps/_kiste/app.js FORMEN.blatt). */
@@ -49,6 +49,7 @@ function pruefeKiste(kiste, woerter) {
     b.forEach((id, i) => { const j = b.findIndex(x => wort(x).bild === wort(id).bild); if (j < i) f.push(niv + ': gleiches Bild: ' + b[j] + ' / ' + id); });
   }
   (kiste.klein || []).forEach(id => bekannt(id, 'klein'));
+  (kiste.ohneMehrzahl || []).forEach(id => bekannt(id, 'ohneMehrzahl'));
   (kiste.szene.dinge || []).forEach(id => bekannt(id, 'szene'));
   if (kiste.blatt) {                                                       // Mini-Aufgaben (K0): Dinge mit Bild, Aktionen aus der festen Liste
     (kiste.blatt.dinge || []).forEach(id => { if (bekannt(id, 'blatt') && !wort(id).bild) f.push('blatt: ' + id + ' ohne Bild'); });

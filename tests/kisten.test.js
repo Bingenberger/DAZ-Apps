@@ -83,7 +83,8 @@ for (const kiste of KISTEN) {
         const stelle = f.stelle.map(i => t.saetze[i]).join(' ');
         if (f.art === 'bild') {
           const e = woerter[f.richtig];
-          assert.ok(new RegExp('\\b(' + e.wort + '|' + e.plural + ')\\b').test(stelle), t.id + ': „' + e.wort + '“ steht an der Antwortstelle');
+          const formen = [e.wort, e.plural].concat(e.praesens || []).filter(Boolean);      // K1: „Hallo!“, „Ich lache gern.“
+          assert.ok(new RegExp('(^|[^\\wäöüß])(' + formen.join('|') + ')(?![\\wäöüß])', 'i').test(stelle), t.id + ': „' + e.wort + '“ steht an der Antwortstelle');
           assert.ok(f.antworten.includes(f.richtig) && f.antworten.every(a => woerter[a] && woerter[a].bild), t.id + ': Bildantworten mit Bild');
         }
         if (f.art === 'auswahl' && f.ebene === 'lokal') assert.ok(stelle.includes(f.antworten[f.richtig].replace(/[.!?]$/, '')), t.id + ': Antwort steht im Text');
@@ -131,6 +132,13 @@ test('K2: Textliste mit mindestens 200 Sätzen, alle Lesetexte vollständig, Vor
   for (const tx of Object.values(k.texte).flat()) for (const s of tx.saetze) assert.ok(l.textliste.includes(s), s);
   assert.ok(l.vorlesen.includes('der Stift · die Stifte'));
   assert.ok(!/undefined|null|NaN/.test(l.textliste + l.vorlesen));
+});
+
+test('KI.vorlage: kiste: true nimmt die Wörter der Kiste mit der Wortart des Slots (K1: Adjektive)', () => {
+  const k1 = { id: 'k1', wortarten: ['nomen', 'verb', 'adjektiv', 'funktion'], pakete: { N1: [], N2: [] } };
+  const v = KI.vorlage({ id: 'x', teile: [], slots: { n: { wortart: 'adjektiv', kiste: true } } }, k1, woerter);
+  assert.ok(v.slots.n.nur.includes('froh') && v.slots.n.nur.includes('stolz'), v.slots.n.nur.join(','));
+  assert.ok(v.slots.n.nur.every(id => woerter[id].wortart === 'adjektiv' && woerter[id].kisten.includes('k1')));
 });
 
 test('pruefeKiste: zwei Wörter mit demselben Bild nicht im selben Paket', () => {

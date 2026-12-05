@@ -88,7 +88,8 @@ test('Wortübungen: je Modus × Stufe × Lernweg ' + N + ' Aufgaben – Lösung 
     if (!LA.engine.levels(M, mode, lp).length) continue;
     for (const lv of LA.engine.levels(M, mode, lp).map(l => l.id)) {
       const FM = LA.app.FORMEN[mode], rng = LA.rng.mulberry32(lv * 31 + lp.length);
-      const stufe = FM.passt && KISTE.wortarten ? K.passend(lv, lp, id => FM.passt(id, lp)) : K.stufe(lv, lp);      // nur Kisten mit Verben (K0) füllen auf; K2: immer aus dem Paket
+      const f = FM.passt && (id => FM.passt(id, lp)), pa = f && KISTE.wortarten ? K.passend(lv, lp, f) : null;
+      const stufe = pa ? (pa.length ? pa : K.pool(lp).filter(f)) : K.stufe(lv, lp);      // Kisten mit wortarten füllen auf; Stufe ganz ohne passendes Wort: passender Vorrat (K1 N1 Paket 2 ohne Nomen)      // nur Kisten mit Verben (K0) füllen auf; K2: immer aus dem Paket
       for (let i = 0; i < N; i++) {
         const t = LA.app.modes[mode].generate(lv, lp, rng);
         assert.strictEqual(t.kind, mode);
@@ -114,7 +115,7 @@ test('Wortübungen: je Modus × Stufe × Lernweg ' + N + ' Aufgaben – Lösung 
 test('Anteile: N2 Hör genau ≈ 30 % Mehrzahl, N2 Der/die/das ≈ 30 % ein/eine, Silben wechselt die Unterformen', () => {
   setApp();
   const anteil = (mode, lp, f, nur) => { const rng = LA.rng.mulberry32(5); let c = 0, z = 0; for (let i = 0; i < 4000; i++) { const t = LA.app.modes[mode].generate(1, lp, rng); if (nur && !nur(t)) continue; z++; if (f(t)) c++; } return c / z; };
-  const mitPl = t => W[t.data.id].wortart === 'nomen' && W[t.data.id].plural && !W[t.data.id].nurMehrzahl && !W[t.data.id].nurEinzahl;     // K0: Verben haben keine Mehrzahl
+  const mitPl = t => W[t.data.id].wortart === 'nomen' && W[t.data.id].plural && !W[t.data.id].nurMehrzahl && !W[t.data.id].nurEinzahl && !(KISTE.ohneMehrzahl || []).includes(t.data.id);     // K0: Verben haben keine Mehrzahl; K1: ohneMehrzahl
   assert.ok(Math.abs(anteil('hoeren', 'S', t => t.data.zahl === 'pl', mitPl) - 0.3) < 0.05);
   assert.strictEqual(anteil('hoeren', 'F', t => t.data.zahl === 'pl'), 0);
   assert.ok(Math.abs(anteil('artikel', 'S', t => t.data.sub === 'unbest') - 0.3) < 0.04);
@@ -256,11 +257,18 @@ test('Stimmt das? ist ausgewogen (45–55 %), H2 nennt den richtigen Satz', () =
   setApp();
   for (const lp of ['F', 'S']) {
     const rng = LA.rng.mulberry32(3); let ja = 0;
-    for (let i = 0; i < 4000; i++) { const t = LA.app.modes.stimmt.generate(1, lp, rng); if (t.solution === 'ja') ja++; else assert.notStrictEqual(t.data.bild, t.data.belegung.n); }
+    const gueltig = {};      // je Vorlage: Wörter, die im Slot n einen gültigen Satz ergeben (das „richtige“ Bild im Tipp)
+    for (let i = 0; i < 4000; i++) {
+      const t = LA.app.modes.stimmt.generate(1, lp, rng); if (t.solution === 'ja') { ja++; continue; }
+      assert.notStrictEqual(t.data.bild, t.data.belegung.n);
+      const v = t.data.vorlage, ok = gueltig[v] || (gueltig[v] = G.belegungen(LA.kisteInhalt.vorlage(KISTE.vorlagen.find(x => x.id === v), KISTE, W), Object.keys(W), W));
+      assert.ok(ok.some(b => Object.keys(b).every(k => k === 'n' ? b.n === t.data.bild : b[k] === t.data.belegung[k])), v + ': Bild ' + t.data.bild + ' passt nicht in die Vorlage');
+    }
     assert.ok(ja / 4000 >= 0.45 && ja / 4000 <= 0.55, lp + ': ' + ja / 4000);
   }
-  const t = LA.app.FORMEN.stimmt.make('heft', 'F', LA.rng.mulberry32(1), 1, { stimmt: false });
-  assert.ok(t.hints[1].text.includes(LA.woerter.get(t.data.bild).wort), t.hints[1].text);
+  const t = LA.app.FORMEN.stimmt.make(KISTE.id === 'k2' ? 'heft' : LA.app.modes.stimmt.generate(1, 'F', LA.rng.mulberry32(2)).data.id, 'F', LA.rng.mulberry32(1), 1, { stimmt: false });
+  const v = LA.kisteInhalt.vorlage(KISTE.vorlagen.find(x => x.id === t.data.vorlage), KISTE, W);
+  assert.ok(t.hints[1].text.includes(G.satz(v, Object.assign({}, t.data.belegung, { n: t.data.bild }), W).text), t.hints[1].text);      // gebeugt: „Das Kind zeigt.“
 });
 
 testK2('Lückensatz: den Spitzer richtig, der Spitzer im Akkusativ → KASUS_AKK, andere Fehler', () => {

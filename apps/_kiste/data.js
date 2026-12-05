@@ -17,7 +17,7 @@
         if (!l) throw new Error('Vorlage ' + roh.id + ': unbekannte Wortmenge ' + d.nur);
         d.nur = l.slice();
       }
-      if (d.kiste) { const k = derKiste(kiste, woerter, [d.kiste === 'verben' ? 'verb' : 'nomen']); d.nur = d.nur ? d.nur.filter(id => k.includes(id)) : k; delete d.kiste; }
+      if (d.kiste) { const k = derKiste(kiste, woerter, [d.kiste === 'verben' ? 'verb' : d.wortart || 'nomen']); d.nur = d.nur ? d.nur.filter(id => k.includes(id)) : k; delete d.kiste; }
     }
     return v;
   }

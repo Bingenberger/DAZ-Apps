@@ -8,7 +8,7 @@ const BLATT = { id: 'blatt', title: 'Mini-Aufgaben', phase: 4, rp: 'R', icon: 'z
 const LA = require('./testdaten.js')('k2_schulsachen', { manifest: m => Object.assign({}, m, { zusatzModes: [BLATT] }), kiste: k => {
   const N1 = k.pakete.N1.map(p => p.slice()), nomen = N1[0].slice(0, 2);
   N1[0] = nomen.concat(VERBEN, ADJ.slice(0, 3));
-  const N2 = k.pakete.N2.map(p => p.slice()); N2[0] = N2[0].concat(VERBEN, VERBEN2, ADJ);         // wie in echten Kisten: N2 enthält alle Wörter von N1
+  const N2 = k.pakete.N2.map(p => p.slice()); N2[0] = N2[0].concat(VERBEN, VERBEN2, ADJ, ['hallo', 'tschuess', 'danke']);         // wie in echten Kisten: N2 enthält alle Wörter von N1
   return Object.assign({}, k, { wortarten: ['nomen', 'verb'], pakete: { N1, N2 },
     vorlagen: k.vorlagen.concat([
       { id: 't_kreuz', typ: 'imp', teile: [{ rolle: 'verb', slot: 'n', form: 'imp' }, { rolle: 'obj', slot: 'o', kasus: 'akk', art: 'best' }], slots: { n: { wortart: 'verb' }, o: { nur: ['heft'] } } },
@@ -18,8 +18,10 @@ const LA = require('./testdaten.js')('k2_schulsachen', { manifest: m => Object.a
       { id: 'b_verb', typ: 'imp', teile: [{ rolle: 'verb', slot: 'n', form: 'imp' }, { rolle: 'obj', text: 'das Wort' }, { rolle: 'obj', slot: 'd', art: 'ohne' }, { rolle: 'adv', text: 'mit dem Bild' }], slots: { n: { wortart: 'verb', nur: ['verbinden'] }, d: { nur: 'blatt' } } },
       { id: 't_bin', typ: 'aussage', teile: [{ rolle: 'subj', text: 'ich' }, { rolle: 'verb', text: 'bin' }, { rolle: 'obj', slot: 'n' }], slots: { n: { wortart: 'adjektiv' } } },
       { id: 't_weil', typ: 'ns', vor: 'ich bin {n},', teile: [{ rolle: 'konj', text: 'weil' }, { rolle: 'subj', text: 'ich' }, { rolle: 'adv', text: 'viel' }, { rolle: 'verb', text: 'spiele' }], slots: { n: { wortart: 'adjektiv', nur: ['muede'] } } },
+      { id: 't_gruss', typ: 'aussage', ende: '!', teile: [{ rolle: 'adv', slot: 'n', zeichen: ',' }, { rolle: 'subj', slot: 'x' }], slots: { n: { wortart: 'funktion', nur: ['hallo', 'tschuess', 'danke'] }, x: { werte: ['Lea'] } } },
       { id: 't_kind', typ: 'aussage', teile: [{ rolle: 'subj', text: 'das Kind' }, { rolle: 'verb', slot: 'n', form: '3' }], slots: { n: { wortart: 'verb', nur: ['lesen', 'schreiben'] } } }]),
-    luecken: { N1: k.luecken.N1.concat(['t_kreuz', 't_bin']), N2: k.luecken.N2.concat(['t_bin']) }, satzbau: { N1: k.satzbau.N1.concat(['t_kreuz']), N2: k.satzbau.N2.concat(['t_weil']) },
+    ohneMehrzahl: ['angst'],
+    luecken: { N1: k.luecken.N1.concat(['t_kreuz', 't_bin']), N2: k.luecken.N2.concat(['t_bin', 't_gruss']) }, satzbau: { N1: k.satzbau.N1.concat(['t_kreuz']), N2: k.satzbau.N2.concat(['t_weil']) },
     aussagen: { N1: k.aussagen.N1.concat(['t_kind']), N2: k.aussagen.N2 },
     blatt: { dinge: ['stift', 'heft', 'schere', 'kleber', 'lineal', 'radiergummi'], N1: ['b_zeig', 'b_tun'], N2: ['b_zeig', 'b_tun', 'b_unter', 'b_verb'] } });
 } });
@@ -204,6 +206,22 @@ test('Hör-Memory und Bildkarten: nie zwei Wörter mit demselben Bild (ängstlic
     assert.strictEqual(new Set(b).size, ids.length, ids.join(','));
   }
   for (let i = 0; i < 200; i++) assert.ok(!K.ablenker('aengstlich', 5, rng).some(id => W[id].bild === W.aengstlich.bild));
+});
+
+test('ohneMehrzahl: Abstrakta (die Angst) nicht in „Eins oder viele?“, in anderen Wortübungen schon', () => {
+  setApp();
+  assert.strictEqual(LA.app.FORMEN.einsviele.passt('angst', 'S'), false);
+  assert.strictEqual(LA.app.FORMEN.einsviele.passt('stift', 'S'), true);
+  assert.strictEqual(LA.app.FORMEN.artikel.passt('angst', 'S'), true);
+});
+
+test('Lückensatz „___, Lea!“: Komma bleibt im Satz, Lösung ist nur das Wort', () => {
+  setApp();
+  const t = LA.app.FORMEN.luecke.make('hallo', 'S', LA.rng.mulberry32(1), 1, { vorlage: 't_gruss' });
+  assert.strictEqual(t.solution, 'Hallo');
+  assert.ok(LA.app.FORMEN.luecke.check(t, 'Hallo').ok);
+  assert.strictEqual(LA.app.FORMEN.luecke.check(t, 'Tschüss').errorCode, 'WORT_VERWECHSELT');
+  assert.strictEqual(t.data.zeichen, ',');
 });
 
 console.log(n + ' Tests bestanden (Kisten-Logik mit Verben).');

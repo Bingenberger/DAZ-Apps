@@ -1,0 +1,1188 @@
+{
+ "id": "k1",
+ "titel": "Ich und du",
+ "gruppe": "Ich und du",
+ "grundFremd": "Das passt nicht zu „Ich und du“.",
+ "wortarten": [
+  "nomen",
+  "verb",
+  "adjektiv",
+  "funktion"
+ ],
+ "pakete": {
+  "N1": [
+   [
+    "hallo",
+    "tschuess",
+    "name",
+    "kind",
+    "junge",
+    "maedchen",
+    "heissen"
+   ],
+   [
+    "danke",
+    "bitte",
+    "froh",
+    "traurig",
+    "wuetend",
+    "lachen"
+   ],
+   [
+    "ja",
+    "nein",
+    "frau",
+    "mann",
+    "wohnen"
+   ]
+  ],
+  "N2": [
+   [
+    "hallo",
+    "tschuess",
+    "name",
+    "kind",
+    "junge",
+    "maedchen",
+    "heissen",
+    "wohnen",
+    "land",
+    "sprache"
+   ],
+   [
+    "danke",
+    "bitte",
+    "ja",
+    "nein",
+    "frau",
+    "mann",
+    "freund",
+    "freundin",
+    "helfen"
+   ],
+   [
+    "froh",
+    "traurig",
+    "wuetend",
+    "gluecklich",
+    "stolz",
+    "lachen",
+    "weinen",
+    "gefuehl",
+    "angst"
+   ],
+   [
+    "muede",
+    "aengstlich",
+    "aufgeregt",
+    "streiten",
+    "entschuldigen"
+   ]
+  ]
+ },
+ "klein": [],
+ "ohneMehrzahl": [
+  "gefuehl",
+  "angst",
+  "sprache"
+ ],
+ "vorlagen": [
+  {
+   "id": "ich_bin",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "subj",
+     "text": "ich"
+    },
+    {
+     "rolle": "verb",
+     "text": "bin"
+    },
+    {
+     "rolle": "obj",
+     "slot": "n"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "adjektiv",
+     "kiste": true
+    }
+   }
+  },
+  {
+   "id": "du_bist",
+   "typ": "jn",
+   "teile": [
+    {
+     "rolle": "verb",
+     "text": "bist"
+    },
+    {
+     "rolle": "subj",
+     "text": "du"
+    },
+    {
+     "rolle": "obj",
+     "slot": "n"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "adjektiv",
+     "kiste": true
+    }
+   },
+   "ende": "?"
+  },
+  {
+   "id": "das_ist",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "subj",
+     "text": "das"
+    },
+    {
+     "rolle": "verb",
+     "text": "ist"
+    },
+    {
+     "rolle": "obj",
+     "slot": "n",
+     "kasus": "nom",
+     "art": "unbest"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "merkmale": [
+      "person"
+     ]
+    }
+   }
+  },
+  {
+   "id": "gruss",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "adv",
+     "slot": "n",
+     "zeichen": ","
+    },
+    {
+     "rolle": "subj",
+     "slot": "x"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "funktion",
+     "nur": [
+      "hallo",
+      "tschuess",
+      "danke"
+     ]
+    },
+    "x": {
+     "werte": [
+      "Lea",
+      "Noah",
+      "Elif",
+      "Ben",
+      "Mira",
+      "Jonas"
+     ]
+    }
+   },
+   "ende": "!"
+  },
+  {
+   "id": "kind_lacht",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "subj",
+     "text": "das Kind"
+    },
+    {
+     "rolle": "verb",
+     "slot": "n",
+     "form": "3"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "verb",
+     "nur": [
+      "lachen",
+      "weinen"
+     ]
+    }
+   }
+  },
+  {
+   "id": "kinder",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "subj",
+     "text": "die Kinder"
+    },
+    {
+     "rolle": "verb",
+     "slot": "n",
+     "form": "3pl"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "verb",
+     "nur": [
+      "lachen",
+      "weinen",
+      "streiten"
+     ]
+    }
+   }
+  },
+  {
+   "id": "ich_heisse",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "subj",
+     "text": "ich"
+    },
+    {
+     "rolle": "verb",
+     "slot": "n",
+     "form": "ich"
+    },
+    {
+     "rolle": "obj",
+     "slot": "x"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "verb",
+     "nur": [
+      "heissen"
+     ]
+    },
+    "x": {
+     "werte": [
+      "Lea",
+      "Noah",
+      "Elif",
+      "Ben",
+      "Mira",
+      "Jonas"
+     ]
+    }
+   }
+  },
+  {
+   "id": "wie_heisst",
+   "typ": "w",
+   "teile": [
+    {
+     "rolle": "frage",
+     "text": "wie"
+    },
+    {
+     "rolle": "verb",
+     "slot": "n",
+     "form": "du"
+    },
+    {
+     "rolle": "subj",
+     "text": "du"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "verb",
+     "nur": [
+      "heissen"
+     ]
+    }
+   },
+   "ende": "?"
+  },
+  {
+   "id": "ich_wohne",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "subj",
+     "text": "ich"
+    },
+    {
+     "rolle": "verb",
+     "slot": "n",
+     "form": "ich"
+    },
+    {
+     "rolle": "adv",
+     "text": "hier"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "verb",
+     "nur": [
+      "wohnen"
+     ]
+    }
+   }
+  },
+  {
+   "id": "wo_wohnst",
+   "typ": "w",
+   "teile": [
+    {
+     "rolle": "frage",
+     "text": "wo"
+    },
+    {
+     "rolle": "verb",
+     "slot": "n",
+     "form": "du"
+    },
+    {
+     "rolle": "subj",
+     "text": "du"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "verb",
+     "nur": [
+      "wohnen"
+     ]
+    }
+   },
+   "ende": "?"
+  },
+  {
+   "id": "ich_lache",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "subj",
+     "text": "ich"
+    },
+    {
+     "rolle": "verb",
+     "slot": "n",
+     "form": "ich"
+    },
+    {
+     "rolle": "adv",
+     "text": "gern"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "verb",
+     "nur": [
+      "lachen"
+     ]
+    }
+   }
+  },
+  {
+   "id": "ich_helfe",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "subj",
+     "text": "ich"
+    },
+    {
+     "rolle": "verb",
+     "slot": "n",
+     "form": "ich"
+    },
+    {
+     "rolle": "obj",
+     "text": "dir"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "verb",
+     "nur": [
+      "helfen"
+     ]
+    }
+   }
+  },
+  {
+   "id": "entschuldige",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "subj",
+     "text": "ich"
+    },
+    {
+     "rolle": "verb",
+     "slot": "n",
+     "form": "ich"
+    },
+    {
+     "rolle": "obj",
+     "text": "mich"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "verb",
+     "nur": [
+      "entschuldigen"
+     ]
+    }
+   }
+  },
+  {
+   "id": "ich_lerne",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "subj",
+     "text": "ich"
+    },
+    {
+     "rolle": "verb",
+     "text": "lerne"
+    },
+    {
+     "rolle": "obj",
+     "slot": "n",
+     "kasus": "akk",
+     "art": "unbest"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "sprache"
+     ]
+    }
+   }
+  },
+  {
+   "id": "weil_traurig",
+   "typ": "ns",
+   "teile": [
+    {
+     "rolle": "konj",
+     "text": "weil"
+    },
+    {
+     "rolle": "subj",
+     "text": "mein Freund"
+    },
+    {
+     "rolle": "adv",
+     "text": "nicht"
+    },
+    {
+     "rolle": "verb",
+     "text": "kommt"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "adjektiv",
+     "nur": [
+      "traurig"
+     ]
+    }
+   },
+   "vor": "ich bin {n},"
+  },
+  {
+   "id": "weil_muede",
+   "typ": "ns",
+   "teile": [
+    {
+     "rolle": "konj",
+     "text": "weil"
+    },
+    {
+     "rolle": "subj",
+     "text": "ich"
+    },
+    {
+     "rolle": "adv",
+     "text": "wenig"
+    },
+    {
+     "rolle": "verb",
+     "text": "schlafe"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "adjektiv",
+     "nur": [
+      "muede"
+     ]
+    }
+   },
+   "vor": "ich bin {n},"
+  },
+  {
+   "id": "weil_froh",
+   "typ": "ns",
+   "teile": [
+    {
+     "rolle": "konj",
+     "text": "weil"
+    },
+    {
+     "rolle": "subj",
+     "text": "ich"
+    },
+    {
+     "rolle": "obj",
+     "text": "einen Freund"
+    },
+    {
+     "rolle": "verb",
+     "text": "habe"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "adjektiv",
+     "nur": [
+      "froh",
+      "gluecklich"
+     ]
+    }
+   },
+   "vor": "ich bin {n},"
+  },
+  {
+   "id": "weil_stolz",
+   "typ": "ns",
+   "teile": [
+    {
+     "rolle": "konj",
+     "text": "weil"
+    },
+    {
+     "rolle": "subj",
+     "text": "ich"
+    },
+    {
+     "rolle": "adv",
+     "text": "gut"
+    },
+    {
+     "rolle": "verb",
+     "text": "lese"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "adjektiv",
+     "nur": [
+      "stolz"
+     ]
+    }
+   },
+   "vor": "ich bin {n},"
+  },
+  {
+   "id": "weil_wuetend",
+   "typ": "ns",
+   "teile": [
+    {
+     "rolle": "konj",
+     "text": "weil"
+    },
+    {
+     "rolle": "subj",
+     "text": "Noah"
+    },
+    {
+     "rolle": "obj",
+     "text": "meinen Stift"
+    },
+    {
+     "rolle": "verb",
+     "text": "nimmt"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "adjektiv",
+     "nur": [
+      "wuetend"
+     ]
+    }
+   },
+   "vor": "ich bin {n},"
+  },
+  {
+   "id": "weil_angst",
+   "typ": "ns",
+   "teile": [
+    {
+     "rolle": "konj",
+     "text": "weil"
+    },
+    {
+     "rolle": "subj",
+     "text": "der Hund"
+    },
+    {
+     "rolle": "adv",
+     "text": "laut"
+    },
+    {
+     "rolle": "verb",
+     "text": "bellt"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "adjektiv",
+     "nur": [
+      "aengstlich"
+     ]
+    }
+   },
+   "vor": "ich bin {n},"
+  },
+  {
+   "id": "weil_aufgeregt",
+   "typ": "ns",
+   "teile": [
+    {
+     "rolle": "konj",
+     "text": "weil"
+    },
+    {
+     "rolle": "adv",
+     "text": "heute"
+    },
+    {
+     "rolle": "subj",
+     "text": "mein Geburtstag"
+    },
+    {
+     "rolle": "verb",
+     "text": "ist"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "adjektiv",
+     "nur": [
+      "aufgeregt"
+     ]
+    }
+   },
+   "vor": "ich bin {n},"
+  }
+ ],
+ "aussagen": {
+  "N1": [
+   "ich_bin",
+   "das_ist",
+   "gruss",
+   "kind_lacht"
+  ],
+  "N2": [
+   "ich_bin",
+   "das_ist",
+   "gruss",
+   "kind_lacht",
+   "kinder"
+  ]
+ },
+ "luecken": {
+  "N1": [
+   "ich_bin",
+   "gruss",
+   "ich_heisse",
+   "wie_heisst",
+   "ich_wohne",
+   "ich_lache",
+   "das_ist"
+  ],
+  "N2": [
+   "ich_bin",
+   "du_bist",
+   "gruss",
+   "ich_heisse",
+   "wie_heisst",
+   "wo_wohnst",
+   "ich_wohne",
+   "kinder",
+   "ich_helfe",
+   "entschuldige",
+   "ich_lerne",
+   "das_ist"
+  ]
+ },
+ "satzbau": {
+  "N1": [
+   "ich_bin",
+   "ich_heisse",
+   "wie_heisst",
+   "ich_wohne",
+   "das_ist"
+  ],
+  "N2": [
+   "ich_bin",
+   "du_bist",
+   "ich_heisse",
+   "wo_wohnst",
+   "ich_helfe",
+   "entschuldige",
+   "ich_lerne",
+   "weil_traurig",
+   "weil_muede",
+   "weil_froh",
+   "weil_stolz",
+   "weil_wuetend",
+   "weil_angst",
+   "weil_aufgeregt"
+  ]
+ },
+ "anweisungen": {
+  "N1": [],
+  "N2": []
+ },
+ "szene": {
+  "orte": [],
+  "dinge": []
+ },
+ "texte": {
+  "N1": [
+   {
+    "id": "lea",
+    "titel": "Das bin ich: Lea",
+    "saetze": [
+     "Hallo!",
+     "Ich heiße Lea.",
+     "Ich bin ein Mädchen.",
+     "Ich wohne hier.",
+     "Heute bin ich froh."
+    ],
+    "fragen": [
+     {
+      "frage": "Was ist Lea?",
+      "art": "bild",
+      "antworten": [
+       "maedchen",
+       "junge",
+       "mann"
+      ],
+      "richtig": "maedchen",
+      "stelle": [
+       2
+      ],
+      "ebene": "lokal"
+     },
+     {
+      "frage": "Wie ist Lea heute?",
+      "art": "bild",
+      "antworten": [
+       "froh",
+       "traurig",
+       "wuetend"
+      ],
+      "richtig": "froh",
+      "stelle": [
+       4
+      ],
+      "ebene": "lokal"
+     },
+     {
+      "frage": "Was sagt Lea zuerst?",
+      "art": "bild",
+      "antworten": [
+       "hallo",
+       "tschuess",
+       "danke"
+      ],
+      "richtig": "hallo",
+      "stelle": [
+       0
+      ],
+      "ebene": "lokal"
+     }
+    ],
+    "neu": {}
+   },
+   {
+    "id": "noah",
+    "titel": "Das bin ich: Noah",
+    "saetze": [
+     "Hallo!",
+     "Ich heiße Noah.",
+     "Ich bin ein Junge.",
+     "Heute lache ich.",
+     "Tschüss!"
+    ],
+    "fragen": [
+     {
+      "frage": "Was ist Noah?",
+      "art": "bild",
+      "antworten": [
+       "junge",
+       "maedchen",
+       "frau"
+      ],
+      "richtig": "junge",
+      "stelle": [
+       2
+      ],
+      "ebene": "lokal"
+     },
+     {
+      "frage": "Was macht Noah heute?",
+      "art": "bild",
+      "antworten": [
+       "lachen",
+       "wohnen",
+       "heissen"
+      ],
+      "richtig": "lachen",
+      "stelle": [
+       3
+      ],
+      "ebene": "lokal"
+     },
+     {
+      "frage": "Was sagt Noah am Ende?",
+      "art": "bild",
+      "antworten": [
+       "tschuess",
+       "hallo",
+       "danke"
+      ],
+      "richtig": "tschuess",
+      "stelle": [
+       4
+      ],
+      "ebene": "lokal"
+     }
+    ],
+    "neu": {}
+   }
+  ],
+  "N2": [
+   {
+    "id": "ali",
+    "titel": "Ein Brief von Ali",
+    "saetze": [
+     "Hallo, ich heiße Ali und ich bin neu in der Klasse.",
+     "Ich spreche zwei Sprachen.",
+     "Jetzt lerne ich Deutsch in der Schule.",
+     "Heute bin ich sehr aufgeregt.",
+     "Ich habe auch Angst, weil ich keine Freunde habe.",
+     "In der Pause hilft mir ein Mädchen.",
+     "Sie heißt Mira.",
+     "Jetzt bin ich froh, weil ich eine Freundin habe.",
+     "Tschüss, Ali"
+    ],
+    "fragen": [
+     {
+      "frage": "Wie viele Sprachen spricht Ali?",
+      "art": "auswahl",
+      "antworten": [
+       "zwei Sprachen",
+       "eine Sprache",
+       "drei Sprachen"
+      ],
+      "richtig": 0,
+      "stelle": [
+       1
+      ],
+      "ebene": "lokal"
+     },
+     {
+      "frage": "Wie ist Ali heute?",
+      "art": "bild",
+      "antworten": [
+       "aufgeregt",
+       "muede",
+       "stolz"
+      ],
+      "richtig": "aufgeregt",
+      "stelle": [
+       3
+      ],
+      "ebene": "lokal"
+     },
+     {
+      "frage": "Warum hat Ali Angst?",
+      "art": "auswahl",
+      "antworten": [
+       "weil er keine Freunde hat",
+       "weil er müde ist",
+       "weil er zwei Sprachen spricht"
+      ],
+      "richtig": 0,
+      "stelle": [
+       4
+      ],
+      "ebene": "schluss"
+     },
+     {
+      "frage": "Mira hilft Ali in der Pause.",
+      "art": "rf",
+      "richtig": true,
+      "stelle": [
+       5,
+       6
+      ],
+      "ebene": "lokal"
+     },
+     {
+      "frage": "Ali ist am Ende traurig.",
+      "art": "rf",
+      "richtig": false,
+      "stelle": [
+       7
+      ],
+      "ebene": "schluss"
+     }
+    ],
+    "neu": {
+     "neu": "neu",
+     "Klasse": "klasse",
+     "lerne": "lernen",
+     "Deutsch": "deutsch",
+     "Schule": "schule",
+     "Pause": "pause"
+    }
+   },
+   {
+    "id": "sara",
+    "titel": "Ein Brief von Sara",
+    "saetze": [
+     "Hallo, mein Name ist Sara.",
+     "Ich bin neu in der Schule.",
+     "In der Pause bin ich traurig, weil die Kinder nicht mit mir spielen.",
+     "Dann kommt ein Junge zu mir.",
+     "Er fragt: „Wie heißt du?“",
+     "Er heißt Jonas und wir lachen.",
+     "Jetzt ist Jonas mein Freund.",
+     "Heute spielen wir in der Pause.",
+     "Tschüss, Sara"
+    ],
+    "fragen": [
+     {
+      "frage": "Wie ist Sara in der Pause?",
+      "art": "bild",
+      "antworten": [
+       "traurig",
+       "froh",
+       "stolz"
+      ],
+      "richtig": "traurig",
+      "stelle": [
+       2
+      ],
+      "ebene": "lokal"
+     },
+     {
+      "frage": "Was fragt Jonas?",
+      "art": "auswahl",
+      "antworten": [
+       "Wie heißt du?",
+       "Wo wohnst du?",
+       "Bist du müde?"
+      ],
+      "richtig": 0,
+      "stelle": [
+       4
+      ],
+      "ebene": "lokal"
+     },
+     {
+      "frage": "Was ist Jonas jetzt?",
+      "art": "bild",
+      "antworten": [
+       "freund",
+       "freundin",
+       "mann"
+      ],
+      "richtig": "freund",
+      "stelle": [
+       6
+      ],
+      "ebene": "lokal"
+     },
+     {
+      "frage": "Die Kinder spielen am Anfang nicht mit Sara.",
+      "art": "rf",
+      "richtig": true,
+      "stelle": [
+       2
+      ],
+      "ebene": "lokal"
+     },
+     {
+      "frage": "Sara und Jonas streiten.",
+      "art": "rf",
+      "richtig": false,
+      "stelle": [
+       5
+      ],
+      "ebene": "schluss"
+     }
+    ],
+    "neu": {
+     "neu": "neu",
+     "Schule": "schule",
+     "Pause": "pause",
+     "spielen": "spielen",
+     "kommt": "kommen",
+     "fragt": "fragen"
+    }
+   }
+  ]
+ },
+ "passtNicht": [
+  {
+   "woerter": [
+    "froh",
+    "traurig",
+    "wuetend",
+    "rot"
+   ],
+   "aus": "rot",
+   "grund": "fremd",
+   "niveau": [
+    1,
+    2
+   ]
+  },
+  {
+   "woerter": [
+    "hallo",
+    "tschuess",
+    "danke",
+    "apfel"
+   ],
+   "aus": "apfel",
+   "grund": "fremd",
+   "niveau": [
+    1,
+    2
+   ]
+  },
+  {
+   "woerter": [
+    "junge",
+    "maedchen",
+    "frau",
+    "stift"
+   ],
+   "aus": "stift",
+   "grund": "fremd",
+   "niveau": [
+    1,
+    2
+   ]
+  },
+  {
+   "woerter": [
+    "junge",
+    "mann",
+    "name",
+    "kind"
+   ],
+   "aus": "kind",
+   "grund": "artikel",
+   "niveau": [
+    1,
+    2
+   ]
+  },
+  {
+   "woerter": [
+    "mann",
+    "frau",
+    "kind",
+    "tisch"
+   ],
+   "aus": "tisch",
+   "grund": "fremd",
+   "niveau": [
+    1,
+    2
+   ]
+  },
+  {
+   "woerter": [
+    "frau",
+    "name",
+    "junge",
+    "mann"
+   ],
+   "aus": "frau",
+   "grund": "artikel",
+   "niveau": [
+    1,
+    2
+   ]
+  },
+  {
+   "woerter": [
+    "muede",
+    "stolz",
+    "aufgeregt",
+    "gross"
+   ],
+   "aus": "gross",
+   "grund": "fremd",
+   "niveau": [
+    2
+   ]
+  },
+  {
+   "woerter": [
+    "freund",
+    "junge",
+    "mann",
+    "freundin"
+   ],
+   "aus": "freundin",
+   "grund": "artikel",
+   "niveau": [
+    2
+   ]
+  },
+  {
+   "woerter": [
+    "freund",
+    "freundin",
+    "kind",
+    "tisch"
+   ],
+   "aus": "tisch",
+   "grund": "fremd",
+   "niveau": [
+    2
+   ]
+  }
+ ],
+ "gruppen": {}
+}
