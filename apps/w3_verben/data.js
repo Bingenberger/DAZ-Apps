@@ -31,7 +31,8 @@
     return vokalwechsel(is, stamm) ? { stamm, endung: end, infStamm: is, vokal: true } : null;
   }
   /** Vokalwechsel bei du/er (fahren – fährt, lesen – liest). */
-  const hatVokalwechsel = e => { const is = infStamm(e); return !!is && [1, 2].some(p => !e.praesens[p].startsWith(is)) && e.praesens[0].startsWith(is); };
+  const UNREGELMAESSIG = ['haben', 'sein'];      // DaZ Final: hast/hat ist kein Vokalwechsel
+  const hatVokalwechsel = e => { const is = infStamm(e); return !!is && !UNREGELMAESSIG.includes(e.wort) && [1, 2].some(p => !e.praesens[p].startsWith(is)) && e.praesens[0].startsWith(is); };
   function partizipTeile(e) {
     const vor = e.trennbar || '', rest = e.partizip.slice(vor.length);
     if (!e.partizip.startsWith(vor) || !rest.startsWith('ge')) return null;
@@ -43,7 +44,7 @@
   const OHNE_PERFEKT = ['koennen', 'wollen', 'muessen', 'sein', 'haben'];
   const verben = () => Object.keys((LA.data && LA.data.woerter) || {}).filter(id => LA.data.woerter[id].wortart === 'verb');
   /** Verben fürs Perfekt: mit Bild, Partizip aus ge- + Stamm + -t/-en, ohne Modalverben und sein/haben. */
-  const perfektVerben = () => verben().filter(id => LA.data.woerter[id].bild && !OHNE_PERFEKT.includes(id) && partizipTeile(LA.data.woerter[id]));
+  const perfektVerben = () => verben().filter(id => LA.data.woerter[id].bild && !OHNE_PERFEKT.includes(id) && !NUR_FORSCHER.includes(id) && partizipTeile(LA.data.woerter[id]));
 
   const LUECKE = [
     ['spielen', 'im Hof'], ['kochen', 'eine Suppe'], ['kaufen', 'Brot'], ['machen', 'die Hausaufgabe'], ['suchen', 'den Stift'], ['holen', 'die Jacke'],
@@ -80,6 +81,16 @@
     S('m_apfel', 6, 'wollen', 'Mira:subj|will:verb|einen Apfel:obj|essen:verb2', 'essen'),
     S('m_hof', 6, 'koennen', 'wir:subj|können:verb|im Hof:adv|spielen:verb2', 'spielen')
   ];
+  /** DaZ Final: Ergänzung für Verben, die ohne Objekt unvollständig klingen („Sie öffnet.“) – passend zum Bild. */
+  const OBJEKT = {
+    machen: 'die Hausaufgabe', finden: 'den Stift', nehmen: 'den Apfel', geben: 'Mama den Apfel', oeffnen: 'die Tür', holen: 'das Buch', tragen: 'die Tasche',
+    zeigen: 'das Bild', anziehen: 'die Jacke', ausziehen: 'den Pullover', kaufen: 'Brot', suchen: 'den Stift', ankreuzen: 'das Wort', einkreisen: 'den Satz',
+    ausleihen: 'ein Buch', abschreiben: 'den Text', ausmalen: 'das Bild', aufraeumen: 'das Zimmer', kochen: 'eine Suppe', waschen: 'die Möhre', lesen: 'ein Buch',
+    essen: 'einen Apfel', trinken: 'Milch', schreiben: 'einen Satz', malen: 'ein Bild', fragen: 'die Lehrerin', helfen: 'Mama', hoeren: 'Musik', sehen: 'die Tafel',
+    lernen: 'Deutsch', sprechen: 'Deutsch'
+  };
+  /** Nur im Verb-Forscher (kein passendes Objekt im Wortschatz). */
+  const NUR_FORSCHER = ['werfen'];
   const gross1 = s => s.charAt(0).toUpperCase() + s.slice(1);
   const text = (x, order) => gross1((order || x.karten.map((_, i) => i)).map(i => x.karten[i].text).join(' ')) + '.';
 
@@ -114,6 +125,6 @@
     return { ok: true };
   }
 
-  LA.w3 = { ENDUNG, PERSONEN, SUBJ, LUECKE, KLAMMER, infinitiv, infStamm, vokalwechsel, zerlege, hatVokalwechsel, partizipTeile, perfektVerben, verben, text,
+  LA.w3 = { ENDUNG, PERSONEN, SUBJ, LUECKE, KLAMMER, OBJEKT, NUR_FORSCHER, infinitiv, infStamm, vokalwechsel, zerlege, hatVokalwechsel, partizipTeile, perfektVerben, verben, text,
     pruefeForm, pruefeKlammer, pruefePerfekt };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

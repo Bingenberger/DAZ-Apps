@@ -23,7 +23,10 @@
   ],
   "niveau": 1,
   "haeufigkeit": 1,
-  "bild": "lesen"
+  "bild": "lesen",
+  "verwechselbar": [
+   "lernen"
+  ]
  },
  "schreiben": {
   "wort": "schreiben",
@@ -49,7 +52,14 @@
   ],
   "niveau": 1,
   "haeufigkeit": 1,
-  "bild": "schreiben"
+  "bild": "schreiben",
+  "verwechselbar": [
+   "ankreuzen",
+   "einkreisen",
+   "abschreiben",
+   "malen",
+   "ausmalen"
+  ]
  },
  "malen": {
   "wort": "malen",
@@ -75,7 +85,14 @@
   ],
   "niveau": 1,
   "haeufigkeit": 1,
-  "bild": "malen"
+  "bild": "malen",
+  "verwechselbar": [
+   "schreiben",
+   "ankreuzen",
+   "einkreisen",
+   "abschreiben",
+   "ausmalen"
+  ]
  },
  "schneiden": {
   "wort": "schneiden",
@@ -153,7 +170,10 @@
   ],
   "niveau": 1,
   "haeufigkeit": 1,
-  "bild": "zeigen"
+  "bild": "zeigen",
+  "verwechselbar": [
+   "werfen"
+  ]
  },
  "hoeren": {
   "wort": "hören",
@@ -206,7 +226,14 @@
   ],
   "niveau": 1,
   "haeufigkeit": 2,
-  "bild": "ankreuzen"
+  "bild": "ankreuzen",
+  "verwechselbar": [
+   "schreiben",
+   "einkreisen",
+   "abschreiben",
+   "malen",
+   "ausmalen"
+  ]
  },
  "einkreisen": {
   "wort": "einkreisen",
@@ -233,7 +260,14 @@
   ],
   "niveau": 1,
   "haeufigkeit": 2,
-  "bild": "einkreisen"
+  "bild": "einkreisen",
+  "verwechselbar": [
+   "schreiben",
+   "ankreuzen",
+   "abschreiben",
+   "malen",
+   "ausmalen"
+  ]
  },
  "sprechen": {
   "wort": "sprechen",
@@ -259,7 +293,10 @@
   ],
   "niveau": 1,
   "haeufigkeit": 2,
-  "bild": "sagen"
+  "bild": "sagen",
+  "verwechselbar": [
+   "fragen"
+  ]
  },
  "zaehlen": {
   "wort": "zählen",
@@ -710,7 +747,14 @@
   ],
   "niveau": 2,
   "haeufigkeit": 3,
-  "bild": "abschreiben"
+  "bild": "abschreiben",
+  "verwechselbar": [
+   "schreiben",
+   "ankreuzen",
+   "einkreisen",
+   "malen",
+   "ausmalen"
+  ]
  },
  "ausmalen": {
   "wort": "ausmalen",
@@ -737,7 +781,14 @@
   ],
   "niveau": 2,
   "haeufigkeit": 3,
-  "bild": "malen"
+  "bild": "malen",
+  "verwechselbar": [
+   "schreiben",
+   "ankreuzen",
+   "einkreisen",
+   "abschreiben",
+   "malen"
+  ]
  },
  "nachsprechen": {
   "wort": "nachsprechen",
@@ -2730,7 +2781,12 @@
   ],
   "niveau": 2,
   "haeufigkeit": 3,
-  "bild": "ausleihen"
+  "bild": "ausleihen",
+  "verwechselbar": [
+   "kaufen",
+   "geben",
+   "nehmen"
+  ]
  },
  "schule": {
   "wort": "Schule",
@@ -3154,7 +3210,13 @@
   ],
   "niveau": 1,
   "haeufigkeit": 2,
-  "bild": "gehen"
+  "bild": "gehen",
+  "verwechselbar": [
+   "kommen",
+   "laufen",
+   "holen",
+   "tragen"
+  ]
  },
  "lernen": {
   "wort": "lernen",
@@ -3182,7 +3244,8 @@
   "bild": "lernen",
   "verwechselbar": [
    "lehrer",
-   "lehrerin"
+   "lehrerin",
+   "lesen"
   ]
  },
  "fragen": {
@@ -3208,7 +3271,10 @@
   ],
   "niveau": 1,
   "haeufigkeit": 2,
-  "bild": "fragen"
+  "bild": "fragen",
+  "verwechselbar": [
+   "sprechen"
+  ]
  },
  "sitzen": {
   "wort": "sitzen",
@@ -6263,7 +6329,13 @@
   ],
   "niveau": 1,
   "haeufigkeit": 2,
-  "bild": "tragen"
+  "bild": "tragen",
+  "verwechselbar": [
+   "gehen",
+   "kommen",
+   "laufen",
+   "holen"
+  ]
  },
  "schal": {
   "wort": "Schal",
@@ -7664,7 +7736,13 @@
   ],
   "niveau": 1,
   "haeufigkeit": 1,
-  "bild": "laufen"
+  "bild": "laufen",
+  "verwechselbar": [
+   "gehen",
+   "kommen",
+   "holen",
+   "tragen"
+  ]
  },
  "springen": {
   "wort": "springen",
@@ -7689,7 +7767,10 @@
   ],
   "niveau": 1,
   "haeufigkeit": 1,
-  "bild": "springen"
+  "bild": "springen",
+  "verwechselbar": [
+   "tanzen"
+  ]
  },
  "schlafen": {
   "wort": "schlafen",
@@ -7864,7 +7945,10 @@
   ],
   "niveau": 1,
   "haeufigkeit": 2,
-  "bild": "tanzen"
+  "bild": "tanzen",
+  "verwechselbar": [
+   "springen"
+  ]
  },
  "werfen": {
   "wort": "werfen",
@@ -7889,7 +7973,10 @@
   ],
   "niveau": 1,
   "haeufigkeit": 2,
-  "bild": "werfen"
+  "bild": "werfen",
+  "verwechselbar": [
+   "zeigen"
+  ]
  },
  "schwimmen": {
   "wort": "schwimmen",
@@ -7939,7 +8026,12 @@
   ],
   "niveau": 1,
   "haeufigkeit": 2,
-  "bild": "kaufen"
+  "bild": "kaufen",
+  "verwechselbar": [
+   "geben",
+   "nehmen",
+   "ausleihen"
+  ]
  },
  "machen": {
   "wort": "machen",
@@ -8039,7 +8131,12 @@
   ],
   "niveau": 2,
   "haeufigkeit": 3,
-  "bild": "geben-alltag"
+  "bild": "geben-alltag",
+  "verwechselbar": [
+   "kaufen",
+   "nehmen",
+   "ausleihen"
+  ]
  },
  "nehmen": {
   "wort": "nehmen",
@@ -8064,7 +8161,12 @@
   ],
   "niveau": 2,
   "haeufigkeit": 3,
-  "bild": "nehmen"
+  "bild": "nehmen",
+  "verwechselbar": [
+   "kaufen",
+   "geben",
+   "ausleihen"
+  ]
  },
  "holen": {
   "wort": "holen",
@@ -8089,7 +8191,13 @@
   ],
   "niveau": 2,
   "haeufigkeit": 3,
-  "bild": "holen"
+  "bild": "holen",
+  "verwechselbar": [
+   "gehen",
+   "kommen",
+   "laufen",
+   "tragen"
+  ]
  },
  "bringen": {
   "wort": "bringen",
@@ -8216,7 +8324,13 @@
   ],
   "niveau": 1,
   "haeufigkeit": 2,
-  "bild": "kommen"
+  "bild": "kommen",
+  "verwechselbar": [
+   "gehen",
+   "laufen",
+   "holen",
+   "tragen"
+  ]
  },
  "sein": {
   "wort": "sein",

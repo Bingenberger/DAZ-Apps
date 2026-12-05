@@ -15,7 +15,7 @@
   "h2.form": "So heißt es: {form}",
   "h2.satz": "So heißt der Satz: {satz}",
   "h1.klammer": "Das Verb steht auf Platz 2. Der zweite Verbteil steht am Ende.",
-  "h1.perfekt": "Geht jemand von einem Ort zum anderen (laufen, fahren, gehen)? Dann heißt es ist. Sonst hat. Das Partizip endet auf -t oder -en.",
+  "h1.perfekt": "Mit ist: {liste}. Alle anderen Verben hier: hat. Das Partizip endet auf -t oder -en.",
   "h1.forscher": "Sprich leise: ich fahre – du fährst – er fährt. Hörst du einen anderen Laut?",
   "h2.forscher": "Diese Verben ändern den Vokal: {liste}.",
   "ok": "Richtig! {satz}",

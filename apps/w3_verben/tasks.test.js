@@ -184,4 +184,40 @@ test('Personen-Kärtchen: eigenes Bild für alle acht Personen', () => {
   for (const p of W3.PERSONEN) assert.ok(/^<svg[\s\S]*<circle/.test(LA.app.personBild(p.id)), p.id);
   assert.strictEqual(new Set(W3.PERSONEN.map(p => LA.app.personBild(p.id))).size, 8, 'acht verschiedene Bilder');
 });
+/* ---------- Final (Abschlussprüfung) ---------- */
+const TRANSITIV = ['machen', 'finden', 'nehmen', 'geben', 'oeffnen', 'holen', 'tragen', 'zeigen', 'anziehen', 'ausziehen', 'kaufen', 'suchen', 'ankreuzen', 'einkreisen',
+  'ausleihen', 'abschreiben', 'ausmalen', 'aufraeumen', 'kochen', 'waschen', 'lesen', 'essen', 'trinken', 'schreiben', 'malen', 'fragen', 'helfen', 'hoeren', 'sehen', 'lernen', 'sprechen', 'werfen'];
+test('Final W3: „Was tut sie?“ und Perfekt – Verben mit Ergänzung nennen sie („Sie öffnet das Fenster.“, „Lea hat das Fenster geöffnet.“)', () => {
+  const rng = LA.rng.mulberry32(4);
+  for (let i = 0; i < 600; i++) {
+    for (const tk of [M.wastut.generate(1, 'S', rng), M.perfekt.generate(8, 'S', rng)]) {
+      const id = tk.data.id;
+      if (!TRANSITIV.includes(id)) continue;
+      assert.ok(W3.OBJEKT[id], id + ': Ergänzung fehlt in W3.OBJEKT');
+      assert.ok(tk.say.includes(' ' + W3.OBJEKT[id] + ' ') || tk.say.includes(' ' + W3.OBJEKT[id] + '.'), tk.kind + ' ' + id + ': „' + tk.say + '“');
+    }
+  }
+  const tk = M.perfekt.generate(7, 'S', LA.rng.mulberry32(1));
+  assert.ok(M.perfekt.check(tk, tk.solution).ok);
+});
+test('Final W3: ähnliche Verbbilder nie zusammen zur Wahl (gehen/laufen, geben/nehmen, schreiben/ankreuzen …)', () => {
+  const GRUPPEN = [['gehen', 'kommen', 'laufen', 'holen', 'tragen'], ['kaufen', 'geben', 'nehmen', 'ausleihen'], ['schreiben', 'ankreuzen', 'einkreisen', 'abschreiben', 'malen', 'ausmalen'],
+    ['lernen', 'lesen'], ['fragen', 'sprechen'], ['springen', 'tanzen'], ['zeigen', 'werfen']];
+  const rng = LA.rng.mulberry32(6);
+  for (let i = 0; i < 800; i++) {
+    const tk = M.wastut.generate(1, 'S', rng);
+    for (const g of GRUPPEN) if (g.includes(tk.solution)) for (const c of tk.data.choices) if (c !== tk.solution) assert.ok(!g.includes(c), tk.solution + ' mit ' + c);
+  }
+});
+test('Final W3: haben – „habt“ für er/du und „habst“ sind KONJ_PERSON, nicht KONJ_VOKAL', () => {
+  assert.strictEqual(W3.pruefeForm(V('haben'), 2, 'habt').errorCode, 'KONJ_PERSON');
+  assert.strictEqual(W3.pruefeForm(V('haben'), 1, 'habst').errorCode, 'KONJ_PERSON');
+  assert.strictEqual(W3.pruefeForm(V('fahren'), 2, 'fahrt').errorCode, 'KONJ_VOKAL');
+  assert.ok(!W3.hatVokalwechsel(V('haben')) && W3.hatVokalwechsel(V('nehmen')));
+});
+test('Final W3: Perfekt-Hinweis nennt alle Verben mit ist aus der Übung (auch aufstehen)', () => {
+  const tk = M.perfekt.generate(8, 'S', LA.rng.mulberry32(3));
+  for (const id of W3.perfektVerben().filter(x => V(x).hilfsverb === 'sein')) assert.ok(tk.hints[0].text.includes(V(id).wort), 'Hinweis ohne ' + id + ': ' + tk.hints[0].text);
+});
+
 console.log(n + ' Tests bestanden (Verben-Werkstatt W3).');

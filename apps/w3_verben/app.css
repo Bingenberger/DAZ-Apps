@@ -67,3 +67,5 @@
 .round[data-sub="tippen"] .w3-tabelle td:nth-child(3) { padding-left: .9rem; }
 .round[data-sub="tippen"] .w3-kopf { min-width: 0; max-width: 100%; }
 .round[data-sub="tippen"] .w3-satz { overflow-wrap: anywhere; }
+.w3-pan-knopf .btn { display: inline-flex; align-items: center; gap: .5rem; }
+.w3-pan-knopf .btn svg { width: 1.4rem; height: 1.4rem; }

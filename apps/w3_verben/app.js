@@ -22,7 +22,7 @@
   const regel = (id, ps) => ps.every(p => { const z = W3.zerlege(W(id), p); return z && !z.vokal; });
   const vokalPersonen = id => [1, 2].filter(p => { const z = W3.zerlege(W(id), p); return z && z.vokal; });
   const POOL = {
-    wastut: () => mitBild().filter(id => !OHNE.includes(id)),
+    wastut: () => mitBild().filter(id => !OHNE.includes(id) && !W3.NUR_FORSCHER.includes(id)),
     ichdu2: () => mitBild().filter(id => einfach(id) && regel(id, [0, 1, 2])),
     ichdu3: () => mitBild().filter(id => einfach(id) && regel(id, [0, 1, 2, 3, 4, 5])),
     ichdu4: () => mitBild().filter(id => einfach(id) && vokalPersonen(id).length),
@@ -53,7 +53,7 @@
     wastut(level, lp, rng) {
       const pool = POOL.wastut(), id = naechster('wastut', pool, rng), e = W(id);
       const choices = rng.shuffle([id].concat(LA.woerter.ablenker(id, lp === 'F' ? 2 : 3, rng, { pool })));
-      const form = e.praesens[2] + (e.trennbar ? ' ' + e.trennbar : ''), satz = t('say.wastut', { form });
+      const form = e.praesens[2] + (W3.OBJEKT[id] ? ' ' + W3.OBJEKT[id] : '') + (e.trennbar ? ' ' + e.trennbar : ''), satz = t('say.wastut', { form });      // „Sie zieht die Jacke an.“
       return aufgabe('wastut', level, { key: 'w3|wastut|' + id, prompt: t('p.wastut'), say: satz, spoken: t('p.wastut') + ' ' + satz, solution: id,
         data: { id, choices, satz },
         hints: [{ stage: 1, text: t('h1.wastut', { satz }), spoken: satz, action: 'h1' }, { stage: 2, text: t('h2.wastut', { wort: e.wort }), spoken: t('h2.wastut', { wort: e.wort }), action: 'h2' }],
@@ -97,10 +97,10 @@
     perfekt(level, lp, rng) {
       const hv = level === 8 && rng.next() < 0.6 ? 'sein' : 'haben';
       const id = naechster('perfekt' + hv, POOL.perfekt(hv), rng), e = W(id), s = rng.pick(W3.SUBJ), pt = W3.partizipTeile(e);
-      const satz = gross1(s.text) + ' ' + G.HILFS[e.hilfsverb][s.p] + ' ' + e.partizip + '.';
+      const obj = W3.OBJEKT[id] ? W3.OBJEKT[id] + ' ' : '', satz = gross1(s.text) + ' ' + G.HILFS[e.hilfsverb][s.p] + ' ' + obj + e.partizip + '.';      // „Lea hat die Tür geöffnet.“
       return aufgabe('perfekt', level, { key: 'w3|perfekt|' + id + '|' + s.text, prompt: t('p.perfekt'), say: satz, solution: { hilfs: e.hilfsverb, endung: pt.endung },
-        data: { id, p: s.p, subj: gross1(s.text), pt, formen: { haben: G.HILFS.haben[s.p], sein: G.HILFS.sein[s.p] } },
-        hints: [{ stage: 1, text: t('h1.perfekt'), action: 'h1' }, { stage: 2, text: t('h2.satz', { satz }), spoken: t('h2.satz', { satz }), action: 'h2' }], praise: t('ok', { satz }) });
+        data: { id, p: s.p, subj: gross1(s.text), obj: W3.OBJEKT[id] || '', pt, formen: { haben: G.HILFS.haben[s.p], sein: G.HILFS.sein[s.p] } },
+        hints: [{ stage: 1, text: t('h1.perfekt', { liste: POOL.perfekt('sein').map(x => W(x).wort).join(', ') }), action: 'h1' },      /* DaZ Final: alle Verben mit ist nennen (auch aufstehen) */ { stage: 2, text: t('h2.satz', { satz }), spoken: t('h2.satz', { satz }), action: 'h2' }], praise: t('ok', { satz }) });
     },
     forscher(level, lp, rng) {
       const ja = rng.shuffle(POOL.forscherJa().slice()).slice(0, 3), nein = rng.shuffle(POOL.forscherNein().slice()).slice(0, 3);
@@ -194,7 +194,7 @@
       case 'ichdu': kopf.push(personEl(d.person, d.ptext), h('div', { class: 'w3-verb' }, bildEl(d.id), h('span', { class: 'w3-inf', text: W(d.id).wort }))); break;
       case 'luecke': kopf.push(bildEl(d.id), h('p', { class: 'w3-satz' }, d.subj + ' ', cur.luecke = h('span', { class: 'w3-luecke', text: ' ' }), ' ' + d.rest + '.')); break;
       case 'trennbar': case 'modal': kopf.push(h('div', { class: 'w3-verb' }, bildEl(d.bild), h('span', { class: 'w3-inf', text: W(d.verb).wort }))); break;
-      case 'perfekt': kopf.push(bildEl(d.id), h('p', { class: 'w3-satz' }, d.subj + ' ', cur.hv = h('span', { class: 'w3-luecke', text: ' ' }), ' ' + d.pt.vor + 'ge' + d.pt.stamm, cur.pe = h('span', { class: 'w3-luecke klein', text: ' ' }), '.')); break;
+      case 'perfekt': kopf.push(bildEl(d.id), h('p', { class: 'w3-satz' }, d.subj + ' ', cur.hv = h('span', { class: 'w3-luecke', text: ' ' }), ' ' + (d.obj ? d.obj + ' ' : '') + d.pt.vor + 'ge' + d.pt.stamm, cur.pe = h('span', { class: 'w3-luecke klein', text: ' ' }), '.')); break;
       case 'forscher': kopf.push(h('span', { class: 'w3-lupe', html: LA.icon('eye') })); break;
     }
     stage.append(h('div', { class: 'w3-kopf' }, kopf));
@@ -319,21 +319,24 @@
     const rng = LA.rng.mulberry32(Date.now() % 100000), pool = POOL.wastut();
     const ruf = h('p', { class: 'w3-ruf', role: 'status' }), platz = h('div', { class: 'w3-pan-platz' }), knopf = h('div', { class: 'w3-pan-knopf' });
     let id;
+    /** DaZ Final: Anweisungen und Rückmeldung werden immer vorgelesen (Pantomime ist für Nichtleser) */
+    const sag = text => { ruf.textContent = text; if (LA.speech && LA.speech.speak) LA.speech.speak(text); };
+    const knopfMit = (icon, cls, text, onclick) => { const b = h('button', { type: 'button', class: 'btn ' + cls, onclick }); b.innerHTML = LA.icon(icon); b.append(h('span', { text })); return b; };
     function kindA() {
-      ruf.textContent = t('pan.a');
+      sag(t('pan.a'));
       platz.replaceChildren(h('div', { class: 'w3-pan-bild' }, LA.symbol(W(id).bild, W(id).wort) || W(id).wort));
-      knopf.replaceChildren(h('button', { type: 'button', class: 'btn btn-primary w3-pan-fertig', text: t('pan.gespielt'), onclick: kindB }));
+      knopf.replaceChildren(knopfMit('check', 'btn-primary w3-pan-fertig', t('pan.gespielt'), kindB));
     }
     function kindB() {
-      ruf.textContent = t('pan.b');
+      sag(t('pan.b'));
       const wahl = rng.shuffle([id].concat(LA.woerter.ablenker(id, 3, rng, { pool })));
       knopf.replaceChildren();
       platz.replaceChildren(h('div', { class: 'w3-bilder n4' }, wahl.map(x => h('button', { type: 'button', class: 'pick w3-pick', 'data-id': x, 'aria-label': W(x).wort,
         onclick: () => {
-          if (x !== id) { ruf.textContent = t('pan.falsch'); knopf.replaceChildren(h('button', { type: 'button', class: 'btn', text: t('pan.nochmal'), onclick: kindA })); return; }
-          ruf.textContent = t('pan.richtig', { wort: W(id).wort });
+          if (x !== id) { sag(t('pan.falsch')); knopf.replaceChildren(knopfMit('again', '', t('pan.nochmal'), kindA)); return; }
+          sag(t('pan.richtig', { wort: W(id).wort }));
           const s0 = LA.shell && LA.shell.session; if (s0 && s0.pdata) { s0.pdata.stars += 1; LA.shell.save(); }
-          knopf.replaceChildren(h('button', { type: 'button', class: 'btn btn-primary', text: t('pan.neu'), onclick: neu }));
+          knopf.replaceChildren(knopfMit('play', 'btn-primary', t('pan.neu'), neu));
         } }, LA.symbol(W(x).bild, '') || W(x).wort))));
     }
     function neu() { id = rng.pick(pool); kindA(); }

@@ -195,6 +195,7 @@ async function run(browser, name) {
   await waehle(page, 'pantomime', 1);
   if (await page.locator('.btn-go').count()) await page.locator('.btn-go').click();
   eq(await page.locator('.w3-ruf').innerText(), 'Kind A: Schau das Bild an. Spiel es vor. Kind B schaut nicht hin.', 'Kind A sieht das Bild');
+  ok((await page.evaluate(() => window.spoken)).includes('Kind A: Schau das Bild an. Spiel es vor. Kind B schaut nicht hin.'), 'Anweisung für Kind A wird vorgelesen (Nichtleser)');
   const gesucht = await page.locator('.w3-pan-bild img').getAttribute('alt');
   if (full) await shotAll(page, 'pantomime_a');
   await page.locator('.w3-pan-fertig').click();
@@ -205,6 +206,8 @@ async function run(browser, name) {
   await page.locator('.w3-pan-fertig').click();
   await page.locator('.w3-pan .w3-pick[aria-label="' + gesucht + '"]').click();
   ok((await page.locator('.w3-ruf').innerText()).startsWith('Richtig! Das ist ' + gesucht), 'richtig geraten');
+  ok((await page.evaluate(() => window.spoken.slice(-1)[0])).startsWith('Richtig! Das ist ' + gesucht), 'Rückmeldung wird vorgelesen');
+  ok(await page.locator('.w3-pan-knopf .btn svg').count() === 1, 'Knopf „Neues Verb“ mit Symbol');
   if (full) await shotAll(page, 'pantomime_b');
   eq(ctx.network, [], 'keine Netzzugriffe');
   eq(page.errors, [], 'keine Fehler im Browser');
@@ -235,7 +238,7 @@ async function run(browser, name) {
 
   section('Dateigröße');
   const kb = fs.statSync(FILE).size / 1024;
-  ok(kb < 700, 'w3_verben.html < 700 KB (' + Math.round(kb) + ' KB)');
+  ok(kb < 1024, 'w3_verben.html < 1 MB (Obergrenze T1; Ziel 700 KB) (' + Math.round(kb) + ' KB)');
 }
 
 main('w3_verben', run);
