@@ -1,5 +1,6 @@
 /* DaZ: neu – Wortkarte (DAZ-LERNAPPS.md B1, D2, T4).
-   const k = new LA.WordCard(host, { id, silben: 'boegen'|'farben'|'aus', rueckseite: true, zeigeWort: true, onTap(id) });
+   const k = new LA.WordCard(host, { id, silben: 'boegen'|'farben'|'aus', rueckseite: true, zeigeWort: true, artikel: true, onTap(id) });
+   artikel: false blendet den Artikel aus (Übung „Der, die oder das?“).
    Vorderseite: Bild, Artikel in Artikelfarbe mit Symbol (der ● die ▲ das ■ Mehrzahl ◆), Wort in Silben, Vorlesen und langsam vorlesen.
    Rückseite (nur Nomen mit Mehrzahl): drei Bilder, „die <Mehrzahl>“, Beispielsatz. Ohne Bild: großes Wort statt Bild. */
 (function (g) {
@@ -11,7 +12,7 @@
   class WordCard {
     constructor(host, opts) {
       this.host = host;
-      this.opts = Object.assign({ silben: 'boegen', rueckseite: true, zeigeWort: true }, opts);
+      this.opts = Object.assign({ silben: 'boegen', rueckseite: true, zeigeWort: true, artikel: true }, opts);
       this.flipped = false;
       this.el = LA.h('div', { class: 'wordcard', role: 'group', tabindex: this.opts.onTap ? '0' : null });
       this.el.addEventListener('click', e => { if (!e.target.closest('button') && this.opts.onTap) this.opts.onTap(this.id); });
@@ -39,7 +40,7 @@
       const bild = this._bild(e, 1);
       front.append(bild || LA.h('div', { class: 'wc-grosswort', text: e.wort }));
       const zeile = LA.h('div', { class: 'wc-wort' + (this.opts.zeigeWort ? '' : ' is-hidden') });
-      if (nomen) zeile.append(this._artikel(e));
+      if (nomen && this.opts.artikel) zeile.append(this._artikel(e));
       const wort = LA.Silben.render(e.silben, this.opts.silben);
       wort.classList.add('wc-silben');
       zeile.append(wort);
@@ -65,7 +66,7 @@
       }
       if (this.coverer) this.el.append(this.coverer.el);
       this.el.classList.toggle('no-bild', !bild);
-      this.el.setAttribute('aria-label', LA.woerter.label(id));
+      this.el.setAttribute('aria-label', this.opts.artikel ? LA.woerter.label(id) : e.wort);
     }
     flip() {
       if (!this.hasBack) return this.flipped;

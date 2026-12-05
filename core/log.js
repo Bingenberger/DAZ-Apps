@@ -98,7 +98,7 @@
 
     /** CSV der Auswertung (Semikolon, für Tabellenprogramme mit deutscher Einstellung). */
     /** DaZ: Titel der Apps aus competences[].weiter (Daten aus LA.data.related, vom Build eingebettet) */
-    weiterTitles(ids) { const rel = LA.data.related || []; return (ids || []).map(id => (rel.find(r => r.id === id) || {}).title).filter(Boolean); },
+    weiterTitles(ids) { const rel = LA.data.related || []; return (ids || []).map(id => (rel.find(r => r.id === id) || {}).title || String(id).toUpperCase()); },     // DaZ: noch nicht gebaute App → Kürzel
     toCSV(rows, manifest) {
       const cell = v => { const s = v == null ? '' : String(v); return /[";\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
       const lines = [['Kind', 'Lernprofil', 'Kompetenz', 'Aufgaben gesamt', 'ohne Hilfe richtig', 'Prozent gesamt', 'Prozent letzte 20', 'Einstufung', 'Zeit je Aufgabe (s)', 'Häufige Fehler', 'Weiter üben in']];

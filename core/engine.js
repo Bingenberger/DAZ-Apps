@@ -1,4 +1,5 @@
 /* übernommen aus lernapps@d87fb1d */
+/* DaZ: Zusatzdaten der Prüfung (check.data) im Protokoll */
 /* engine.js – Rundenablauf, Stufenlogik, Adaptivität (T6). Reine Logik ohne DOM (in Node testbar).
    Ablauf je Aufgabe: 1. Fehler → „nochmal schauen“ · 2. Fehler → Hilfestufe 1 · 3. Fehler → Hilfestufe 2 (Lösung mit Weg).
    Aufgaben mit Hilfe kommen am Rundenende in veränderter Form erneut. */
@@ -70,7 +71,8 @@
       st.tries++;
       st.answers.push(this.mode.brief ? this.mode.brief(answer, task) : answer);     // brief: kurze, lesbare Form für das Protokoll
       if (answer && answer.gesture) task.gesture = answer.gesture;
-      if (check.obs) for (const o of check.obs) if (!st.obs.includes(o)) st.obs.push(o);        // Beobachtungen auch bei richtiger Antwort (z. B. ZAEHLT)
+      if (check.obs) for (const o of check.obs) if (!st.obs.includes(o)) st.obs.push(o);
+      if (check.data) st.data = Object.assign(st.data || {}, check.data);                     // DaZ: Zusatzdaten fürs Protokoll (z. B. Richtung m>f)        // Beobachtungen auch bei richtiger Antwort (z. B. ZAEHLT)
       if (check.ok) { this._close(true); return { result: 'ok', check, task }; }
       st.fails++;
       st.err.push(check.errorCode || 'SONST');
@@ -104,6 +106,7 @@
       if (task.rep) entry.rep = 1;
       if (st.obs.length) entry.obs = st.obs.slice();
       if (task.gesture) entry.gesture = task.gesture;
+      if (st.data) entry.data = st.data;
       this.entries.push(entry);
       this.last = entry;
       if (task.rep) this.repDone++;

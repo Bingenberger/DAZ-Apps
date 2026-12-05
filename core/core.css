@@ -1,4 +1,5 @@
 /* übernommen aus lernapps@d87fb1d */
+/* DaZ: ⓘ der Startseite ohne eigene Zeile */
 /* core.css – gemeinsame Gestaltung aller Lernapps (T7).
    Größen in rem: die Grundschrift wächst mit dem Bildschirm (20 px am Tablet bis 30 px an der Tafel). */
 :root{
@@ -405,6 +406,7 @@ body.embed .top-title{ font-size:1rem; }
 .is-noread .mode-tile::before{ display:none; }
 .is-noread .mode-tile.is-sel{ box-shadow:0 0 0 .2rem var(--accent-d); }
 .level-more{ align-self:flex-start; }
+.home{ position:relative; } .home > .info-btn{ position:absolute; left:0; bottom:0; }   /* DaZ: ⓘ ohne eigene Zeile (Startseite mit 4 Stufen passt sonst nicht) */
 .info-btn{ align-self:flex-end; display:grid; place-items:center; width:48px; height:48px; border:0; border-radius:50%; background:transparent; color:var(--mute); }
 .info-btn svg{ width:1.6rem; height:1.6rem; }
 .related-list{ list-style:none; margin:0 0 .6rem; padding:0; display:flex; flex-direction:column; gap:.5rem; }

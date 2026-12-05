@@ -364,10 +364,17 @@ test('DaZ: Bezeichnungen N1/N2 und Vorlesetempo', () => {
 });
 test('DaZ: Weiter-üben-Verweise statt Heftverweisen', () => {
   LA.data.related = [{ id: 'w1', file: 'w1_artikel.html', title: 'Artikel-Werkstatt' }];
-  assert.deepStrictEqual(LA.log.weiterTitles(['w1', 'w9']), ['Artikel-Werkstatt']);
+  assert.deepStrictEqual(LA.log.weiterTitles(['w1', 'w9']), ['Artikel-Werkstatt', 'W9']);       // noch nicht gebaute App: Kürzel
   const m = { modes: [{ id: 'a' }], errorCodes: {}, competences: [{ id: 'k', title: 'Artikel', modes: ['a'], weiter: ['w1'] }] };
   const csv = LA.log.toCSV([{ profile: { name: 'Ali', lp: 'F' }, pdata: { log: [] } }], m);
   assert.ok(csv.split('\r\n')[0].endsWith(';Weiter üben in'));
   assert.ok(csv.split('\r\n')[1].endsWith(';Artikel-Werkstatt'));
+});
+test('DaZ: Zusatzdaten der Prüfung (check.data) stehen im Protokoll', () => {
+  const mode = { generate: () => ({ key: 'x', solution: 'm' }), check: (t, a) => a === 'm' ? { ok: true } : { ok: false, errorCode: 'ART_GENUS', data: { richtung: a + '>m' } } };
+  const r = new LA.engine.Round({ appId: 't', modeId: 'a', mode, level: 1, lp: 'S', size: 1, rng: LA.rng.mulberry32(1) });
+  r.next(); r.submit('f'); r.submit('m');
+  assert.deepStrictEqual(r.last.data, { richtung: 'f>m' });
+  assert.deepStrictEqual(r.last.err, ['ART_GENUS']);
 });
 console.log(n + ' Tests bestanden (Kern).');

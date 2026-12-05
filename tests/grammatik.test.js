@@ -1,4 +1,4 @@
-/* Tests des Grammatik-Moduls (DAZ-LERNAPPS.md T3.2, T13.2): node tests/grammatik.test.js */
+/* DaZ: neu – Tests des Grammatik-Moduls (DAZ-LERNAPPS.md T3.2, T13.2): node tests/grammatik.test.js */
 'use strict';
 const assert = require('assert');
 const path = require('path');

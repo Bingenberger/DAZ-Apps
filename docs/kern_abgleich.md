@@ -1,50 +1,86 @@
 # Abgleich mit dem Mathe-Kern (lernapps)
 
-Der Kern wurde aus `lernapps@d87fb1d` (2026-12-04) kopiert, nicht verlinkt. Fehlerbehebungen, die beide Projekte betreffen, in beiden eintragen und hier vermerken.
+Der Kern wurde aus `lernapps@d87fb1d` (2026-12-04) kopiert, nicht verlinkt. Fehlerbehebungen, die beide Projekte betreffen, in beiden eintragen.
+Diese Datei wird aus den Dateiköpfen erzeugt: `python3 tools/kern_abgleich.py`.
+
+## Übernommene Dateien
 
 | Datei | übernommen aus | DaZ-Änderung |
 |---|---|---|
-| `build.py` | lernapps@d87fb1d | DaZ: WEB-Adresse (Platzhalter), Größengrenzen 700 KB / 1 MB |
-| `handbuch.py` | lernapps@d87fb1d | – |
-| `test.sh` | lernapps@d87fb1d | – |
-| `core/base.js` | lernapps@d87fb1d | – |
+| `build.py` | lernapps@d87fb1d | WEB-Adresse (Platzhalter), Größengrenzen 700 KB / 1 MB |
+| `handbuch.py` | lernapps@d87fb1d | Grundlagen optional, Start-Links mit profil=n1\|n2 |
+| `test.sh` | lernapps@d87fb1d | zusätzlich Wortliste, Grammatik, Schreibcheck, Kursbaukasten-Bibliothek |
+| `core/base.js` | lernapps@d87fb1d | Lernwege N1/N2 (LP_LIST, LP_LABEL, LP_SHORT) |
 | `core/baukasten/baukasten.css` | lernapps@d87fb1d | – |
-| `core/baukasten/lib.js` | lernapps@d87fb1d | – |
+| `core/baukasten/lib.js` | lernapps@d87fb1d | Lernwege N1/N2 |
 | `core/baukasten/template.html` | lernapps@d87fb1d | – |
-| `core/baukasten/ui.js` | lernapps@d87fb1d | – |
+| `core/baukasten/ui.js` | lernapps@d87fb1d | Lernwege N1/N2, „Kind wählt“ bei allen (2) Lernwegen |
 | `core/components/cover.css` | lernapps@d87fb1d | – |
 | `core/components/cover.js` | lernapps@d87fb1d | – |
-| `core/core.css` | lernapps@d87fb1d | – |
-| `core/embed.js` | lernapps@d87fb1d | DaZ: Speicherschlüssel, Export-, Ergebnis- und Datenbanknamen ggs-daz |
-| `core/engine.js` | lernapps@d87fb1d | – |
-| `core/feedback.js` | lernapps@d87fb1d | – |
-| `core/hefte.js` | lernapps@d87fb1d | – |
-| `core/hefte.json` | lernapps@d87fb1d | – |
-| `core/index_template.html` | lernapps@d87fb1d | – |
+| `core/core.css` | lernapps@d87fb1d | ⓘ der Startseite ohne eigene Zeile |
+| `core/embed.js` | lernapps@d87fb1d | Speicherschlüssel, Export-, Ergebnis- und Datenbanknamen ggs-daz |
+| `core/engine.js` | lernapps@d87fb1d | Zusatzdaten der Prüfung (check.data) im Protokoll |
+| `core/feedback.js` | lernapps@d87fb1d | nur Eule lila (N1) und grau (N2) |
+| `core/index_template.html` | lernapps@d87fb1d | Regal mit Niveauwahl N1/N2, Bereiche Themen/Sprache, Tabelle ohne Heftbezug, profil=n1\|n2 |
 | `core/inputs.js` | lernapps@d87fb1d | – |
-| `core/learningview.js` | lernapps@d87fb1d | – |
-| `core/link.js` | lernapps@d87fb1d | – |
-| `core/log.js` | lernapps@d87fb1d | – |
-| `core/lvui.js` | lernapps@d87fb1d | – |
+| `core/learningview.js` | lernapps@d87fb1d | Lernwege N1/N2 |
+| `core/link.js` | lernapps@d87fb1d | Lernwege N1/N2, Link mit profil=n1\|n2 |
+| `core/log.js` | lernapps@d87fb1d | Weiter-üben-Verweise statt Heftverweisen |
+| `core/lvui.js` | lernapps@d87fb1d | kein Forscher-Hinweis, „Kind wählt“ bei allen Lernwegen (2 statt 3) |
 | `core/numpad.js` | lernapps@d87fb1d | – |
-| `core/preset.js` | lernapps@d87fb1d | – |
-| `core/profiles.js` | lernapps@d87fb1d | DaZ: Speicherschlüssel, Export-, Ergebnis- und Datenbanknamen ggs-daz |
+| `core/preset.js` | lernapps@d87fb1d | profil=n1\|n2, kein Fuchs |
+| `core/profiles.js` | lernapps@d87fb1d | Speicherschlüssel, Export-, Ergebnis- und Datenbanknamen ggs-daz |
 | `core/qr.js` | lernapps@d87fb1d | – |
-| `core/recorder.js` | lernapps@d87fb1d | DaZ: Speicherschlüssel, Export-, Ergebnis- und Datenbanknamen ggs-daz |
+| `core/recorder.js` | lernapps@d87fb1d | Speicherschlüssel, Export-, Ergebnis- und Datenbanknamen ggs-daz |
 | `core/rng.js` | lernapps@d87fb1d | – |
 | `core/scorm.js` | lernapps@d87fb1d | – |
-| `core/shell.js` | lernapps@d87fb1d | – |
-| `core/speech.js` | lernapps@d87fb1d | – |
-| `core/storage.js` | lernapps@d87fb1d | DaZ: Speicherschlüssel, Export-, Ergebnis- und Datenbanknamen ggs-daz |
-| `core/teacher.js` | lernapps@d87fb1d | – |
+| `core/shell.js` | lernapps@d87fb1d | Lernwege N1/N2, Vorlesetempo nach Lernweg, Nichtleser blendet Übungen mit nichtleser:false aus, Beispiel zeigt eigene Eingaben gelöst |
+| `core/speech.js` | lernapps@d87fb1d | Vorlesetempo nach Lernweg, Silben langsam vorlesen |
+| `core/storage.js` | lernapps@d87fb1d | Speicherschlüssel, Export-, Ergebnis- und Datenbanknamen ggs-daz |
+| `core/teacher.js` | lernapps@d87fb1d | Lernwege N1/N2 |
 | `core/template.html` | lernapps@d87fb1d | – |
-| `core/texts.json` | lernapps@d87fb1d | – |
-| `.github/workflows/pages.yml` | lernapps@d87fb1d | – |
-| `tests/check_dist.py` | lernapps@d87fb1d | – |
-| `tests/core.test.js` | lernapps@d87fb1d | DaZ: Speicherschlüssel und Export-Typ', () => { |
+| `tests/baukasten.test.js` | lernapps@d87fb1d | Lernwege N1/N2 (F/S) in der Test-App; Freischalt-Übung nur für N2 |
+| `tests/check_dist.py` | lernapps@d87fb1d | Größengrenzen 700 KB / 1 MB, Web-Adresse der DaZ-Apps |
+| `tests/core.test.js` | lernapps@d87fb1d | – |
+| `tests/e2e_baukasten.js` | lernapps@d87fb1d | Ziel-App z0_demo (Hör genau, Der/die/das), App-Einstellung Silben statt Pflicht-Verfahren, Lernwege N1/N2 |
+| `tests/e2e_learningview.js` | lernapps@d87fb1d | Ziel-App z0_demo (DaZ), Lernwege N1/N2, Antworten über Bildknöpfe, ohne Pflicht-Einstellung (noch keine DaZ-App mit requiredSettings) |
 | `tests/e2e_lib.js` | lernapps@d87fb1d | – |
-| `tests/env.local.sh` | lernapps@d87fb1d | – |
 | `tests/learningview.test.js` | lernapps@d87fb1d | – |
 | `tests/preset.test.js` | lernapps@d87fb1d | – |
-| `core/hefte.json` | lernapps@d87fb1d | geleert (`{}`), keine Heftverweise |
-| `tests/core.test.js` | lernapps@d87fb1d | ggs-daz-Erwartungen, Heft- und Mathe-Komponenten-Tests entfernt |
+
+## Neue Dateien (nur DaZ)
+
+| Datei | Zweck |
+|---|---|
+| `core/components/dropzones.css` | Ziehen und Ablegen |
+| `core/components/dropzones.js` | Ziehen und Ablegen mit Antippen- und Tastatur-Alternative (DAZ-LERNAPPS.md T4, Grundsatz „Ziehen ist nie die einzige Bedienung“). |
+| `core/components/keyboard.css` | Bildschirmtastatur |
+| `core/components/keyboard.js` | Bildschirmtastatur (DAZ-LERNAPPS.md D3 Schreiben, T4). |
+| `core/components/sentencestrip.css` | Satzstreifen: Verb gelb oval, Fragewort grün, Konjunktion grau, sonst weiß; Platz 2 gelb gerahmt |
+| `core/components/sentencestrip.js` | Satzstreifen (DAZ-LERNAPPS.md D2 Satzbau nach Grießhaber, T4): Wortkarten in Plätze legen, Platz 2 für das Verb markiert. |
+| `core/components/syllables.css` | Silbendarstellung |
+| `core/components/syllables.js` | Silbendarstellung (DAZ-LERNAPPS.md D3, T4): Bögen unter jeder Silbe, Farben im Wechsel oder ohne Hilfe. |
+| `core/components/wordcard.css` | Wortkarte |
+| `core/components/wordcard.js` | Wortkarte (DAZ-LERNAPPS.md B1, D2, T4). |
+| `core/grammatik.js` | Grammatik der DaZ-Apps (DAZ-LERNAPPS.md T3, T3.2): |
+| `core/schreibcheck.js` | vergleicht eine Schreibung mit dem Zielwort (DAZ-LERNAPPS.md D3.7, Anhang 1): |
+| `core/woerter.js` | Zugriff auf die Wortliste (DAZ-LERNAPPS.md B4, T3): eingebettet als LA_DATA.woerter (nur die Einträge der App). |
+| `tests/bildwort_test.py` | Einbettung der BildWort-Bilder im Build (DAZ-LERNAPPS.md T1, T3.3): python3 tests/bildwort_test.py |
+| `tests/e2e_komponenten.js` | E2E-Tests der DaZ-Komponenten auf der Testseite tests/lib/komponenten.html: node tests/e2e_komponenten.js [--shots] [--webkit] |
+| `tests/e2e_regal.js` | E2E-Test des DaZ-Regals (dist/index.html): Niveauwahl N1/N2, Bereiche Themen/Sprache, ausgegraute Apps, Lehrkraft-Tabelle ohne Heftspalte, |
+| `tests/e2e_z0_demo.js` | E2E-Test der Demo-App z0 (Hör genau, Der/die/das, Merkwort): node tests/e2e_z0_demo.js [--shots] [--webkit] |
+| `tests/grammatik.test.js` | Tests des Grammatik-Moduls (DAZ-LERNAPPS.md T3.2, T13.2): node tests/grammatik.test.js |
+| `tests/schreibcheck.test.js` | Tests der Schreibprüfung (DAZ-LERNAPPS.md D3.7, T13.3): node tests/schreibcheck.test.js |
+| `tests/woerter.test.js` | Tests der Wortliste und von core/woerter.js (DAZ-LERNAPPS.md B4, T13.1): node tests/woerter.test.js [--echt] |
+| `tools/bildwort_freigeben.py` | Freigabe der BildWort-Bilder nach Prüfung des Kontaktbogens (DAZ-LERNAPPS.md T3.3). |
+| `tools/bildwort_holen.py` | Bilder aus BildWort (symbole.urff.app, CC BY 4.0) für die Wortliste holen – nur in der Entwicklungsumgebung (DAZ-LERNAPPS.md T3.3). |
+| `tools/einmalig/wortliste_stufe1.py` | einmaliger Generator der Wortliste Stufe 1; Quelle ist danach daten/woerter.json (Änderungen dort, nicht hier). |
+| `tools/kern_abgleich.py` | schreibt docs/kern_abgleich.md aus den Dateiköpfen. |
+| `tools/woerter_pruefen.js` | Prüfung eines Wortlisten-Eintrags (DAZ-LERNAPPS.md B4, T13.1) – genutzt von tests/woerter.test.js und build.py (über node). |
+
+## Für den Mathe-Kern interessant
+
+- `core/lvui.js`, `core/baukasten/ui.js`: „Kind wählt“ hing an genau 3 Lernwegen; jetzt an der Zahl der Lernwege (in Mathe ohne Wirkung).
+- `core/engine.js`: `check.data` landet als `entry.data` im Protokoll.
+- `core/shell.js`: Beispielaufgabe zeigt eigene Eingaben (`mode.input`) gelöst und gesperrt.
+- `core/log.js`: „Weiter üben in“ nennt eine noch nicht gebaute App mit ihrem Kürzel statt sie wegzulassen.

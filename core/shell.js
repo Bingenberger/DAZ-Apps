@@ -1,5 +1,5 @@
 /* übernommen aus lernapps@d87fb1d */
-/* DaZ: Lernwege N1/N2, Vorlesetempo nach Lernweg */
+/* DaZ: Lernwege N1/N2, Vorlesetempo nach Lernweg, Nichtleser blendet Übungen mit nichtleser:false aus, Beispiel zeigt eigene Eingaben gelöst */
 /* shell.js – App-Rahmen: Kopfzeile, Profilwahl, Startbildschirm mit Modus-Kacheln, Rundenansicht, Ergebnisansicht.
    Eine App meldet sich mit LA.app = { modes: { <id>: { generate, check, render, applyHint?, praise?, label?, variant?, example? } }, tool? }
    und wird über LA.shell.start() gestartet (siehe build.py). */
@@ -82,6 +82,7 @@
     /* ---------- Hilfen für Modi und Stufen ---------- */
     modes() {
       let ms = LA.engine.modesFor(shell.manifest, shell.lp, LA.profiles.settings).filter(m => shell.app.modes[m.id]);
+      if (shell.noread) ms = ms.filter(m => m.nichtleser !== false);           // DaZ: Übungen, die Lesen/Schreiben brauchen, im Nichtleser-Modus ausblenden
       if (shell.params.lock && shell.params.modus && ms.some(m => m.id === shell.params.modus)) ms = ms.filter(m => m.id === shell.params.modus);
       return ms;
     },
@@ -170,7 +171,7 @@
       const a = (href, text) => h('a', { href, text, target: '_blank', rel: 'noopener' });
       const changes = [...new Set(ids.flatMap(i => sy[i].changes || []))];
       return h('div', { class: 'credits' },
-        h('p', {}, 'Bilder: ', a('https://symbole.urff.app', 'symbole.urff.app'), ' · ', a('https://creativecommons.org/licenses/by/4.0/deed.de', 'CC BY 4.0')),
+        h('p', {}, 'Bilder: ', a('https://symbole.urff.app', 'symbole.urff.app'), ' (', a('https://creativecommons.org/licenses/by/4.0/deed.de', 'CC BY 4.0'), ')'),      // DaZ: Namensnennung wie im Plan
         changes.length ? h('p', { class: 't-mute', text: 'Änderungen: ' + changes.join(', ') + '.' }) : null,
         h('p', { class: 't-mute', text: 'Verwendete Symbole: ' + ids.map(i => sy[i].word + (sy[i].attribution ? ' (' + sy[i].attribution + ')' : '')).join(', ') + '.' }));
     },
@@ -421,6 +422,11 @@
         shell.numpad = new LA.Numpad(shell.entry, {});
         shell.numpad.text = String(task.solution);
         shell.numpad.off();
+      }
+      else if (shell.mode.input) {                       // DaZ: eigene Eingabe der App gelöst und gesperrt zeigen
+        const inp = shell.mode.input(shell.entry, task, () => {}, shell.ctx()) || {};
+        if (inp.solution) inp.solution(task);
+        if (inp.lock) inp.lock();
       }
     },
 

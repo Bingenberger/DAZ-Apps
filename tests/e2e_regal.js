@@ -10,7 +10,7 @@ const { args, ok, eq, section, newContext, newPage, main } = require('./e2e_lib'
 const ROOT = path.join(__dirname, '..');
 
 const TMP = fs.mkdtempSync(path.join(os.tmpdir(), 'daz-regal-'));
-for (const name of ['build.py', 'handbuch.py', 'core', 'tools', 'daten', 'assets/fonts', 'assets/svg', 'assets/bildwort/manifest.json']) {
+for (const name of ['build.py', 'handbuch.py', 'core', 'tools', 'daten', 'assets/fonts', 'assets/svg', 'assets/bildwort']) {      // mit den freigegebenen Bildern
   fs.cpSync(path.join(ROOT, name), path.join(TMP, name), { recursive: true });
 }
 for (const a of ['k1', 'k2', 'w1']) fs.cpSync(path.join(__dirname, 'fixtures', 'regal', a), path.join(TMP, 'apps', a + '_attrappe'), { recursive: true });

@@ -1,5 +1,5 @@
 /* übernommen aus lernapps@d87fb1d */
-/* DaZ: Lernwege N1/N2 */
+/* DaZ: Lernwege N1/N2, „Kind wählt“ bei allen (2) Lernwegen */
 /* ui.js – Bedienung des Kursbaukastens. Daten: BK_DATA = { apps:[…], web }; Logik: BK (lib.js). */
 (function () {
   'use strict';
@@ -98,7 +98,7 @@
     $('stufeFest').disabled = $('stufe').value === '';
     if ($('stufeFest').disabled) $('stufeFest').checked = false;
     const lps = BK.commonProfiles(app, modi, appSettings());
-    const frei = !modi.length || lps.length === 3;    // sonst sähe ein Kind mit anderem Lernweg keine Übung
+    const frei = !modi.length || lps.length === Object.keys(LPNAME).length;    // sonst sähe ein Kind mit anderem Lernweg keine Übung (DaZ: 2 Lernwege)
     fill($('profil'), (frei ? [['', 'Kind wählt / wie im Profil']] : []).concat(lps.map(p => [p, LPNAME[p]])), true);
     const p = preset();
     if (!titleTouched) { const t = BK.title(app, p); $('titel').value = t; p.titel = t; }

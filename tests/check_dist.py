@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 # übernommen aus lernapps@d87fb1d
+# DaZ: Größengrenzen 700 KB / 1 MB, Web-Adresse der DaZ-Apps
 """Prüft die gebauten Dateien in dist/ (T13.5): Dateigröße und keine Netzwerkzugriffe im Quelltext.
 Erlaubt sind nur Namespace-URIs (z. B. http://www.w3.org/2000/svg) und die veröffentlichte Adresse der Apps
 (build.WEB: Ziel der Direktlinks und QR-Codes, wird nie geladen) sowie die Ziel-Origin von LearningView (postMessage, wird nie geladen)."""
@@ -9,8 +10,8 @@ import zipfile
 from pathlib import Path
 
 DIST = Path(__file__).resolve().parent.parent / "dist"
-TARGET, LIMIT = 400 * 1024, 800 * 1024
-ALLOWED = re.compile(r"https?://(www\.w3\.org/|www\.imsproject\.org/xsd/|www\.adlnet\.org/xsd/|www\.imsglobal\.org/xsd/|bingenberger\.github\.io/mathe_lernapps/|symbole\.urff\.app|learningview\.org(?![/\w.])|creativecommons\.org/licenses/by/4\.0/)")
+TARGET, LIMIT = 700 * 1024, 1024 * 1024        # DaZ: Ziel 700 KB, Obergrenze 1 MB
+ALLOWED = re.compile(r"https?://(www\.w3\.org/|www\.imsproject\.org/xsd/|www\.adlnet\.org/xsd/|www\.imsglobal\.org/xsd/|bingenberger\.github\.io/daz_lernapps/|symbole\.urff\.app|learningview\.org(?![/\w.])|creativecommons\.org/licenses/by/4\.0/)")
 FORBIDDEN = [r"https?://", r"\bfetch\s*\(", r"XMLHttpRequest", r"\bWebSocket\b", r"\bEventSource\b", r"sendBeacon", r"\bimport\s*\(", r"<link\b", r"<script[^>]+\bsrc=", r"@import", r"url\(\s*(?!['\"]?data:)"]
 fails = 0
 
@@ -37,7 +38,7 @@ if not files:
     sys.exit("Keine HTML-Dateien in dist/ – erst build.py ausführen.")
 for f in files:
     size = f.stat().st_size
-    state = "ok" if size <= TARGET else ("über dem Ziel 400 KB" if size <= LIMIT else "ÜBER DER OBERGRENZE 800 KB")
+    state = "ok" if size <= TARGET else ("über dem Ziel 700 KB" if size <= LIMIT else "ÜBER DER OBERGRENZE 1 MB")
     print(f"{f.name}: {size / 1024:.0f} KB ({state})")
     if size > LIMIT:
         fails += 1

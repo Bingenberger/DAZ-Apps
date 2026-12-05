@@ -1,5 +1,6 @@
 #!/bin/bash
 # übernommen aus lernapps@d87fb1d
+# DaZ: zusätzlich Wortliste, Grammatik, Schreibcheck, Kursbaukasten-Bibliothek
 # Baut eine App und führt alle Tests aus:  ./test.sh [app] [--shots] [--webkit]     (Standard: z0_demo)
 # Umgebung: PW_PATH = Pfad zum playwright-Modul, CHROME_PATH = Chromium (optional).
 cd "$(dirname "$0")" || exit 1
@@ -11,6 +12,10 @@ set -e
 python3 build.py "$app" --scorm
 node tests/core.test.js | tail -1
 node tests/learningview.test.js | tail -1
+node tests/woerter.test.js | tail -1
+node tests/grammatik.test.js | tail -1
+node tests/schreibcheck.test.js | tail -1
+node tests/baukasten.test.js | tail -1
 node "apps/$app/tasks.test.js" | tail -1
 python3 tests/check_dist.py
 node "tests/e2e_$app.js" "${flags[@]}"

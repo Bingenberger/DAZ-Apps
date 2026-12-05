@@ -1,4 +1,4 @@
-/* Tests der Schreibprüfung (DAZ-LERNAPPS.md D3.7, T13.3): node tests/schreibcheck.test.js */
+/* DaZ: neu – Tests der Schreibprüfung (DAZ-LERNAPPS.md D3.7, T13.3): node tests/schreibcheck.test.js */
 'use strict';
 const assert = require('assert');
 const path = require('path');

@@ -1,4 +1,4 @@
-/* Tests der Wortliste und von core/woerter.js (DAZ-LERNAPPS.md B4, T13.1): node tests/woerter.test.js [--echt]
+/* DaZ: neu – Tests der Wortliste und von core/woerter.js (DAZ-LERNAPPS.md B4, T13.1): node tests/woerter.test.js [--echt]
    Ohne --echt wird gegen eine Bild-Attrappe geprüft (jedes genannte Bild gilt als vorhanden); mit --echt gegen assets/bildwort/manifest.json. */
 'use strict';
 const assert = require('assert');
