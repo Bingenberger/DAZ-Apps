@@ -1,0 +1,3 @@
+{ "id": "w1", "file": "w1_attrappe.html", "title": "Artikel-Werkstatt", "klassen": [1, 2, 3, 4], "bereich": "Sprach-Werkstatt",
+  "components": [], "modes": [{ "id": "artikel", "title": "Artikel zuordnen", "phase": 2 }], "levels": [{ "id": 1, "title": "Stufe 1" }], "settings": {}, "errorCodes": {},
+  "competences": [{ "id": "c", "title": "Artikel", "modes": ["artikel"] }] }

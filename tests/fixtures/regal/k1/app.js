@@ -1,0 +1,1 @@
+LA.app = { modes: {} };

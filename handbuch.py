@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 # übernommen aus lernapps@d87fb1d
+# DaZ: Grundlagen optional, Start-Links mit profil=n1|n2
 """Lehrerhandbuch der Mathe-Lernapps: PDF, DOCX und die Texte für die Übersichtsseite.
 
     python3 build.py --handbuch     # PDF und DOCX nach dist/handbuch/, danach die Übersichtsseite
@@ -91,7 +92,9 @@ def sections(path: Path) -> list[tuple[str, str]]:
 
 
 def grundlagen() -> list[dict]:
-    return [{"title": t, "html": md(body)} for t, body in sections(SRC / "grundlagen.md")]
+    """DaZ: ohne handbuch/grundlagen.md (Handbuch noch nicht geschrieben) leer statt Abbruch."""
+    path = SRC / "grundlagen.md"
+    return [{"title": t, "html": md(body)} for t, body in sections(path)] if path.exists() else []
 
 
 def ranges(nums: list[int]) -> str:
@@ -189,7 +192,7 @@ def for_index(adir: Path, m: dict) -> dict | None:
     if d is None:
         return None
     pages = json.loads(B.read(SEITEN)) if SEITEN.exists() else {}
-    start = {mo["id"]: m["file"] + "?modus=" + mo["id"] + ("&profil=Fuchs" if mo.get("profiles") == ["Fuchs"] else "") for mo in m["modes"]}
+    start = {mo["id"]: m["file"] + "?modus=" + mo["id"] + ({"F": "&profil=n1", "S": "&profil=n2"}.get(mo["profiles"][0], "") if len(mo.get("profiles", [])) == 1 else "") for mo in m["modes"]}
     return {"kern": d["kern"], "unterricht": d["unterricht"], "stufen": d["stufen"], "page": pages.get(d["code"]),
             "modes": [dict({k: v for k, v in mo.items() if not k.startswith("_")}, start=start[mo["id"]]) for mo in d["modes"]]}
 

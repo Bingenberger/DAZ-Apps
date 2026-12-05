@@ -1,5 +1,5 @@
 /* übernommen aus lernapps@d87fb1d */
-/* DaZ: Lernwege N1/N2 */
+/* DaZ: Lernwege N1/N2, Link mit profil=n1|n2 */
 /* link.js – Direktlink und QR-Code zu einer Übungsform (Knopf in der Kopfzeile).
    Der Link führt zur Online-Fassung: läuft die App selbst im Netz, auf deren Adresse; sonst (Datei, SCORM) auf LA.data.build.web.
    Parameter wie in embed.js: modus, stufe, profil, lock. Einstellungen der App, die von der Voreinstellung abweichen,
@@ -22,7 +22,7 @@
       const q = new URLSearchParams();
       if (o.modeId) q.set('modus', o.modeId);
       if (o.level != null) q.set('stufe', String(o.level));
-      if (o.lp) q.set('profil', o.lp);
+      if (o.lp) q.set('profil', { F: 'n1', S: 'n2' }[o.lp] || o.lp);       // DaZ: profil=n1|n2
       if (o.lock) q.set('lock', '1');
       if (o.settings && Object.keys(o.settings).length) q.set('vorgabe', LA.preset.encode({ v: 1, app: LA.data.manifest.id, app_settings: o.settings }));
       return link.base() + '?' + q.toString();

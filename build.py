@@ -290,8 +290,7 @@ def build(app: str, scorm: bool) -> bool:
     return size <= SIZE_LIMIT
 
 
-AREAS = [("zahlen", "Zahlen und Operationen"), ("muster", "Muster und Strukturen"), ("groessen", "Größen und Messen"),
-         ("raum", "Raum und Form"), ("daten", "Daten und Zufall")]
+AREAS = [("themen", "Themenkisten"), ("sprache", "Sprach-Werkstätten")]     # DaZ: Bereiche der Lehrkraftansicht (wie das Regal)
 
 
 def zip_files(zpath: Path, files: list[Path]) -> None:
@@ -305,26 +304,22 @@ def zip_files(zpath: Path, files: list[Path]) -> None:
             z.writestr(info, f.read_bytes())
 
 
-# Lernapp-Regal (Z0): Bereiche der Kinderansicht. Zuordnung nach dem Kürzel, im Manifest überschreibbar ("regal": "geo").
-KID_AREAS = [("zahl", "Zahlen"), ("rechnen", "Rechnen"), ("mal", "Mal und Geteilt"), ("geo", "Geometrie"), ("groessen", "Größen"), ("knobeln", "Knobeln")]
-KID_AREA_BY_LETTER = {"a": "zahl", "b": "rechnen", "c": "mal", "d": "knobeln", "e": "groessen", "f": "geo", "g": "knobeln"}
+# DaZ-Regal: zwei Bereiche – Themenkisten (k…) und Sprach-Werkstätten (w…); im Manifest überschreibbar ("regal": "themen"|"sprache").
+KID_AREAS = AREAS
+KID_AREA_BY_LETTER = {"k": "themen", "w": "sprache"}
 LP_ALL = ["F", "S"]
 
 
-def heft_labels(m: dict, all_hefte: dict) -> list[str]:
-    """Alle Heftverweise eines Manifests als Heftnummer mit Titel (wie core/hefte.js, ohne Seitenangabe), F- und Fuchs-Hefte eingeschlossen."""
-    out = []
-    for c in m.get("competences", []):
-        for kind, refs in c.get("hefte", {}).items():
-            for r in refs:
-                t = all_hefte.get(r.split()[0])
-                if not t:
-                    continue
-                nr = f"Fuchs K{t['klasse']}-{t['heft']}" if t.get("reihe") == "Fuchs" else f"K{t['klasse']}-{t['heft']}" + ("F" if kind == "F" else "")
-                lab = f"{nr} „{t['titel']}“"
-                if lab not in out:
-                    out.append(lab)
-    return out
+def regal_bereich(m: dict) -> str | None:
+    return m.get("regal") or KID_AREA_BY_LETTER.get(m["id"][0])
+
+
+def wortanzahl(m: dict) -> int:
+    """Anzahl der Wörter aus der Wortliste, die die App verwendet (Spalte der Lehrkraft-Tabelle)."""
+    wpath = ROOT / "daten" / "woerter.json"
+    if not m.get("woerter") or not wpath.exists():
+        return 0
+    return len(woerter_auswahl(m, json.loads(read(wpath))))
 
 
 def link_data(m: dict) -> list[dict]:
@@ -345,35 +340,31 @@ def build_index() -> Path:
     Vorschaubilder kommen aus dist/vorschau/ (node tests/vorschau.js); ohne Bild zeigt die Karte das Kürzel.
     Die Handbuchtexte (apps/<app>/handbuch.md, handbuch/grundlagen.md) stehen bei jeder Karte zum Aufklappen."""
     import handbuch
-    area_id = {title: aid for aid, title in AREAS}
-    all_hefte = {}                                          # DaZ: keine Heftverweise (Regal wird in Task 12 umgebaut)
     apps, htmls, zips = [], [], []
     for adir in sorted(p for p in APPS.iterdir() if (p / "manifest.json").exists()):
         m = json.loads(read(adir / "manifest.json"))
         out = DIST / m["file"]
         if m.get("index") is False:                           # Demo-Apps stehen nicht in der Übersicht
             continue
-        kid = m.get("regal") or KID_AREA_BY_LETTER.get(m["id"][0])
+        kid = regal_bereich(m)
         if kid not in dict(KID_AREAS):
-            raise SystemExit(f"{adir.name}: unbekannter Regal-Bereich {kid!r}")
+            raise SystemExit(f"{adir.name}: unbekannter Regal-Bereich {kid!r} (Kürzel k… oder w…, sonst \"regal\": \"themen\"|\"sprache\")")
         if not out.exists():                                  # noch nicht gebaut: im Regal ausgegraut, keine Karte zum Herunterladen
             apps.append({"code": m["id"].upper(), "title": m["title"], "subtitle": m.get("subtitle", ""), "klassen": m["klassen"],
-                         "area": area_id.get(m["leitidee"], "zahlen"), "kid": kid, "file": m["file"], "present": False,
-                         "hefte": heft_labels(m, all_hefte), "lp": [], "modes": [], "link": []})
+                         "area": kid, "kid": kid, "bereich": m.get("bereich", ""), "woerter": wortanzahl(m), "file": m["file"], "present": False,
+                         "lp": [], "modes": [], "link": []})
             continue
-        if m["leitidee"] not in area_id:
-            raise SystemExit(f"{adir.name}: unbekannte Leitidee {m['leitidee']!r} (Übersichtsseite)")
         stem = Path(m["file"]).stem
         scorm, shot = DIST / "scorm" / f"{stem}_scorm.zip", DIST / "vorschau" / f"{stem}.jpg"
         modes = []
         for mo in m["modes"]:
             note = [n for n, on in (("Partnerspiel", mo.get("partner")), ("frei", mo.get("free") and not mo.get("partner")),
-                                    ("nur Fuchs", mo.get("profiles") == ["Fuchs"])) if on]
+                                    ("nur N1", mo.get("profiles") == ["F"]), ("nur N2", mo.get("profiles") == ["S"])) if on]
             modes.append({"title": mo["title"], "note": ", ".join(note)})
         apps.append({
             "code": m["id"].upper(), "title": m["title"], "subtitle": m.get("subtitle", ""), "klassen": m["klassen"],
-            "area": area_id[m["leitidee"]], "kid": kid, "file": m["file"], "present": True, "size": out.stat().st_size,
-            "hefte": heft_labels(m, all_hefte), "lp": [p for p in LP_ALL if any(p in mo.get("profiles", LP_ALL) for mo in m["modes"])],
+            "area": kid, "kid": kid, "bereich": m.get("bereich", ""), "woerter": wortanzahl(m), "file": m["file"], "present": True, "size": out.stat().st_size,
+            "lp": [p for p in LP_ALL if any(p in mo.get("profiles", LP_ALL) for mo in m["modes"])],
             "link": link_data(m),
             **({"settings": {k: v for k, v in m.get("settings", {}).items() if k in m.get("settingsInfo", {})}, "settingsInfo": m["settingsInfo"],
                 "requiredSettings": m.get("requiredSettings", [])} if m.get("settingsInfo") else {}),      # Einstellungen der App für den Link-Generator
@@ -386,7 +377,7 @@ def build_index() -> Path:
         if scorm.exists():
             zips.append(scorm)
     bulk = []
-    for name, label, files in (("mathe_lernapps_html.zip", "Alle Apps als HTML-Dateien", htmls), ("mathe_lernapps_scorm.zip", "Alle SCORM-Pakete", zips)):
+    for name, label, files in (("daz_lernapps_html.zip", "Alle Apps als HTML-Dateien", htmls), ("daz_lernapps_scorm.zip", "Alle SCORM-Pakete", zips)):
         if files:
             zip_files(DIST / "pakete" / name, files)
             bulk.append({"file": f"pakete/{name}", "label": label, "size": (DIST / "pakete" / name).stat().st_size})
@@ -398,6 +389,7 @@ def build_index() -> Path:
         "__FONT400__": b64(ASSETS / "fonts" / "andika-400.woff2"),
         "__FONT700__": b64(ASSETS / "fonts" / "andika-700.woff2"),
         "__OWL__": svg_inline(ASSETS / "svg" / "eule-grau.svg").replace(' role="img" aria-label="Eule"', ""),
+        "__OWL_LILA__": svg_inline(ASSETS / "svg" / "eule-lila.svg").replace(' role="img" aria-label="Eule"', ""),
         "__DATA__": js_json(data),
         "__QR__": read(CORE / "qr.js"),
         "__GEAR__": svg_inline(ASSETS / "svg" / "icons" / "gear.svg"),
@@ -416,7 +408,6 @@ def build_index() -> Path:
 def build_baukasten() -> Path:
     """Kursbaukasten dist/baukasten.html (nur für Lehrkräfte): Übungen einer App mit fester Vorgabe als HTML, SCORM-Paket oder Link.
     Die Seite holt die fertige App-Datei per fetch von derselben Adresse und setzt die Vorgabe ein (core/baukasten/lib.js)."""
-    all_hefte = {}                                          # DaZ: keine Heftverweise (Regal wird in Task 12 umgebaut)
     apps = []
     for adir in sorted(p for p in APPS.iterdir() if (p / "manifest.json").exists()):
         m = json.loads(read(adir / "manifest.json"))
@@ -427,7 +418,7 @@ def build_baukasten() -> Path:
             if src.get("unlock"):
                 mo["unlock"] = src["unlock"]
         apps.append({"id": m["id"], "code": m["id"].upper(), "file": m["file"], "title": m["title"], "subtitle": m.get("subtitle", ""),
-                     "klassen": m["klassen"], "hefte": heft_labels(m, all_hefte), "modes": modes, "settings": m.get("settings", {}),
+                     "klassen": m["klassen"], "hefte": [], "modes": modes, "settings": m.get("settings", {}),
                      "settingsInfo": m.get("settingsInfo", {}), "requiredSettings": m.get("requiredSettings", [])})
     bdir = CORE / "baukasten"
     parts = {

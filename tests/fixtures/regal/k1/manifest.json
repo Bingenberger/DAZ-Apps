@@ -1,0 +1,3 @@
+{ "id": "k1", "file": "k1_attrappe.html", "title": "Ich und du", "subtitle": "Attrappe für den Regal-Test", "klassen": [1, 2, 3, 4], "bereich": "Themenkiste",
+  "components": [], "modes": [{ "id": "hoeren", "title": "Hören und zeigen", "phase": 2 }], "levels": [{ "id": 1, "title": "Stufe 1" }], "settings": {}, "errorCodes": {},
+  "competences": [{ "id": "c", "title": "Wörter verstehen", "modes": ["hoeren"] }], "woerter": { "kisten": ["k1"] } }
