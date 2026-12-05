@@ -44,3 +44,19 @@
   .round.is-wide[data-kind="garagen"] { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); grid-template-rows: auto minmax(0, 1fr); grid-template-areas: "p p" "w e"; }
   .round.is-wide[data-kind="garagen"] .entry { align-content: center; }
 }
+
+/* Welcher Artikel fehlt? */
+.lk-box { display: flex; flex-direction: column; align-items: center; gap: .8rem; margin: auto; }
+.lk-bild { position: relative; display: flex; gap: .3rem; }
+.lk-bild img { width: 120px; height: 120px; object-fit: contain; }
+.lk-bild.is-pl img { width: 84px; height: 84px; }
+.lk-satz { font-size: 2rem; font-weight: 600; line-height: 1.5; text-align: center; margin: 0; }
+.lk-luecke { display: inline-block; min-width: 3.4em; padding: 0 .2em; border-bottom: 3px solid #5b6670; text-align: center; }
+.lk-luecke.is-voll { border-bottom-style: solid; background: #f1f4f6; border-radius: 6px 6px 0 0; }
+.lk-wahl { display: flex; flex-wrap: wrap; justify-content: center; gap: .8rem; width: 100%; }
+.lk-art { min-width: 7rem; min-height: 4rem; font-size: 1.7rem; font-weight: 700; }
+.lk-art.is-ok, .lk-art.is-solution { box-shadow: 0 0 0 5px #cfead7; border-color: #2f8a4a; }
+/* Durchstreichung (kein/keine): dunkle Linie und ✕, keine Rotfärbung */
+.kein-x { position: absolute; inset: -6px; pointer-events: none; }
+.kein-x::before, .kein-x::after { content: ''; position: absolute; left: 50%; top: 50%; width: 120%; height: 7px; background: #2f3437; border-radius: 4px; transform: translate(-50%, -50%) rotate(35deg); opacity: .85; }
+.kein-x::after { transform: translate(-50%, -50%) rotate(-35deg); }

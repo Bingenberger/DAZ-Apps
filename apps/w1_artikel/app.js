@@ -21,11 +21,13 @@
     const alle = nomenMitBild(), n1 = alle.filter(id => W(id).niveau === 1);
     return lp === 'F' && n1.length >= 8 ? n1 : alle;
   }
-  /** Passt das Wort zur Stufe? Stufe 1 nur der/die; Wörter nur in der Mehrzahl (die Eltern) nur in Stufe 3. */
+  /** Passt das Wort zur Stufe? Stufe 1 nur der/die; Wörter nur in der Mehrzahl (die Eltern) nur in Stufe 3;
+      ein/eine, kein/keine nicht bei Wörtern ohne Mehrzahl (Stoff- und Sammelwörter: *ein Wasser). */
   function stufePasst(level, id) {
     const e = W(id);
     if (level === 3) return !!(e.genus || e.nurMehrzahl);
     if (e.nurMehrzahl || !e.genus) return false;
+    if (level >= 4 && e.nurEinzahl) return false;
     return level === 1 ? e.genus !== 'n' : true;
   }
   /** Wörter für Lernweg und Stufe; filter (optional) schränkt weiter ein. Kisten-Filter fällt bei < 4 Treffern weg. */
@@ -152,6 +154,86 @@
     pool: (level, lp) => pool(lp, level)
   };
 
+  /* ---------- Form 3: Welcher Artikel fehlt? ---------- */
+  /* Prädikat je Merkmal (erstes passendes), Einzahl/Mehrzahl; einzelne Wörter mit eigenem Prädikat; ohne Prädikat kein Satz. */
+  const PRAED = [['person', 'lacht.', 'lachen.'], ['belebt', 'schläft.', 'schlafen.'], ['koerper', 'tut weh.', 'tun weh.'], ['essbar', 'ist lecker.', 'sind lecker.'],
+    ['trinkbar', 'ist kalt.', 'sind kalt.'], ['kleidung', 'ist neu.', 'sind neu.'], ['tragbar', 'liegt auf dem Tisch.', 'liegen auf dem Tisch.'], ['ort', 'ist groß.', 'sind groß.']];
+  const PRAED_WORT = { haar: ['ist lang.', 'sind lang.'], hausaufgabe: ['ist schwer.', 'sind schwer.'], aufgabe: ['ist schwer.', 'sind schwer.'],
+    stundenplan: ['hängt an der Wand.', 'hängen an der Wand.'], bild: ['hängt an der Wand.', 'hängen an der Wand.'], name: ['ist schön.', 'sind schön.'],
+    pause: ['ist lang.', 'sind lang.'], wort: ['ist lang.', 'sind lang.'], satz: ['ist lang.', 'sind lang.'], fenster: ['ist offen.', 'sind offen.'], kleidung: ['ist neu.', 'sind neu.'] };
+  function praedikat(id, pl) {
+    const e = W(id), eigen = PRAED_WORT[id], p = eigen ? [null].concat(eigen) : PRAED.find(x => (e.merkmale || []).includes(x[0]));
+    return p ? p[pl ? 2 : 1] : null;
+  }
+  const gross = s => s[0].toUpperCase() + s.slice(1);
+  /** Lückensatz als Teile: Lösung (Artikel), Text davor und danach. Stufe 4/5: „Das ist ___ Ball.“ */
+  function satzTeile(id, level, zahl) {
+    const e = W(id), pl = zahl === 'pl' || e.nurMehrzahl;
+    if (level >= 4) return { loes: art(e.genus, level === 5 ? 'kein' : 'unbest'), vor: 'Das ist ', nach: ' ' + e.wort + '.' };
+    const p = praedikat(id, pl);
+    if (!p) return null;
+    return { loes: pl ? 'die' : art(e.genus, 'best'), vor: '', nach: ' ' + (pl ? e.plural || e.wort : e.wort) + ' ' + p };
+  }
+  function satz(id, level, zahl) {
+    const s = satzTeile(id, level, zahl);
+    return s && s.vor + (s.vor ? s.loes : gross(s.loes)) + s.nach;
+  }
+  const WAHL = { 1: ['der', 'die'], 2: ['der', 'die', 'das'], 3: ['der', 'die', 'das'], 4: ['ein', 'eine'], 5: ['kein', 'keine'] };
+  const GENUS_VON = { der: 'm', die: 'f', das: 'n' };
+  const luecke = {
+    make(id, level, lp, rng, zahl) {
+      const e = W(id);
+      if (level === 3) zahl = e.nurMehrzahl ? 'pl' : e.nurEinzahl ? 'sg' : zahl || (rng.next() < 0.33 ? 'pl' : 'sg');
+      else zahl = 'sg';
+      const s = satzTeile(id, level, zahl), ganz = satz(id, level, zahl), loesung = ganz.slice(0, -1);
+      const wort = level >= 4 ? unbestNP(id, level === 5) : label(id, zahl === 'pl' ? 'pl' : undefined);
+      return {
+        key: 'luecke:' + id + (zahl === 'pl' ? ':pl' : level >= 4 ? ':' + s.loes : ''), kind: 'luecke', answerType: 'component', wide: true, level,
+        prompt: t('p.luecke'), say: ganz, spoken: t('p.luecke') + ' ' + s.vor + ' … ' + s.nach, solution: s.loes, loesung, wort,
+        data: { id, zahl, level, vor: s.vor, nach: s.nach, wahl: WAHL[level].slice() }, meta: { competence: 'genus' },
+        hints: [{ stage: 1, text: t('h1'), spoken: t('h1') + ' ' + wort, action: 'h1' }, { stage: 2, text: t('h2', { label: loesung }), action: 'h2' }]
+      };
+    },
+    check(task, a) {
+      if (a === task.solution) return { ok: true };
+      if (task.data.zahl === 'pl') return { ok: false, errorCode: 'ART_PL' };
+      if (task.data.level >= 4) return { ok: false, errorCode: 'ART_UNBEST', data: { richtung: a + '>' + task.solution } };
+      return { ok: false, errorCode: 'ART_GENUS', data: { richtung: GENUS_VON[a] + '>' + GENUS_VON[task.solution] } };
+    },
+    praise: task => t('ok.satz', { satz: task.loesung }),
+    render(stage, task, ctx) {
+      cur = { task };
+      const rd = stage.closest('.round'); if (rd) rd.dataset.kind = task.kind;
+      stil(stage, ctx);
+      const e = W(task.data.id), pl = task.data.zahl === 'pl' || e.nurMehrzahl;
+      const bild = h('div', { class: 'lk-bild' + (pl ? ' is-pl' : '') + (task.data.level === 5 ? ' is-kein' : '') }, (pl ? [0, 1, 2] : [0]).map(() => LA.symbol(e.bild, '')),
+        task.data.level === 5 ? h('span', { class: 'kein-x', 'aria-hidden': 'true' }) : null);
+      cur.luecke = h('span', { class: 'lk-luecke', 'aria-label': t('luecke') }, ' ');
+      const vor = task.data.vor, nach = task.data.nach;
+      stage.append(h('div', { class: 'lk-box' }, bild, h('p', { class: 'lk-satz' }, vor, cur.luecke, nach)));
+    },
+    input(entry, task, submit) {
+      const reihe = h('div', { class: 'lk-wahl' });
+      cur.wahl = task.data.wahl.map(a => {
+        const b = h('button', { type: 'button', class: 'btn lk-art', 'data-id': a, text: a, onclick: () => { b.blur(); cur.last = b; fuelle(a); submit(a); } });
+        reihe.append(b);
+        return b;
+      });
+      const fuelle = a => { cur.luecke.textContent = a ? (task.data.vor ? a : gross(a)) : ' '; cur.luecke.classList.toggle('is-voll', !!a); };
+      entry.append(reihe);
+      return {
+        mark: k => { if (k === 'ok' && cur.last) cur.last.classList.add('is-ok'); },
+        retry: () => fuelle(''),
+        solution: tk => { fuelle(tk.solution); cur.wahl.forEach(b => b.classList.toggle('is-solution', b.dataset.id === tk.solution)); },
+        lock: () => cur.wahl.forEach(b => { b.disabled = true; })
+      };
+    },
+    applyHint(hint, task) {
+      if (hint.action === 'h1' && stimme() && !(LA.shell && LA.shell.autoSpeak && LA.shell.autoSpeak())) LA.speech.speak(task.wort);
+    },
+    pool: (level, lp) => pool(lp, level, id => !!satzTeile(id, level, 'sg'))
+  };
+
   /* ---------- Rahmen: Modus aus einer Form ---------- */
   function onResult(task, res) {
     if (res.result !== 'ok' && res.result !== 'solution') return;
@@ -175,12 +257,12 @@
     };
   }
 
-  const FORMEN = { garagen };
+  const FORMEN = { garagen, luecke };
   const modes = {};
   for (const m of LA.data.manifest.modes || []) if (FORMEN[m.id]) modes[m.id] = modus(m.id, FORMEN[m.id]);
 
   LA.app = {
     modes,
-    W1: { SYM, garagen: level => GARAGEN[level].slice(), pool, basis, stufePasst, reihenfolge }
+    W1: { SYM, garagen: level => GARAGEN[level].slice(), pool, satz, basis, stufePasst, reihenfolge }
   };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

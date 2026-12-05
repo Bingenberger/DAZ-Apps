@@ -24,6 +24,10 @@ async function answer(page, t, right) {
     await page.locator('.art-pool .art-chip').click();
     return page.locator('.garage[data-z="' + z + '"]').click();
   }
+  if (t.kind === 'luecke') {
+    const a = right ? t.solution : t.data.wahl.find(x => x !== t.solution);
+    return page.locator('.lk-art[data-id="' + a + '"]').click();
+  }
   throw new Error('unbekannte Übung ' + t.kind);
 }
 async function waehle(page, modeId, level) {

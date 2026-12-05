@@ -17,5 +17,8 @@
   "res.3": "Super! Du kennst die Artikel.",
   "res.2": "Gut gemacht!",
   "res.1": "Du hast schon viel geschafft.",
-  "res.0": "Üb noch einmal. Du schaffst das."
+  "res.0": "Üb noch einmal. Du schaffst das.",
+  "p.luecke": "Welcher Artikel fehlt? Tipp auf das Wort.",
+  "ok.satz": "Richtig! {satz}.",
+  "luecke": "Lücke"
 }
