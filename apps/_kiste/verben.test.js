@@ -140,4 +140,31 @@ test('Nichtleser: Mini-Aufgaben nur mit Gerätestimme sichtbar', () => {
   LA.speech.available = false; assert.ok(!sicht().includes('blatt'));
 });
 
+test('Final: Stufe ohne Aktionsverb – Runde nie größer als die verfügbaren Werkzeuge, kein Verb doppelt', () => {
+  setApp();
+  const lv = 2;                                             // N1-Paket 2: nur Nomen
+  assert.ok(!K.stufe(lv, 'F').some(id => W[id].wortart === 'verb'));
+  for (let s = 1; s <= 50; s++) {
+    const r = round('blatt', lv, 'F', s, 5), seen = [];
+    assert.ok(r.size <= 3, 'Rundengröße ' + r.size);
+    for (let i = 0; i < r.size; i++) { const t = r.next(); assert.ok(!seen.includes(t.data.id), 'doppelt: ' + t.data.id); seen.push(t.data.id); r.submit(Object.assign({ bild: t.solution.ziel }, t.solution)); }
+  }
+});
+
+test('Final: Nichtleser bekommen kein „Verbinde das Wort …“ (Wortzeile nur als Text)', () => {
+  setApp();
+  const vorher = LA.shell; LA.shell = { noread: true };
+  const rng = LA.rng.mulberry32(4);
+  for (let i = 0; i < 2000; i++) assert.notStrictEqual(LA.app.modes.blatt.generate(1, 'S', rng).solution.aktion, 'verbinden');
+  assert.notStrictEqual(LA.app.FORMEN.blatt.make('verbinden', 'S', rng, 1).solution.aktion, 'verbinden');
+  LA.shell = vorher;
+});
+
+test('Final: Nichtleser – Stimme abgeschaltet → Mini-Aufgaben ausgeblendet', () => {
+  LA.speech.available = true; LA.speech.enabled = false;
+  assert.ok(!LA.app.sichtbarFuerNichtleser(M.modes.find(m => m.id === 'blatt')));
+  LA.speech.enabled = true;
+  assert.ok(LA.app.sichtbarFuerNichtleser(M.modes.find(m => m.id === 'blatt')));
+});
+
 console.log(n + ' Tests bestanden (Kisten-Logik mit Verben).');

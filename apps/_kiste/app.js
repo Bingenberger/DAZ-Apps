@@ -30,12 +30,14 @@
     /** Runde nie größer als die Wörter der Stufe (kein Wort zweimal als Lösung); mit Filter nie größer als die passenden Wörter (Stufe + Auffüllung). */
     rundengroesse(level, lp, size, filter) {
       const n = Math.min(size, K.stufe(level, lp).length);
-      return Math.max(1, filter ? Math.min(n, K.passend(level, lp, filter).length || n) : n);
+      if (!filter) return Math.max(1, n);
+      const p = K.passend(level, lp, filter).length || K.pool(lp).filter(filter).length;      // Stufe ohne passendes Wort: so viele wie der passende Vorrat (naechstes nimmt ihn)
+      return Math.max(1, Math.min(n, p || n));
     },
     /** Passende Wörter einer Stufe; sind es weniger als eine Runde (K0: Nomen-Übung in einem Paket mit Verben), aufgefüllt aus dem passenden Vorrat. */
     passend(level, lp, f) {
       const st = K.stufe(level, lp), ids = st.filter(f);
-      if (!ids.length || ids.length >= Math.min(st.length, RUNDE[lp])) return ids;
+      if (!KISTE.wortarten || !ids.length || ids.length >= Math.min(st.length, RUNDE[lp])) return ids;     // nur Kisten mit Verben (K0); K2 bleibt im Paket
       return ids.concat(K.pool(lp).filter(id => f(id) && !st.includes(id)));
     },
     /** Ablenker: gleiche Wortart, nie verwechselbar oder Bild-Doppelgänger, nur erlaubte Wörter der Kiste. */
@@ -807,7 +809,12 @@
   FORMEN.blatt = {
     passt: hatSatz('blatt'),
     make(id, lp, rng, level, opt) {
-      const e = satzZu('blatt', id, lp, rng, opt), aktion = e.b.n, ziel = e.b.d;
+      let e = satzZu('blatt', id, lp, rng, opt);
+      if (nichtleser() && e.b.n === 'verbinden') {          // Nichtleser: Wortzeile ist nur Text → kein Verbinden
+        const andere = saetzeFuer('blatt', lp).filter(x => x.b.n !== 'verbinden');
+        if (andere.length) { const x = rng.pick(andere); e = { v: x.v, b: x.b, s: G.satz(x.v, x.b, WD()) }; }
+      }
+      const aktion = e.b.n, ziel = e.b.d;
       const andere = K.ablenker(ziel, lp === 'F' ? 2 : 3, rng, blattDinge());
       const dinge = rng.shuffle([ziel].concat(andere)), bilder = rng.shuffle(dinge.slice());
       return aufgabe('blatt', aktion, { prompt: t('p.blatt'), say: e.s.text, solution: { aktion, ziel }, key: 'blatt:' + e.s.text,
@@ -1183,7 +1190,7 @@
     artikel: ['einsviele', 'wasistdas'], merkwort: ['wasistdas', 'silben'], silben: ['merkwort', 'hoeren'], blitz: ['lesen', 'wasistdas'],
     stimmt: ['lesen', 'hoeren'], luecke: ['saetze', 'wasistdas'], saetze: ['luecke'], liesmach: ['luecke', 'saetze'], blatt: ['luecke', 'hoeren'] };
   /** Nichtleser sehen Übungen ohne nichtleser:false; nichtleser:'stimme' nur mit Gerätestimme (Mini-Aufgaben). */
-  const sichtbarFuerNichtleser = m => m.nichtleser !== false && !(m.nichtleser === 'stimme' && !(LA.speech && LA.speech.available));
+  const sichtbarFuerNichtleser = m => m.nichtleser !== false && !(m.nichtleser === 'stimme' && !stimme());
   /** Übungen, die das Kind gerade sieht und die auf dieser Stufe freigeschaltet sind. */
   function sichtbar(lp, level) {
     const M = LA.data.manifest, set = (LA.profiles && LA.profiles.root && LA.profiles.settings) || { app: {} };

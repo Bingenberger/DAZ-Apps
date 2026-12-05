@@ -88,7 +88,7 @@ test('Wortübungen: je Modus × Stufe × Lernweg ' + N + ' Aufgaben – Lösung 
     if (!LA.engine.levels(M, mode, lp).length) continue;
     for (const lv of LA.engine.levels(M, mode, lp).map(l => l.id)) {
       const FM = LA.app.FORMEN[mode], rng = LA.rng.mulberry32(lv * 31 + lp.length);
-      const stufe = FM.passt ? K.passend(lv, lp, id => FM.passt(id, lp)) : K.stufe(lv, lp);      // Stufe, bei zu wenig passenden Wörtern aufgefüllt (K0)
+      const stufe = FM.passt && KISTE.wortarten ? K.passend(lv, lp, id => FM.passt(id, lp)) : K.stufe(lv, lp);      // nur Kisten mit Verben (K0) füllen auf; K2: immer aus dem Paket
       for (let i = 0; i < N; i++) {
         const t = LA.app.modes[mode].generate(lv, lp, rng);
         assert.strictEqual(t.kind, mode);
@@ -243,6 +243,7 @@ test('Satzübungen: je Modus × Stufe × Lernweg ' + NS + ' Aufgaben – Satz au
         if (o) assert.ok(KISTE.szene.orte.some(x => x.id === o), 'Ort in der Szene: ' + o);
         assert.ok(t.data.dinge.includes(n) && new Set(t.data.dinge).size === t.data.dinge.length);
       }
+      if (!KISTE.wortarten && K.stufe(lv, lp).some(x => LA.app.FORMEN[mode].passt(x, lp))) assert.ok(K.stufe(lv, lp).includes(t.data.id), mode + ' ' + lp + ' ' + lv + ': ' + t.data.id + ' nicht im Paket (K2 füllt nicht auf)');
       if (mode === 'luecke' && !t.data.verb && t.data.teil.art !== 'ohne') assert.ok(/^(der|die|das|den|dem|ein|eine|einen|einem|einer) /i.test(t.solution), 'Lücke beginnt mit dem Artikel (Präposition steht im Satz): ' + t.solution);
       if (mode === 'luecke' && t.data.teil && t.data.teil.praep) assert.ok(t.data.satz.includes(t.data.teil.praep + ' ' + t.solution), 'Präposition vor der Lücke: ' + t.data.satz);
       if (mode === 'luecke' && lp === 'F') { assert.strictEqual(new Set(t.data.choices).size, 3); for (const c of t.data.choices) if (c !== t.solution) assert.ok(!LA.app.modes.luecke.check(t, c).ok); }
