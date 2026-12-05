@@ -124,29 +124,45 @@ def woerter_und_bilder(app: str, manifest: dict) -> tuple[dict, dict]:
         print(f"HINWEIS {app}: node fehlt – Wortliste nicht geprüft")
     if fehler:
         raise SystemExit(f"{app}: Wortliste ungültig: " + "; ".join(f"{k}: {', '.join(v)}" for k, v in fehler.items()))
-    bm_path = ASSETS / "bildwort" / "manifest.json"
-    bm = json.loads(read(bm_path)) if bm_path.exists() else {}
-    woerter, symbole, total = {}, {}, 0
+    woerter, symbole = {}, {}
+    bild = bild_einbetter(app, symbole)
     for wid in ids:
         e = dict(alle[wid])
-        bid = e.get("bild")
-        if bid and bid not in symbole:
-            be = bm.get(bid)
-            if not be or be.get("approved") is not True:
-                print(f"HINWEIS {app}: Bild {bid} ({e['wort']}) {'fehlt' if not be else 'ist nicht freigegeben'} – Wort ohne Bild")
-                bid = None
-            else:
-                raw = (ASSETS / "bildwort" / be["file"]).read_bytes()
-                if len(raw) > BILD_MAX:
-                    raise SystemExit(f"{app}: Bild {bid} ist größer als 8 KB ({len(raw) // 1024} KB)")
-                total += len(raw)
-                symbole[bid] = {"word": be.get("word", e["wort"]), "src": "data:image/webp;base64," + base64.b64encode(raw).decode(),
-                                "changes": be.get("changes", []), "attribution": be.get("attribution", "symbole.urff.app")}
-        e["bild"] = bid
+        e["bild"] = bild(e.get("bild"), e["wort"])
         woerter[wid] = e
-    if total > BILDER_MAX:
-        raise SystemExit(f"{app}: Bilder zusammen {total // 1024} KB, erlaubt sind 400 KB")
     return woerter, symbole
+
+
+def bild_einbetter(app: str, symbole: dict):
+    """Liefert bild(bid, wort) → bid oder None: bettet ein freigegebenes Bild in symbole ein (je ≤ 8 KB, zusammen ≤ 400 KB)."""
+    bm_path = ASSETS / "bildwort" / "manifest.json"
+    bm = json.loads(read(bm_path)) if bm_path.exists() else {}
+
+    def bild(bid, wort):
+        if not bid or bid in symbole:
+            return bid
+        be = bm.get(bid)
+        if not be or be.get("approved") is not True:
+            print(f"HINWEIS {app}: Bild {bid} ({wort}) {'fehlt' if not be else 'ist nicht freigegeben'} – ohne Bild")
+            return None
+        raw = (ASSETS / "bildwort" / be["file"]).read_bytes()
+        if len(raw) > BILD_MAX:
+            raise SystemExit(f"{app}: Bild {bid} ist größer als 8 KB ({len(raw) // 1024} KB)")
+        if sum(v["bytes"] for v in symbole.values()) + len(raw) > BILDER_MAX:
+            raise SystemExit(f"{app}: Bilder zusammen über 400 KB")
+        symbole[bid] = {"word": be.get("word", wort), "src": "data:image/webp;base64," + base64.b64encode(raw).decode(), "bytes": len(raw),
+                        "changes": be.get("changes", []), "attribution": be.get("attribution", "symbole.urff.app")}
+        return bid
+    return bild
+
+
+def anlaute(app: str, manifest: dict, symbole: dict):
+    """DaZ (T4): Anlauttabelle für die Bildschirmtastatur, nur wenn das Manifest die Komponente keyboard nennt."""
+    path = ROOT / "daten" / "anlaute.json"
+    if "keyboard" not in manifest.get("components", []) or not path.exists():
+        return None
+    bild = bild_einbetter(app, symbole)
+    return {laut: {"wort": e["wort"], "bild": bild(e.get("bild"), e["wort"])} for laut, e in json.loads(read(path)).items()}
 
 
 
@@ -174,11 +190,13 @@ def build_html(app: str, scorm: bool) -> tuple[dict, str]:
             continue
         related.append({"id": rm["id"], "file": rm["file"], "title": rm["title"], "subtitle": rm.get("subtitle", "")})
     woerter, symbole = woerter_und_bilder(app, manifest)   # DaZ: Wortliste und freigegebene BildWort-Bilder
+    tabelle = anlaute(app, manifest, symbole)
     data = {
         "manifest": manifest,
         "related": related,
         "symbole": symbole,
         "woerter": woerter,
+        **({"anlaute": tabelle} if tabelle is not None else {}),
         "texts": texts,
         "assets": {"mascots": mascots, "icons": icons},
         "build": {"version": VERSION, "date": date.today().isoformat(), "scorm": scorm, "web": WEB},

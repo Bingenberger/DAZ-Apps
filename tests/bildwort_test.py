@@ -91,6 +91,26 @@ class BildWortBuild(unittest.TestCase):
         self.assertIn("silben", r.stdout + r.stderr)
 
 
+    def test_anlaute_mit_keyboard(self):
+        webp(self.tmp / "assets" / "bildwort" / "apfel.webp", "#00ff00")
+        self.manifest["apfel"] = {"id": "apfel", "word": "Apfel", "file": "apfel.webp", "approved": True, "attribution": "symbole.urff.app", "changes": []}
+        self.write()
+        (self.tmp / "daten" / "anlaute.json").write_text(json.dumps({"A": {"wort": "Apfel", "bild": "apfel"}, "H": {"wort": "Heft", "bild": "heft"}}), encoding="utf-8")
+        mpath = self.tmp / "apps" / "t0_test" / "manifest.json"
+        m = json.loads(mpath.read_text(encoding="utf-8"))
+        r = self.build()
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertNotIn("anlaute", self.data()[1])                      # ohne keyboard keine Anlauttabelle
+        m["components"] = ["keyboard"]
+        mpath.write_text(json.dumps(m), encoding="utf-8")
+        r = self.build()
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        d = self.data()[1]
+        self.assertEqual(d["anlaute"]["A"], {"wort": "Apfel", "bild": "apfel"})
+        self.assertIn("apfel", d["symbole"])
+        self.assertIsNone(d["anlaute"]["H"]["bild"])                     # heft ist nicht freigegeben
+
+
 class BildLeer(unittest.TestCase):
     def test_leeres_bild_wird_erkannt(self):
         import importlib.util, sys

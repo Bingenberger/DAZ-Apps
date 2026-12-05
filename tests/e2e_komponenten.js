@@ -12,7 +12,8 @@ for (const [id, e] of Object.entries(BM)) symbole[id] = { word: e.word, src: '..
 const icons = {};
 for (const f of fs.readdirSync(path.join(ROOT, 'assets', 'svg', 'icons'))) icons[f.replace(/\.svg$/, '')] = fs.readFileSync(path.join(ROOT, 'assets', 'svg', 'icons', f), 'utf8');
 const texts = JSON.parse(fs.readFileSync(path.join(ROOT, 'core', 'texts.json'), 'utf8'));
-const DATA = { manifest: {}, texts, assets: { mascots: {}, icons }, build: {}, woerter: W, symbole };
+const anlaute = JSON.parse(fs.readFileSync(path.join(ROOT, 'daten', 'anlaute.json'), 'utf8'));
+const DATA = { manifest: {}, texts, assets: { mascots: {}, icons }, build: {}, woerter: W, symbole, anlaute };
 const URL = 'file://' + path.join(ROOT, 'tests', 'lib', 'komponenten.html');
 const SHOTS = path.join(__dirname, 'screenshots');
 
@@ -142,6 +143,52 @@ async function ablage(page) {
   eq(await page.evaluate(() => { dz.highlight(null); return document.querySelectorAll('.is-highlight').length; }), 0, 'highlight(null) hebt Markierung auf');
 }
 
+async function tastatur(page) {
+  section('Bildschirmtastatur');
+  const neu = opts => page.evaluate(o => {
+    const app = document.getElementById('app'); app.replaceChildren();
+    if (window.kb) window.kb.destroy();
+    window.ok_ = []; window.inp = [];
+    window.kb = new LA.Keyboard(app, Object.assign(o, { onOk: t => ok_.push(t), onInput: t => inp.push(t) }));
+  }, opts);
+  await neu({ layout: 'anlaut', ersterGross: true });
+  for (const k of ['s', 't', 'i', 'f', 't']) await page.locator('.kb-letter[data-k="' + k + '"]').click();
+  eq(await page.locator('.kb-display').innerText(), 'Stift', 'Anzeige Stift (erster Buchstabe groß)');
+  await page.locator('.kb-ok').click();
+  eq(await page.evaluate(() => ok_), ['Stift'], 'onOk(Stift)');
+  await page.locator('.kb-back').click();
+  eq(await page.evaluate(() => kb.text), 'Stif', 'Löschtaste löscht');
+  eq((await page.evaluate(() => inp)).slice(-1), ['Stif'], 'onInput');
+  eq((await page.$$('input, textarea, [contenteditable]')).length, 0, 'kein Texteingabefeld im DOM');
+  const disp = await page.locator('.kb-display').evaluate(e => [e.getAttribute('role'), e.getAttribute('aria-readonly'), e.getAttribute('inputmode')]);
+  eq(disp, ['textbox', 'true', 'none'], 'Anzeige: role, aria-readonly, inputmode');
+  ok(await page.locator('.kb-letter[data-k="a"] img').count() === 1, 'Anlaut-Taste mit Bild');
+  ok(await page.locator('.kb-letter[data-k="sch"]').count() === 1, 'Taste Sch');
+  await page.evaluate(() => kb.clear());
+  await page.locator('.kb-shift').click(); await page.locator('.kb-letter[data-k="h"]').click(); await page.locator('.kb-letter[data-k="u"]').click();
+  eq(await page.evaluate(() => kb.text), 'Hu', 'Umschalttaste gilt für einen Buchstaben');
+  await neu({ layout: 'abc' });
+  await page.keyboard.type('Stiff'); await page.keyboard.press('Backspace'); await page.keyboard.type('t'); await page.keyboard.press('Enter');
+  eq(await page.evaluate(() => ok_), ['Stift'], 'physische Tasten');
+  for (const k of ['ä', 'ö', 'ü', 'ß', 'q', 'z', 'y']) ok(await page.locator('.kb-letter[data-k="' + k + '"]').count() === 1, 'abc-Taste ' + k);
+  ok(await page.locator('.kb-letter img').count() === 0, 'abc ohne Bilder');
+  await neu({ layout: 'vorgabe', buchstaben: ['H', 'u', 'n', 'd'], ablenker: 2 });
+  eq(await page.locator('.kb-letter').count(), 6, 'vorgabe: 4 + 2 Tasten');
+  ok(await page.evaluate(() => ['h', 'u', 'n', 'd'].every(k => document.querySelector('.kb-letter[data-k="' + k + '"]'))), 'vorgabe enthält die Buchstaben des Worts');
+  await neu({ layout: 'abc', gross: 'immer', maxLen: 3 });
+  for (const k of ['h', 'u', 'n', 'd']) await page.locator('.kb-letter[data-k="' + k + '"]').click();
+  eq(await page.evaluate(() => kb.text), 'HUN', 'gross immer und maxLen');
+  const m = await page.evaluate(() => { kb.mark('again'); kb.markStellen([1]); const r = { again: document.querySelector('.kb-display').classList.contains('is-again'),
+    st: [...document.querySelectorAll('.kb-ch')].map(e => e.classList.contains('is-stelle')) }; kb.lock(); document.querySelector('.kb-letter[data-k="a"]').click(); r.t = kb.text; return r; });
+  eq(m, { again: true, st: [false, true, false], t: 'HUN' }, 'mark, markStellen, lock');
+  for (const layout of ['anlaut', 'abc']) {
+    await neu({ layout });
+    const small = await page.evaluate(() => [...document.querySelectorAll('.kb-key')].map(e => e.getBoundingClientRect()).filter(r => r.width < 47.5 || r.height < 47.5).length);
+    eq(small, 0, 'Tasten mindestens 48 px (' + layout + ')');
+    ok(!(await page.evaluate(() => document.scrollingElement.scrollWidth > innerWidth + 1)), 'Tastatur passt in die Breite (' + layout + ')');
+  }
+}
+
 main('komponenten', async (browser, name) => {
   for (const [w, h] of [[1024, 768], [768, 1024]]) {
     const ctx = await newContext(browser, { viewport: { width: w, height: h } });
@@ -151,6 +198,8 @@ main('komponenten', async (browser, name) => {
     const shot = async teil => { if (args.includes('--shots')) { fs.mkdirSync(SHOTS, { recursive: true }); await page.screenshot({ path: path.join(SHOTS, 'komponenten_' + teil + '_' + w + 'x' + h + '_' + name + '.png') }); } };
     await wortkarte(page); await shot('wortkarte');
     await ablage(page); await page.evaluate(() => scrollTo(0, 0)); await page.waitForTimeout(250); await shot('ablage');
+    await tastatur(page);
+    for (const layout of ['anlaut', 'abc']) { await page.evaluate(l => { kb.destroy(); const a = document.getElementById('app'); a.replaceChildren(); window.kb = new LA.Keyboard(a, { layout: l, ersterGross: true, onOk() {} }); }, layout); await shot('tastatur_' + layout); }
     eq(page.errors, [], 'keine Fehler im Browser');
     await ctx.close();
   }
