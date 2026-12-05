@@ -100,6 +100,21 @@
     if (zeichen != null && zeichen !== satz.ende) return { ok: false, errorCode: 'SATZZEICHEN' };
     return { ok: true };
   }
-  LA.w5 = { SAETZE, EXTRA, K, text, chunk, pruefe };
+  /** Typische Lernerstellungen eines Satzes: [{ order, code }] (Satz-Detektiv). */
+  function fehlstellungen(satz) {
+    const o = satz.karten.map((_, i) => i), last = o.length - 1, out = [];
+    const zug = (von, nach) => { const a = o.slice(); const [x] = a.splice(von, 1); a.splice(nach, 0, x); return a; };
+    const v = satz.karten.findIndex(k => k.rolle === 'verb'), v2 = satz.karten.findIndex(k => k.rolle === 'verb2');
+    if (satz.typ === 'aussage' && o.length >= 3) {
+      if (o.length >= 4) out.push(zug(v, 2));
+      out.push(v2 < 0 ? zug(v, last) : zug(v2, v2 - 1));
+      if (satz.start != null) out.push([satz.start].concat(o.filter(i => i !== satz.start)));
+    }
+    if (satz.typ === 'jn') out.push(zug(0, 1));
+    if (satz.typ === 'w') out.push(zug(1, last));
+    if (satz.typ === 'ns') out.push(zug(last, 1));
+    return out.map(order => ({ order, code: pruefe(satz, order).errorCode })).filter(f => f.code);
+  }
+  LA.w5 = { SAETZE, EXTRA, K, text, chunk, pruefe, fehlstellungen };
   if (typeof module !== 'undefined') module.exports = LA.w5;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

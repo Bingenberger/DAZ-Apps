@@ -1,0 +1,304 @@
+{
+  "index": true,
+  "id": "w5",
+  "file": "w5_satzbau.html",
+  "title": "Satzbau-Werkstatt",
+  "subtitle": "Satzstreifen: Verb an Platz 2 · Fragen · Satzklammer · weil-Sätze",
+  "klassen": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "regal": "sprache",
+  "bereich": "Sprache und Sprachgebrauch untersuchen · Satzbau",
+  "components": [
+    "dropzones",
+    "sentencestrip"
+  ],
+  "woerter": [
+    "malen",
+    "lachen",
+    "weinen",
+    "buch",
+    "milch",
+    "apfel",
+    "brille",
+    "schere",
+    "lernen",
+    "schwimmen",
+    "bild",
+    "saft",
+    "nudel",
+    "familie",
+    "schulhof",
+    "stift",
+    "lehrerin",
+    "wohnen",
+    "heissen",
+    "essen",
+    "trinken",
+    "toilette",
+    "sport",
+    "helfen",
+    "hausaufgabe",
+    "lesen",
+    "turnhalle",
+    "ankreuzen",
+    "anziehen",
+    "ausmalen",
+    "haus",
+    "mensa",
+    "muetze",
+    "schule",
+    "durst",
+    "hunger",
+    "traurig",
+    "froh",
+    "jacke",
+    "melden",
+    "baby",
+    "muede"
+  ],
+  "levels": [
+    {
+      "id": 1,
+      "title": "Zwei- und Dreiwortsätze"
+    },
+    {
+      "id": 2,
+      "title": "Vier Satzglieder, Ja/Nein-Fragen"
+    },
+    {
+      "id": 3,
+      "title": "W-Fragen"
+    },
+    {
+      "id": 4,
+      "title": "Satzklammer",
+      "profiles": [
+        "S"
+      ]
+    },
+    {
+      "id": 5,
+      "title": "Umstellung",
+      "profiles": [
+        "S"
+      ]
+    },
+    {
+      "id": 6,
+      "title": "Nebensatz: weil, wenn, dass",
+      "profiles": [
+        "S"
+      ]
+    },
+    {
+      "id": 7,
+      "title": "Gemischt",
+      "profiles": [
+        "S"
+      ]
+    },
+    {
+      "id": 8,
+      "title": "Profi",
+      "profiles": [
+        "S"
+      ]
+    }
+  ],
+  "modes": [
+    {
+      "id": "hoeren",
+      "title": "Satz hören und legen",
+      "icon": "hoeren",
+      "profiles": [
+        "F",
+        "S"
+      ],
+      "nichtleser": "stimme",
+      "levels": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "rp": "P"
+    },
+    {
+      "id": "bild",
+      "title": "Satz bauen zum Bild",
+      "icon": "zeigen",
+      "profiles": [
+        "F",
+        "S"
+      ],
+      "nichtleser": false,
+      "levels": [
+        1,
+        2,
+        4,
+        5,
+        7
+      ],
+      "rp": "P"
+    },
+    {
+      "id": "fragen",
+      "title": "Fragen bauen",
+      "icon": "sprechen",
+      "profiles": [
+        "F",
+        "S"
+      ],
+      "nichtleser": false,
+      "levels": [
+        2,
+        3,
+        7
+      ],
+      "rp": "P"
+    },
+    {
+      "id": "klammer",
+      "title": "Satzklammer",
+      "icon": "ziehen",
+      "profiles": [
+        "S"
+      ],
+      "nichtleser": false,
+      "levels": [
+        4,
+        7
+      ],
+      "rp": "P"
+    },
+    {
+      "id": "umstellen",
+      "title": "Umstell-Probe",
+      "icon": "ziehen",
+      "profiles": [
+        "S"
+      ],
+      "nichtleser": false,
+      "levels": [
+        5,
+        7
+      ],
+      "rp": "P"
+    },
+    {
+      "id": "weil",
+      "title": "Weil-Sätze",
+      "icon": "ziehen",
+      "profiles": [
+        "S"
+      ],
+      "nichtleser": false,
+      "levels": [
+        6,
+        7
+      ],
+      "rp": "P"
+    },
+    {
+      "id": "detektiv",
+      "title": "Satz-Detektiv",
+      "icon": "eye",
+      "profiles": [
+        "S"
+      ],
+      "nichtleser": false,
+      "levels": [
+        7
+      ],
+      "rp": "R"
+    },
+    {
+      "id": "erfinder",
+      "title": "Satz-Erfinder (Profi)",
+      "icon": "partner",
+      "profiles": [
+        "S"
+      ],
+      "nichtleser": false,
+      "levels": [
+        8
+      ],
+      "free": true,
+      "partner": true,
+      "rp": "P"
+    }
+  ],
+  "settings": {},
+  "settingsInfo": {},
+  "errorCodes": {
+    "V2_FEHLT": "Verb nicht an Platz 2",
+    "V_ENDE_HS": "Verb im Hauptsatz am Ende",
+    "INVERSION_FEHLT": "Umstellung: Subjekt vor dem Verb („Heute Ali spielt“)",
+    "KLAMMER_OFFEN": "zweiter Verbteil nicht am Ende",
+    "NS_VERB": "Verb im Nebensatz nicht am Ende",
+    "FRAGE_STELLUNG": "Frage: Verb bzw. Fragewort nicht vorn",
+    "SATZZEICHEN": "falsches Satzzeichen"
+  },
+  "competences": [
+    {
+      "id": "v2",
+      "title": "Aussagesätze: Verb an Platz 2, auch nach Umstellung",
+      "modes": [
+        "hoeren",
+        "bild",
+        "umstellen"
+      ],
+      "weiter": [
+        "k1",
+        "k3"
+      ]
+    },
+    {
+      "id": "fragen",
+      "title": "Ja/Nein-Fragen und W-Fragen bauen",
+      "modes": [
+        "fragen"
+      ],
+      "weiter": [
+        "k1"
+      ]
+    },
+    {
+      "id": "klammer",
+      "title": "Satzklammer: zweiter Verbteil am Ende",
+      "modes": [
+        "klammer"
+      ],
+      "weiter": [
+        "w8"
+      ]
+    },
+    {
+      "id": "nebensatz",
+      "title": "Nebensatz mit weil, wenn, dass: Verb am Ende",
+      "modes": [
+        "weil"
+      ],
+      "weiter": [
+        "k1"
+      ]
+    },
+    {
+      "id": "detektiv",
+      "title": "Fehler im Satzbau erkennen und reparieren",
+      "modes": [
+        "detektiv"
+      ],
+      "weiter": [
+        "w8"
+      ]
+    }
+  ]
+}
