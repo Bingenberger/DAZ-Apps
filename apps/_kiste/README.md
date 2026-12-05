@@ -123,3 +123,15 @@ T12:
 - [x] E2E Chromium + WebKit, Netz blockiert, Layout in vier Formaten ohne Überlappung (`node tests/e2e_k2.js --shots [--webkit]`)
 
 Tests: `./test.sh k2_schulsachen [--shots] [--webkit]` (baut, Kern-, Kisten- und Build-Tests, `tests/e2e_k2.js`).
+
+## Artikel mein, weh am Satzende (seit K5)
+
+Nominalgruppen kennen `"art": "mein"` (Grammatik `ART.mein`, Mehrzahl *meine*). *weh* ist eine feste Karte mit Rolle `verb2` und steht damit
+wie ein trennbares Präfix am Satzende („Heute tut weh mein Knie.“ → KLAMMER_OFFEN). Der Lückensatz bietet bei *mein* die Formen mein/meine/meinen an.
+Eine Präposition am Satzanfang bleibt im Satz stehen („Mit ___ schmecke ich die Suppe.“).
+
+## Abnahme K5 Mein Körper (2026-12-05)
+
+- `node tests/kisten.test.js`: Zahl passt zum Körperteil (*zwei* nur bei paarigen, *zehn* bei Fingern/Zehen), Sinn passt zum Organ, *weh* am Ende, *mein* richtig dekliniert; ähnliche Körperbilder gegenseitig verwechselbar.
+- `node apps/_kiste/tasks.test.js k5_koerper`: alle Übungen N1/N2.
+- `./test.sh k5_koerper --shots --webkit`: alle Übungen, Satzstreifen mit *weh*, Lückensatz mit *mein* und mit Präposition am Satzanfang, Nichtleser, Layout in vier Formaten.

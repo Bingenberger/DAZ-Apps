@@ -24,6 +24,13 @@ Wortliste `daten/woerter.json` (339 Einträge, Kisten K0–K7) mit Anlauttabelle
 Demo-App `z0_demo` (siehe `apps/z0_demo/README.md`). Alle Tests: `./test.sh z0_demo --shots --webkit`, dazu `tests/e2e_learningview.js`,
 `tests/e2e_baukasten.js`, `tests/e2e_komponenten.js`, `tests/e2e_regal.js` (jeweils mit `--webkit`).
 
+## Stand Auftrag 7 (2026-12-05)
+
+Themenkiste **K5 Mein Körper** (`dist/k5_koerper.html`): Körperteile und Sinne (*Das ist die Nase. Ich habe zwei Augen.* → *Heute tut mein Knie weh. Mit den Ohren höre ich die Musik.*).
+Neu im Kern: Artikel *mein* (mein/meine/meinen/meinem/meiner); *weh* steht als Satzklammer am Satzende. Kein „Lies und mach“.
+Lesetexte: N1 „Simon sagt …“, „Das bin ich“; N2 „Beim Sport“, „Unsere Sinne“. Text- und Vorlese-Liste: `dist/texte/k5_textliste.txt`, `dist/texte/k5_vorlesen.txt` – bitte gegenlesen.
+Tests: `./test.sh k5_koerper --shots --webkit`.
+
 ## Stand Auftrag 6 (2026-12-05)
 
 Themenkiste **K3 Schulhaus und Schultag** (`dist/k3_schulhaus.html`): Räume, Personen, Fächer, Pause (*Ich gehe auf die Toilette.* → *In der zweiten Stunde haben wir Sport.*).
