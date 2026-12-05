@@ -1,0 +1,628 @@
+{
+ "stift": {
+  "wort": "Stift",
+  "wortart": "nomen",
+  "genus": "m",
+  "plural": "Stifte",
+  "plMuster": "e",
+  "silben": [
+   "Stift"
+  ],
+  "plSilben": [
+   "Stif",
+   "te"
+  ],
+  "anlaut": "S",
+  "kisten": [
+   "k2"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 1,
+  "bild": "stift",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "schulsache",
+   "tragbar"
+  ],
+  "verwechselbar": [
+   "bleistift"
+  ],
+  "beispiel": "Ich brauche einen Stift."
+ },
+ "heft": {
+  "wort": "Heft",
+  "wortart": "nomen",
+  "genus": "n",
+  "plural": "Hefte",
+  "plMuster": "e",
+  "silben": [
+   "Heft"
+  ],
+  "plSilben": [
+   "Hef",
+   "te"
+  ],
+  "anlaut": "H",
+  "kisten": [
+   "k2"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 1,
+  "bild": "heft",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "schulsache",
+   "tragbar"
+  ],
+  "verwechselbar": [],
+  "beispiel": "Das Heft ist blau."
+ },
+ "buch": {
+  "wort": "Buch",
+  "wortart": "nomen",
+  "genus": "n",
+  "plural": "Bücher",
+  "plMuster": "¨er",
+  "silben": [
+   "Buch"
+  ],
+  "plSilben": [
+   "Bü",
+   "cher"
+  ],
+  "anlaut": "B",
+  "kisten": [
+   "k2"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 1,
+  "bild": "buch",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "schulsache",
+   "tragbar"
+  ],
+  "verwechselbar": [],
+  "beispiel": "Ich lese ein Buch."
+ },
+ "schere": {
+  "wort": "Schere",
+  "wortart": "nomen",
+  "genus": "f",
+  "plural": "Scheren",
+  "plMuster": "n",
+  "silben": [
+   "Sche",
+   "re"
+  ],
+  "plSilben": [
+   "Sche",
+   "ren"
+  ],
+  "anlaut": "S",
+  "kisten": [
+   "k2"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 1,
+  "bild": "schere",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "schulsache",
+   "tragbar"
+  ],
+  "verwechselbar": [],
+  "beispiel": "Die Schere schneidet."
+ },
+ "lineal": {
+  "wort": "Lineal",
+  "wortart": "nomen",
+  "genus": "n",
+  "plural": "Lineale",
+  "plMuster": "e",
+  "silben": [
+   "Li",
+   "ne",
+   "al"
+  ],
+  "plSilben": [
+   "Li",
+   "ne",
+   "a",
+   "le"
+  ],
+  "anlaut": "L",
+  "kisten": [
+   "k2"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 1,
+  "bild": "lineal",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "schulsache",
+   "tragbar"
+  ],
+  "verwechselbar": [],
+  "beispiel": "Ich brauche ein Lineal."
+ },
+ "tafel": {
+  "wort": "Tafel",
+  "wortart": "nomen",
+  "genus": "f",
+  "plural": "Tafeln",
+  "plMuster": "n",
+  "silben": [
+   "Ta",
+   "fel"
+  ],
+  "plSilben": [
+   "Ta",
+   "feln"
+  ],
+  "anlaut": "T",
+  "kisten": [
+   "k2"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 1,
+  "bild": "tafel",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "schulsache"
+  ],
+  "verwechselbar": [],
+  "beispiel": "Die Lehrerin schreibt an die Tafel."
+ },
+ "tisch": {
+  "wort": "Tisch",
+  "wortart": "nomen",
+  "genus": "m",
+  "plural": "Tische",
+  "plMuster": "e",
+  "silben": [
+   "Tisch"
+  ],
+  "plSilben": [
+   "Ti",
+   "sche"
+  ],
+  "anlaut": "T",
+  "kisten": [
+   "k2"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "tisch",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "moebel"
+  ],
+  "verwechselbar": [],
+  "beispiel": "Das Heft liegt auf dem Tisch."
+ },
+ "stuhl": {
+  "wort": "Stuhl",
+  "wortart": "nomen",
+  "genus": "m",
+  "plural": "Stühle",
+  "plMuster": "¨e",
+  "silben": [
+   "Stuhl"
+  ],
+  "plSilben": [
+   "Stüh",
+   "le"
+  ],
+  "anlaut": "S",
+  "kisten": [
+   "k2"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "stuhl",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "moebel"
+  ],
+  "verwechselbar": [],
+  "beispiel": "Ich sitze auf dem Stuhl."
+ },
+ "kleber": {
+  "wort": "Kleber",
+  "wortart": "nomen",
+  "genus": "m",
+  "plural": "Kleber",
+  "plMuster": "0",
+  "silben": [
+   "Kle",
+   "ber"
+  ],
+  "plSilben": [
+   "Kle",
+   "ber"
+  ],
+  "anlaut": "K",
+  "kisten": [
+   "k2"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "kleber",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "schulsache",
+   "tragbar"
+  ],
+  "verwechselbar": [],
+  "beispiel": "Der Kleber klebt."
+ },
+ "radiergummi": {
+  "wort": "Radiergummi",
+  "wortart": "nomen",
+  "genus": "m",
+  "plural": "Radiergummis",
+  "plMuster": "s",
+  "silben": [
+   "Ra",
+   "dier",
+   "gum",
+   "mi"
+  ],
+  "plSilben": [
+   "Ra",
+   "dier",
+   "gum",
+   "mis"
+  ],
+  "anlaut": "R",
+  "kisten": [
+   "k2"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "radiergummi",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "schulsache",
+   "tragbar"
+  ],
+  "verwechselbar": [],
+  "beispiel": "Ich brauche den Radiergummi."
+ },
+ "spitzer": {
+  "wort": "Spitzer",
+  "wortart": "nomen",
+  "genus": "m",
+  "plural": "Spitzer",
+  "plMuster": "0",
+  "silben": [
+   "Spit",
+   "zer"
+  ],
+  "plSilben": [
+   "Spit",
+   "zer"
+  ],
+  "anlaut": "S",
+  "kisten": [
+   "k2"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "spitzer",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "schulsache",
+   "tragbar"
+  ],
+  "verwechselbar": [],
+  "beispiel": "Kann ich den Spitzer haben?"
+ },
+ "bleistift": {
+  "wort": "Bleistift",
+  "wortart": "nomen",
+  "genus": "m",
+  "plural": "Bleistifte",
+  "plMuster": "e",
+  "silben": [
+   "Blei",
+   "stift"
+  ],
+  "plSilben": [
+   "Blei",
+   "stif",
+   "te"
+  ],
+  "anlaut": "B",
+  "kisten": [
+   "k2"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "bleistift",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "schulsache",
+   "tragbar"
+  ],
+  "verwechselbar": [
+   "stift"
+  ],
+  "beispiel": "Ich schreibe mit dem Bleistift."
+ },
+ "schulranzen": {
+  "wort": "Schulranzen",
+  "wortart": "nomen",
+  "genus": "m",
+  "plural": "Schulranzen",
+  "plMuster": "0",
+  "silben": [
+   "Schul",
+   "ran",
+   "zen"
+  ],
+  "plSilben": [
+   "Schul",
+   "ran",
+   "zen"
+  ],
+  "anlaut": "S",
+  "kisten": [
+   "k2"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "schulranzen",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "schulsache",
+   "tragbar"
+  ],
+  "verwechselbar": [],
+  "beispiel": "Das Buch ist im Schulranzen."
+ },
+ "federmaeppchen": {
+  "wort": "Federmäppchen",
+  "wortart": "nomen",
+  "genus": "n",
+  "plural": "Federmäppchen",
+  "plMuster": "0",
+  "silben": [
+   "Fe",
+   "der",
+   "mäpp",
+   "chen"
+  ],
+  "plSilben": [
+   "Fe",
+   "der",
+   "mäpp",
+   "chen"
+  ],
+  "anlaut": "F",
+  "kisten": [
+   "k2"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 3,
+  "bild": "federmaeppchen",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "schulsache",
+   "tragbar"
+  ],
+  "verwechselbar": [],
+  "beispiel": "Der Stift liegt im Federmäppchen."
+ },
+ "pinsel": {
+  "wort": "Pinsel",
+  "wortart": "nomen",
+  "genus": "m",
+  "plural": "Pinsel",
+  "plMuster": "0",
+  "silben": [
+   "Pin",
+   "sel"
+  ],
+  "plSilben": [
+   "Pin",
+   "sel"
+  ],
+  "anlaut": "P",
+  "kisten": [
+   "k2"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 3,
+  "bild": "pinsel",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "schulsache",
+   "tragbar"
+  ],
+  "verwechselbar": [],
+  "beispiel": "Ich male mit dem Pinsel."
+ },
+ "ball": {
+  "wort": "Ball",
+  "wortart": "nomen",
+  "genus": "m",
+  "plural": "Bälle",
+  "plMuster": "¨e",
+  "silben": [
+   "Ball"
+  ],
+  "plSilben": [
+   "Bäl",
+   "le"
+  ],
+  "anlaut": "B",
+  "kisten": [
+   "k12"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 1,
+  "bild": "ball",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "tragbar"
+  ],
+  "verwechselbar": [],
+  "beispiel": "Der Ball ist rund."
+ },
+ "kind": {
+  "wort": "Kind",
+  "wortart": "nomen",
+  "genus": "n",
+  "plural": "Kinder",
+  "plMuster": "er",
+  "silben": [
+   "Kind"
+  ],
+  "plSilben": [
+   "Kin",
+   "der"
+  ],
+  "anlaut": "K",
+  "kisten": [
+   "k1"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 1,
+  "bild": "kind",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "belebt",
+   "person"
+  ],
+  "verwechselbar": [],
+  "beispiel": "Das Kind spielt."
+ },
+ "auto": {
+  "wort": "Auto",
+  "wortart": "nomen",
+  "genus": "n",
+  "plural": "Autos",
+  "plMuster": "s",
+  "silben": [
+   "Au",
+   "to"
+  ],
+  "plSilben": [
+   "Au",
+   "tos"
+  ],
+  "anlaut": "A",
+  "kisten": [
+   "k16"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 1,
+  "bild": "auto",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "fahrzeug"
+  ],
+  "verwechselbar": [],
+  "beispiel": "Das Auto fährt."
+ },
+ "spielen": {
+  "wort": "spielen",
+  "wortart": "verb",
+  "praesens": [
+   "spiele",
+   "spielst",
+   "spielt",
+   "spielen",
+   "spielt",
+   "spielen"
+  ],
+  "partizip": "gespielt",
+  "hilfsverb": "haben",
+  "trennbar": false,
+  "silben": [
+   "spie",
+   "len"
+  ],
+  "kisten": [
+   "k12"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 1,
+  "bild": "spielen",
+  "beispiel": "Ich spiele mit dem Ball."
+ },
+ "malen": {
+  "wort": "malen",
+  "wortart": "verb",
+  "praesens": [
+   "male",
+   "malst",
+   "malt",
+   "malen",
+   "malt",
+   "malen"
+  ],
+  "partizip": "gemalt",
+  "hilfsverb": "haben",
+  "trennbar": false,
+  "silben": [
+   "ma",
+   "len"
+  ],
+  "kisten": [
+   "k0"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 1,
+  "bild": "malen",
+  "beispiel": "Ich male ein Haus."
+ },
+ "rot": {
+  "wort": "rot",
+  "wortart": "adjektiv",
+  "steigerbar": false,
+  "silben": [
+   "rot"
+  ],
+  "kisten": [
+   "k11"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 1,
+  "bild": "rot",
+  "beispiel": "Der Ball ist rot."
+ },
+ "ich": {
+  "wort": "ich",
+  "wortart": "funktion",
+  "silben": [
+   "ich"
+  ],
+  "kisten": [
+   "k1"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 1,
+  "bild": null
+ }
+}
