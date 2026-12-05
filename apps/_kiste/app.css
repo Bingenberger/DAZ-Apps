@@ -38,3 +38,65 @@
 .round.is-wide .stage .wordcard .wc-wort { font-size: 1.6rem; }
 .round.is-wide .kb-anlaut .kb-letter { min-height: 3.8rem; }
 @media (max-width: 800px) { .round.is-wide .pick-grid.n6 { --cols: 3; } }
+
+/* Bildwahl mit Anzahl, Wortkarten als Knöpfe */
+.pick-eins, .pick-drei { display: flex; align-items: center; justify-content: center; gap: .2rem; width: 100%; }
+.pick-drei img { width: 31%; max-width: 3.4rem; }
+.pick-grid.n4 { --cols: 2; } .round.is-wide .pick-grid.n4 { --cols: 4; }
+.pick-wort { font-size: 1.6rem; font-weight: 700; padding: .4rem .2rem; text-align: center; }
+.pick-wort.gross { font-size: 2.6rem; }
+.pick-wort.art-m { color: var(--art-der); } .pick-wort.art-f { color: var(--art-die); } .pick-wort.art-n { color: var(--art-das); }
+.lese-wort .art-pl { color: var(--art-pl, #6b4ca0); }
+.kiste-bild { display: grid; place-items: center; margin: auto; }
+.kiste-bild img { width: 9rem; height: 9rem; object-fit: contain; }
+.kiste-bild.is-weg img { visibility: hidden; }
+.kiste-bild.is-weg { width: 9rem; height: 9rem; border-radius: 18px; background: #eef1f3; }
+.hoer-btn.klein { width: 4.2rem; height: 4.2rem; } .hoer-btn.klein svg { width: 2rem; height: 2rem; }
+.stage:has(.kiste-bild) { flex-direction: column; gap: .6rem; }
+
+/* Was ist das? – Artikelknöpfe und Selbsteinschätzung */
+.art-knoepfe { display: flex; gap: .5rem; justify-content: center; }
+.art-knopf { min-width: 4.6rem; font-size: 1.4rem; font-weight: 700; border: 3px solid currentColor; background: #fff; }
+.art-knopf.art-m { color: var(--art-der); } .art-knopf.art-f { color: var(--art-die); } .art-knopf.art-n { color: var(--art-das); }
+.art-knopf.is-active { background: currentColor; } .art-knopf.is-active { color: #fff; }
+.art-knopf.art-m.is-active { background: var(--art-der); } .art-knopf.art-f.is-active { background: var(--art-die); } .art-knopf.art-n.is-active { background: var(--art-das); }
+.selbst-box { display: flex; flex-direction: column; align-items: center; gap: .8rem; width: 100%; }
+.selbst-knoepfe { display: flex; gap: .8rem; flex-wrap: wrap; justify-content: center; }
+.selbst-knoepfe .btn { font-size: 1.3rem; min-height: 3.6rem; }
+.selbst-sym { font-size: 1.8rem; }
+
+/* ein/eine: zwei Garagen */
+.garagen.n2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.garage.art-unbest { color: #50606b; }
+
+/* Eins oder viele? – Mehrzahl bilden */
+.ev-paar { display: flex; gap: 1.2rem; align-items: flex-end; justify-content: center; flex-wrap: wrap; margin: auto; }
+.ev-eins, .ev-viele { display: flex; flex-direction: column; align-items: center; gap: .3rem; }
+.ev-paar img { width: 4.5rem; height: 4.5rem; object-fit: contain; }
+.ev-paar .lese-wort { font-size: 1.8rem; margin: 0; }
+.ev-luecke { display: inline-block; min-width: 4rem; border-bottom: 3px dashed #9aa5ad; text-align: center; color: #9aa5ad; }
+
+/* Silben und Laute */
+.silb-zahl { display: flex; flex-direction: column; align-items: center; gap: .2rem; }
+.silb-zahl b { font-size: 2.2rem; }
+.silb-punkte { letter-spacing: .15em; color: #6b4ca0; font-size: 1rem; }
+.round.is-wide .entry > .ss { flex: 1 1 100%; max-width: 46rem; }
+.round.is-wide .entry > .art-knoepfe { flex: 1 1 100%; }
+
+
+.merk-box { display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%; gap: .6rem; }
+.merk-go { font-size: 1.4rem; min-height: 3.6rem; padding: .5rem 1.4rem; }
+
+/* Schreibphase: Karte schrumpft auf die Wortzeile; Abdeckung, Aufdecken (Hilfe 1) und Lösung bleiben in dieser Größe */
+.stage.is-schreiben .wordcard { width: auto; min-width: 10rem; min-height: 0; padding: .5rem 1rem; }
+.stage.is-schreiben .wordcard .wc-front > :not(.wc-wort), .stage.is-schreiben .wordcard .wc-tools { display: none; }
+.stage.is-schreiben .wordcard .wc-wort { font-size: 1.9rem; }
+
+
+/* Querformat: Material links, Garagen bzw. Tastatur rechts (Der/die/das, Merkwort, Was ist das? und Mehrzahl mit Tastatur) */
+@media (orientation: landscape) {
+  .round.is-wide[data-kind="artikel"], .round.is-wide[data-kind="merkwort"], .round.is-wide[data-sub="tippen"] { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); grid-template-rows: auto minmax(0, 1fr); grid-template-areas: "p p" "w e"; }
+  .round.is-wide[data-kind="artikel"] .entry, .round.is-wide[data-kind="merkwort"] .entry, .round.is-wide[data-sub="tippen"] .entry { align-content: center; }
+  .round.is-wide[data-kind="artikel"] .garage { min-height: 9rem; }
+}
+.round[data-sub="tippen"] .kiste-bild img { width: 6rem; height: 6rem; }
