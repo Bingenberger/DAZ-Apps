@@ -791,6 +791,106 @@
     }
   };
 
+  /* 17 Mini-Aufgaben (K0): Anweisung lesen oder hören und auf einem Mini-Arbeitsblatt ausführen. Werkzeug wählen → Ziel antippen. */
+  const AKTIONEN = { zeigen: '☝', ankreuzen: '✗', einkreisen: '◯', unterstreichen: '▁', verbinden: '⟷', ausmalen: '■' };
+  const blattDinge = () => ((KISTE.blatt && KISTE.blatt.dinge) || []);
+  /** Werkzeuge eines Lernwegs: alle Aktionen, die in seinen Mini-Aufgaben vorkommen (feste Reihenfolge). */
+  const werkzeuge = lp => { const da = new Set(saetzeFuer('blatt', lp, true).map(e => e.b.n)); return Object.keys(AKTIONEN).filter(a => da.has(a)); };
+  FORMEN.blatt = {
+    passt: hatSatz('blatt'),
+    make(id, lp, rng, level, opt) {
+      const e = satzZu('blatt', id, lp, rng, opt), aktion = e.b.n, ziel = e.b.d;
+      const andere = K.ablenker(ziel, lp === 'F' ? 2 : 3, rng, blattDinge());
+      const dinge = rng.shuffle([ziel].concat(andere)), bilder = rng.shuffle(dinge.slice());
+      return aufgabe('blatt', aktion, { prompt: t('p.blatt'), say: e.s.text, solution: { aktion, ziel }, key: 'blatt:' + e.s.text,
+        data: satzDaten(e, { aktion, ziel, dinge, bilder, werkzeuge: werkzeuge(lp), ablenker: andere }),
+        hints: [{ stage: 1, text: t('h1.blatt'), action: 'h1' }, { stage: 2, text: t('h2.blatt', { satz: e.s.text }), action: 'h2' }], praise: t('ok.satz', { satz: e.s.text }) });
+    },
+    check(task, a) {
+      const sol = task.solution;
+      if (!a || a.aktion !== sol.aktion) return { ok: false, errorCode: 'WORT_VERWECHSELT', data: { richtung: (a && a.aktion) + '>' + sol.aktion } };
+      if (a.ziel !== sol.ziel || (sol.aktion === 'verbinden' && a.bild !== sol.ziel)) return { ok: false, errorCode: 'LV_WORT' };
+      return { ok: true };
+    },
+    brief: a => (a && typeof a === 'object' ? a.aktion + '→' + a.ziel + (a.bild ? '/' + a.bild : '') : String(a)),
+    render(stage, task, ctx) {
+      const box = h('div', { class: 'blatt-auftrag' });
+      if (stimme()) {
+        const b = h('button', { type: 'button', class: 'btn hoer-btn', 'aria-label': t('btn.nochmal'), onclick: () => ctx.speech.speak(task.data.satz) });
+        b.innerHTML = LA.icon('speaker');
+        box.append(b);
+        if (!sprichtAuto()) ctx.speech.speak(task.data.satz);
+      }
+      box.append(cur.zeile = satzZeile(task.data.karten, task.data.ende));
+      stage.append(box);
+    },
+    input(entry, task, submit) {
+      const d = task.data;
+      let wz = null, start = null;
+      const leiste = h('div', { class: 'blatt-werkzeuge', role: 'toolbar', 'aria-label': t('blatt.werkzeuge') });
+      const knopf = {};
+      for (const a of d.werkzeuge) {
+        knopf[a] = h('button', { type: 'button', class: 'btn blatt-wz', 'data-aktion': a, 'aria-pressed': 'false', onclick: () => waehle(a) },
+          h('span', { class: 'blatt-sym', 'aria-hidden': 'true', text: AKTIONEN[a] }), h('span', { class: 'blatt-wz-wort', text: W(a) ? W(a).wort : a }));
+        leiste.append(knopf[a]);
+      }
+      const waehle = a => { wz = a; start = null; seite.querySelectorAll('.is-start').forEach(x => x.classList.remove('is-start')); Object.entries(knopf).forEach(([k, b]) => { b.setAttribute('aria-pressed', String(k === a)); b.classList.toggle('is-active', k === a); }); };
+      const zeile = id => h('button', { type: 'button', class: 'blatt-zeile', 'data-id': id, 'aria-label': W(id).wort, onclick: ev => tippe(ev.currentTarget) },
+        h('span', { class: 'blatt-kasten', 'aria-hidden': 'true' }), h('span', { class: 'blatt-wort', text: W(id).wort }));
+      const bild = id => h('button', { type: 'button', class: 'blatt-bild', 'data-id': id, 'aria-label': t('blatt.bild', { wort: W(id).wort }), onclick: ev => tippe(ev.currentTarget) },
+        LA.symbol(W(id).bild, ''), h('span', { class: 'blatt-kasten', 'aria-hidden': 'true' }));
+      const linien = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      linien.setAttribute('class', 'blatt-linien'); linien.setAttribute('aria-hidden', 'true');
+      const seite = h('div', { class: 'blatt-seite' }, h('div', { class: 'blatt-woerter' }, d.dinge.map(zeile)), linien, h('div', { class: 'blatt-bilder' }, d.bilder.map(bild)));
+      const el = (art, id) => seite.querySelector('.blatt-' + art + '[data-id="' + id + '"]');
+      /** Linie von der Wortzeile zum Bild. */
+      function linie(wid, bid) {
+        const r0 = seite.getBoundingClientRect(), a = el('zeile', wid).getBoundingClientRect(), b = el('bild', bid).getBoundingClientRect();
+        const l = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+        [['x1', a.right - r0.left], ['y1', a.top + a.height / 2 - r0.top], ['x2', b.left - r0.left], ['y2', b.top + b.height / 2 - r0.top]].forEach(([k, v]) => l.setAttribute(k, String(Math.round(v))));
+        linien.append(l);
+      }
+      /** Spur der Aktion auf dem Blatt (auch für die Lösung). */
+      function markiere(a, ziel, tapEl) {
+        if (a === 'ankreuzen') (tapEl || el('zeile', ziel)).classList.add('is-kreuz');
+        else if (a === 'einkreisen') (tapEl || el('bild', ziel)).classList.add('is-kreis');
+        else if (a === 'unterstreichen') el('zeile', ziel).classList.add('is-strich');
+        else if (a === 'ausmalen') el('bild', ziel).classList.add('is-farbe');
+        else if (a === 'zeigen') (tapEl || el('bild', ziel)).classList.add('is-gezeigt');
+      }
+      function tippe(t0) {
+        if (gesperrt) return;
+        const id = t0.dataset.id, istBild = t0.classList.contains('blatt-bild');
+        if (!wz) { leiste.classList.remove('is-wackeln'); void leiste.offsetWidth; leiste.classList.add('is-wackeln'); return; }
+        if (wz === 'verbinden') {
+          if (!start || start.classList.contains('blatt-bild') === istBild) { seite.querySelectorAll('.is-start').forEach(x => x.classList.remove('is-start')); start = t0; t0.classList.add('is-start'); return; }
+          const wid = istBild ? start.dataset.id : id, bid = istBild ? id : start.dataset.id;
+          start.classList.remove('is-start'); start = null;
+          linie(wid, bid);
+          return submit({ aktion: 'verbinden', ziel: wid, bild: bid });
+        }
+        markiere(wz, id, t0);
+        submit({ aktion: wz, ziel: id });
+      }
+      let gesperrt = false;
+      const leeren = () => { seite.querySelectorAll('.is-kreuz,.is-kreis,.is-strich,.is-farbe,.is-gezeigt,.is-start,.is-solution').forEach(x => x.classList.remove('is-kreuz', 'is-kreis', 'is-strich', 'is-farbe', 'is-gezeigt', 'is-start', 'is-solution')); linien.replaceChildren(); start = null; };
+      cur.blatt = { leiste, knopf, seite };
+      entry.append(h('div', { class: 'blatt' }, leiste, seite));
+      return {
+        retry: () => { leeren(); waehle(null); },
+        solution: tk => { leeren(); waehle(tk.solution.aktion); if (tk.solution.aktion === 'verbinden') linie(tk.solution.ziel, tk.solution.ziel); else markiere(tk.solution.aktion, tk.solution.ziel);
+          [el('zeile', tk.solution.ziel), el('bild', tk.solution.ziel)].forEach(x => x.classList.add('is-solution')); },
+        lock: () => { gesperrt = true; leiste.querySelectorAll('button').forEach(b => { b.disabled = true; }); }
+      };
+    },
+    hint(hint, task, ctx) {
+      if (hint.action !== 'h1') return;
+      sprichSatz(ctx, task.data.satz);
+      const b = cur.blatt && cur.blatt.knopf[task.solution.aktion];
+      if (b) { b.classList.remove('is-wackeln'); void b.offsetWidth; b.classList.add('is-wackeln', 'is-hl'); }
+    }
+  };
+
   /* 16 Kleiner Text: Leseansicht mit dem Kistentext, Fragen nacheinander (Runde = Fragen eines Texts). */
   const LV_CODE = { lokal: 'LV_LOKAL', global: 'LV_GLOBAL', schluss: 'LV_SCHLUSS' };
   const frageFolge = new WeakMap();
@@ -1067,12 +1167,14 @@
   /* ---------- Wiederholung in anderer Form (T6) ---------- */
   const ALT = { hoeren: ['lesen', 'wasistdas'], lesen: ['hoeren', 'wasistdas'], einsviele: ['artikel', 'hoeren'], wasistdas: ['artikel', 'merkwort'],
     artikel: ['einsviele', 'wasistdas'], merkwort: ['wasistdas', 'silben'], silben: ['merkwort', 'hoeren'], blitz: ['lesen', 'wasistdas'],
-    stimmt: ['lesen', 'hoeren'], luecke: ['saetze', 'wasistdas'], saetze: ['luecke'], liesmach: ['luecke', 'saetze'] };
+    stimmt: ['lesen', 'hoeren'], luecke: ['saetze', 'wasistdas'], saetze: ['luecke'], liesmach: ['luecke', 'saetze'], blatt: ['luecke', 'hoeren'] };
+  /** Nichtleser sehen Übungen ohne nichtleser:false; nichtleser:'stimme' nur mit Gerätestimme (Mini-Aufgaben). */
+  const sichtbarFuerNichtleser = m => m.nichtleser !== false && !(m.nichtleser === 'stimme' && !(LA.speech && LA.speech.available));
   /** Übungen, die das Kind gerade sieht und die auf dieser Stufe freigeschaltet sind. */
   function sichtbar(lp, level) {
     const M = LA.data.manifest, set = (LA.profiles && LA.profiles.root && LA.profiles.settings) || { app: {} };
     let ms = LA.engine.modesFor(M, lp, set).filter(m => FORMEN[m.id]);
-    if (nichtleser()) ms = ms.filter(m => m.nichtleser !== false);
+    if (nichtleser()) ms = ms.filter(sichtbarFuerNichtleser);
     const ids = ms.map(m => m.id), sh = LA.shell || {}, pdata = sh.session && sh.session.pdata;
     const params = Object.assign({}, sh.params || {}, { verfuegbar: ids });
     return ids.filter(id => LA.engine.phaseBlock(M, pdata, id, level, set, params) === 0);
@@ -1112,5 +1214,5 @@
 
   const modes = {};
   for (const m of LA.data.manifest.modes || []) if (FORMEN[m.id]) modes[m.id] = modus(m.id); else if (FREI[m.id]) modes[m.id] = { free: FREI[m.id] };
-  LA.app = { kiste: K, FORMEN, FREI, ALT, modes, pluralFehler, fehlformen, wortAus, gruppeAus, teacherView, teacherSettings, _intern: { aufgabe, hinweise, bildKnoepfe, aufZwei, leseWort, modus, nichtleser, stimme, silbenModus, setPrompt, artikelWort, appSet, get cur() { return cur; }, set cur(v) { cur = v; } } };
+  LA.app = { kiste: K, FORMEN, FREI, ALT, modes, sichtbarFuerNichtleser, pluralFehler, fehlformen, wortAus, gruppeAus, teacherView, teacherSettings, _intern: { aufgabe, hinweise, bildKnoepfe, aufZwei, leseWort, modus, nichtleser, stimme, silbenModus, setPrompt, artikelWort, appSet, get cur() { return cur; }, set cur(v) { cur = v; } } };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

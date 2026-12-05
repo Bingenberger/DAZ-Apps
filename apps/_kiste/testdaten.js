@@ -1,5 +1,5 @@
 /* DaZ: neu – Testdaten einer Kiste wie im Build (build.py load_manifest): verschmolzenes Manifest, Wörter der Kiste und der Inhaltsdatei.
-   Nur für Node-Tests: require('./testdaten.js')('k2_schulsachen'[, { kiste: k => …, app: {…} }]) setzt globalThis.LA_DATA und lädt Kern und Kisten-Logik. */
+   Nur für Node-Tests: require('./testdaten.js')('k2_schulsachen'[, { kiste: k => …, manifest: m => …, app: {…} }]) setzt globalThis.LA_DATA und lädt Kern und Kisten-Logik. */
 'use strict';
 const fs = require('fs');
 const path = require('path');
@@ -16,7 +16,8 @@ function verschmelzen(base, km) {
 }
 
 module.exports = function laden(app, opts) {
-  const km = json('apps/' + app + '/manifest.json');
+  let km = json('apps/' + app + '/manifest.json');
+  if (opts && opts.manifest) km = opts.manifest(km);                     // Test-Kiste: Manifest abgewandelt
   const base = json('apps/' + km.logik + '/manifest.base.json');
   let kiste = json('daten/' + km.inhalt);
   if (opts && opts.kiste) kiste = opts.kiste(kiste);                       // Test-Kiste: Inhalt abgewandelt

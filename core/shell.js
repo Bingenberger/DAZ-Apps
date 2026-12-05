@@ -82,7 +82,7 @@
     /* ---------- Hilfen für Modi und Stufen ---------- */
     modes() {
       let ms = LA.engine.modesFor(shell.manifest, shell.lp, LA.profiles.settings).filter(m => shell.app.modes[m.id]);
-      if (shell.noread) ms = ms.filter(m => m.nichtleser !== false);           // DaZ: Übungen, die Lesen/Schreiben brauchen, im Nichtleser-Modus ausblenden
+      if (shell.noread) ms = ms.filter(m => m.nichtleser !== false && !(m.nichtleser === 'stimme' && !LA.speech.available));   // DaZ: Übungen, die Lesen/Schreiben brauchen, im Nichtleser-Modus ausblenden; 'stimme' = nur mit Gerätestimme
       if (shell.params.lock && shell.params.modus && ms.some(m => m.id === shell.params.modus)) ms = ms.filter(m => m.id === shell.params.modus);
       return ms;
     },

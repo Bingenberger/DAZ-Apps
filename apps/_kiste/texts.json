@@ -107,5 +107,10 @@
   "p.luecke.verb": "Welches Wort fehlt? Tipp auf die Karte.",
   "p.luecke.verb.tippen": "Welches Wort fehlt? Schreib es.",
   "h1.luecke.verb": "Es fehlt das Verb. Hör den Satz noch einmal.",
-  "h1.saetze.imp": "Das Verb steht vorn."
+  "h1.saetze.imp": "Das Verb steht vorn.",
+  "p.blatt": "Lies und mach. Wähl erst das Werkzeug.",
+  "h1.blatt": "Hör die Anweisung noch einmal. Welches Werkzeug passt?",
+  "h2.blatt": "So heißt es: {satz}",
+  "blatt.werkzeuge": "Werkzeuge",
+  "blatt.bild": "Bild: {wort}"
 }

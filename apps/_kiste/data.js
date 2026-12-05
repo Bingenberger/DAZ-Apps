@@ -1,5 +1,5 @@
 /* DaZ: neu – Inhaltsdatei einer Themenkiste auflösen (DAZ-LERNAPPS.md B1, T2): genutzt von der Kisten-Logik, tools/kiste_pruefen.js und den Tests.
-   Satzvorlagen der Inhaltsdatei nennen Wortmengen kurz: "kiste": true = Nomen dieser Kiste, "kiste": "verben" = Verben dieser Kiste, "nur": "klein" | "szene" = Listen der Inhaltsdatei. */
+   Satzvorlagen der Inhaltsdatei nennen Wortmengen kurz: "kiste": true = Nomen dieser Kiste, "kiste": "verben" = Verben dieser Kiste, "nur": "klein" | "szene" | "blatt" = Listen der Inhaltsdatei. */
 (function (g) {
   'use strict';
   const LA = g.LA = g.LA || {};
@@ -7,7 +7,7 @@
   const nomenDerKiste = (kiste, woerter) => derKiste(kiste, woerter, ['nomen']);
   /** Wörter der Wortpakete: Wortarten der Kiste (kiste.wortarten, Voreinstellung nur Nomen; K0: Nomen und Verben). */
   const woerterDerKiste = (kiste, woerter) => derKiste(kiste, woerter, kiste.wortarten || ['nomen']);
-  const liste = (name, kiste) => (name === 'klein' ? kiste.klein : name === 'szene' ? kiste.szene.dinge : null);
+  const liste = (name, kiste) => (name === 'klein' ? kiste.klein : name === 'szene' ? kiste.szene.dinge : name === 'blatt' ? (kiste.blatt || {}).dinge : null);
   /** Vorlage mit aufgelösten Wortmengen (Kopie; grammatik.belegungen kennt nur wortart/merkmale/nur/ohne/werte). */
   function vorlage(roh, kiste, woerter) {
     const v = JSON.parse(JSON.stringify(roh));

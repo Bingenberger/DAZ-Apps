@@ -15,6 +15,8 @@ const GRUNDWORTSCHATZ = ('der die das den dem des ein eine einen einem einer ein
   'und oder aber dann jetzt heute auch nicht noch schon nur sehr hier da dort wo was wer wie warum wohin zuerst danach ja nein oh alle viele ' +
   'bin bist ist sind seid habe hast hat haben habt eins zwei drei vier fünf').split(' ');
 const GRUNDKISTEN = ['k0', 'k1'];
+/** Aktionen der Mini-Aufgaben (apps/_kiste/app.js FORMEN.blatt). */
+const AKTIONEN = ['zeigen', 'ankreuzen', 'einkreisen', 'unterstreichen', 'verbinden', 'ausmalen'];
 
 function formen(e) {
   const f = [e.wort, e.plural, e.partizip, ...(e.praesens || [])].filter(Boolean);
@@ -44,6 +46,16 @@ function pruefeKiste(kiste, woerter) {
   }
   (kiste.klein || []).forEach(id => bekannt(id, 'klein'));
   (kiste.szene.dinge || []).forEach(id => bekannt(id, 'szene'));
+  if (kiste.blatt) {                                                       // Mini-Aufgaben (K0): Dinge mit Bild, Aktionen aus der festen Liste
+    (kiste.blatt.dinge || []).forEach(id => { if (bekannt(id, 'blatt') && !wort(id).bild) f.push('blatt: ' + id + ' ohne Bild'); });
+    for (const niv of ['N1', 'N2']) for (const vid of kiste.blatt[niv] || []) {
+      const v = kiste.vorlagen.find(x => x.id === vid);
+      if (!v) continue;
+      const n = (v.slots || {}).n || {};
+      for (const a of Array.isArray(n.nur) ? n.nur : []) if (!AKTIONEN.includes(a)) f.push('blatt ' + niv + ': ' + vid + ' – keine Mini-Aufgabe für ' + a);
+      if (!v.slots || !v.slots.d) f.push('blatt ' + niv + ': ' + vid + ' ohne Slot d');
+    }
+  }
   kiste.szene.orte.forEach(o => bekannt(o.id, 'szene'));
   const vids = new Set();
   for (const v of kiste.vorlagen) {
@@ -53,7 +65,7 @@ function pruefeKiste(kiste, woerter) {
     try { for (const d of Object.values(KI.vorlage(v, kiste, woerter).slots)) (Array.isArray(d.nur) ? d.nur : []).forEach(id => bekannt(id, 'Vorlage ' + v.id)); }
     catch (e) { f.push(e.message); }
   }
-  for (const feld of ['aussagen', 'luecken', 'satzbau', 'anweisungen'])
+  for (const feld of ['aussagen', 'luecken', 'satzbau', 'anweisungen', 'blatt'])
     for (const niv of ['N1', 'N2']) for (const id of (kiste[feld] || {})[niv] || []) if (!vids.has(id)) f.push(feld + ' ' + niv + ': unbekannte Vorlage ' + id);
   for (const niv of ['N1', 'N2']) for (const t of kiste.texte[niv] || []) {
     for (const id of Object.values(t.neu || {})) bekannt(id, 'Text ' + t.id);
