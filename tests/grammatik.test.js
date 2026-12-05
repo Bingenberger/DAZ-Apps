@@ -215,4 +215,20 @@ test('Satzstellung: Subjekt nicht vorn → direkt nach dem Verb (K3: „In der z
   const kl = [K('ein Bild', 'obj'), K('will', 'verb'), K('Lea', 'subj'), K('malen', 'verb2')];
   assert.deepStrictEqual(G.pruefeStellung(kl, [0, 1, 2, 3], 'aussage'), { ok: true }, 'Ein Bild will Lea malen.');
 });
+test('K5: Artikel mein in Nominativ, Akkusativ, Dativ und Mehrzahl; weh (verb2) am Satzende', () => {
+  const E = (wort, genus, plural) => ({ wort, genus, plural, wortart: 'nomen' });
+  assert.strictEqual(G.np(E('Kopf', 'm', 'Köpfe'), { kasus: 'nom', art: 'mein' }), 'mein Kopf');
+  assert.strictEqual(G.np(E('Kopf', 'm', 'Köpfe'), { kasus: 'akk', art: 'mein' }), 'meinen Kopf');
+  assert.strictEqual(G.np(E('Nase', 'f', 'Nasen'), { kasus: 'nom', art: 'mein' }), 'meine Nase');
+  assert.strictEqual(G.np(E('Knie', 'n', 'Knie'), { kasus: 'nom', art: 'mein' }), 'mein Knie');
+  assert.strictEqual(G.np(E('Hand', 'f', 'Hände'), { kasus: 'akk', art: 'mein', zahl: 'pl' }), 'meine Hände');
+  assert.strictEqual(G.np(E('Arm', 'm', 'Arme'), { kasus: 'dat', art: 'mein' }), 'meinem Arm');
+  const K = (text, rolle) => ({ text, rolle });
+  const s = [K('mein Knie', 'subj'), K('tut', 'verb'), K('weh', 'verb2')];
+  assert.deepStrictEqual(G.pruefeStellung(s, [0, 1, 2], 'aussage'), { ok: true });
+  assert.ok(!G.pruefeStellung(s, [0, 2, 1], 'aussage').ok, 'Mein Knie weh tut.');
+  const h = [K('heute', 'zeit'), K('tut', 'verb'), K('mein Knie', 'subj'), K('weh', 'verb2')];
+  assert.deepStrictEqual(G.pruefeStellung(h, [0, 1, 2, 3], 'aussage'), { ok: true });
+  assert.strictEqual(G.pruefeStellung(h, [0, 1, 3, 2], 'aussage').errorCode, 'KLAMMER_OFFEN', 'Heute tut weh mein Knie.');
+});
 console.log(n + ' Tests bestanden (Grammatik).');

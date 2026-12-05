@@ -28,7 +28,8 @@
   const ART = {
     best: { nom: { m: 'der', f: 'die', n: 'das', pl: 'die' }, akk: { m: 'den', f: 'die', n: 'das', pl: 'die' }, dat: { m: 'dem', f: 'der', n: 'dem', pl: 'den' } },
     unbest: { nom: { m: 'ein', f: 'eine', n: 'ein', pl: '' }, akk: { m: 'einen', f: 'eine', n: 'ein', pl: '' }, dat: { m: 'einem', f: 'einer', n: 'einem', pl: '' } },
-    kein: { nom: { m: 'kein', f: 'keine', n: 'kein', pl: 'keine' }, akk: { m: 'keinen', f: 'keine', n: 'kein', pl: 'keine' }, dat: { m: 'keinem', f: 'keiner', n: 'keinem', pl: 'keinen' } }
+    kein: { nom: { m: 'kein', f: 'keine', n: 'kein', pl: 'keine' }, akk: { m: 'keinen', f: 'keine', n: 'kein', pl: 'keine' }, dat: { m: 'keinem', f: 'keiner', n: 'keinem', pl: 'keinen' } },
+    mein: { nom: { m: 'mein', f: 'meine', n: 'mein', pl: 'meine' }, akk: { m: 'meinen', f: 'meine', n: 'mein', pl: 'meine' }, dat: { m: 'meinem', f: 'meiner', n: 'meinem', pl: 'meinen' } }      // DaZ K5: „Mein Knie tut weh.“
   };
   const artikel = (genus, kasus, art) => ART[art][kasus][genus];
 
@@ -39,7 +40,7 @@
   function adjEndung(genus, kasus, art) {
     if (art === 'best') return SCHWACH[kasus][genus];
     if (art === 'ohne' || (art === 'unbest' && genus === 'pl')) return STARK[kasus][genus];
-    if (art === 'kein' && genus === 'pl') return SCHWACH[kasus][genus];
+    if ((art === 'kein' || art === 'mein') && genus === 'pl') return SCHWACH[kasus][genus];
     return GEMISCHT[kasus][genus];
   }
 

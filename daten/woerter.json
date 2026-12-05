@@ -4732,7 +4732,11 @@
   "merkmale": [
    "koerper"
   ],
-  "verwechselbar": []
+  "verwechselbar": [
+   "gesicht",
+   "stirn",
+   "haar"
+  ]
  },
  "auge": {
   "wort": "Auge",
@@ -4760,7 +4764,9 @@
   "merkmale": [
    "koerper"
   ],
-  "verwechselbar": []
+  "verwechselbar": [
+   "sehen"
+  ]
  },
  "ohr": {
   "wort": "Ohr",
@@ -4842,7 +4848,9 @@
   "merkmale": [
    "koerper"
   ],
-  "verwechselbar": []
+  "verwechselbar": [
+   "lippe"
+  ]
  },
  "hand": {
   "wort": "Hand",
@@ -4869,7 +4877,11 @@
   "merkmale": [
    "koerper"
   ],
-  "verwechselbar": []
+  "verwechselbar": [
+   "finger",
+   "daumen",
+   "fuehlen"
+  ]
  },
  "arm": {
   "wort": "Arm",
@@ -4896,7 +4908,10 @@
   "merkmale": [
    "koerper"
   ],
-  "verwechselbar": []
+  "verwechselbar": [
+   "ellenbogen",
+   "haut"
+  ]
  },
  "bein": {
   "wort": "Bein",
@@ -4923,7 +4938,9 @@
   "merkmale": [
    "koerper"
   ],
-  "verwechselbar": []
+  "verwechselbar": [
+   "knie"
+  ]
  },
  "fuss": {
   "wort": "Fuß",
@@ -4950,7 +4967,9 @@
   "merkmale": [
    "koerper"
   ],
-  "verwechselbar": []
+  "verwechselbar": [
+   "zeh"
+  ]
  },
  "bauch": {
   "wort": "Bauch",
@@ -5004,7 +5023,9 @@
   "merkmale": [
    "koerper"
   ],
-  "verwechselbar": []
+  "verwechselbar": [
+   "kopf"
+  ]
  },
  "zahn": {
   "wort": "Zahn",
@@ -5059,7 +5080,9 @@
   "merkmale": [
    "koerper"
   ],
-  "verwechselbar": []
+  "verwechselbar": [
+   "hand"
+  ]
  },
  "koerper": {
   "wort": "Körper",
@@ -5163,7 +5186,10 @@
   ],
   "niveau": 1,
   "haeufigkeit": 2,
-  "bild": "sehen"
+  "bild": "sehen",
+  "verwechselbar": [
+   "auge"
+  ]
  },
  "riechen": {
   "wort": "riechen",
@@ -5238,7 +5264,10 @@
   ],
   "niveau": 1,
   "haeufigkeit": 2,
-  "bild": "fuehlen"
+  "bild": "fuehlen",
+  "verwechselbar": [
+   "hand"
+  ]
  },
  "zeh": {
   "wort": "Zeh",
@@ -5265,7 +5294,9 @@
   "merkmale": [
    "koerper"
   ],
-  "verwechselbar": []
+  "verwechselbar": [
+   "fuss"
+  ]
  },
  "knie": {
   "wort": "Knie",
@@ -5291,7 +5322,9 @@
   "merkmale": [
    "koerper"
   ],
-  "verwechselbar": []
+  "verwechselbar": [
+   "bein"
+  ]
  },
  "ellenbogen": {
   "wort": "Ellenbogen",
@@ -5323,7 +5356,9 @@
   "merkmale": [
    "koerper"
   ],
-  "verwechselbar": []
+  "verwechselbar": [
+   "arm"
+  ]
  },
  "schulter": {
   "wort": "Schulter",
@@ -5408,7 +5443,10 @@
   "merkmale": [
    "koerper"
   ],
-  "verwechselbar": []
+  "verwechselbar": [
+   "kopf",
+   "stirn"
+  ]
  },
  "lippe": {
   "wort": "Lippe",
@@ -5436,7 +5474,9 @@
   "merkmale": [
    "koerper"
   ],
-  "verwechselbar": []
+  "verwechselbar": [
+   "mund"
+  ]
  },
  "zunge": {
   "wort": "Zunge",
@@ -5491,7 +5531,10 @@
   "merkmale": [
    "koerper"
   ],
-  "verwechselbar": []
+  "verwechselbar": [
+   "kopf",
+   "gesicht"
+  ]
  },
  "wange": {
   "wort": "Wange",
@@ -5573,7 +5616,9 @@
   "merkmale": [
    "koerper"
   ],
-  "verwechselbar": []
+  "verwechselbar": [
+   "arm"
+  ]
  },
  "daumen": {
   "wort": "Daumen",
@@ -5601,7 +5646,9 @@
   "merkmale": [
    "koerper"
   ],
-  "verwechselbar": []
+  "verwechselbar": [
+   "hand"
+  ]
  },
  "knochen": {
   "wort": "Knochen",
@@ -9011,6 +9058,31 @@
   ],
   "niveau": 2,
   "haeufigkeit": 3,
+  "bild": null
+ },
+ "sagen": {
+  "wort": "sagen",
+  "wortart": "verb",
+  "praesens": [
+   "sage",
+   "sagst",
+   "sagt",
+   "sagen",
+   "sagt",
+   "sagen"
+  ],
+  "partizip": "gesagt",
+  "hilfsverb": "haben",
+  "trennbar": false,
+  "silben": [
+   "sa",
+   "gen"
+  ],
+  "kisten": [
+   "k5"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 1,
   "bild": null
  }
 }

@@ -14,7 +14,8 @@ const GRUNDWORTSCHATZ = ('der die das den dem des ein eine einen einem einer ein
   'in im ins an am ans auf unter über vor hinter neben zwischen mit bei von vom zu zum zur aus nach für ' +
   'und oder aber dann jetzt heute auch nicht noch schon nur sehr hier da dort wo was wer wie warum wohin zuerst danach ja nein oh alle viele weil ' +      // weil: Satzmuster K1 N2
   'bin bist ist sind seid habe hast hat haben habt eins zwei drei vier fünf ' +
-  'erste ersten zweite zweiten dritte dritten vierte vierten fünfte fünften').split(' ');      // Ordnungszahlen: Stundenplan K3 N2
+  'erste ersten zweite zweiten dritte dritten vierte vierten fünfte fünften ' +
+  'tut tun weh zehn').split(' ');      // K5: „Mein Knie tut weh.“, „Ich habe zehn Finger.“      // Ordnungszahlen: Stundenplan K3 N2
 const GRUNDKISTEN = ['k0', 'k1'];
 /** Aktionen der Mini-Aufgaben (apps/_kiste/app.js FORMEN.blatt). */
 const AKTIONEN = ['zeigen', 'ankreuzen', 'einkreisen', 'unterstreichen', 'verbinden', 'ausmalen'];

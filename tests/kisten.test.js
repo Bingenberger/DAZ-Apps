@@ -17,9 +17,9 @@ const test = (name, fn) => { fn(); n++; console.log('  ✔ ' + name); };
 const KISTEN = fs.readdirSync(path.join(ROOT, 'daten', 'kisten')).filter(f => f.endsWith('.json')).map(f => JSON.parse(fs.readFileSync(path.join(ROOT, 'daten', 'kisten', f), 'utf8')));
 
 /* Unabhängige Referenz (eigene Tabellen, nicht aus grammatik.js) */
-const REF_ART = { nom: { best: { m: 'der', f: 'die', n: 'das', pl: 'die' }, unbest: { m: 'ein', f: 'eine', n: 'ein' } },
-  akk: { best: { m: 'den', f: 'die', n: 'das', pl: 'die' }, unbest: { m: 'einen', f: 'eine', n: 'ein' } },
-  dat: { best: { m: 'dem', f: 'der', n: 'dem', pl: 'den' } } };
+const REF_ART = { nom: { best: { m: 'der', f: 'die', n: 'das', pl: 'die' }, unbest: { m: 'ein', f: 'eine', n: 'ein' }, mein: { m: 'mein', f: 'meine', n: 'mein', pl: 'meine' } },
+  akk: { best: { m: 'den', f: 'die', n: 'das', pl: 'die' }, unbest: { m: 'einen', f: 'eine', n: 'ein' }, mein: { m: 'meinen', f: 'meine', n: 'mein', pl: 'meine' } },
+  dat: { best: { m: 'dem', f: 'der', n: 'dem', pl: 'den' }, mein: { m: 'meinem', f: 'meiner', n: 'meinem', pl: 'meinen' } } };
 const REF_PRAEP = { 'in dem': 'im', 'in das': 'ins' };
 function referenz(v, b) {
   const klammer = [];
@@ -209,6 +209,15 @@ test('K3: Ordnungszahlen und Wörter ohne Bild (Stunde, klingeln) in Texten erla
 });
 test('K3: ähnliche Bilder gegenseitig verwechselbar (kein Ablenker füreinander)', () => {
   for (const [x, y] of [['schueler', 'melden'], ['lehrer', 'lernen'], ['lehrerin', 'lernen'], ['schulleiterin', 'sekretariat'], ['schule', 'schulhof']]) {
+    assert.ok((woerter[x].verwechselbar || []).includes(y) && (woerter[y].verwechselbar || []).includes(x), x + '/' + y);
+  }
+});
+
+test('K5: tut/weh/zehn und sagen (ohne Bild) in Texten erlaubt; ähnliche Körperbilder gegenseitig verwechselbar', () => {
+  assert.deepStrictEqual(woerterImText({ saetze: ['Lea sagt: Mein Knie tut weh.', 'Ich habe zehn Finger.'] }, { id: 'k5' }, woerter).fremd, []);
+  assert.ok(woerter.sagen && !woerter.sagen.bild && woerter.sagen.praesens[2] === 'sagt');
+  for (const [x, y] of [['kopf', 'gesicht'], ['kopf', 'stirn'], ['gesicht', 'stirn'], ['haar', 'kopf'], ['mund', 'lippe'], ['hand', 'finger'], ['hand', 'daumen'], ['hand', 'fuehlen'],
+    ['arm', 'ellenbogen'], ['arm', 'haut'], ['bein', 'knie'], ['fuss', 'zeh'], ['auge', 'sehen']]) {
     assert.ok((woerter[x].verwechselbar || []).includes(y) && (woerter[y].verwechselbar || []).includes(x), x + '/' + y);
   }
 });
