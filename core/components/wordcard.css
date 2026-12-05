@@ -1,0 +1,22 @@
+/* DaZ: neu – Wortkarte */
+.wordcard { position: relative; display: flex; flex-direction: column; width: 15rem; min-height: 15rem; padding: .75rem; box-sizing: border-box;
+  background: #fff; border: 2px solid #d9dde0; border-radius: 18px; box-shadow: 0 2px 6px rgba(0,0,0,.08); user-select: none; }
+.wordcard[tabindex] { cursor: pointer; }
+.wordcard:focus-visible { outline: 3px solid var(--art-der); outline-offset: 2px; }
+.wc-front, .wc-back { display: flex; flex-direction: column; align-items: center; gap: .4rem; flex: 1; }
+.wc-front[hidden], .wc-back[hidden] { display: none; }
+.wc-bild img { width: 128px; height: 128px; object-fit: contain; display: block; }
+.wc-drei { display: flex; gap: .25rem; }
+.wc-drei img { width: 64px; height: 64px; object-fit: contain; }
+.wc-grosswort { font-size: 2.6rem; font-weight: 700; min-height: 128px; display: flex; align-items: center; justify-content: center; text-align: center; line-height: 1.1; }
+.wc-wort, .wc-plural { display: flex; align-items: baseline; justify-content: center; gap: .35em; font-size: 1.75rem; font-weight: 600; flex-wrap: wrap; }
+.wc-wort.is-hidden { visibility: hidden; }
+.wc-art { display: inline-flex; align-items: baseline; gap: .15em; }
+.wc-artikel { font-weight: 700; }
+.wc-artsym { font-size: .7em; }
+.art-m { color: var(--art-der); } .art-f { color: var(--art-die); } .art-n { color: var(--art-das); } .art-pl { color: var(--art-pl); }
+.wc-satz { font-size: 1.25rem; text-align: center; }
+.wc-tools { display: flex; gap: .5rem; margin-top: auto; }
+.wc-tools .ibtn { min-width: 48px; min-height: 48px; }
+.wordcard .is-hl { background: #fff3c4; border-radius: 6px; box-shadow: 0 0 0 3px #fff3c4; }
+body.no-speech .wordcard .speak { display: none; }

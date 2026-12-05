@@ -48,6 +48,15 @@ def to_webp(raw: bytes, suffix: str, dest: Path) -> bool:
     return False
 
 
+def leer(path: Path) -> bool:
+    """Fast leeres Bild (unter 2 % deckende Fläche) – z. B. wenn ImageMagick Clip-Pfade eines SVG nicht zeichnet."""
+    r = subprocess.run(["convert", str(path), "-alpha", "extract", "-format", "%[fx:mean]", "info:"], capture_output=True, text=True)
+    try:
+        return float(r.stdout.strip()) < 0.02
+    except ValueError:
+        return True
+
+
 def bild_ids() -> dict:
     """Bild-ID → Wort (für Meldungen und die Suche nach Alternativen)."""
     out = {}
@@ -73,13 +82,19 @@ def hole(bid: str, wort: str, manifest: dict) -> None:
             pass
         print(f"nicht gefunden: {bid} ({wort})" + (f" – Vorschläge: {', '.join(tips)}" if tips else ""))
         return
-    url, suffix = next(((s[k], sfx) for k, sfx in (("transparentPngUrl", ".png"), ("svgUrl", ".svg"), ("imageUrl", ".png")) if s.get(k)), (None, None))
-    if not url:
+    quellen = [(s[k], sfx) for k, sfx in (("transparentPngUrl", ".png"), ("svgUrl", ".svg"), ("imageUrl", ".png")) if s.get(k)]
+    if not quellen:
         print(f"kein Bild: {bid}")
         return
     dest = OUT / f"{bid}.webp"
-    if not to_webp(get(url, binary=True), suffix, dest):
-        print(f"zu groß (über 8 KB auch mit Qualität 60), nicht übernommen: {bid}")
+    url = None
+    for u, suffix in quellen:                       # nächste Quelle, wenn das Ergebnis zu groß oder leer ist
+        if to_webp(get(u, binary=True), suffix, dest) and not leer(dest):
+            url = u
+            break
+        dest.unlink(missing_ok=True)
+    if not url:
+        print(f"nicht übernommen (über 8 KB auch mit Qualität 60 oder leer): {bid}")
         return
     old = manifest.get(bid, {})
     manifest[bid] = {"id": bid, "revision": s.get("revision"), "word": wort, "label": s.get("label"), "license": s.get("license", "CC-BY-4.0"),

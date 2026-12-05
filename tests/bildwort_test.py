@@ -91,5 +91,18 @@ class BildWortBuild(unittest.TestCase):
         self.assertIn("silben", r.stdout + r.stderr)
 
 
+class BildLeer(unittest.TestCase):
+    def test_leeres_bild_wird_erkannt(self):
+        import importlib.util, sys
+        spec = importlib.util.spec_from_file_location("bildwort_holen", ROOT / "tools" / "bildwort_holen.py")
+        mod = importlib.util.module_from_spec(spec); spec.loader.exec_module(mod)
+        with tempfile.TemporaryDirectory() as td:
+            leer, voll = Path(td) / "leer.webp", Path(td) / "voll.webp"
+            subprocess.run(["convert", "-size", "128x128", "xc:none", str(leer)], check=True)
+            webp(voll, "#ff0000")
+            self.assertTrue(mod.leer(leer))
+            self.assertFalse(mod.leer(voll))
+
+
 if __name__ == "__main__":
     unittest.main()
