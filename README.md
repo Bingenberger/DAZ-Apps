@@ -24,6 +24,13 @@ Wortliste `daten/woerter.json` (339 Einträge, Kisten K0–K7) mit Anlauttabelle
 Demo-App `z0_demo` (siehe `apps/z0_demo/README.md`). Alle Tests: `./test.sh z0_demo --shots --webkit`, dazu `tests/e2e_learningview.js`,
 `tests/e2e_baukasten.js`, `tests/e2e_komponenten.js`, `tests/e2e_regal.js` (jeweils mit `--webkit`).
 
+## Stand Auftrag 5 (2026-12-05)
+
+Werkstatt **W5 Satzbau-Werkstatt** (`dist/w5_satzbau.html`, siehe `apps/w5_satzbau/README.md`): Satz hören und legen, Satz bauen zum Bild,
+Fragen bauen (mit Satzzeichen), Satzklammer, Umstell-Probe, Weil-Sätze, Satz-Detektiv, Satz-Erfinder in 8 Stufen nach Grießhaber (N1: Stufen 1–3).
+Im Lehrkraftbereich steht je Kind die höchste sicher gebaute Satzbau-Stufe – ein Hinweis, keine Sprachstandsdiagnose.
+Tests: `./test.sh w5_satzbau --shots --webkit`.
+
 ## Stand Auftrag 4 (2026-12-05)
 
 Themenkiste **K1 Ich und du** (`dist/k1_ich_und_du.html`): begrüßen, sich vorstellen, Gefühle. Erste Kiste mit Adjektiven und Funktionswörtern

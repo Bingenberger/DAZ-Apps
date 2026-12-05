@@ -135,7 +135,7 @@
     host.addEventListener('click', e => {                                     // Nichtleser: Karte antippen liest sie vor
       const el = e.target.closest && e.target.closest('.ss-karte');
       if (el && (nichtleser() || task.kind === 'hoeren')) sprich(el.textContent);
-    });
+    }, true);                                                                   // Capture: die Karten stoppen den Klick (DropZones)
     if (opt.vorn) host.querySelector('.ss-reihe').prepend(h('span', { class: 'w5-fest', text: opt.vorn }));      // Umstell-Probe: Anfangskarte steht fest vor den Plätzen
     return ss;
   }
@@ -259,7 +259,7 @@
   function modus(m) {
     const gen = (level, lp, rng) => MAKE[m](naechster(m, level, rng), lp, rng);
     return {
-      make: (x, lp, rng) => MAKE[m](x, lp, rng), check, render, input, applyHint, brief,
+      make: (x, lp, rng) => MAKE[m](x, lp, rng), check, render, input, applyHint, brief, praise: task => task.praise,
       generate: gen,
       variant: (task, rng, lp) => gen(LA.shell && LA.shell.round ? LA.shell.round.level : task.level, lp, rng),
       example: (level, lp, rng) => MAKE[m](pool(m, level)[0], lp, rng),

@@ -121,6 +121,7 @@ test('Jede Übung × Stufe × Lernweg: Satz passt zur Übung, Lösung richtig, T
       assert.ok(!placeholder(t.prompt) && t.hints.every(hh => !placeholder(hh.text)) && !placeholder(t.praise || ''), m + ': Platzhalter');
       assert.ok(t.hints[1].text.includes(m === 'umstellen' ? t.say : W5.text(x)), m + ': H2 nennt den Satz');
       assert.strictEqual(t.key, 'w5|' + x.id + '|' + m);
+      assert.strictEqual(mode(m).praise(t), t.praise, m + ': Lob über mode.praise');
       if (i < 5) { assert.ok(!seen.includes(x.id), m + ' ' + lv + ': Wiederholung ' + x.id); seen.push(x.id); }
     }
   }
