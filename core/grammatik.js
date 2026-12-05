@@ -88,6 +88,9 @@
     } else if (typ === 'w') {
       const f = find('frage'), rest = all.filter(i => i !== f && !VERBAL(karten[i].rolle));
       for (const m of mittelfeld(rest, karten)) out.push([f, v, ...m, ...tail]);
+    } else if (typ === 'imp') {                          // Aufforderung: Verb vorn, Präfix am Ende
+      const rest = all.filter(i => !VERBAL(karten[i].rolle));
+      for (const m of mittelfeld(rest, karten)) out.push([v, ...m, ...tail]);
     } else if (typ === 'ns') {
       const k = find('konj'), s = find('subj'), rest = all.filter(i => i !== k && i !== s && !VERBAL(karten[i].rolle));
       for (const m of mittelfeld(rest, karten)) out.push([k, s, ...m, ...tail, v]);
@@ -102,6 +105,7 @@
     const pos = rolle => order.findIndex(i => karten[i].rolle === rolle);
     const v = pos('verb'), v2 = pos('verb2');
     if (typ === 'jn' && v !== 0) return { ok: false, errorCode: 'FRAGE_STELLUNG' };
+    if (typ === 'imp' && v !== 0) return { ok: false, errorCode: 'V2_FEHLT' };
     if (typ === 'w' && (r(0) !== 'frage' || v !== 1)) return { ok: false, errorCode: 'FRAGE_STELLUNG' };
     if (typ === 'ns') {
       if (v !== last) return { ok: false, errorCode: 'NS_VERB' };
@@ -139,12 +143,20 @@
   }
   function satz(vorlage, belegung, woerter) {
     const zahlVon = slot => ((vorlage.teile.find(t => t.slot === slot) || {}).zahl === 'pl' ? 'pl' : 'sg');
+    const klammer = [];                                  // Präfixe trennbarer Verben (rechte Satzklammer, Karte am Satzende)
     const karten = vorlage.teile.map(t => {
       if (t.verb) return { text: woerter[t.verb].praesens[zahlVon(t.nach) === 'pl' ? 5 : 2], rolle: t.rolle };
+      if (t.form) {                                      // Verb-Slot: form '3' = 3. Person (Zahl wie Slot „nach“), 'imp' = Imperativ (du)
+        const e = woerter[belegung[t.slot]];
+        const text = t.form === 'imp' ? String(e.imperativ || e.wort).split(' ')[0] : e.praesens[zahlVon(t.nach) === 'pl' ? 5 : 2];
+        if (e.trennbar) klammer.push({ text: e.trennbar, rolle: 'verb2' });
+        return { text, rolle: t.rolle, slot: t.slot };
+      }
       if (!t.slot) return { text: t.text, rolle: t.rolle };
       const def = vorlage.slots[t.slot], wert = belegung[t.slot];
       return { text: def.werte ? wert : ngruppe(woerter[wert], t), rolle: t.rolle, slot: t.slot };
     });
+    karten.push(...klammer);
     const roh = karten.map(k => k.text).join(' ');
     const ende = vorlage.ende || (vorlage.typ === 'w' || vorlage.typ === 'jn' ? '?' : '.');
     return { text: roh.charAt(0).toUpperCase() + roh.slice(1) + ende, karten, typ: vorlage.typ || 'aussage', ende, vorlage: vorlage.id, belegung };

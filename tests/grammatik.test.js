@@ -125,6 +125,31 @@ test('satz: Verb richtet sich nach der Zahl, Zahlwort ohne Artikel, Präposition
   const WO = { id: 'wo', typ: 'w', ende: '?', teile: [{ rolle: 'frage', text: 'wo' }, { rolle: 'verb', text: 'ist' }, { rolle: 'subj', slot: 'n', kasus: 'nom', art: 'best' }], slots: { n: { wortart: 'nomen' } } };
   assert.strictEqual(G.satz(WO, { n: 'kind' }, W).text, 'Wo ist das Kind?');
 });
+test('Verb-Slots: Imperativ mit Präfix am Ende, 3. Person', () => {
+  const W = { ankreuzen: { wort: 'ankreuzen', wortart: 'verb', praesens: ['kreuze', 'kreuzt', 'kreuzt', 'kreuzen', 'kreuzt', 'kreuzen'], trennbar: 'an', imperativ: 'kreuze an' },
+    einkreisen: { wort: 'einkreisen', wortart: 'verb', praesens: ['kreise', 'kreist', 'kreist', 'kreisen', 'kreist', 'kreisen'], trennbar: 'ein', imperativ: 'kreise ein' },
+    lesen: { wort: 'lesen', wortart: 'verb', praesens: ['lese', 'liest', 'liest', 'lesen', 'lest', 'lesen'], trennbar: false, imperativ: 'lies' },
+    schneiden: { wort: 'schneiden', wortart: 'verb', praesens: ['schneide', 'schneidest', 'schneidet', 'schneiden', 'schneidet', 'schneiden'], trennbar: false, imperativ: 'schneide' },
+    bild: { wort: 'Bild', wortart: 'nomen', genus: 'n', plural: 'Bilder' }, satz: { wort: 'Satz', wortart: 'nomen', genus: 'm', plural: 'Sätze' }, wort: { wort: 'Wort', wortart: 'nomen', genus: 'n', plural: 'Wörter' } };
+  const imp = { id: 'i', typ: 'imp', teile: [{ rolle: 'verb', slot: 'v', form: 'imp' }, { rolle: 'obj', slot: 'n', kasus: 'akk', art: 'best' }], slots: { v: { wortart: 'verb' }, n: { wortart: 'nomen' } } };
+  const s1 = G.satz(imp, { v: 'ankreuzen', n: 'bild' }, W);
+  assert.strictEqual(s1.text, 'Kreuze das Bild an.');
+  assert.deepStrictEqual(s1.karten.map(k => k.text), ['kreuze', 'das Bild', 'an']);
+  assert.deepStrictEqual(s1.karten.map(k => k.rolle), ['verb', 'obj', 'verb2']);
+  assert.strictEqual(s1.karten[0].slot, 'v');
+  assert.strictEqual(G.satz(imp, { v: 'lesen', n: 'satz' }, W).text, 'Lies den Satz.');
+  const aus = { id: 'a', typ: 'aussage', teile: [{ rolle: 'subj', text: 'das Kind' }, { rolle: 'verb', slot: 'v', form: '3' }], slots: { v: { wortart: 'verb' } } };
+  assert.strictEqual(G.satz(aus, { v: 'schneiden' }, W).text, 'Das Kind schneidet.');
+  const aus2 = { id: 'b', typ: 'aussage', teile: [{ rolle: 'subj', text: 'das Kind' }, { rolle: 'verb', slot: 'v', form: '3' }, { rolle: 'obj', slot: 'n', kasus: 'akk', art: 'best' }], slots: { v: { wortart: 'verb' }, n: { wortart: 'nomen' } } };
+  assert.strictEqual(G.satz(aus2, { v: 'einkreisen', n: 'wort' }, W).text, 'Das Kind kreist das Wort ein.');
+  const k = s1.karten;
+  assert.deepStrictEqual(G.pruefeStellung(k, [0, 1, 2], 'imp'), { ok: true });
+  assert.strictEqual(G.pruefeStellung(k, [1, 0, 2], 'imp').errorCode, 'V2_FEHLT');
+  assert.strictEqual(G.pruefeStellung(k, [0, 2, 1], 'imp').errorCode, 'KLAMMER_OFFEN');
+  assert.deepStrictEqual(G.stellungen(k, 'imp'), [[0, 1, 2]]);
+  const b = G.belegungen(imp, Object.keys(W), W);
+  assert.ok(b.length === 4 * 3 && b.every(x => W[x.v].wortart === 'verb' && W[x.n].wortart === 'nomen'));
+});
 test('belegungen: Bedingungen über merkmale, nur, ohne, Mehrzahl; verschiedene Wörter je Slot', () => {
   const ids = Object.keys(W);
   assert.deepStrictEqual(G.belegungen(BRAUCHE, ids, W).map(b => b.n).sort(), ['auto', 'ball', 'heft', 'ranzen', 'schere']);
