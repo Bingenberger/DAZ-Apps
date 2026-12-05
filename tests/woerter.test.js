@@ -18,13 +18,28 @@ const test = (name, fn) => { fn(); n++; console.log('  ✔ ' + name); };
 LA.woerter.init(W);
 
 test('Schema: alle Einträge gültig', () => {
-  const bad = Object.entries(W).map(([id, e]) => [id, pruefeEintrag(id, e, BM)]).filter(([, f]) => f.length);
+  const bad = Object.entries(W).map(([id, e]) => [id, pruefeEintrag(id, e, BM, W)]).filter(([, f]) => f.length);
   assert.deepStrictEqual(bad, []);
 });
 test('Prüfung erkennt falsche Silben', () => assert.deepStrictEqual(pruefeEintrag('x', Object.assign({}, W.schere, { silben: ['Sche', 'r'] }), BM), ['silben ≠ wort']));
 test('Prüfung erkennt falsche Mehrzahl', () => assert.deepStrictEqual(pruefeEintrag('x', Object.assign({}, W.stift, { plural: 'Stiften', plSilben: ['Stif', 'ten'] }), BM), ['plural ≠ Muster e']));
 test('Prüfung erkennt fehlendes Bild', () => assert.deepStrictEqual(pruefeEintrag('x', Object.assign({}, W.stift, { bild: 'gibtsnicht' }), BM), ['Bild fehlt im Manifest: gibtsnicht']));
 test('Prüfung: Verb braucht sechs Formen', () => assert.deepStrictEqual(pruefeEintrag('x', Object.assign({}, W.spielen, { praesens: ['spiele'] }), BM), ['praesens braucht 6 Formen']));
+test('Komposita: Teile bekannt, Artikel vom letzten Wort, Wort endet auf das letzte Wort', () => {
+  const k = Object.entries(W).filter(([, e]) => e.teile);
+  assert.ok(k.length >= 10, k.length + ' Komposita');
+  for (const [id, e] of k) {
+    const [a, b] = e.teile;
+    assert.ok(W[a] && W[b], id + ': Teile bekannt');
+    assert.strictEqual(e.genus, W[b].genus, id + ': Artikel vom letzten Wort');
+    assert.ok(e.wort.toLowerCase().endsWith(W[b].wort.toLowerCase()), id + ': endet auf ' + W[b].wort);
+  }
+  assert.ok(k.filter(([, e]) => W[e.teile[0]].genus !== e.genus).length >= 8, 'mindestens 8 mit anderem Artikel vorn (KOMP_ERSTES erkennbar)');
+});
+test('Prüfung erkennt Kompositum mit falschem Genus und unbekanntem Teil', () => {
+  assert.ok(pruefeEintrag('x', Object.assign({}, W.hausaufgabe, { genus: 'n' }), BM, W).includes('teile: Genus ≠ letztes Wort'));
+  assert.ok(pruefeEintrag('x', Object.assign({}, W.hausaufgabe, { teile: ['haus', 'gibtsnicht'] }), BM, W).includes('teile: unbekanntes Wort gibtsnicht'));
+});
 test('label: Nomen mit Artikel, sonst Wort', () => {
   assert.strictEqual(LA.woerter.label('schere'), 'die Schere');
   assert.strictEqual(LA.woerter.label('stift'), 'der Stift');

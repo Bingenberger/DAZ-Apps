@@ -1999,7 +1999,11 @@
    "schulsache",
    "tragbar"
   ],
-  "verwechselbar": []
+  "verwechselbar": [],
+  "teile": [
+   "schule",
+   "ranzen"
+  ]
  },
  "bleistift": {
   "wort": "Bleistift",
@@ -2032,6 +2036,10 @@
   "verwechselbar": [
    "stift",
    "buntstift"
+  ],
+  "teile": [
+   "blei",
+   "stift"
   ]
  },
  "buntstift": {
@@ -2260,7 +2268,11 @@
    "schulsache",
    "tragbar"
   ],
-  "verwechselbar": []
+  "verwechselbar": [],
+  "teile": [
+   "feder",
+   "maeppchen"
+  ]
  },
  "klebestift": {
   "wort": "Klebestift",
@@ -2384,7 +2396,11 @@
    "schulsache",
    "tragbar"
   ],
-  "verwechselbar": []
+  "verwechselbar": [],
+  "teile": [
+   "arbeit",
+   "blatt"
+  ]
  },
  "malkasten": {
   "wort": "Malkasten",
@@ -2819,7 +2835,11 @@
   "merkmale": [
    "ort"
   ],
-  "verwechselbar": []
+  "verwechselbar": [],
+  "teile": [
+   "schule",
+   "hof"
+  ]
  },
  "pause": {
   "wort": "Pause",
@@ -3343,7 +3363,11 @@
   "sprich": null,
   "gruppen": [],
   "merkmale": [],
-  "verwechselbar": []
+  "verwechselbar": [],
+  "teile": [
+   "stunde",
+   "plan"
+  ]
  },
  "hausaufgabe": {
   "wort": "Hausaufgabe",
@@ -3373,7 +3397,11 @@
   "sprich": null,
   "gruppen": [],
   "merkmale": [],
-  "verwechselbar": []
+  "verwechselbar": [],
+  "teile": [
+   "haus",
+   "aufgabe"
+  ]
  },
  "flur": {
   "wort": "Flur",
@@ -4478,7 +4506,11 @@
   "merkmale": [
    "belebt"
   ],
-  "verwechselbar": []
+  "verwechselbar": [],
+  "teile": [
+   "haus",
+   "tier"
+  ]
  },
  "erzaehlen": {
   "wort": "erzählen",
@@ -5866,7 +5898,11 @@
    "kleidung",
    "tragbar"
   ],
-  "verwechselbar": []
+  "verwechselbar": [],
+  "teile": [
+   "strumpf",
+   "hose"
+  ]
  },
  "sandale": {
   "wort": "Sandale",
@@ -6162,7 +6198,11 @@
    "kleidung",
    "tragbar"
   ],
-  "verwechselbar": []
+  "verwechselbar": [],
+  "teile": [
+   "hand",
+   "schuh"
+  ]
  },
  "rock": {
   "wort": "Rock",
@@ -6286,6 +6326,10 @@
    "tragbar"
   ],
   "verwechselbar": [
+   "jacke"
+  ],
+  "teile": [
+   "regen",
    "jacke"
   ]
  },
@@ -8600,5 +8644,288 @@
    "tragbar"
   ],
   "verwechselbar": []
+ },
+ "ranzen": {
+  "wort": "Ranzen",
+  "wortart": "nomen",
+  "genus": "m",
+  "silben": [
+   "Ran",
+   "zen"
+  ],
+  "anlaut": "R",
+  "kisten": [
+   "w1"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 3,
+  "bild": null,
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "tragbar"
+  ],
+  "verwechselbar": [],
+  "plural": "Ranzen",
+  "plMuster": "0",
+  "plSilben": [
+   "Ran",
+   "zen"
+  ]
+ },
+ "hof": {
+  "wort": "Hof",
+  "wortart": "nomen",
+  "genus": "m",
+  "silben": [
+   "Hof"
+  ],
+  "anlaut": "H",
+  "kisten": [
+   "w1"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 3,
+  "bild": null,
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "ort"
+  ],
+  "verwechselbar": [],
+  "plural": "Höfe",
+  "plMuster": "¨e",
+  "plSilben": [
+   "Hö",
+   "fe"
+  ]
+ },
+ "tier": {
+  "wort": "Tier",
+  "wortart": "nomen",
+  "genus": "n",
+  "silben": [
+   "Tier"
+  ],
+  "anlaut": "T",
+  "kisten": [
+   "w1"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 3,
+  "bild": null,
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "belebt"
+  ],
+  "verwechselbar": [],
+  "plural": "Tiere",
+  "plMuster": "e",
+  "plSilben": [
+   "Tie",
+   "re"
+  ]
+ },
+ "stunde": {
+  "wort": "Stunde",
+  "wortart": "nomen",
+  "genus": "f",
+  "silben": [
+   "Stun",
+   "de"
+  ],
+  "anlaut": "S",
+  "kisten": [
+   "w1"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 3,
+  "bild": null,
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [],
+  "verwechselbar": [],
+  "plural": "Stunden",
+  "plMuster": "n",
+  "plSilben": [
+   "Stun",
+   "den"
+  ]
+ },
+ "plan": {
+  "wort": "Plan",
+  "wortart": "nomen",
+  "genus": "m",
+  "silben": [
+   "Plan"
+  ],
+  "anlaut": "P",
+  "kisten": [
+   "w1"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 3,
+  "bild": null,
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [],
+  "verwechselbar": [],
+  "plural": "Pläne",
+  "plMuster": "¨e",
+  "plSilben": [
+   "Plä",
+   "ne"
+  ]
+ },
+ "regen": {
+  "wort": "Regen",
+  "wortart": "nomen",
+  "genus": "m",
+  "silben": [
+   "Re",
+   "gen"
+  ],
+  "anlaut": "R",
+  "kisten": [
+   "w1"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 3,
+  "bild": null,
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [],
+  "verwechselbar": [],
+  "nurEinzahl": true
+ },
+ "strumpf": {
+  "wort": "Strumpf",
+  "wortart": "nomen",
+  "genus": "m",
+  "silben": [
+   "Strumpf"
+  ],
+  "anlaut": "S",
+  "kisten": [
+   "w1"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 3,
+  "bild": null,
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "kleidung"
+  ],
+  "verwechselbar": [],
+  "plural": "Strümpfe",
+  "plMuster": "¨e",
+  "plSilben": [
+   "Strümp",
+   "fe"
+  ]
+ },
+ "arbeit": {
+  "wort": "Arbeit",
+  "wortart": "nomen",
+  "genus": "f",
+  "silben": [
+   "Ar",
+   "beit"
+  ],
+  "anlaut": "A",
+  "kisten": [
+   "w1"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 3,
+  "bild": null,
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [],
+  "verwechselbar": [],
+  "plural": "Arbeiten",
+  "plMuster": "en",
+  "plSilben": [
+   "Ar",
+   "bei",
+   "ten"
+  ]
+ },
+ "feder": {
+  "wort": "Feder",
+  "wortart": "nomen",
+  "genus": "f",
+  "silben": [
+   "Fe",
+   "der"
+  ],
+  "anlaut": "F",
+  "kisten": [
+   "w1"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 3,
+  "bild": null,
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [],
+  "verwechselbar": [],
+  "plural": "Federn",
+  "plMuster": "n",
+  "plSilben": [
+   "Fe",
+   "dern"
+  ]
+ },
+ "maeppchen": {
+  "wort": "Mäppchen",
+  "wortart": "nomen",
+  "genus": "n",
+  "silben": [
+   "Mäpp",
+   "chen"
+  ],
+  "anlaut": "M",
+  "kisten": [
+   "w1"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 3,
+  "bild": null,
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "tragbar",
+   "schulsache"
+  ],
+  "verwechselbar": [],
+  "plural": "Mäppchen",
+  "plMuster": "0",
+  "plSilben": [
+   "Mäpp",
+   "chen"
+  ]
+ },
+ "blei": {
+  "wort": "Blei",
+  "wortart": "nomen",
+  "genus": "n",
+  "silben": [
+   "Blei"
+  ],
+  "anlaut": "B",
+  "kisten": [
+   "w1"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 3,
+  "bild": null,
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [],
+  "verwechselbar": [],
+  "nurEinzahl": true
  }
 }

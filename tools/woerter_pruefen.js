@@ -12,7 +12,8 @@ const MUSTER = ['e', 'en', 'n', 'er', 's', '0', '¨e', '¨er', '¨0', 'x'];
 const MERKMALE = ['belebt', 'essbar', 'trinkbar', 'tragbar', 'kleidung', 'koerper', 'ort', 'moebel', 'fahrzeug', 'schulsache', 'person'];
 const PFLICHT = { nomen: ['genus', 'silben'], verb: ['praesens', 'partizip', 'hilfsverb', 'silben'], adjektiv: ['silben'], funktion: ['silben'] };
 
-function pruefeEintrag(id, e, bm) {
+/** alle (optional): ganze Wortliste – prüft dann die Teile von Komposita (DaZ W1: Artikel vom letzten Wort). */
+function pruefeEintrag(id, e, bm, alle) {
   const f = [];
   if (!e || typeof e !== 'object') return ['kein Objekt'];
   if (!e.wort) f.push('wort fehlt');
@@ -34,6 +35,12 @@ function pruefeEintrag(id, e, bm) {
     if (!Array.isArray(e.praesens) || e.praesens.length !== 6 || e.praesens.some(x => !x)) f.push('praesens braucht 6 Formen');
     if (!['haben', 'sein'].includes(e.hilfsverb)) f.push('hilfsverb muss haben oder sein sein');
     if (e.trennbar !== false && typeof e.trennbar !== 'string') f.push('trennbar muss false oder Präfix sein');
+  }
+  if (e.teile && alle) {
+    const [, letzt] = e.teile;
+    for (const t of e.teile) if (!alle[t]) f.push('teile: unbekanntes Wort ' + t);
+    if (alle[letzt] && e.genus !== alle[letzt].genus) f.push('teile: Genus ≠ letztes Wort');
+    if (alle[letzt] && !e.wort.toLowerCase().endsWith(alle[letzt].wort.toLowerCase())) f.push('teile: Wort endet nicht auf letztes Wort');
   }
   for (const m of e.merkmale || []) if (!MERKMALE.includes(m)) f.push('merkmal unbekannt: ' + m);
   if (e.bild !== null && e.bild !== undefined) {
