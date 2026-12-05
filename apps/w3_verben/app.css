@@ -61,3 +61,9 @@
 }
 .round[data-kind="trennbar"] .w3-verb, .round[data-kind="modal"] .w3-verb { flex-direction: row; gap: .8rem; }
 .round[data-kind="trennbar"] .w3-bild img, .round[data-kind="modal"] .w3-bild img { width: min(6rem, 11vh); height: min(6rem, 11vh); }
+/* Tipp-Layout (Querformat, zweispaltig): Tabelle schmaler, Satz darf umbrechen */
+.round[data-sub="tippen"] .w3-tabelle { font-size: 1rem; }
+.round[data-sub="tippen"] .w3-tabelle td { padding: .05rem .35rem; }
+.round[data-sub="tippen"] .w3-tabelle td:nth-child(3) { padding-left: .9rem; }
+.round[data-sub="tippen"] .w3-kopf { min-width: 0; max-width: 100%; }
+.round[data-sub="tippen"] .w3-satz { overflow-wrap: anywhere; }
