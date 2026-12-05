@@ -112,5 +112,7 @@
   "h1.blatt": "Hör die Anweisung noch einmal. Welches Werkzeug passt?",
   "h2.blatt": "So heißt es: {satz}",
   "blatt.werkzeuge": "Werkzeuge",
-  "blatt.bild": "Bild: {wort}"
+  "blatt.bild": "Bild: {wort}",
+  "h1.saetze.ns": "Im weil-Satz steht das Verb am Ende.",
+  "h1.luecke.wort": "Hör den Satz noch einmal. Welches Wort passt?"
 }

@@ -3,11 +3,12 @@
 'use strict';
 const assert = require('assert');
 const VERBEN = ['lesen', 'schreiben', 'ankreuzen', 'einkreisen', 'zeigen'], VERBEN2 = ['unterstreichen', 'verbinden', 'ausmalen'];
+const ADJ = ['froh', 'traurig', 'wuetend', 'muede', 'aengstlich', 'angst'];      // K1: Adjektive; ängstlich und die Angst haben dasselbe Bild
 const BLATT = { id: 'blatt', title: 'Mini-Aufgaben', phase: 4, rp: 'R', icon: 'zeigen', profiles: ['F', 'S'], nichtleser: 'stimme' };
 const LA = require('./testdaten.js')('k2_schulsachen', { manifest: m => Object.assign({}, m, { zusatzModes: [BLATT] }), kiste: k => {
   const N1 = k.pakete.N1.map(p => p.slice()), nomen = N1[0].slice(0, 2);
-  N1[0] = nomen.concat(VERBEN);
-  const N2 = k.pakete.N2.map(p => p.slice()); N2[0] = N2[0].concat(VERBEN, VERBEN2);         // wie in echten Kisten: N2 enthält alle Wörter von N1
+  N1[0] = nomen.concat(VERBEN, ADJ.slice(0, 3));
+  const N2 = k.pakete.N2.map(p => p.slice()); N2[0] = N2[0].concat(VERBEN, VERBEN2, ADJ);         // wie in echten Kisten: N2 enthält alle Wörter von N1
   return Object.assign({}, k, { wortarten: ['nomen', 'verb'], pakete: { N1, N2 },
     vorlagen: k.vorlagen.concat([
       { id: 't_kreuz', typ: 'imp', teile: [{ rolle: 'verb', slot: 'n', form: 'imp' }, { rolle: 'obj', slot: 'o', kasus: 'akk', art: 'best' }], slots: { n: { wortart: 'verb' }, o: { nur: ['heft'] } } },
@@ -15,8 +16,10 @@ const LA = require('./testdaten.js')('k2_schulsachen', { manifest: m => Object.a
       { id: 'b_tun', typ: 'imp', teile: [{ rolle: 'verb', slot: 'n', form: 'imp' }, { rolle: 'obj', slot: 'd', kasus: 'akk', art: 'best' }], slots: { n: { wortart: 'verb', nur: ['ankreuzen', 'einkreisen', 'ausmalen'] }, d: { nur: 'blatt' } } },
       { id: 'b_unter', typ: 'imp', teile: [{ rolle: 'verb', slot: 'n', form: 'imp' }, { rolle: 'obj', text: 'das Wort' }, { rolle: 'obj', slot: 'd', art: 'ohne' }], slots: { n: { wortart: 'verb', nur: ['unterstreichen'] }, d: { nur: 'blatt' } } },
       { id: 'b_verb', typ: 'imp', teile: [{ rolle: 'verb', slot: 'n', form: 'imp' }, { rolle: 'obj', text: 'das Wort' }, { rolle: 'obj', slot: 'd', art: 'ohne' }, { rolle: 'adv', text: 'mit dem Bild' }], slots: { n: { wortart: 'verb', nur: ['verbinden'] }, d: { nur: 'blatt' } } },
+      { id: 't_bin', typ: 'aussage', teile: [{ rolle: 'subj', text: 'ich' }, { rolle: 'verb', text: 'bin' }, { rolle: 'obj', slot: 'n' }], slots: { n: { wortart: 'adjektiv' } } },
+      { id: 't_weil', typ: 'ns', vor: 'ich bin {n},', teile: [{ rolle: 'konj', text: 'weil' }, { rolle: 'subj', text: 'ich' }, { rolle: 'adv', text: 'viel' }, { rolle: 'verb', text: 'spiele' }], slots: { n: { wortart: 'adjektiv', nur: ['muede'] } } },
       { id: 't_kind', typ: 'aussage', teile: [{ rolle: 'subj', text: 'das Kind' }, { rolle: 'verb', slot: 'n', form: '3' }], slots: { n: { wortart: 'verb', nur: ['lesen', 'schreiben'] } } }]),
-    luecken: { N1: k.luecken.N1.concat(['t_kreuz']), N2: k.luecken.N2 }, satzbau: { N1: k.satzbau.N1.concat(['t_kreuz']), N2: k.satzbau.N2 },
+    luecken: { N1: k.luecken.N1.concat(['t_kreuz', 't_bin']), N2: k.luecken.N2.concat(['t_bin']) }, satzbau: { N1: k.satzbau.N1.concat(['t_kreuz']), N2: k.satzbau.N2.concat(['t_weil']) },
     aussagen: { N1: k.aussagen.N1.concat(['t_kind']), N2: k.aussagen.N2 },
     blatt: { dinge: ['stift', 'heft', 'schere', 'kleber', 'lineal', 'radiergummi'], N1: ['b_zeig', 'b_tun'], N2: ['b_zeig', 'b_tun', 'b_unter', 'b_verb'] } });
 } });
@@ -165,6 +168,42 @@ test('Final: Nichtleser – Stimme abgeschaltet → Mini-Aufgaben ausgeblendet',
   assert.ok(!LA.app.sichtbarFuerNichtleser(M.modes.find(m => m.id === 'blatt')));
   LA.speech.enabled = true;
   assert.ok(LA.app.sichtbarFuerNichtleser(M.modes.find(m => m.id === 'blatt')));
+});
+
+/* ---------- K1: Adjektive, Funktionswörter, weil-Sätze ---------- */
+test('Lückensatz mit Adjektiv: drei Karten gleicher Wortart, anderes Adjektiv → WORT_VERWECHSELT', () => {
+  setApp();
+  const rng = LA.rng.mulberry32(6), F = LA.app.FORMEN;
+  const t = F.luecke.make('froh', 'F', rng, 1, { vorlage: 't_bin' });
+  assert.strictEqual(t.data.satz, 'Ich bin froh.');
+  assert.strictEqual(t.solution, 'froh');
+  assert.strictEqual(t.data.choices.length, 3);
+  assert.ok(t.data.choices.every(c => Object.values(W).some(e => e.wortart === 'adjektiv' && e.wort === c)), t.data.choices.join(','));
+  assert.strictEqual(F.luecke.check(t, 'traurig').errorCode, 'WORT_VERWECHSELT');
+  assert.strictEqual(F.luecke.check(t, 'fro').errorCode.slice(0, 3), 'RS_');
+  assert.strictEqual(F.luecke.make('muede', 'S', rng, 1, { vorlage: 't_bin' }).data.sub, 'tippen');
+  const st = F.stimmt.make('froh', 'F', rng, 1, { vorlage: 't_bin', stimmt: false });
+  assert.ok(W[st.data.bild].wortart === 'adjektiv' && st.data.bild !== 'froh');
+});
+
+test('Sätze bauen mit weil: Hauptsatz steht fest davor, Verb am Ende (NS_VERB), Prompt und Hilfe passen', () => {
+  const t = LA.app.FORMEN.saetze.make('muede', 'S', LA.rng.mulberry32(1), 1, { vorlage: 't_weil' });
+  assert.strictEqual(t.data.vor, 'Ich bin müde,');
+  assert.strictEqual(t.data.satz, 'Ich bin müde, weil ich viel spiele.');
+  assert.strictEqual(t.prompt, 'Bau den Satz.');
+  assert.strictEqual(t.hints[0].text, 'Im weil-Satz steht das Verb am Ende.');
+  assert.ok(LA.app.FORMEN.saetze.check(t, [0, 1, 2, 3]).ok);
+  assert.strictEqual(LA.app.FORMEN.saetze.check(t, [0, 1, 3, 2]).errorCode, 'NS_VERB');
+});
+
+test('Hör-Memory und Bildkarten: nie zwei Wörter mit demselben Bild (ängstlich / die Angst)', () => {
+  assert.deepStrictEqual(K.verschiedeneBilder(['angst', 'froh', 'aengstlich', 'muede']), ['angst', 'froh', 'muede']);
+  const rng = LA.rng.mulberry32(2);
+  for (let i = 0; i < 300; i++) {
+    const ids = LA.app._intern.memoryWoerter(1, 'S', 6, rng), b = ids.map(id => W[id].bild);
+    assert.strictEqual(new Set(b).size, ids.length, ids.join(','));
+  }
+  for (let i = 0; i < 200; i++) assert.ok(!K.ablenker('aengstlich', 5, rng).some(id => W[id].bild === W.aengstlich.bild));
 });
 
 console.log(n + ' Tests bestanden (Kisten-Logik mit Verben).');

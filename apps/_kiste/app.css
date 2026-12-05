@@ -236,3 +236,4 @@
   .blatt-auftrag .satz-zeile { font-size: 1.5rem; }
 }
 @media (prefers-reduced-motion: reduce) { .blatt-werkzeuge.is-wackeln, .blatt-wz.is-wackeln { animation: none; outline: 3px solid #f2a33a; } }
+.satz-vor { font-size: 1.6rem; font-weight: 600; text-align: center; margin: .3rem 0 0; }     /* K1: fester Hauptsatz vor dem weil-Satz */

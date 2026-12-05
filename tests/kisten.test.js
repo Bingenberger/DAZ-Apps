@@ -112,7 +112,7 @@ test('pruefeKiste meldet Fehler: Paket unvollständig, unbekanntes Wort, Frage o
 
 test('pruefeKiste: Verben in den Paketen nur mit wortarten [nomen, verb]; Verb-Slots über kiste: "verben"', () => {
   const mitBild = (niv) => Object.keys(woerter).filter(id => (woerter[id].kisten || []).includes('k0') && woerter[id].bild && (niv === 2 || woerter[id].niveau === 1) && ['nomen', 'verb'].includes(woerter[id].wortart));
-  const k = { id: 'k0', wortarten: ['nomen', 'verb'], pakete: { N1: [mitBild(1)], N2: [mitBild(2)] } };
+  const k = { id: 'k0', wortarten: ['nomen', 'verb'], pakete: { N1: [mitBild(1)], N2: [mitBild(2).filter(id => id !== 'ausmalen'), ['ausmalen']] } };      // malen/ausmalen: gleiches Bild, getrennte Pakete
   assert.ok(mitBild(1).some(id => woerter[id].wortart === 'verb'));
   assert.deepStrictEqual(pruefeKiste(k, woerter), []);
   const ohne = pruefeKiste(Object.assign({}, k, { wortarten: undefined }), woerter).join(' | ');
@@ -131,6 +131,13 @@ test('K2: Textliste mit mindestens 200 Sätzen, alle Lesetexte vollständig, Vor
   for (const tx of Object.values(k.texte).flat()) for (const s of tx.saetze) assert.ok(l.textliste.includes(s), s);
   assert.ok(l.vorlesen.includes('der Stift · die Stifte'));
   assert.ok(!/undefined|null|NaN/.test(l.textliste + l.vorlesen));
+});
+
+test('pruefeKiste: zwei Wörter mit demselben Bild nicht im selben Paket', () => {
+  const k = JSON.parse(JSON.stringify(KISTEN.find(x => x.id === 'k2')));
+  k.wortarten = ['nomen', 'adjektiv'];
+  const f = pruefeKiste(Object.assign({}, k, { id: 'k1', pakete: { N1: [['angst', 'aengstlich']], N2: [['angst', 'aengstlich']] } }), woerter).join(' | ');
+  assert.ok(/gleiches Bild: angst \/ aengstlich/.test(f), f);
 });
 
 test('K0: Textliste mit Anweisungen und Mini-Aufgaben, Vorlese-Liste mit Verben und Anweisung', () => {

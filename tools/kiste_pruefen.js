@@ -44,6 +44,10 @@ function pruefeKiste(kiste, woerter) {
     for (const id of soll) { const c = alle.filter(x => x === id).length; if (c !== 1) f.push(niv + ': ' + id + (c ? ' steht ' + c + '-mal in den Paketen' : ' fehlt in den Paketen')); }
     for (const id of alle) if (wort(id) && !soll.includes(id)) f.push(niv + ': ' + id + ' gehört nicht in die Pakete (Niveau, Kiste oder Bild)');
   }
+  for (const niv of ['N1', 'N2']) for (const p of kiste.pakete[niv] || []) {        // gleiches Bild im selben Paket wäre nicht unterscheidbar (K1: ängstlich / die Angst)
+    const b = p.filter(id => wort(id) && wort(id).bild);
+    b.forEach((id, i) => { const j = b.findIndex(x => wort(x).bild === wort(id).bild); if (j < i) f.push(niv + ': gleiches Bild: ' + b[j] + ' / ' + id); });
+  }
   (kiste.klein || []).forEach(id => bekannt(id, 'klein'));
   (kiste.szene.dinge || []).forEach(id => bekannt(id, 'szene'));
   if (kiste.blatt) {                                                       // Mini-Aufgaben (K0): Dinge mit Bild, Aktionen aus der festen Liste
