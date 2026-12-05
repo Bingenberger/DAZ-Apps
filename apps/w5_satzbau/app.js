@@ -224,6 +224,37 @@
     neu();
   }
 
+  /* ---------- Lehrkraft: Satzbau-Stufe (D3.12) ---------- */
+  const GRIESHABER = { 1: 1, 2: 1, 3: 1, 4: 2, 5: 3, 6: 4 };
+  /** Je Stufe 1–6 die letzten 20 Aufgaben (Stufe des Satzes, auch aus „gemischt“); sicher = ≥ 10 Aufgaben und ≥ 80 % ohne Hilfe. */
+  function satzbauStufe(pd) {
+    const je = {};
+    for (const e of (pd && pd.log) || []) {
+      const m = /^w5\|([^|]+)\|/.exec(e.task || ''), x = m && W5.SAETZE.find(y => y.id === m[1]);
+      if (x) (je[x.stufe] = je[x.stufe] || []).push(e);
+    }
+    const zeilen = [];
+    let stufe = null;
+    for (let s = 1; s <= 6; s++) {
+      const l = (je[s] || []).slice(-LA.log.RECENT);
+      if (!l.length) continue;
+      const p = Math.round(100 * l.filter(LA.log.noHelp).length / l.length);
+      zeilen.push({ stufe: s, n: l.length, p });
+      if (l.length >= LA.log.MIN_N && p >= 80) stufe = s;
+    }
+    return { stufe, grieshaber: stufe ? GRIESHABER[stufe] : null, zeilen };
+  }
+  function stufeTexte(pd) {
+    const r = satzbauStufe(pd), lv = LA.data.manifest.levels;
+    const kopf = r.stufe ? t('lk.stufe', { stufe: r.stufe, name: lv.find(l => l.id === r.stufe).title, g: r.grieshaber }) : t('lk.keine');
+    return [kopf].concat(r.zeilen.map(z => t('lk.zeile', z)), [t('lk.hinweis')]);
+  }
+  function teacherView(sec, pd) {
+    const tx = stufeTexte(pd);
+    sec.append(h('h3', { text: t('lk.titel') }), h('p', { class: 'w5-lk-stufe', text: tx[0] }),
+      tx.length > 2 ? h('ul', {}, tx.slice(1, -1).map(z => h('li', { text: z }))) : null, h('p', { class: 't-mute', text: tx[tx.length - 1] }));
+  }
+
   /* ---------- Rahmen ---------- */
   function modus(m) {
     const gen = (level, lp, rng) => MAKE[m](naechster(m, level, rng), lp, rng);
@@ -240,5 +271,5 @@
   for (const m of Object.keys(MAKE)) modes[m] = modus(m);
   modes.erfinder = { free: erfinder };
 
-  LA.app = { modes, W5: { pool, PASST } };
+  LA.app = { modes, teacherView, satzbauStufe, stufeTexte, W5: { pool, PASST } };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

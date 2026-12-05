@@ -190,5 +190,28 @@ test('Satz-Erfinder ist eine freie Übung (zu zweit, Stufe 8)', () => {
   assert.deepStrictEqual(m.levels, [8]);
 });
 
+/* ---------- Lehrkraft: Satzbau-Stufe ---------- */
+const eintrag = (id, m, ok, hint) => ({ app: 'w5', mode: m, level: 1, task: 'w5|' + id + '|' + m, ok, hint });
+const viele = (id, m, n, ok, hint) => Array.from({ length: n }, () => eintrag(id, m, ok, hint));
+test('Satzbau-Stufe: höchste Stufe mit ≥ 10 Aufgaben und ≥ 80 % ohne Hilfe; Hilfe zählt nicht; Stufe 7 zählt zur Stufe des Satzes', () => {
+  const S = LA.app.satzbauStufe;
+  assert.strictEqual(S({ log: [] }).stufe, null);
+  assert.strictEqual(S({ log: viele('s2_bild', 'hoeren', 10, true, 0) }).stufe, 2);
+  assert.strictEqual(S({ log: viele('s2_bild', 'hoeren', 10, true, 0).concat(viele('k_malen', 'klammer', 12, true, 1)) }).stufe, 2, 'mit Hilfe nicht sicher');
+  assert.strictEqual(S({ log: viele('s2_bild', 'hoeren', 10, true, 0).concat(viele('u_haus', 'umstellen', 9, true, 0)) }).stufe, 2, 'zu wenig Aufgaben');
+  const log = viele('s1_malt', 'hoeren', 2, false, 0).concat(viele('s1_malt', 'hoeren', 8, true, 0), viele('n_durst', 'weil', 6, true, 0), viele('n_jacke', 'detektiv', 4, true, 0));
+  const r = S({ log });
+  assert.strictEqual(r.stufe, 6, 'Stufe 6 aus weil + gemischt (Detektiv)');
+  assert.strictEqual(r.grieshaber, 4);
+  assert.deepStrictEqual(r.zeilen.find(z => z.stufe === 1), { stufe: 1, n: 10, p: 80 });
+  assert.ok(S({ log: log.concat([{ app: 'k1', mode: 'saetze', task: 'saetze:Ich bin froh.', ok: true, hint: 0 }]) }).stufe === 6, 'fremde Einträge stören nicht');
+});
+test('Satzbau-Stufe: Text für den Lehrkraftbereich mit Hinweis „keine Sprachstandsdiagnose“', () => {
+  const tx = LA.app.stufeTexte({ log: viele('s2_bild', 'hoeren', 10, true, 0) });
+  assert.strictEqual(tx[0], 'Höchste sicher gebaute Stufe: 2 (Vier Satzglieder, Ja/Nein-Fragen, Grießhaber 1).');
+  assert.ok(tx.some(x => /keine Sprachstandsdiagnose/.test(x)));
+  assert.ok(LA.app.stufeTexte({ log: [] })[0].startsWith('Noch keine Stufe sicher'));
+});
+
 module.exports = { test, LA };
 if (require.main === module) console.log(n + ' Tests bestanden (w5_satzbau).');
