@@ -1,0 +1,21 @@
+{
+  "p.garagen": "Zieh das Wort in die Garage.",
+  "ok": "Richtig! Das ist {label}.",
+  "ok.pl": "Richtig! Das sind {label}.",
+  "ok.unbest": "Richtig! Das ist {np}.",
+  "h1": "Hör noch einmal.",
+  "h2": "Das heißt: {label}.",
+  "garage.m": "der",
+  "garage.f": "die",
+  "garage.n": "das",
+  "garage.pl": "die",
+  "garage.pl.lang": "die (Mehrzahl)",
+  "garage.ein": "ein",
+  "garage.eine": "eine",
+  "garage.kein": "kein",
+  "garage.keine": "keine",
+  "res.3": "Super! Du kennst die Artikel.",
+  "res.2": "Gut gemacht!",
+  "res.1": "Du hast schon viel geschafft.",
+  "res.0": "Üb noch einmal. Du schaffst das."
+}

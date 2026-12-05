@@ -1,0 +1,267 @@
+{
+ "index": true,
+ "id": "w1",
+ "file": "w1_artikel.html",
+ "title": "Artikel-Werkstatt",
+ "subtitle": "der, die, das · ein, eine · kein, keine · Wörter zusammensetzen",
+ "klassen": [
+  1,
+  2,
+  3,
+  4
+ ],
+ "regal": "sprache",
+ "bereich": "Sprache und Sprachgebrauch untersuchen · Genus, Artikel",
+ "components": [
+  "wordcard",
+  "syllables",
+  "dropzones"
+ ],
+ "woerter": [
+  "hausaufgabe",
+  "handschuh",
+  "schulranzen",
+  "schulhof",
+  "stundenplan",
+  "haustier",
+  "regenjacke",
+  "strumpfhose",
+  "arbeitsblatt",
+  "federmaeppchen",
+  "bleistift",
+  "maedchen",
+  "knochen",
+  "lehrerin",
+  "freundin",
+  "schuelerin",
+  "nachbarin",
+  "schulleiterin",
+  "cousin",
+  "bein",
+  "wohnung",
+  "kleidung",
+  "junge",
+  "name",
+  "auge",
+  "knie",
+  "kaese",
+  "eltern",
+  "lehrer",
+  "freund",
+  "schueler",
+  "nachbar",
+  "stift",
+  "heft",
+  "buch",
+  "schere",
+  "lineal",
+  "kleber",
+  "schule",
+  "klasse",
+  "toilette",
+  "turnhalle",
+  "pause",
+  "mama",
+  "papa",
+  "mutter",
+  "vater",
+  "schwester",
+  "bruder",
+  "kopf",
+  "ohr",
+  "nase",
+  "mund",
+  "hand",
+  "hose",
+  "pullover",
+  "jacke",
+  "muetze",
+  "schuh",
+  "apfel",
+  "banane",
+  "brot",
+  "milch",
+  "wasser",
+  "t-shirt",
+  "bild",
+  "wort",
+  "satz",
+  "aufgabe",
+  "kind",
+  "mann",
+  "papier",
+  "blatt",
+  "fenster",
+  "deutsch",
+  "baby",
+  "haus",
+  "zimmer",
+  "haar",
+  "kleid",
+  "ranzen",
+  "hof",
+  "tier",
+  "stunde",
+  "plan",
+  "regen",
+  "strumpf",
+  "arbeit",
+  "feder",
+  "maeppchen",
+  "blei"
+ ],
+ "modes": [
+  {
+   "id": "garagen",
+   "title": "Garagen-Spiel",
+   "icon": "ziehen",
+   "profiles": [
+    "F",
+    "S"
+   ],
+   "nichtleser": true,
+   "levels": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "rp": "P"
+  }
+ ],
+ "levels": [
+  {
+   "id": 1,
+   "title": "der, die"
+  },
+  {
+   "id": 2,
+   "title": "der, die, das"
+  },
+  {
+   "id": 3,
+   "title": "+ Mehrzahl die"
+  },
+  {
+   "id": 4,
+   "title": "ein, eine",
+   "profiles": [
+    "S"
+   ]
+  },
+  {
+   "id": 5,
+   "title": "kein, keine",
+   "profiles": [
+    "S"
+   ]
+  },
+  {
+   "id": 6,
+   "title": "Wörter zusammensetzen",
+   "profiles": [
+    "S"
+   ]
+  },
+  {
+   "id": 7,
+   "title": "Regel-Detektiv (Profi)",
+   "profiles": [
+    "S"
+   ]
+  }
+ ],
+ "settings": {
+  "kiste": "alle",
+  "farben": true,
+  "symbole": true,
+  "silben": "boegen"
+ },
+ "settingsInfo": {
+  "kiste": {
+   "label": "Nur Wörter aus Kiste",
+   "options": [
+    [
+     "alle",
+     "alle Kisten"
+    ],
+    [
+     "k0",
+     "K0 Arbeitsanweisungen"
+    ],
+    [
+     "k1",
+     "K1 Ich und du"
+    ],
+    [
+     "k2",
+     "K2 Schulsachen"
+    ],
+    [
+     "k3",
+     "K3 Schulhaus und Schultag"
+    ],
+    [
+     "k4",
+     "K4 Familie"
+    ],
+    [
+     "k5",
+     "K5 Mein Körper"
+    ],
+    [
+     "k6",
+     "K6 Kleidung"
+    ],
+    [
+     "k7",
+     "K7 Essen und Trinken"
+    ]
+   ]
+  },
+  "farben": {
+   "label": "Artikelfarben (der blau, die rot, das grün, Mehrzahl gelb)"
+  },
+  "symbole": {
+   "label": "Artikel-Symbole (● ▲ ■ ◆)"
+  },
+  "silben": {
+   "label": "Silben auf der Wortkarte",
+   "options": [
+    [
+     "boegen",
+     "Bögen"
+    ],
+    [
+     "farben",
+     "Farben"
+    ],
+    [
+     "aus",
+     "aus"
+    ]
+   ]
+  }
+ },
+ "errorCodes": {
+  "ART_GENUS": "falscher Artikel (Richtung im Protokoll: gewählt>richtig, z. B. f>m)",
+  "ART_FEHLT": "Artikel weggelassen",
+  "ART_PL": "Mehrzahl-die nicht erkannt (oder Einzahl in der Mehrzahl-Garage)",
+  "ART_UNBEST": "ein/eine bzw. kein/keine falsch (Richtung: gewählt>richtig)",
+  "KOMP_ERSTES": "Kompositum: Artikel vom ersten Wort"
+ },
+ "competences": [
+  {
+   "id": "genus",
+   "title": "Nomen mit dem richtigen Artikel (der, die, das)",
+   "modes": [
+    "garagen"
+   ],
+   "weiter": [
+    "k2",
+    "k3"
+   ]
+  }
+ ]
+}

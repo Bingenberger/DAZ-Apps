@@ -1,0 +1,153 @@
+/* DaZ: neu – E2E-Test der Artikel-Werkstatt W1: node tests/e2e_w1.js [--shots] [--webkit]
+   Geprüft: file://, keine Netzzugriffe, nachgebildete Sprachausgabe; je Übung und Stufe eine Runde (N1 Stufen 1–3, N2 1–7)
+   mit richtig / falsch / Hilfe 1 (Garage blinkt) / Hilfe 2 (Karte in der richtigen Garage, „Das heißt: …“), Garagen per Tastatur,
+   Einstellungen Artikelfarben/Symbole/Kiste, Nichtleser ohne Stimme, Layout in vier Formaten (Bildschirmfotos mit --shots). */
+'use strict';
+const path = require('path');
+const { ROOT, ok, eq, section, newContext, newPage, openTeacher, closeTeacher, addChild, shotAll, main } = require('./e2e_lib.js');
+
+const URL0 = 'file://' + path.join(ROOT, 'dist', 'w1_artikel.html');
+const MOCK = () => {
+  window.spoken = [];
+  window.SpeechSynthesisUtterance = function (text) { this.text = text; };
+  Object.defineProperty(window, 'speechSynthesis', { value: { getVoices: () => [{ lang: 'de-DE', localService: true, name: 'Deutsch' }], speak: u => window.spoken.push(u.text), cancel() {}, addEventListener() {} } });
+};
+const OHNE_STIMME = () => { Object.defineProperty(window, 'speechSynthesis', { value: undefined }); };
+
+/* ---------- Bedien-Helfer ---------- */
+const task = page => page.evaluate(() => { const t = LA.shell.task; return t && { kind: t.kind, id: t.data.id, level: t.data.level, solution: t.solution, loesung: t.loesung, rep: !!t.rep, data: t.data }; });
+const bubble = page => page.locator('.bubble-text').textContent();
+const weiter = page => page.locator('.confirm-box .btn-go').click();
+async function answer(page, t, right) {
+  if (t.kind === 'garagen') {
+    const z = right ? t.solution : await page.locator('.garage:visible:not([data-z="' + t.solution + '"])').first().getAttribute('data-z');
+    await page.locator('.art-pool .art-chip').click();
+    return page.locator('.garage[data-z="' + z + '"]').click();
+  }
+  throw new Error('unbekannte Übung ' + t.kind);
+}
+async function waehle(page, modeId, level) {
+  await page.locator('.mode-tile', { hasText: await page.evaluate(m => LA.data.manifest.modes.find(x => x.id === m).title, modeId) }).click();
+  const titel = await page.evaluate(l => LA.data.manifest.levels.find(x => x.id === l).title, level);
+  if (await page.locator('.level-more').count()) await page.locator('.level-more').click();
+  if (await page.locator('.level-btn').count()) await page.locator('.level-btn').filter({ has: page.locator('span', { hasText: new RegExp('^' + titel.replace(/[+()]/g, '\\$&') + '$') }) }).click();
+}
+async function startMode(page, modeId, level) {
+  await waehle(page, modeId, level);
+  await page.locator('.btn-go').click();
+  if (await page.locator('.stage.is-example').count()) await page.locator('.bubble-actions .btn').first().click();
+}
+async function rundeFertig(page) {
+  for (let i = 0; i < 60 && !(await page.locator('.result').count()); i++) {
+    if (await page.locator('.bubble-actions .btn').count() && !(await page.evaluate(() => !!(LA.shell.round && LA.shell.round.task)))) { await page.locator('.bubble-actions .btn').last().click(); continue; }
+    const t = await task(page);
+    if (!t) { await page.waitForTimeout(100); continue; }
+    await answer(page, t, true); await weiter(page);
+  }
+  await page.waitForSelector('.result');
+}
+/** Erste Aufgabe richtig; zweite falsch, falsch (Hilfe 1), falsch (Hilfe 2); Rest richtig. */
+async function fullRound(page, full, label) {
+  let t = await task(page);
+  if (full) await shotAll(page, label + '_aufgabe');
+  await answer(page, t, true);
+  eq(await page.locator('.bubble').getAttribute('data-kind'), 'ok', label + ': richtig → grüne Rückmeldung');
+  ok(/^Richtig! /.test(await bubble(page)), label + ': Lob „Richtig! …“');
+  await weiter(page);
+  t = await task(page);
+  await answer(page, t, false);
+  ok(!(await page.locator('.stage.has-hint').count()), label + ': nach dem 1. Fehler noch keine Hilfe');
+  await answer(page, t, false);
+  ok(await page.locator('.stage.has-hint').count() === 1, label + ': 2. Fehler → Hilfe 1');
+  if (t.kind === 'garagen') {
+    eq(await page.locator('.garage.is-blink').getAttribute('data-z'), t.solution, label + ': Hilfe 1 – richtige Garage blinkt');
+    { const sp = await page.evaluate(() => window.spoken.slice(-3)); ok(sp.some(x => x.endsWith(t.loesung)), label + ': Hilfe 1 – Wort mit Artikel vorgelesen ' + JSON.stringify(sp)); }
+  }
+  if (full) await shotAll(page, label + '_hilfe1');
+  await answer(page, t, false);
+  ok(await page.locator('.stage.has-solution').count() === 1, label + ': 3. Fehler → Hilfe 2');
+  eq(await bubble(page), 'Das heißt: ' + t.loesung + '.', label + ': Hilfe 2 nennt die Lösung');
+  if (t.kind === 'garagen') eq(await page.locator('.garage[data-z="' + t.solution + '"] .art-chip').count(), 1, label + ': Hilfe 2 – Karte in der richtigen Garage');
+  await weiter(page);
+  const e = await page.evaluate(() => LA.shell.round.entries[1]);
+  eq(e.err.length, 3, label + ': drei Fehler protokolliert (' + e.err.join(',') + ')');
+  ok(e.err.every(c => /^(ART_|KOMP_)/.test(c)), label + ': Fehlercodes aus Anhang 1');
+  await rundeFertig(page);
+}
+const zurStart = async (page, name) => { await page.goto(URL0); await page.locator('.profile-tile', { hasText: name }).click(); };
+const levelsOf = (page, modeId, lp) => page.evaluate(([m, l]) => LA.engine.levels(LA.data.manifest, m, l).map(x => x.id), [modeId, lp]);
+
+async function run(browser, name) {
+  const full = name === 'Chromium';
+  let ctx = await newContext(browser);
+  await ctx.addInitScript(MOCK);
+  let page = await newPage(ctx);
+
+  section('Start, Kinder anlegen');
+  await page.goto(URL0);
+  await openTeacher(page);
+  await addChild(page, 'Mia', 'F'); await addChild(page, 'Ben', 'S');
+  await closeTeacher(page);
+  await page.locator('.profile-tile', { hasText: 'Mia' }).click();
+  if (full) await shotAll(page, 'start_N1');
+
+  for (const [kind, lp] of [['Mia', 'F'], ['Ben', 'S']]) {
+    for (const modeId of await page.evaluate(() => LA.data.manifest.modes.filter(m => !m.free).map(m => m.id))) {
+      for (const level of await levelsOf(page, modeId, lp)) {
+        section(lp + ': ' + modeId + ' Stufe ' + level);
+        await zurStart(page, kind);
+        await startMode(page, modeId, level);
+        eq((await task(page)).level || level, level, 'Stufe ' + level);
+        await fullRound(page, full && (level === 1 || level === 3 || level >= 4), lp + '_' + modeId + level);
+      }
+    }
+  }
+
+  section('Garagen per Tastatur');
+  await zurStart(page, 'Ben');
+  await startMode(page, 'garagen', 2);
+  let t = await task(page);
+  await page.locator('.art-pool .art-chip').focus();
+  await page.keyboard.press('Enter');
+  const reihenfolge = ['m', 'f', 'n'];
+  for (let i = 0; i <= reihenfolge.indexOf(t.solution); i++) await page.keyboard.press('ArrowRight');
+  await page.keyboard.press('Enter');
+  eq(await page.locator('.bubble').getAttribute('data-kind'), 'ok', 'Tab, Enter, Pfeiltasten, Enter legt in die richtige Garage');
+
+  section('Einstellung: ohne Artikelfarben bleiben Artikelwort und Symbol');
+  await page.evaluate(() => { LA.profiles.settings.app.farben = false; LA.profiles.save(); });
+  await zurStart(page, 'Ben');
+  await startMode(page, 'garagen', 3);
+  const g = await page.evaluate(() => [...document.querySelectorAll('.garage')].map(x => ({ z: x.dataset.z, art: x.querySelector('.garage-art').textContent, sym: getComputedStyle(x.querySelector('.garage-sym')).display !== 'none', farbe: getComputedStyle(x).borderLeftColor })));
+  eq(g.map(x => x.art), ['der', 'die', 'das', 'die'], 'Artikelwörter sichtbar');
+  ok(g.every(x => x.sym), 'Symbole sichtbar');
+  eq(new Set(g.map(x => x.farbe)).size, 1, 'alle Garagen gleich gefärbt');
+  if (full) await shotAll(page, 'ohne_farben');
+  await page.evaluate(() => { LA.profiles.settings.app.farben = true; LA.profiles.save(); });
+
+  section('Einstellung: nur Wörter aus Kiste K6');
+  await page.evaluate(() => { LA.profiles.settings.app.kiste = 'k6'; LA.profiles.save(); });
+  await zurStart(page, 'Ben');
+  await startMode(page, 'garagen', 2);
+  for (let i = 0; i < 8 && !(await page.locator('.result').count()); i++) {
+    t = await task(page);
+    ok(await page.evaluate(id => LA.woerter.get(id).kisten.includes('k6'), t.id), 'Wort aus K6: ' + t.id);
+    await answer(page, t, true); await weiter(page);
+  }
+  await page.evaluate(() => { LA.profiles.settings.app.kiste = 'alle'; LA.profiles.save(); });
+
+  section('Nichtleser N1 ohne Stimme: Garagen-Spiel lösbar');
+  await ctx.close();
+  ctx = await newContext(browser);
+  await ctx.addInitScript(OHNE_STIMME);
+  page = await newPage(ctx);
+  await page.goto(URL0 + '?nichtleser=1&profil=n1');
+  if (await page.locator('.profile-tile', { hasText: 'Gast' }).count()) await page.locator('.profile-tile', { hasText: 'Gast' }).click();
+  await startMode(page, 'garagen', 1);
+  t = await task(page);
+  ok(await page.locator('.w1-karte img').count() >= 1 && (await page.locator('.w1-karte .k-wort').textContent()).length > 1, 'Bild und Wort sichtbar');
+  await rundeFertig(page);
+  await ctx.close();
+}
+
+main('w1_artikel', run);
