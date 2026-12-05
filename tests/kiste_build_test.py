@@ -45,7 +45,8 @@ class KisteBuild(unittest.TestCase):
         logik.mkdir(parents=True)
         (logik / "manifest.base.json").write_text(json.dumps({
             "klassen": [1, 2, 3, 4], "bereich": "Sprechen und Zuhören", "components": [], "lernzyklus": True,
-            "modes": [{"id": "hoeren", "title": "Hör genau", "phase": 2}], "settings": {}, "errorCodes": {},
+            "modes": [{"id": "hoeren", "title": "Hör genau", "phase": 2, "unlock": "hoerenN1"}], "settings": {"silben": "boegen", "hoerenN1": False},
+            "settingsInfo": {"hoerenN1": {"label": "Hör genau auch in N1"}}, "errorCodes": {},
             "competences": [{"id": "wortschatz", "title": "Wortschatz", "modes": ["hoeren"]}]}), encoding="utf-8")
         (logik / "texts.json").write_text('{"p.hoeren": "Hör zu. Tipp auf das Bild."}', encoding="utf-8")
         (logik / "app.js").write_text("LA.app = { modes: {} };\n", encoding="utf-8")
@@ -131,6 +132,9 @@ class KisteBuild(unittest.TestCase):
         m = self.data()[0]["manifest"]
         self.assertEqual([x["id"] for x in m["modes"]], ["blatt"])
         self.assertEqual(m["competences"][0]["modes"], [])
+        self.assertNotIn("hoerenN1", m["settings"])                 # Freischalt-Einstellung der entfernten Übung fällt weg
+        self.assertNotIn("hoerenN1", m.get("settingsInfo", {}))
+        self.assertIn("silben", m["settings"])
         self.assertNotIn("ohneModes", m)
         self.assertNotIn("zusatzModes", m)
 

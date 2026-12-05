@@ -11,6 +11,8 @@ function verschmelzen(base, km) {
   const m = Object.assign({}, base, km), ohne = new Set(km.ohneModes || []);
   m.modes = base.modes.filter(x => !ohne.has(x.id)).concat(km.zusatzModes || []);
   m.competences = (km.competences || base.competences).map(c => Object.assign({}, c, { modes: c.modes.filter(x => !ohne.has(x)) }));
+  const weg = new Set(base.modes.filter(x => ohne.has(x.id) && x.unlock).map(x => x.unlock));      // Freischalt-Einstellungen entfernter Übungen
+  for (const f of ['settings', 'settingsInfo']) if (m[f]) m[f] = Object.fromEntries(Object.entries(m[f]).filter(([k]) => !weg.has(k)));
   delete m.ohneModes; delete m.zusatzModes;
   return m;
 }

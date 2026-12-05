@@ -1,0 +1,1835 @@
+{
+ "id": "k0",
+ "titel": "Arbeitsanweisungen",
+ "gruppe": "Arbeitsanweisungen",
+ "grundFremd": "Das ist keine Arbeitsanweisung.",
+ "wortarten": [
+  "nomen",
+  "verb"
+ ],
+ "pakete": {
+  "N1": [
+   [
+    "lesen",
+    "schreiben",
+    "malen",
+    "zeigen",
+    "bild",
+    "wort",
+    "satz"
+   ],
+   [
+    "schneiden",
+    "kleben",
+    "hoeren",
+    "ankreuzen",
+    "einkreisen",
+    "aufgabe",
+    "seite"
+   ],
+   [
+    "sprechen",
+    "zaehlen",
+    "rechnen",
+    "zeile",
+    "frage",
+    "antwort"
+   ]
+  ],
+  "N2": [
+   [
+    "lesen",
+    "schreiben",
+    "malen",
+    "zeigen",
+    "bild",
+    "wort",
+    "satz",
+    "aufgabe"
+   ],
+   [
+    "schneiden",
+    "kleben",
+    "hoeren",
+    "ankreuzen",
+    "einkreisen",
+    "seite",
+    "zeile",
+    "frage",
+    "antwort"
+   ],
+   [
+    "sprechen",
+    "zaehlen",
+    "rechnen",
+    "unterstreichen",
+    "verbinden",
+    "ausmalen",
+    "luecke",
+    "text",
+    "linie"
+   ],
+   [
+    "ergaenzen",
+    "ordnen",
+    "vergleichen",
+    "erklaeren",
+    "abschreiben",
+    "tabelle",
+    "reihenfolge",
+    "beispiel"
+   ]
+  ]
+ },
+ "klein": [],
+ "vorlagen": [
+  {
+   "id": "kind_tut",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "subj",
+     "text": "das Kind"
+    },
+    {
+     "rolle": "verb",
+     "slot": "n",
+     "form": "3"
+    }
+   ],
+   "slots": {
+    "n": {
+     "kiste": "verben",
+     "ohne": [
+      "nachsprechen"
+     ]
+    }
+   }
+  },
+  {
+   "id": "das_ist",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "subj",
+     "text": "das"
+    },
+    {
+     "rolle": "verb",
+     "text": "ist"
+    },
+    {
+     "rolle": "obj",
+     "slot": "n",
+     "kasus": "nom",
+     "art": "unbest"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "kiste": true
+    }
+   }
+  },
+  {
+   "id": "das_sind",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "subj",
+     "text": "das"
+    },
+    {
+     "rolle": "verb",
+     "text": "sind"
+    },
+    {
+     "rolle": "obj",
+     "slot": "n",
+     "kasus": "nom",
+     "art": "ohne",
+     "zahl": "pl",
+     "zahlwort": "drei"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "kiste": true,
+     "ohne": [
+      "reihenfolge",
+      "luecke"
+     ]
+    }
+   }
+  },
+  {
+   "id": "lies",
+   "typ": "imp",
+   "teile": [
+    {
+     "rolle": "verb",
+     "slot": "n",
+     "form": "imp"
+    },
+    {
+     "rolle": "obj",
+     "slot": "o",
+     "kasus": "akk",
+     "art": "best"
+    }
+   ],
+   "slots": {
+    "n": {
+     "kiste": "verben",
+     "nur": [
+      "lesen"
+     ]
+    },
+    "o": {
+     "wortart": "nomen",
+     "nur": [
+      "wort",
+      "satz",
+      "frage",
+      "aufgabe",
+      "seite",
+      "zeile",
+      "antwort"
+     ]
+    }
+   }
+  },
+  {
+   "id": "lies2",
+   "typ": "imp",
+   "teile": [
+    {
+     "rolle": "verb",
+     "slot": "n",
+     "form": "imp"
+    },
+    {
+     "rolle": "obj",
+     "slot": "o",
+     "kasus": "akk",
+     "art": "best"
+    }
+   ],
+   "slots": {
+    "n": {
+     "kiste": "verben",
+     "nur": [
+      "lesen"
+     ]
+    },
+    "o": {
+     "wortart": "nomen",
+     "nur": [
+      "wort",
+      "satz",
+      "frage",
+      "aufgabe",
+      "seite",
+      "zeile",
+      "antwort",
+      "text",
+      "beispiel",
+      "tabelle"
+     ]
+    }
+   }
+  },
+  {
+   "id": "lies_laut",
+   "typ": "imp",
+   "teile": [
+    {
+     "rolle": "verb",
+     "slot": "n",
+     "form": "imp"
+    },
+    {
+     "rolle": "obj",
+     "slot": "o",
+     "kasus": "akk",
+     "art": "best"
+    },
+    {
+     "rolle": "adv",
+     "text": "laut"
+    }
+   ],
+   "slots": {
+    "n": {
+     "kiste": "verben",
+     "nur": [
+      "lesen"
+     ]
+    },
+    "o": {
+     "wortart": "nomen",
+     "nur": [
+      "wort",
+      "satz",
+      "frage",
+      "antwort"
+     ]
+    }
+   }
+  },
+  {
+   "id": "schreib",
+   "typ": "imp",
+   "teile": [
+    {
+     "rolle": "verb",
+     "slot": "n",
+     "form": "imp"
+    },
+    {
+     "rolle": "obj",
+     "slot": "o",
+     "kasus": "akk",
+     "art": "best"
+    }
+   ],
+   "slots": {
+    "n": {
+     "kiste": "verben",
+     "nur": [
+      "schreiben"
+     ]
+    },
+    "o": {
+     "wortart": "nomen",
+     "nur": [
+      "wort",
+      "satz",
+      "antwort"
+     ]
+    }
+   }
+  },
+  {
+   "id": "schreib_ins",
+   "typ": "imp",
+   "teile": [
+    {
+     "rolle": "verb",
+     "slot": "n",
+     "form": "imp"
+    },
+    {
+     "rolle": "obj",
+     "slot": "o",
+     "kasus": "akk",
+     "art": "best"
+    },
+    {
+     "rolle": "ort",
+     "slot": "h",
+     "kasus": "akk",
+     "art": "best",
+     "praep": "in"
+    }
+   ],
+   "slots": {
+    "n": {
+     "kiste": "verben",
+     "nur": [
+      "schreiben"
+     ]
+    },
+    "o": {
+     "wortart": "nomen",
+     "nur": [
+      "wort",
+      "satz",
+      "antwort"
+     ]
+    },
+    "h": {
+     "wortart": "nomen",
+     "nur": [
+      "heft"
+     ]
+    }
+   }
+  },
+  {
+   "id": "mal",
+   "typ": "imp",
+   "teile": [
+    {
+     "rolle": "verb",
+     "slot": "n",
+     "form": "imp"
+    },
+    {
+     "rolle": "obj",
+     "slot": "o",
+     "kasus": "akk",
+     "art": "unbest"
+    }
+   ],
+   "slots": {
+    "n": {
+     "kiste": "verben",
+     "nur": [
+      "malen"
+     ]
+    },
+    "o": {
+     "wortart": "nomen",
+     "nur": [
+      "bild"
+     ]
+    }
+   }
+  },
+  {
+   "id": "zeig",
+   "typ": "imp",
+   "teile": [
+    {
+     "rolle": "verb",
+     "slot": "n",
+     "form": "imp"
+    },
+    {
+     "rolle": "ort",
+     "slot": "o",
+     "kasus": "akk",
+     "art": "best",
+     "praep": "auf"
+    }
+   ],
+   "slots": {
+    "n": {
+     "kiste": "verben",
+     "nur": [
+      "zeigen"
+     ]
+    },
+    "o": {
+     "wortart": "nomen",
+     "nur": [
+      "bild",
+      "wort",
+      "satz",
+      "frage",
+      "aufgabe",
+      "seite",
+      "zeile",
+      "antwort"
+     ]
+    }
+   }
+  },
+  {
+   "id": "hoer",
+   "typ": "imp",
+   "teile": [
+    {
+     "rolle": "verb",
+     "slot": "n",
+     "form": "imp"
+    },
+    {
+     "rolle": "obj",
+     "slot": "o",
+     "kasus": "akk",
+     "art": "best"
+    }
+   ],
+   "slots": {
+    "n": {
+     "kiste": "verben",
+     "nur": [
+      "hoeren"
+     ]
+    },
+    "o": {
+     "wortart": "nomen",
+     "nur": [
+      "frage",
+      "satz",
+      "wort",
+      "antwort"
+     ]
+    }
+   }
+  },
+  {
+   "id": "kreuz",
+   "typ": "imp",
+   "teile": [
+    {
+     "rolle": "verb",
+     "slot": "n",
+     "form": "imp"
+    },
+    {
+     "rolle": "obj",
+     "slot": "o",
+     "kasus": "akk",
+     "art": "best"
+    }
+   ],
+   "slots": {
+    "n": {
+     "kiste": "verben",
+     "nur": [
+      "ankreuzen",
+      "einkreisen"
+     ]
+    },
+    "o": {
+     "wortart": "nomen",
+     "nur": [
+      "bild",
+      "wort",
+      "antwort"
+     ]
+    }
+   }
+  },
+  {
+   "id": "sprich",
+   "typ": "imp",
+   "teile": [
+    {
+     "rolle": "verb",
+     "slot": "n",
+     "form": "imp"
+    },
+    {
+     "rolle": "adv",
+     "text": "laut"
+    }
+   ],
+   "slots": {
+    "n": {
+     "kiste": "verben",
+     "nur": [
+      "sprechen"
+     ]
+    }
+   }
+  },
+  {
+   "id": "zaehl",
+   "typ": "imp",
+   "teile": [
+    {
+     "rolle": "verb",
+     "slot": "n",
+     "form": "imp"
+    },
+    {
+     "rolle": "obj",
+     "slot": "o",
+     "kasus": "akk",
+     "art": "best",
+     "zahl": "pl"
+    }
+   ],
+   "slots": {
+    "n": {
+     "kiste": "verben",
+     "nur": [
+      "zaehlen"
+     ]
+    },
+    "o": {
+     "wortart": "nomen",
+     "nur": [
+      "bild",
+      "wort",
+      "satz",
+      "zeile"
+     ]
+    }
+   }
+  },
+  {
+   "id": "rechne",
+   "typ": "imp",
+   "teile": [
+    {
+     "rolle": "verb",
+     "slot": "n",
+     "form": "imp"
+    },
+    {
+     "rolle": "obj",
+     "slot": "o",
+     "kasus": "akk",
+     "art": "best"
+    }
+   ],
+   "slots": {
+    "n": {
+     "kiste": "verben",
+     "nur": [
+      "rechnen"
+     ]
+    },
+    "o": {
+     "wortart": "nomen",
+     "nur": [
+      "aufgabe"
+     ]
+    }
+   }
+  },
+  {
+   "id": "schneid",
+   "typ": "imp",
+   "teile": [
+    {
+     "rolle": "verb",
+     "slot": "n",
+     "form": "imp"
+    },
+    {
+     "rolle": "adv",
+     "text": "mit der Schere"
+    }
+   ],
+   "slots": {
+    "n": {
+     "kiste": "verben",
+     "nur": [
+      "schneiden"
+     ]
+    }
+   }
+  },
+  {
+   "id": "kleb",
+   "typ": "imp",
+   "teile": [
+    {
+     "rolle": "verb",
+     "slot": "n",
+     "form": "imp"
+    },
+    {
+     "rolle": "obj",
+     "slot": "o",
+     "kasus": "akk",
+     "art": "best"
+    },
+    {
+     "rolle": "ort",
+     "slot": "h",
+     "kasus": "akk",
+     "art": "best",
+     "praep": "in"
+    }
+   ],
+   "slots": {
+    "n": {
+     "kiste": "verben",
+     "nur": [
+      "kleben"
+     ]
+    },
+    "o": {
+     "wortart": "nomen",
+     "nur": [
+      "bild"
+     ]
+    },
+    "h": {
+     "wortart": "nomen",
+     "nur": [
+      "heft"
+     ]
+    }
+   }
+  },
+  {
+   "id": "unterstreich",
+   "typ": "imp",
+   "teile": [
+    {
+     "rolle": "verb",
+     "slot": "n",
+     "form": "imp"
+    },
+    {
+     "rolle": "obj",
+     "slot": "o",
+     "kasus": "akk",
+     "art": "best"
+    }
+   ],
+   "slots": {
+    "n": {
+     "kiste": "verben",
+     "nur": [
+      "unterstreichen"
+     ]
+    },
+    "o": {
+     "wortart": "nomen",
+     "nur": [
+      "wort",
+      "satz",
+      "antwort"
+     ]
+    }
+   }
+  },
+  {
+   "id": "unterstreich_alle",
+   "typ": "imp",
+   "teile": [
+    {
+     "rolle": "verb",
+     "slot": "n",
+     "form": "imp"
+    },
+    {
+     "rolle": "obj",
+     "text": "alle Nomen"
+    }
+   ],
+   "slots": {
+    "n": {
+     "kiste": "verben",
+     "nur": [
+      "unterstreichen"
+     ]
+    }
+   }
+  },
+  {
+   "id": "verbind",
+   "typ": "imp",
+   "teile": [
+    {
+     "rolle": "verb",
+     "slot": "n",
+     "form": "imp"
+    },
+    {
+     "rolle": "obj",
+     "slot": "o",
+     "kasus": "akk",
+     "art": "best"
+    },
+    {
+     "rolle": "adv",
+     "text": "mit dem Bild"
+    }
+   ],
+   "slots": {
+    "n": {
+     "kiste": "verben",
+     "nur": [
+      "verbinden"
+     ]
+    },
+    "o": {
+     "wortart": "nomen",
+     "nur": [
+      "wort",
+      "satz"
+     ]
+    }
+   }
+  },
+  {
+   "id": "ergaenz",
+   "typ": "imp",
+   "teile": [
+    {
+     "rolle": "verb",
+     "slot": "n",
+     "form": "imp"
+    },
+    {
+     "rolle": "obj",
+     "slot": "o",
+     "kasus": "akk",
+     "art": "best"
+    }
+   ],
+   "slots": {
+    "n": {
+     "kiste": "verben",
+     "nur": [
+      "ergaenzen"
+     ]
+    },
+    "o": {
+     "wortart": "nomen",
+     "nur": [
+      "satz",
+      "tabelle",
+      "text"
+     ]
+    }
+   }
+  },
+  {
+   "id": "ordne",
+   "typ": "imp",
+   "teile": [
+    {
+     "rolle": "verb",
+     "slot": "n",
+     "form": "imp"
+    },
+    {
+     "rolle": "obj",
+     "slot": "o",
+     "kasus": "akk",
+     "art": "best",
+     "zahl": "pl"
+    }
+   ],
+   "slots": {
+    "n": {
+     "kiste": "verben",
+     "nur": [
+      "ordnen"
+     ]
+    },
+    "o": {
+     "wortart": "nomen",
+     "nur": [
+      "wort",
+      "satz",
+      "bild"
+     ]
+    }
+   }
+  },
+  {
+   "id": "vergleich",
+   "typ": "imp",
+   "teile": [
+    {
+     "rolle": "verb",
+     "slot": "n",
+     "form": "imp"
+    },
+    {
+     "rolle": "obj",
+     "slot": "o",
+     "kasus": "akk",
+     "art": "best",
+     "zahl": "pl"
+    }
+   ],
+   "slots": {
+    "n": {
+     "kiste": "verben",
+     "nur": [
+      "vergleichen"
+     ]
+    },
+    "o": {
+     "wortart": "nomen",
+     "nur": [
+      "antwort",
+      "bild",
+      "text"
+     ]
+    }
+   }
+  },
+  {
+   "id": "erklaer",
+   "typ": "imp",
+   "teile": [
+    {
+     "rolle": "verb",
+     "slot": "n",
+     "form": "imp"
+    },
+    {
+     "rolle": "obj",
+     "slot": "o",
+     "kasus": "akk",
+     "art": "best"
+    }
+   ],
+   "slots": {
+    "n": {
+     "kiste": "verben",
+     "nur": [
+      "erklaeren"
+     ]
+    },
+    "o": {
+     "wortart": "nomen",
+     "nur": [
+      "wort",
+      "beispiel",
+      "aufgabe"
+     ]
+    }
+   }
+  },
+  {
+   "id": "schreib_ab",
+   "typ": "imp",
+   "teile": [
+    {
+     "rolle": "verb",
+     "slot": "n",
+     "form": "imp"
+    },
+    {
+     "rolle": "obj",
+     "slot": "o",
+     "kasus": "akk",
+     "art": "best"
+    }
+   ],
+   "slots": {
+    "n": {
+     "kiste": "verben",
+     "nur": [
+      "abschreiben"
+     ]
+    },
+    "o": {
+     "wortart": "nomen",
+     "nur": [
+      "wort",
+      "satz",
+      "text"
+     ]
+    }
+   }
+  },
+  {
+   "id": "mal_aus",
+   "typ": "imp",
+   "teile": [
+    {
+     "rolle": "verb",
+     "slot": "n",
+     "form": "imp"
+    },
+    {
+     "rolle": "obj",
+     "slot": "o",
+     "kasus": "akk",
+     "art": "best"
+    }
+   ],
+   "slots": {
+    "n": {
+     "kiste": "verben",
+     "nur": [
+      "ausmalen"
+     ]
+    },
+    "o": {
+     "wortart": "nomen",
+     "nur": [
+      "bild"
+     ]
+    }
+   }
+  },
+  {
+   "id": "n_lies",
+   "typ": "imp",
+   "teile": [
+    {
+     "rolle": "verb",
+     "text": "lies"
+    },
+    {
+     "rolle": "obj",
+     "slot": "n",
+     "kasus": "akk",
+     "art": "best"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "kiste": true,
+     "nur": [
+      "wort",
+      "satz",
+      "frage",
+      "aufgabe",
+      "seite",
+      "zeile",
+      "antwort",
+      "text",
+      "beispiel",
+      "tabelle"
+     ]
+    }
+   }
+  },
+  {
+   "id": "n_zeig",
+   "typ": "imp",
+   "teile": [
+    {
+     "rolle": "verb",
+     "text": "zeige"
+    },
+    {
+     "rolle": "ort",
+     "slot": "n",
+     "kasus": "akk",
+     "art": "best",
+     "praep": "auf"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "kiste": true,
+     "ohne": [
+      "reihenfolge"
+     ]
+    }
+   }
+  },
+  {
+   "id": "n_mal",
+   "typ": "imp",
+   "teile": [
+    {
+     "rolle": "verb",
+     "text": "male"
+    },
+    {
+     "rolle": "obj",
+     "slot": "n",
+     "kasus": "akk",
+     "art": "unbest"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "kiste": true,
+     "nur": [
+      "bild"
+     ]
+    }
+   }
+  },
+  {
+   "id": "n_luecke",
+   "typ": "imp",
+   "teile": [
+    {
+     "rolle": "verb",
+     "text": "schreibe"
+    },
+    {
+     "rolle": "obj",
+     "text": "das Wort"
+    },
+    {
+     "rolle": "ort",
+     "slot": "n",
+     "kasus": "akk",
+     "art": "best",
+     "praep": "in"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "kiste": true,
+     "nur": [
+      "luecke",
+      "tabelle",
+      "zeile"
+     ]
+    }
+   }
+  },
+  {
+   "id": "n_ergaenz",
+   "typ": "imp",
+   "teile": [
+    {
+     "rolle": "verb",
+     "text": "ergänze"
+    },
+    {
+     "rolle": "obj",
+     "slot": "n",
+     "kasus": "akk",
+     "art": "best"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "kiste": true,
+     "nur": [
+      "satz",
+      "tabelle",
+      "text"
+     ]
+    }
+   }
+  },
+  {
+   "id": "n_linie",
+   "typ": "imp",
+   "teile": [
+    {
+     "rolle": "verb",
+     "text": "ziehe"
+    },
+    {
+     "rolle": "obj",
+     "slot": "n",
+     "kasus": "akk",
+     "art": "unbest"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "kiste": true,
+     "nur": [
+      "linie"
+     ]
+    }
+   }
+  },
+  {
+   "id": "n_achte",
+   "typ": "imp",
+   "teile": [
+    {
+     "rolle": "verb",
+     "text": "achte"
+    },
+    {
+     "rolle": "ort",
+     "slot": "n",
+     "kasus": "akk",
+     "art": "best",
+     "praep": "auf"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "kiste": true,
+     "nur": [
+      "reihenfolge",
+      "beispiel"
+     ]
+    }
+   }
+  },
+  {
+   "id": "b_zeig",
+   "typ": "imp",
+   "teile": [
+    {
+     "rolle": "verb",
+     "slot": "n",
+     "form": "imp"
+    },
+    {
+     "rolle": "ort",
+     "slot": "d",
+     "kasus": "akk",
+     "art": "best",
+     "praep": "auf"
+    }
+   ],
+   "slots": {
+    "n": {
+     "kiste": "verben",
+     "nur": [
+      "zeigen"
+     ]
+    },
+    "d": {
+     "wortart": "nomen",
+     "nur": "blatt"
+    }
+   }
+  },
+  {
+   "id": "b_tun1",
+   "typ": "imp",
+   "teile": [
+    {
+     "rolle": "verb",
+     "slot": "n",
+     "form": "imp"
+    },
+    {
+     "rolle": "obj",
+     "slot": "d",
+     "kasus": "akk",
+     "art": "best"
+    }
+   ],
+   "slots": {
+    "n": {
+     "kiste": "verben",
+     "nur": [
+      "ankreuzen",
+      "einkreisen"
+     ]
+    },
+    "d": {
+     "wortart": "nomen",
+     "nur": "blatt"
+    }
+   }
+  },
+  {
+   "id": "b_tun2",
+   "typ": "imp",
+   "teile": [
+    {
+     "rolle": "verb",
+     "slot": "n",
+     "form": "imp"
+    },
+    {
+     "rolle": "obj",
+     "slot": "d",
+     "kasus": "akk",
+     "art": "best"
+    }
+   ],
+   "slots": {
+    "n": {
+     "kiste": "verben",
+     "nur": [
+      "ankreuzen",
+      "einkreisen",
+      "ausmalen"
+     ]
+    },
+    "d": {
+     "wortart": "nomen",
+     "nur": "blatt"
+    }
+   }
+  },
+  {
+   "id": "b_unter",
+   "typ": "imp",
+   "teile": [
+    {
+     "rolle": "verb",
+     "slot": "n",
+     "form": "imp"
+    },
+    {
+     "rolle": "obj",
+     "text": "das Wort"
+    },
+    {
+     "rolle": "obj",
+     "slot": "d",
+     "kasus": "nom",
+     "art": "ohne"
+    }
+   ],
+   "slots": {
+    "n": {
+     "kiste": "verben",
+     "nur": [
+      "unterstreichen"
+     ]
+    },
+    "d": {
+     "wortart": "nomen",
+     "nur": "blatt"
+    }
+   }
+  },
+  {
+   "id": "b_verb",
+   "typ": "imp",
+   "teile": [
+    {
+     "rolle": "verb",
+     "slot": "n",
+     "form": "imp"
+    },
+    {
+     "rolle": "obj",
+     "text": "das Wort"
+    },
+    {
+     "rolle": "obj",
+     "slot": "d",
+     "kasus": "nom",
+     "art": "ohne"
+    },
+    {
+     "rolle": "adv",
+     "text": "mit dem Bild"
+    }
+   ],
+   "slots": {
+    "n": {
+     "kiste": "verben",
+     "nur": [
+      "verbinden"
+     ]
+    },
+    "d": {
+     "wortart": "nomen",
+     "nur": "blatt"
+    }
+   }
+  }
+ ],
+ "aussagen": {
+  "N1": [
+   "kind_tut",
+   "das_ist"
+  ],
+  "N2": [
+   "kind_tut",
+   "das_ist",
+   "das_sind"
+  ]
+ },
+ "luecken": {
+  "N1": [
+   "lies",
+   "schreib",
+   "mal",
+   "zeig",
+   "hoer",
+   "kreuz",
+   "sprich",
+   "zaehl",
+   "rechne",
+   "schneid",
+   "kleb",
+   "n_lies",
+   "n_zeig",
+   "n_mal"
+  ],
+  "N2": [
+   "lies2",
+   "schreib",
+   "mal",
+   "zeig",
+   "hoer",
+   "kreuz",
+   "sprich",
+   "zaehl",
+   "rechne",
+   "schneid",
+   "kleb",
+   "unterstreich",
+   "unterstreich_alle",
+   "verbind",
+   "ergaenz",
+   "ordne",
+   "vergleich",
+   "erklaer",
+   "schreib_ab",
+   "mal_aus",
+   "n_lies",
+   "n_zeig",
+   "n_luecke",
+   "n_ergaenz",
+   "n_linie",
+   "n_achte"
+  ]
+ },
+ "satzbau": {
+  "N1": [
+   "kreuz",
+   "lies_laut",
+   "schreib_ins",
+   "kleb"
+  ],
+  "N2": [
+   "kreuz",
+   "lies_laut",
+   "schreib_ins",
+   "kleb",
+   "verbind",
+   "schreib_ab",
+   "mal_aus",
+   "n_luecke"
+  ]
+ },
+ "anweisungen": {
+  "N1": [],
+  "N2": []
+ },
+ "szene": {
+  "orte": [],
+  "dinge": []
+ },
+ "blatt": {
+  "dinge": [
+   "stift",
+   "heft",
+   "buch",
+   "schere",
+   "kleber",
+   "lineal",
+   "radiergummi",
+   "spitzer",
+   "apfel",
+   "banane",
+   "haus",
+   "hand",
+   "schuh",
+   "hose"
+  ],
+  "N1": [
+   "b_zeig",
+   "b_tun1"
+  ],
+  "N2": [
+   "b_zeig",
+   "b_tun2",
+   "b_unter",
+   "b_verb"
+  ]
+ },
+ "texte": {
+  "N1": [
+   {
+    "id": "elif",
+    "titel": "Elif macht eine Aufgabe",
+    "saetze": [
+     "Elif hat eine Aufgabe.",
+     "Sie liest die Frage.",
+     "Dann kreuzt sie die Antwort an.",
+     "Jetzt malt sie ein Bild.",
+     "Elif ist froh."
+    ],
+    "fragen": [
+     {
+      "frage": "Was liest Elif?",
+      "art": "bild",
+      "antworten": [
+       "frage",
+       "bild",
+       "seite"
+      ],
+      "richtig": "frage",
+      "stelle": [
+       1
+      ],
+      "ebene": "lokal"
+     },
+     {
+      "frage": "Was kreuzt Elif an?",
+      "art": "bild",
+      "antworten": [
+       "antwort",
+       "wort",
+       "zeile"
+      ],
+      "richtig": "antwort",
+      "stelle": [
+       2
+      ],
+      "ebene": "lokal"
+     },
+     {
+      "frage": "Was malt Elif?",
+      "art": "bild",
+      "antworten": [
+       "bild",
+       "satz",
+       "aufgabe"
+      ],
+      "richtig": "bild",
+      "stelle": [
+       3
+      ],
+      "ebene": "lokal"
+     }
+    ],
+    "neu": {}
+   },
+   {
+    "id": "ben",
+    "titel": "Ben rechnet",
+    "saetze": [
+     "Ben hat eine Seite mit Aufgaben.",
+     "Auf der Seite sind drei Aufgaben.",
+     "Ben zählt die Bilder.",
+     "Dann rechnet er.",
+     "Er schreibt die Antwort."
+    ],
+    "fragen": [
+     {
+      "frage": "Was hat Ben?",
+      "art": "bild",
+      "antworten": [
+       "seite",
+       "satz",
+       "frage"
+      ],
+      "richtig": "seite",
+      "stelle": [
+       0
+      ],
+      "ebene": "lokal"
+     },
+     {
+      "frage": "Was zählt Ben?",
+      "art": "bild",
+      "antworten": [
+       "bild",
+       "wort",
+       "zeile"
+      ],
+      "richtig": "bild",
+      "stelle": [
+       2
+      ],
+      "ebene": "lokal"
+     },
+     {
+      "frage": "Was schreibt Ben?",
+      "art": "bild",
+      "antworten": [
+       "antwort",
+       "bild",
+       "frage"
+      ],
+      "richtig": "antwort",
+      "stelle": [
+       4
+      ],
+      "ebene": "lokal"
+     }
+    ],
+    "neu": {}
+   }
+  ],
+  "N2": [
+   {
+    "id": "mira",
+    "titel": "Mira und das Blatt",
+    "saetze": [
+     "Heute hat Mira ein Blatt mit vier Aufgaben.",
+     "Zuerst liest sie den Text.",
+     "Dann liest sie die Aufgabe: Unterstreiche die Wörter mit „die“.",
+     "Mira unterstreicht die Wörter im Text.",
+     "Bei der Aufgabe zwei ist eine Tabelle.",
+     "Mira ergänzt die Tabelle.",
+     "Bei der Aufgabe drei sind Wörter und Bilder.",
+     "Mira verbindet das Wort mit dem Bild.",
+     "Bei der Aufgabe vier hat Mira eine Frage.",
+     "Sie fragt Jonas: „Bitte erkläre mir die Aufgabe.“",
+     "Jonas zeigt auf das Beispiel und erklärt die Aufgabe.",
+     "Jetzt schreibt Mira die Antwort in die Lücke."
+    ],
+    "fragen": [
+     {
+      "frage": "Was liest Mira zuerst?",
+      "art": "auswahl",
+      "antworten": [
+       "den Text",
+       "die Tabelle",
+       "das Beispiel"
+      ],
+      "richtig": 0,
+      "stelle": [
+       1
+      ],
+      "ebene": "lokal"
+     },
+     {
+      "frage": "Was ergänzt Mira?",
+      "art": "bild",
+      "antworten": [
+       "tabelle",
+       "linie",
+       "bild"
+      ],
+      "richtig": "tabelle",
+      "stelle": [
+       5
+      ],
+      "ebene": "lokal"
+     },
+     {
+      "frage": "Mira braucht bei der Aufgabe vier Hilfe.",
+      "art": "rf",
+      "richtig": true,
+      "stelle": [
+       8,
+       9
+      ],
+      "ebene": "schluss"
+     },
+     {
+      "frage": "Wer erklärt die Aufgabe vier?",
+      "art": "auswahl",
+      "antworten": [
+       "Jonas",
+       "Mira",
+       "die Lehrerin"
+      ],
+      "richtig": 0,
+      "stelle": [
+       10
+      ],
+      "ebene": "lokal"
+     },
+     {
+      "frage": "Wohin schreibt Mira die Antwort?",
+      "art": "auswahl",
+      "antworten": [
+       "in die Lücke",
+       "in die Tabelle",
+       "auf die Linie"
+      ],
+      "richtig": 0,
+      "stelle": [
+       11
+      ],
+      "ebene": "lokal"
+     }
+    ],
+    "neu": {
+     "Blatt": "blatt",
+     "fragt": "fragen"
+    }
+   },
+   {
+    "id": "mathe",
+    "titel": "Eine Seite in Mathe",
+    "saetze": [
+     "Noah hat eine Seite mit Aufgaben.",
+     "Bei der Aufgabe eins sind fünf Bilder.",
+     "Noah liest: Zähle die Bilder. Schreibe die Antwort in die Lücke.",
+     "Noah zählt: eins, zwei, drei, vier, fünf.",
+     "Er schreibt fünf in die Lücke.",
+     "Die Aufgabe zwei ist: Rechne und vergleiche.",
+     "Noah rechnet zwei und drei.",
+     "Dann vergleicht er seine Antwort mit der Antwort von Sara.",
+     "Sara hat auch fünf.",
+     "Bei der Aufgabe drei malt Noah alle Bilder aus.",
+     "Noah ist froh."
+    ],
+    "fragen": [
+     {
+      "frage": "Was zählt Noah?",
+      "art": "bild",
+      "antworten": [
+       "bild",
+       "wort",
+       "satz"
+      ],
+      "richtig": "bild",
+      "stelle": [
+       2,
+       3
+      ],
+      "ebene": "lokal"
+     },
+     {
+      "frage": "Wohin schreibt Noah die Antwort?",
+      "art": "auswahl",
+      "antworten": [
+       "in die Lücke",
+       "in die Tabelle",
+       "auf die Linie"
+      ],
+      "richtig": 0,
+      "stelle": [
+       4
+      ],
+      "ebene": "lokal"
+     },
+     {
+      "frage": "Noah und Sara haben die gleiche Antwort.",
+      "art": "rf",
+      "richtig": true,
+      "stelle": [
+       7,
+       8
+      ],
+      "ebene": "schluss"
+     },
+     {
+      "frage": "Was macht Noah zuerst, was danach?",
+      "art": "reihe",
+      "antworten": [
+       "Er zählt die Bilder.",
+       "Er vergleicht die Antwort.",
+       "Er malt die Bilder aus."
+      ],
+      "stelle": [
+       3,
+       7,
+       9
+      ],
+      "ebene": "global"
+     }
+    ],
+    "neu": {}
+   }
+  ]
+ },
+ "passtNicht": [
+  {
+   "woerter": [
+    "lesen",
+    "schreiben",
+    "malen",
+    "schlafen"
+   ],
+   "aus": "schlafen",
+   "grund": "fremd",
+   "niveau": [
+    1,
+    2
+   ]
+  },
+  {
+   "woerter": [
+    "schneiden",
+    "kleben",
+    "zeigen",
+    "essen"
+   ],
+   "aus": "essen",
+   "grund": "fremd",
+   "niveau": [
+    1,
+    2
+   ]
+  },
+  {
+   "woerter": [
+    "ankreuzen",
+    "einkreisen",
+    "zaehlen",
+    "schwimmen"
+   ],
+   "aus": "schwimmen",
+   "grund": "fremd",
+   "niveau": [
+    1,
+    2
+   ]
+  },
+  {
+   "woerter": [
+    "rechnen",
+    "hoeren",
+    "sprechen",
+    "tanzen"
+   ],
+   "aus": "tanzen",
+   "grund": "fremd",
+   "niveau": [
+    1,
+    2
+   ]
+  },
+  {
+   "woerter": [
+    "aufgabe",
+    "seite",
+    "frage",
+    "satz"
+   ],
+   "aus": "satz",
+   "grund": "artikel",
+   "niveau": [
+    1,
+    2
+   ]
+  },
+  {
+   "woerter": [
+    "antwort",
+    "zeile",
+    "bild",
+    "frage"
+   ],
+   "aus": "bild",
+   "grund": "artikel",
+   "niveau": [
+    1,
+    2
+   ]
+  },
+  {
+   "woerter": [
+    "unterstreichen",
+    "verbinden",
+    "ordnen",
+    "kochen"
+   ],
+   "aus": "kochen",
+   "grund": "fremd",
+   "niveau": [
+    2
+   ]
+  },
+  {
+   "woerter": [
+    "ergaenzen",
+    "vergleichen",
+    "erklaeren",
+    "schlafen"
+   ],
+   "aus": "schlafen",
+   "grund": "fremd",
+   "niveau": [
+    2
+   ]
+  },
+  {
+   "woerter": [
+    "tabelle",
+    "luecke",
+    "linie",
+    "text"
+   ],
+   "aus": "text",
+   "grund": "artikel",
+   "niveau": [
+    2
+   ]
+  },
+  {
+   "woerter": [
+    "reihenfolge",
+    "tabelle",
+    "beispiel",
+    "luecke"
+   ],
+   "aus": "beispiel",
+   "grund": "artikel",
+   "niveau": [
+    2
+   ]
+  }
+ ],
+ "gruppen": {}
+}

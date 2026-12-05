@@ -1,0 +1,14 @@
+{
+  "index": true,
+  "id": "k0",
+  "file": "k0_arbeitsanweisungen.html",
+  "title": "Arbeitsanweisungen",
+  "subtitle": "Themenkiste: Arbeitsanweisungen verstehen",
+  "logik": "_kiste",
+  "inhalt": "kisten/k0.json",
+  "regal": "themen",
+  "ohneModes": ["liesmach"],
+  "zusatzModes": [
+    {"id": "blatt", "title": "Mini-Aufgaben", "phase": 4, "rp": "R", "icon": "zeigen", "profiles": ["F", "S"], "nichtleser": "stimme"}
+  ]
+}

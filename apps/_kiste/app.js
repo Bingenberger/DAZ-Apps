@@ -791,7 +791,7 @@
     }
   };
 
-  /* 17 Mini-Aufgaben (K0): Anweisung lesen oder hören und auf einem Mini-Arbeitsblatt ausführen. Werkzeug wählen → Ziel antippen. */
+  /* 18 Mini-Aufgaben (K0): Anweisung lesen oder hören und auf einem Mini-Arbeitsblatt ausführen. Werkzeug wählen → Ziel antippen. */
   const AKTIONEN = { zeigen: '☝', ankreuzen: '✗', einkreisen: '◯', unterstreichen: '▁', verbinden: '⟷', ausmalen: '■' };
   const blattDinge = () => ((KISTE.blatt && KISTE.blatt.dinge) || []);
   /** Werkzeuge eines Lernwegs: alle Aktionen, die in seinen Mini-Aufgaben vorkommen (feste Reihenfolge). */

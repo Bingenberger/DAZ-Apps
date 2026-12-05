@@ -22,7 +22,13 @@ const REF_ART = { nom: { best: { m: 'der', f: 'die', n: 'das', pl: 'die' }, unbe
   dat: { best: { m: 'dem', f: 'der', n: 'dem', pl: 'den' } } };
 const REF_PRAEP = { 'in dem': 'im', 'in das': 'ins' };
 function referenz(v, b) {
+  const klammer = [];
   const teil = t => {
+    if (t.form) {                                     // Verb-Slot (K0): Imperativ-Kopf bzw. 3. Person, Präfix ans Satzende
+      const e = woerter[b[t.slot]], pl = (v.teile.find(x => x.slot === t.nach) || {}).zahl === 'pl';
+      if (e.trennbar) klammer.push(e.trennbar);
+      return t.form === 'imp' ? e.imperativ.split(' ')[0] : e.praesens[pl ? 5 : 2];
+    }
     if (t.verb) { const e = woerter[t.verb]; const pl = (v.teile.find(x => x.slot === t.nach) || {}).zahl === 'pl'; return pl ? e.praesens[5] : e.praesens[2]; }
     if (!t.slot) return t.text;
     if (v.slots[t.slot].werte) return b[t.slot];
@@ -33,7 +39,7 @@ function referenz(v, b) {
     if (t.praep) { const [a, ...r] = s.split(' '); s = REF_PRAEP[t.praep + ' ' + a] ? [REF_PRAEP[t.praep + ' ' + a], ...r].join(' ') : t.praep + ' ' + s; }
     return s;
   };
-  const roh = v.teile.map(teil).join(' ');
+  const roh = v.teile.map(teil).concat(klammer).join(' ');
   return roh[0].toUpperCase() + roh.slice(1) + (v.ende || (v.typ === 'w' || v.typ === 'jn' ? '?' : '.'));
 }
 
@@ -45,12 +51,13 @@ for (const kiste of KISTEN) {
     for (const roh of kiste.vorlagen) {
       const v = KI.vorlage(roh, kiste, woerter);
       const bs = G.belegungen(v, Object.keys(woerter), woerter);
-      assert.ok(bs.length >= 3, roh.id + ': zu wenige Belegungen (' + bs.length + ')');
+      const fest = Object.values(roh.slots || {}).some(d => Array.isArray(d.nur) && d.nur.length < 3);       // K0: feste Anweisung („Male ein Bild.“)
+      assert.ok(bs.length >= (fest ? 1 : 3), roh.id + ': zu wenige Belegungen (' + bs.length + ')');
       for (let i = 0; i < 1000; i++) {
         const b = rng.pick(bs), s = G.satz(v, b, woerter);
         assert.strictEqual(s.text, referenz(v, b), roh.id);
         assert.ok(/^[A-ZÄÖÜ]/.test(s.text) && /[.?!]$/.test(s.text));
-        assert.strictEqual(s.karten.length, v.teile.length);
+        assert.strictEqual(s.karten.length, v.teile.length + v.teile.filter(t => t.form && woerter[b[t.slot]].trennbar).length);
       }
     }
   });
@@ -121,6 +128,19 @@ test('K2: Textliste mit mindestens 200 Sätzen, alle Lesetexte vollständig, Vor
   assert.ok(l.saetze >= 200, l.saetze + ' Sätze');
   for (const tx of Object.values(k.texte).flat()) for (const s of tx.saetze) assert.ok(l.textliste.includes(s), s);
   assert.ok(l.vorlesen.includes('der Stift · die Stifte'));
+  assert.ok(!/undefined|null|NaN/.test(l.textliste + l.vorlesen));
+});
+
+test('K0: Textliste mit Anweisungen und Mini-Aufgaben, Vorlese-Liste mit Verben und Anweisung', () => {
+  const { listen } = require('../tools/kiste_texte.js');
+  const k = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'daten', 'kisten', 'k0.json'), 'utf8'));
+  const l = listen(k, woerter, 'k0_arbeitsanweisungen');
+  assert.ok(l.saetze >= 200, l.saetze + ' Sätze');
+  for (const s of ['Kreuze das Bild an.', 'Unterstreiche alle Nomen.', 'Verbinde das Wort mit dem Bild.', 'Verbinde das Wort Heft mit dem Bild.', 'Das Kind liest.']) assert.ok(l.textliste.includes(s), s);
+  for (const tx of Object.values(k.texte).flat()) for (const s of tx.saetze) assert.ok(l.textliste.includes(s), s);
+  assert.ok(l.vorlesen.includes('ankreuzen · Kreuze an.'), 'Vorlese-Liste: Verb mit Anweisung');
+  assert.ok(l.textliste.includes('[verbind]  Niveau N2 ·') && l.textliste.includes('[kreuz]  Niveau N1/N2 ·'), 'Niveau aus den Übungslisten');
+  assert.ok(l.vorlesen.includes('die Aufgabe · die Aufgaben'));
   assert.ok(!/undefined|null|NaN/.test(l.textliste + l.vorlesen));
 });
 

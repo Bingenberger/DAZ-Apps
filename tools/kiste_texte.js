@@ -20,12 +20,15 @@ function label(e, zahl) {
 
 /** Alle Sätze aller Vorlagen der Kiste mit allen zulässigen Belegungen aus dem ganzen Wortvorrat (N2). */
 function alleSaetze(kiste, woerter) {
-  const ids = [...new Set(kiste.pakete.N2.flat().concat(kiste.pakete.N1.flat()).concat(kiste.klein || []))];
+  const nurListen = (kiste.vorlagen || []).flatMap(v => Object.values(v.slots || {}).flatMap(d => (Array.isArray(d.nur) ? d.nur : [])));
+  const ids = [...new Set(kiste.pakete.N2.flat().concat(kiste.pakete.N1.flat(), kiste.klein || [], (kiste.blatt || {}).dinge || [],
+    (kiste.szene || {}).dinge || [], ((kiste.szene || {}).orte || []).map(o => o.id), nurListen))].filter(id => woerter[id]);       // DaZ K0: auch Mini-Aufgaben und feste Wortlisten
   const out = [];
   for (const roh of kiste.vorlagen || []) {
     const v = KI.vorlage(roh, kiste, woerter);
     const saetze = G.belegungen(v, ids, woerter).map(b => G.satz(v, b, woerter).text);
-    out.push({ id: roh.id, niveau: roh.niveau || [1, 2], saetze: [...new Set(saetze)] });
+    const genutzt = [1, 2].filter(x => ['aussagen', 'luecken', 'satzbau', 'anweisungen', 'blatt'].some(f => ((kiste[f] || {})['N' + x] || []).includes(roh.id)));   // DaZ K0: Niveau aus den Übungslisten
+    out.push({ id: roh.id, niveau: roh.niveau || (genutzt.length ? genutzt : [1, 2]), saetze: [...new Set(saetze)] });
   }
   return out;
 }
@@ -53,7 +56,7 @@ function listen(kiste, woerter, appId) {
   }
   if ((kiste.passtNicht || []).length) {
     T.push('', 'Was passt nicht?', '================');
-    for (const p of kiste.passtNicht) T.push('  ' + p.woerter.map(id => label(woerter[id])).join(' · ') + '  →  ' + label(woerter[p.falsch || p.richtig || p.wort]) + ' (' + (p.grund || '') + ')');
+    for (const p of kiste.passtNicht) T.push('  ' + p.woerter.map(id => label(woerter[id])).join(' · ') + '  →  ' + label(woerter[p.aus || p.falsch || p.richtig || p.wort]) + ' (' + (p.grund || '') + ')');
   }
 
   const V = [`Vorlese-Liste der Themenkiste ${kiste.titel} (${appId}) – mit der Sprachausgabe des Geräts gegenhören (Betonung, Aussprache).`, ''];
@@ -61,6 +64,7 @@ function listen(kiste, woerter, appId) {
   V.push('Wörter (Einzahl · Mehrzahl · Silben)', '=================================');
   for (const id of wids) {
     const e = woerter[id];
+    if (e.imperativ) { const a = e.imperativ.charAt(0).toUpperCase() + e.imperativ.slice(1) + '.'; V.push('  ' + label(e) + ' · ' + a + (e.silben ? '   [' + e.silben.join('·') + ']' : '')); continue; }   // K0: Verb mit Anweisung
     V.push('  ' + label(e) + (e.wortart === 'nomen' && e.plural && !e.nurMehrzahl && !e.nurEinzahl ? ' · ' + label(e, 'pl') : '') + (e.silben ? '   [' + e.silben.join('·') + ']' : ''));
   }
   V.push('', 'Sätze', '=====');

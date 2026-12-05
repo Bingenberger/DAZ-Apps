@@ -8,6 +8,8 @@ const K = LA.app.kiste, KISTE = LA.data.kiste, W = LA.data.woerter, M = LA.data.
 const N = +(process.env.N || 10000);
 let n = 0;
 const test = (name, fn) => { fn(); n++; console.log('  ✔ ' + name); };
+/** Tests mit festen K2-Wörtern und -Vorlagen (Spitzer, kann_ich …) laufen nur für K2. */
+const testK2 = APP === 'k2_schulsachen' ? test : name => console.log('  – nur K2: ' + name);
 const SIZE = { F: 5, S: 8 };
 const NIV = { F: 'N1', S: 'N2' };
 const setApp = o => { LA.profiles.settings.app = Object.assign({}, M.settings, o || {}); };
@@ -85,7 +87,8 @@ test('Wortübungen: je Modus × Stufe × Lernweg ' + N + ' Aufgaben – Lösung 
   for (const mode of WORTFORMEN) for (const lp of ['F', 'S']) {
     if (!LA.engine.levels(M, mode, lp).length) continue;
     for (const lv of LA.engine.levels(M, mode, lp).map(l => l.id)) {
-      const rng = LA.rng.mulberry32(lv * 31 + lp.length), stufe = K.stufe(lv, lp);
+      const FM = LA.app.FORMEN[mode], rng = LA.rng.mulberry32(lv * 31 + lp.length);
+      const stufe = FM.passt ? K.passend(lv, lp, id => FM.passt(id, lp)) : K.stufe(lv, lp);      // Stufe, bei zu wenig passenden Wörtern aufgefüllt (K0)
       for (let i = 0; i < N; i++) {
         const t = LA.app.modes[mode].generate(lv, lp, rng);
         assert.strictEqual(t.kind, mode);
@@ -110,8 +113,9 @@ test('Wortübungen: je Modus × Stufe × Lernweg ' + N + ' Aufgaben – Lösung 
 
 test('Anteile: N2 Hör genau ≈ 30 % Mehrzahl, N2 Der/die/das ≈ 30 % ein/eine, Silben wechselt die Unterformen', () => {
   setApp();
-  const anteil = (mode, lp, f) => { const rng = LA.rng.mulberry32(5); let c = 0; for (let i = 0; i < 4000; i++) if (f(LA.app.modes[mode].generate(1, lp, rng))) c++; return c / 4000; };
-  assert.ok(Math.abs(anteil('hoeren', 'S', t => t.data.zahl === 'pl') - 0.3) < 0.04);
+  const anteil = (mode, lp, f, nur) => { const rng = LA.rng.mulberry32(5); let c = 0, z = 0; for (let i = 0; i < 4000; i++) { const t = LA.app.modes[mode].generate(1, lp, rng); if (nur && !nur(t)) continue; z++; if (f(t)) c++; } return c / z; };
+  const mitPl = t => W[t.data.id].wortart === 'nomen' && W[t.data.id].plural && !W[t.data.id].nurMehrzahl && !W[t.data.id].nurEinzahl;     // K0: Verben haben keine Mehrzahl
+  assert.ok(Math.abs(anteil('hoeren', 'S', t => t.data.zahl === 'pl', mitPl) - 0.3) < 0.05);
   assert.strictEqual(anteil('hoeren', 'F', t => t.data.zahl === 'pl'), 0);
   assert.ok(Math.abs(anteil('artikel', 'S', t => t.data.sub === 'unbest') - 0.3) < 0.04);
   assert.strictEqual(anteil('artikel', 'F', t => t.data.sub === 'unbest'), 0);
@@ -120,7 +124,7 @@ test('Anteile: N2 Hör genau ≈ 30 % Mehrzahl, N2 Der/die/das ≈ 30 % ein/eine
   assert.deepStrictEqual([...subs].sort(), ['anlaut', 'legen', 'zahl']);
 });
 
-test('Prüffunktionen: Mehrzahl, ein/eine, Was ist das?, Eins oder viele?, Silben', () => {
+testK2('Prüffunktionen: Mehrzahl, ein/eine, Was ist das?, Eins oder viele?, Silben', () => {
   const rng = LA.rng.mulberry32(1), F = LA.app.FORMEN;
   const ev = F.einsviele.make('stift', 'S', rng, 1);
   assert.deepStrictEqual(F.einsviele.check(ev, 'Stifte'), { ok: true });
@@ -130,7 +134,7 @@ test('Prüffunktionen: Mehrzahl, ein/eine, Was ist das?, Eins oder viele?, Silbe
   const bu = F.einsviele.make('buch', 'S', rng, 1);
   assert.strictEqual(F.einsviele.check(bu, 'Bucher').errorCode, 'PL_UMLAUT');
   assert.strictEqual(F.einsviele.check(bu, 'Bücherer').errorCode, 'PL_DOPPELT');
-  for (const id of K.pool('S')) {                          // Auswahl: richtige Form + zwei typische Fehlformen, alle verschieden, jede mit PL_*-Code
+  for (const id of K.pool('S').filter(x => F.einsviele.passt(x, 'S'))) {     // Auswahl: richtige Form + zwei typische Fehlformen, alle verschieden, jede mit PL_*-Code
     const t = F.einsviele.make(id, 'S', rng, 1);
     assert.strictEqual(new Set(t.data.choices).size, 3, id);
     for (const c of t.data.choices) if (c !== t.solution) assert.ok(/^PL_/.test(F.einsviele.check(t, c).errorCode), id + ': ' + c);
@@ -199,7 +203,11 @@ test('Wiederholung am Rundenende: selbes Wort in anderer Form, nur sichtbare und
   }
   assert.deepStrictEqual([...kinds].sort(), ['lesen', 'wasistdas']);
   for (let s = 0; s < 10; s++) assert.strictEqual(wiederholung('S', false, {}, s + 1).t.kind, 'lesen', 'Phase 3 noch gesperrt → nur lesen');
-  for (let s = 0; s < 10; s++) { const t = wiederholung('F', true, { hoeren: [1] }, s + 1).t; assert.strictEqual(t.kind, 'wasistdas'); assert.strictEqual(t.data.sub, 'selbst'); }
+  for (let s = 0; s < 10; s++) {
+    const { first, t } = wiederholung('F', true, { hoeren: [1] }, s + 1);
+    if (W[first.data.id].wortart !== 'nomen') { assert.strictEqual(t.kind, 'hoeren', 'Verb: kein „Was ist das?“ → dieselbe Form'); continue; }   // K0
+    assert.strictEqual(t.kind, 'wasistdas'); assert.strictEqual(t.data.sub, 'selbst');
+  }
   setApp({ phasenFrei: true });
   LA.profiles.settings.modesOff = ['lesen', 'wasistdas'];
   assert.strictEqual(wiederholung('S', false, {}).t.kind, 'hoeren', 'keine andere Form sichtbar → dieselbe Form');
@@ -214,7 +222,7 @@ const neuSatz = t => G.satz(KI.vorlage(KISTE.vorlagen.find(v => v.id === t.data.
 const FELD = { stimmt: 'aussagen', luecke: 'luecken', saetze: 'satzbau', liesmach: 'anweisungen' };
 test('Satzübungen: je Modus × Stufe × Lernweg ' + NS + ' Aufgaben – Satz aus satz(), Vorlage der Kiste, Lösung richtig', () => {
   setApp({ silbenN2: true, liesmachN1: true, passtnichtN1: true });
-  for (const mode of Object.keys(FELD)) for (const lp of ['F', 'S']) for (const lv of LA.engine.levels(M, mode, lp).map(l => l.id)) {
+  for (const mode of Object.keys(FELD).filter(m => LA.app.modes[m])) for (const lp of ['F', 'S']) for (const lv of LA.engine.levels(M, mode, lp).map(l => l.id)) {
     const rng = LA.rng.mulberry32(lv * 7 + lp.length);
     for (let i = 0; i < NS; i++) {
       const t = LA.app.modes[mode].generate(lv, lp, rng);
@@ -252,7 +260,7 @@ test('Stimmt das? ist ausgewogen (45–55 %), H2 nennt den richtigen Satz', () =
   assert.ok(t.hints[1].text.includes(LA.woerter.get(t.data.bild).wort), t.hints[1].text);
 });
 
-test('Lückensatz: den Spitzer richtig, der Spitzer im Akkusativ → KASUS_AKK, andere Fehler', () => {
+testK2('Lückensatz: den Spitzer richtig, der Spitzer im Akkusativ → KASUS_AKK, andere Fehler', () => {
   const F = LA.app.FORMEN, rng = LA.rng.mulberry32(2);
   const t = F.luecke.make('spitzer', 'S', rng, 1, { vorlage: 'kann_ich' });
   assert.strictEqual(t.solution, 'den Spitzer');
@@ -268,7 +276,7 @@ test('Lückensatz: den Spitzer richtig, der Spitzer im Akkusativ → KASUS_AKK, 
   assert.ok(n1.data.choices.includes('ein Heft'));
 });
 
-test('Sätze bauen: Verbstellung geprüft, Fehlercodes', () => {
+testK2('Sätze bauen: Verbstellung geprüft, Fehlercodes', () => {
   const F = LA.app.FORMEN, rng = LA.rng.mulberry32(4);
   const t = F.saetze.make('stift', 'S', rng, 1, { vorlage: 'heute_brauche' });       // heute | brauche | ich | einen Stift
   assert.ok(F.saetze.check(t, [0, 1, 2, 3]).ok);
@@ -280,7 +288,7 @@ test('Sätze bauen: Verbstellung geprüft, Fehlercodes', () => {
   assert.strictEqual(F.saetze.check(j, [0, 1, 2, 4, 3]).errorCode, 'KLAMMER_OFFEN');
 });
 
-test('Lies und mach: Ding am richtigen Ort / gefärbt; falscher Ort → PRAEP_FALSCH, falsches Ding → WORT_VERWECHSELT', () => {
+testK2('Lies und mach: Ding am richtigen Ort / gefärbt; falscher Ort → PRAEP_FALSCH, falsches Ding → WORT_VERWECHSELT', () => {
   const F = LA.app.FORMEN, rng = LA.rng.mulberry32(5);
   const t = F.liesmach.make('stift', 'S', rng, 1, { vorlage: 'leg_auf', belegung: { n: 'stift', o: 'stuhl' } });
   assert.strictEqual(t.data.satz, 'Leg den Stift auf den Stuhl.');
@@ -338,7 +346,7 @@ test('Was passt nicht? – Lösung eindeutig, Begründung nötig, Code WORTFELD_
 });
 
 /* ---------- Task 9: Abwahl, Schlüssel für die Wortliste ---------- */
-test('Wörter abwählen: steht in settings.app.woerterAus und fehlt im Wortvorrat; Wortgruppen ebenso', () => {
+testK2('Wörter abwählen: steht in settings.app.woerterAus und fehlt im Wortvorrat; Wortgruppen ebenso', () => {
   setApp();
   LA.app.wortAus('heft', true);
   assert.deepStrictEqual(LA.profiles.settings.app.woerterAus, ['heft']);
@@ -373,11 +381,28 @@ test('Final: ganzes Paket abgewählt → Übungen der Stufe laufen mit den übri
   }
   setApp();
 });
-test('Schlüssel der Aufgaben zeigen die Form (Wortliste: erkennen / abrufen / schreiben)', () => {
+testK2('Schlüssel der Aufgaben zeigen die Form (Wortliste: erkennen / abrufen / schreiben)', () => {
   const F = LA.app.FORMEN, rng = LA.rng.mulberry32(1);
   assert.ok(/^wasistdas:schere:karten$/.test(F.wasistdas.make('schere', 'F', rng, 1).key));
   assert.ok(/^wasistdas:schere:tippen$/.test(F.wasistdas.make('schere', 'S', rng, 1).key));
   assert.ok(/^einsviele:stift:bilden$/.test(F.einsviele.make('stift', 'S', rng, 1).key));
+});
+
+/* ---------- K0: Mini-Aufgaben mit dem echten Inhalt ---------- */
+if (APP === 'k0_arbeitsanweisungen') test('K0 Mini-Aufgaben: je Stufe × Lernweg ' + NS + ' Aufgaben – Werkzeuge des Lernwegs, Ziel auf dem Blatt, Lösung richtig', () => {
+  setApp();
+  const AKT = { F: ['zeigen', 'ankreuzen', 'einkreisen'], S: ['zeigen', 'ankreuzen', 'einkreisen', 'unterstreichen', 'verbinden', 'ausmalen'] };
+  for (const lp of ['F', 'S']) for (const lv of LA.engine.levels(M, 'blatt', lp).map(l => l.id)) {
+    const rng = LA.rng.mulberry32(lv * 13 + lp.length);
+    for (let i = 0; i < NS; i++) {
+      const t = LA.app.modes.blatt.generate(lv, lp, rng);
+      assert.deepStrictEqual(t.data.werkzeuge, AKT[lp]);
+      assert.ok(AKT[lp].includes(t.solution.aktion) && KISTE.blatt.dinge.includes(t.solution.ziel) && t.data.dinge.includes(t.solution.ziel));
+      assert.ok(KISTE.blatt[NIV[lp]].includes(t.data.vorlage));
+      assert.strictEqual(t.data.satz, neuSatz(t).text);
+      assert.ok(LA.app.modes.blatt.check(t, Object.assign({ bild: t.solution.ziel }, t.solution)).ok);
+    }
+  }
 });
 
 console.log(n + ' Tests bestanden (Kisten-Logik ' + APP + ').');
