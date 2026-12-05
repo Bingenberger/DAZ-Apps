@@ -73,14 +73,84 @@ async function wortkarte(page) {
   await page.evaluate(() => document.querySelectorAll('body > .silben').forEach(e => e.remove()));
 }
 
+async function ablage(page) {
+  section('Ziehen und Ablegen');
+  const setup = () => page.evaluate(() => {
+    const app = document.getElementById('app');
+    app.replaceChildren();
+    const pool = LA.h('div', { class: 'dz-pool' });
+    const zonen = LA.h('div', { class: 'dz-reihe' });
+    const items = ['stift', 'heft', 'schere'].map(id => ({ id, el: LA.h('div', { class: 'chip i-' + id, text: LA.woerter.get(id).wort }) }));
+    items.forEach(i => pool.append(i.el));
+    const zones = ['der', 'die', 'das'].map(id => ({ id, el: LA.h('div', { class: 'zone z-' + id, text: id }), max: id === 'das' ? 1 : undefined }));
+    zones.forEach(z => zonen.append(z.el));
+    app.append(pool, zonen, LA.h('div', { style: 'height:2000px' }));
+    window.drops = [];
+    window.dz = new LA.DropZones(app, { items, zones, onDrop: (i, z) => window.drops.push([i, z]) });
+  });
+  const center = async sel => { const b = await page.locator(sel).boundingBox(); return [b.x + b.width / 2, b.y + b.height / 2]; };
+  // 1. Ziehen mit der Maus
+  await setup();
+  const y0 = await page.evaluate(() => scrollY);
+  const [ax, ay] = await center('.i-stift'), [bx, by] = await center('.z-der');
+  await page.mouse.move(ax, ay); await page.mouse.down();
+  for (let i = 1; i <= 8; i++) await page.mouse.move(ax + (bx - ax) * i / 8, ay + (by - ay) * i / 8);
+  await page.mouse.up();
+  eq(await page.evaluate(() => dz.getValue()), { stift: 'der', heft: null, schere: null }, 'Ziehen: stift → der');
+  eq(await page.evaluate(() => scrollY), y0, 'Seite scrollt beim Ziehen nicht');
+  ok(await page.locator('.z-der .i-stift').count() === 1, 'Item liegt in der Zone');
+  eq(await page.evaluate(() => drops), [['stift', 'der']], 'onDrop');
+  // 2. Antippen – Antippen
+  await setup();
+  await page.locator('.i-stift').click();
+  ok(await page.locator('.i-stift').evaluate(e => e.classList.contains('is-selected')), 'Antippen wählt aus');
+  await page.locator('.z-der').click();
+  eq(await page.evaluate(() => dz.getValue()), { stift: 'der', heft: null, schere: null }, 'Antippen: stift → der');
+  // 3. Tastatur
+  await setup();
+  await page.locator('.i-stift').focus();
+  await page.keyboard.press('Enter');
+  await page.keyboard.press('ArrowRight');
+  ok(await page.locator('.z-der').evaluate(e => e.classList.contains('is-target')), 'Pfeiltaste markiert Zone');
+  await page.keyboard.press('Enter');
+  eq(await page.evaluate(() => dz.getValue()), { stift: 'der', heft: null, schere: null }, 'Tastatur: stift → der');
+  await page.locator('.i-heft').focus(); await page.keyboard.press('Enter'); await page.keyboard.press('ArrowRight'); await page.keyboard.press('Escape');
+  eq(await page.evaluate(() => dz.getValue().heft), null, 'Escape bricht ab');
+  ok(await page.locator('.is-target, .is-selected').count() === 0, 'nach Escape keine Markierung');
+  // 4. max erreicht → abgelehnt
+  await page.evaluate(() => dz.setValue({ heft: 'das' }));
+  await page.locator('.i-schere').click(); await page.locator('.z-das').click();
+  eq(await page.evaluate(() => dz.getValue()), { stift: null, heft: 'das', schere: null }, 'max 1: zweite Ablage abgelehnt, setValue ersetzt Zustand');
+  ok(await page.locator('.dz-pool .i-schere').count() === 1, 'abgelehntes Item zurück im Vorrat');
+  // 5. Multitouch: zwei Zeiger gleichzeitig
+  await setup();
+  const r = await page.evaluate(() => {
+    const pt = (el, type, id, x, y) => el.dispatchEvent(new PointerEvent(type, { pointerId: id, pointerType: 'touch', isPrimary: id === 11, clientX: x, clientY: y, bubbles: true, cancelable: true }));
+    const c = s => { const b = document.querySelector(s).getBoundingClientRect(); return [b.x + b.width / 2, b.y + b.height / 2]; };
+    const [s1, h1, d1, f1] = ['.i-stift', '.i-heft', '.z-der', '.z-die'].map(c);
+    const st = document.querySelector('.i-stift'), he = document.querySelector('.i-heft');
+    pt(st, 'pointerdown', 11, ...s1); pt(he, 'pointerdown', 12, ...h1);
+    for (let i = 1; i <= 6; i++) { pt(st, 'pointermove', 11, s1[0] + (d1[0] - s1[0]) * i / 6, s1[1] + (d1[1] - s1[1]) * i / 6); pt(he, 'pointermove', 12, h1[0] + (f1[0] - h1[0]) * i / 6, h1[1] + (f1[1] - h1[1]) * i / 6); }
+    pt(st, 'pointerup', 11, ...d1); pt(he, 'pointerup', 12, ...f1);
+    return dz.getValue();
+  });
+  eq(r, { stift: 'der', heft: 'die', schere: null }, 'Multitouch: zwei Items gleichzeitig');
+  // 6. lock, highlight, animateTo
+  const a = await page.evaluate(async () => { dz.highlight('das'); const hl = document.querySelector('.z-das').classList.contains('is-highlight');
+    await dz.animateTo('schere', 'das'); dz.lock(); document.querySelector('.i-heft').click(); return { hl, v: dz.getValue(), sel: document.querySelectorAll('.is-selected').length }; });
+  eq(a, { hl: true, v: { stift: 'der', heft: 'die', schere: 'das' }, sel: 0 }, 'highlight, animateTo, lock');
+  eq(await page.evaluate(() => { dz.highlight(null); return document.querySelectorAll('.is-highlight').length; }), 0, 'highlight(null) hebt Markierung auf');
+}
+
 main('komponenten', async (browser, name) => {
   for (const [w, h] of [[1024, 768], [768, 1024]]) {
     const ctx = await newContext(browser, { viewport: { width: w, height: h } });
     await ctx.addInitScript(d => { window.LA_DATA = d; }, DATA);
     const page = await newPage(ctx);
     await page.goto(URL);
-    await wortkarte(page);
-    if (args.includes('--shots')) { fs.mkdirSync(SHOTS, { recursive: true }); await page.screenshot({ path: path.join(SHOTS, 'komponenten_wortkarte_' + w + 'x' + h + '_' + name + '.png'), fullPage: true }); }
+    const shot = async teil => { if (args.includes('--shots')) { fs.mkdirSync(SHOTS, { recursive: true }); await page.screenshot({ path: path.join(SHOTS, 'komponenten_' + teil + '_' + w + 'x' + h + '_' + name + '.png') }); } };
+    await wortkarte(page); await shot('wortkarte');
+    await ablage(page); await page.evaluate(() => scrollTo(0, 0)); await page.waitForTimeout(250); await shot('ablage');
     eq(page.errors, [], 'keine Fehler im Browser');
     await ctx.close();
   }

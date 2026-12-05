@@ -1,0 +1,12 @@
+/* DaZ: neu – Ziehen und Ablegen */
+.dz-item { touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; transition: box-shadow .15s; }
+.dz-item:focus-visible { outline: 3px solid var(--art-der); outline-offset: 2px; }
+.dz-item.is-selected { box-shadow: 0 0 0 4px #f2a33a; }
+.dz-item.is-dragging { cursor: grabbing; position: relative; z-index: 50; box-shadow: 0 8px 18px rgba(0,0,0,.2); transition: none; }
+.dz-item.is-locked { cursor: default; }
+.dz-item.dz-bounce { animation: dz-bounce .35s; }
+@keyframes dz-bounce { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+.dz-zone { transition: background-color .15s, box-shadow .15s; }
+.dz-zone.is-over, .dz-zone.is-target { box-shadow: inset 0 0 0 4px #f2a33a; }
+.dz-zone.is-highlight { background-color: #fff3c4; }
+@media (prefers-reduced-motion: reduce) { .dz-item.dz-bounce { animation: none; } }
