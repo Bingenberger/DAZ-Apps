@@ -352,6 +352,27 @@ test('Wörter abwählen: steht in settings.app.woerterAus und fehlt im Wortvorra
   assert.ok(!K.pool('S').includes('stift')); LA.app.gruppeAus('test', false); W.stift.gruppen = [];
   setApp();
 });
+test('Final: ganzes Paket abgewählt → Übungen der Stufe laufen mit den übrigen Wörtern; alles abgewählt → Abwahl greift nicht', () => {
+  setApp();
+  const p1 = LA.data.kiste.pakete.N1[0];
+  p1.forEach(id => LA.app.wortAus(id, true));
+  assert.ok(K.stufe(1, 'F').length > 0 && K.stufe(1, 'F').every(id => !p1.includes(id)));
+  const rng = LA.rng.mulberry32(3);
+  for (const m of Object.keys(LA.app.modes)) {
+    const mo = LA.app.modes[m];
+    if (!mo.generate) continue;
+    for (let i = 0; i < 20; i++) { const tk = mo.generate(1, 'F', rng); assert.ok(tk && tk.key, m); }
+  }
+  setApp();
+  K.pool('S').slice().forEach(id => LA.app.wortAus(id, true));
+  assert.ok(K.stufe(1, 'S').length > 0, 'nie leer');
+  assert.doesNotThrow(() => LA.app.modes.hoeren.generate(1, 'S', rng));
+  for (const keep of [['stift'], ['schere', 'heft'], ['tafel']]) for (const lp of ['F', 'S']) {        // nur 1–2 Wörter übrig: alle Formen laufen
+    LA.profiles.settings.app.woerterAus = K.pool('S').concat(K.pool('F')).filter(id => !keep.includes(id));
+    for (const [m, mo] of Object.entries(LA.app.modes)) if (mo.generate) for (const lv of [1, 2, 5]) for (let i = 0; i < 10; i++) assert.ok(mo.generate(lv, lp, rng).key, m + ' ' + lp + ' ' + keep);
+  }
+  setApp();
+});
 test('Schlüssel der Aufgaben zeigen die Form (Wortliste: erkennen / abrufen / schreiben)', () => {
   const F = LA.app.FORMEN, rng = LA.rng.mulberry32(1);
   assert.ok(/^wasistdas:schere:karten$/.test(F.wasistdas.make('schere', 'F', rng, 1).key));

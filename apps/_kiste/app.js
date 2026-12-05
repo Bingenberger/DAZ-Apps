@@ -21,9 +21,11 @@
       const s = appSet(), e = W(id);
       return !!e && !(s.woerterAus || []).includes(id) && !(e.gruppen || []).some(gr => (s.gruppenAus || []).includes(gr));
     },
-    pakete(lp) { return KISTE.pakete[NIV[lp]].map(p => p.filter(K.erlaubt)); },
+    /** Abwahl wirkt nur, solange Wörter übrig bleiben: alles abgewählt → alle Wörter (eine leere Kiste wäre nicht spielbar). */
+    pakete(lp) { const roh = KISTE.pakete[NIV[lp]], p = roh.map(x => x.filter(K.erlaubt)); return p.some(x => x.length) ? p : roh.map(x => x.slice()); },
     pool(lp) { return K.pakete(lp).flat(); },
-    stufe(level, lp) { const p = K.pakete(lp); return level <= p.length ? p[level - 1] : p.flat(); },
+    /** Paket der Stufe; ganz abgewählt → alle übrigen Wörter. */
+    stufe(level, lp) { const p = K.pakete(lp), s = level <= p.length ? p[level - 1] : p.flat(); return s.length ? s : p.flat(); },
     /** Runde nie größer als die Wörter der Stufe (kein Wort zweimal als Lösung). */
     rundengroesse(level, lp, size) { return Math.max(1, Math.min(size, K.stufe(level, lp).length)); },
     /** Ablenker: gleiche Wortart, nie verwechselbar oder Bild-Doppelgänger, nur erlaubte Wörter der Kiste. */
@@ -44,7 +46,11 @@
     const sig = kind + '|' + level + '|' + lp;
     let s = stapel.get(rng);
     if (!s || s.sig !== sig || !s.q.length) {
-      const ids = K.stufe(level, lp).filter(filter || (() => true));
+      const f = filter || (() => true);
+      // Stufe ohne passendes Wort (z. B. kein Satz nach Abwahl) → ganzer erlaubter Vorrat → ganzer Vorrat ohne Abwahl
+      let ids = K.stufe(level, lp).filter(f);
+      if (!ids.length) ids = K.pool(lp).filter(f);
+      if (!ids.length) ids = KISTE.pakete[NIV[lp]].flat().filter(f);
       s = { sig, q: K.reihenfolge(ids.length ? ids : K.stufe(level, lp), K.kasten(), rng) };
       stapel.set(rng, s);
     }
@@ -483,10 +489,10 @@
   const szeneDinge = () => (KISTE.szene && KISTE.szene.dinge) || [];
   const szeneOrte = () => ((KISTE.szene && KISTE.szene.orte) || []).map(o => o.id);
   /** Alle Sätze eines Felds (aussagen, luecken, satzbau, anweisungen) für einen Lernweg: [{ v, b }], nur erlaubte Wörter des Lernwegs. */
-  function saetzeFuer(feld, lp) {
-    const s0 = appSet(), key = feld + '|' + lp + '|' + (s0.woerterAus || []).join(',') + '|' + (s0.gruppenAus || []).join(',');
+  function saetzeFuer(feld, lp, ohneAbwahl) {
+    const s0 = appSet(), key = feld + '|' + lp + '|' + (ohneAbwahl ? '*' : (s0.woerterAus || []).join(',') + '|' + (s0.gruppenAus || []).join(','));
     if (satzCache[key]) return satzCache[key];
-    const pool = K.pool(lp), ids = Object.keys(WD()).filter(K.erlaubt), out = [];
+    const pool = ohneAbwahl ? KISTE.pakete[NIV[lp]].flat() : K.pool(lp), ids = Object.keys(WD()).filter(ohneAbwahl ? id => !!W(id) : K.erlaubt), out = [];
     for (const vid of (KISTE[feld] || {})[NIV[lp]] || []) {
       const v = KI.vorlage(KISTE.vorlagen.find(x => x.id === vid), KISTE, WD());
       for (const b of G.belegungen(v, ids, WD())) {
@@ -495,6 +501,7 @@
         out.push({ v, b });
       }
     }
+    if (!out.length && !ohneAbwahl) return (satzCache[key] = saetzeFuer(feld, lp, true));     // nach Abwahl kein Satz mehr → Abwahl greift hier nicht
     return (satzCache[key] = out);
   }
   const hatSatz = feld => (id, lp) => saetzeFuer(feld, lp || 'S').some(e => e.b.n === id);
@@ -781,12 +788,17 @@
   /* 17 Was passt nicht? Vier Wörter, eines antippen, dann die Begründung wählen. */
   const pnFolge = new WeakMap();
   FORMEN.passtnicht = {
-    liste(lp) { return (KISTE.passtNicht || []).filter(p => p.niveau.includes(lp === 'F' ? 1 : 2) && p.woerter.every(K.erlaubt)); },
+    liste(lp) {
+      const alle = (KISTE.passtNicht || []).filter(p => p.niveau.includes(lp === 'F' ? 1 : 2)), l = alle.filter(p => p.woerter.every(K.erlaubt));
+      return l.length ? l : alle;                       // alles abgewählt → Abwahl greift hier nicht (Übung bliebe leer)
+    },
     generate(level, lp, rng) {
       const l = FORMEN.passtnicht.liste(lp);
       let q = pnFolge.get(rng);
       if (!q || !q.length) { q = rng.shuffle(l.map((p, i) => i)); pnFolge.set(rng, q); }
-      return FORMEN.passtnicht.aus(l[q.shift()], rng);
+      let p = l[q.shift()];
+      if (!p) { q = rng.shuffle(l.map((x, i) => i)); pnFolge.set(rng, q); p = l[q.shift()]; }      // Liste hat sich geändert (Abwahl)
+      return FORMEN.passtnicht.aus(p, rng);
     },
     aus(p, rng) {
       const inK = id => (W(id).kisten || []).includes(KISTE.id);

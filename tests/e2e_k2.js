@@ -37,7 +37,7 @@ async function answer(page, t, right) {
   const keyboard = (k === 'wasistdas' && sub === 'tippen') || (k === 'einsviele' && sub === 'tippen') || k === 'merkwort' || (k === 'luecke' && sub === 'tippen');
   if (k === 'saetze' || (k === 'silben' && sub === 'legen') || (k === 'text' && sub === 'reihe')) {
     for (let i = 0; i < 8 && await page.locator('.entry .ss-platz .ss-karte').count(); i++) {      // gelegte Karten zurück: Karte antippen, dann den Vorrat
-      await page.locator('.entry .ss-platz .ss-karte').first().click(); await page.locator('.entry .ss-pool').click({ position: { x: 4, y: 4 } });
+      await page.locator('.entry .ss-platz .ss-karte').first().click(); await page.locator('.entry .ss-pool').click({ position: { x: 24, y: 24 } });
     }
     const sol = Array.isArray(t.solution) ? t.solution : [...Array(await page.locator('.entry .ss-karte').count()).keys()];      // Silben legen: Lösung ist das Wort
     return legeReihe(page, right ? sol : falscheReihe(sol));

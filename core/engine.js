@@ -1,5 +1,5 @@
 /* übernommen aus lernapps@d87fb1d */
-/* DaZ: Zusatzdaten der Prüfung (check.data) im Protokoll, Stufen mit profiles je Lernweg */
+/* DaZ: Zusatzdaten der Prüfung (check.data) im Protokoll, Stufen mit profiles je Lernweg, Lernzyklus (Phasen-Sperre, auch beim Aufstiegsangebot) */
 /* engine.js – Rundenablauf, Stufenlogik, Adaptivität (T6). Reine Logik ohne DOM (in Node testbar).
    Ablauf je Aufgabe: 1. Fehler → „nochmal schauen“ · 2. Fehler → Hilfestufe 1 · 3. Fehler → Hilfestufe 2 (Lösung mit Weg).
    Aufgaben mit Hilfe kommen am Rundenende in veränderter Form erneut. */
@@ -207,7 +207,7 @@
     /** Vorschlag (kein Zwang) für Auf- oder Abstieg nach einer Runde.
         Aufstieg: letzte 10 Aufgaben der Stufe, ≥ 8 ohne Hilfe richtig (F-Profil ≥ 9).
         Abstieg: < 50 % in der Runde. locked = von der Lehrkraft gesperrte Stufen. */
-    levelAdvice({ pdata, manifest, modeId, level, lp, settings, locked, summary }) {
+    levelAdvice({ pdata, manifest, modeId, level, lp, settings, locked, summary, params }) {
       const ls = engine.levels(manifest, modeId, lp).filter(l => !(locked || []).includes(l.id) || l.id === level);
       const all = engine.levels(manifest, modeId, lp);
       const i = ls.findIndex(l => l.id === level), ia = all.findIndex(l => l.id === level);
@@ -220,7 +220,7 @@
       if (ready && nextAny) {
         const lockedNext = (locked || []).includes(nextAny.id);
         if (lockedNext || (lp === 'F' && settings.fConfirmLevelUp)) out.upBlocked = true;   // Lehrkraft bestätigt
-        else out.up = nextAny.id;
+        else if (!engine.phaseBlock(manifest, pdata, modeId, nextAny.id, settings, params || {})) out.up = nextAny.id;     // DaZ: Lernzyklus – keine Übung auf einer Stufe anbieten, deren Phase dort noch zu ist
       }
       if (weak && i > 0) out.down = ls[i - 1].id;
       return out;

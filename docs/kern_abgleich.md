@@ -19,7 +19,7 @@ Diese Datei wird aus den Dateiköpfen erzeugt: `python3 tools/kern_abgleich.py`.
 | `core/components/cover.js` | lernapps@d87fb1d | – |
 | `core/core.css` | lernapps@d87fb1d | ⓘ der Startseite ohne eigene Zeile (bei vielen Übungen neben der Eule), gesperrte Kacheln (Lernzyklus), viele Übungen: Schilder neben dem Titel |
 | `core/embed.js` | lernapps@d87fb1d | Speicherschlüssel, Export-, Ergebnis- und Datenbanknamen ggs-daz |
-| `core/engine.js` | lernapps@d87fb1d | Zusatzdaten der Prüfung (check.data) im Protokoll, Stufen mit profiles je Lernweg |
+| `core/engine.js` | lernapps@d87fb1d | Zusatzdaten der Prüfung (check.data) im Protokoll, Stufen mit profiles je Lernweg, Lernzyklus (Phasen-Sperre, auch beim Aufstiegsangebot) |
 | `core/feedback.js` | lernapps@d87fb1d | nur Eule lila (N1) und grau (N2) |
 | `core/index_template.html` | lernapps@d87fb1d | Regal mit Niveauwahl N1/N2, Bereiche Themen/Sprache, Tabelle ohne Heftbezug, profil=n1\|n2 |
 | `core/inputs.js` | lernapps@d87fb1d | – |

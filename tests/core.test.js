@@ -449,4 +449,19 @@ test('DaZ: Wortliste je Kind (wortStats) – erkennt / ruft ab / schreibt, siche
   const ohne = LA.log.toCSV([{ profile: { name: 'Ben', lp: 'S' }, pdata: Object.assign({ agg: {} }, pd) }], { competences: [{ id: 'a', title: 'A', modes: [] }] });
   assert.ok(!ohne.includes('Wörter sicher'), 'Mathe-Apps: CSV unverändert');
 });
+test('DaZ: Final – Aufstiegsangebot nur, wenn die Phase auf der nächsten Stufe offen ist (Lernzyklus)', () => {
+  const man = { lernzyklus: true, levels: [{ id: 1, title: 'P1' }, { id: 2, title: 'P2' }],
+    modes: [{ id: 'ent', phase: 1 }, { id: 'hoer', phase: 2 }, { id: 'merk', phase: 3 }] };
+  const log = Array.from({ length: 10 }, () => ({ mode: 'merk', level: 1, ok: true, hint: 0 }));
+  const pd = { log, fertig: { hoer: [1] }, entdeckt: { 1: true } };
+  const set = { app: {}, modesOff: [] };
+  const a = LA.engine.levelAdvice({ pdata: pd, manifest: man, modeId: 'merk', level: 1, lp: 'S', settings: set, locked: [], summary: { total: 8, pct: 1 } });
+  assert.strictEqual(a.up, null, 'Stufe 2 ist für Merkwort noch gesperrt (erst entdecken, erst erkennen)');
+  assert.strictEqual(a.ready, true);
+  pd.fertig.hoer.push(2);
+  const b = LA.engine.levelAdvice({ pdata: pd, manifest: man, modeId: 'merk', level: 1, lp: 'S', settings: set, locked: [], summary: { total: 8, pct: 1 } });
+  assert.strictEqual(b.up, 2, 'nach einer Runde Hör genau auf Stufe 2 offen');
+  const c = LA.engine.levelAdvice({ pdata: Object.assign({}, pd, { fertig: { hoer: [1] } }), manifest: man, modeId: 'merk', level: 1, lp: 'S', settings: set, locked: [], summary: { total: 8, pct: 1 }, params: { modus: 'merk' } });
+  assert.strictEqual(c.up, 2, 'Vorgabe/Link hebt die Sperre auf');
+});
 console.log(n + ' Tests bestanden (Kern).');

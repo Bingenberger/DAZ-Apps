@@ -575,7 +575,7 @@
       s.pdata.rounds++;
       s.pdata.stars += sum.stars;
       LA.engine.markRound(s.pdata, r.modeId, r.level);                     // DaZ: Lernzyklus – Runde je Übung und Stufe abgeschlossen
-      const adv = LA.engine.levelAdvice({ pdata: s.pdata, manifest: shell.manifest, modeId: r.modeId, level: r.level, lp: r.lp, settings: set, locked: s.profile.locked, summary: sum });
+      const adv = LA.engine.levelAdvice({ pdata: s.pdata, manifest: shell.manifest, modeId: r.modeId, level: r.level, lp: r.lp, settings: set, locked: s.profile.locked, summary: sum, params: Object.assign({}, shell.params, { verfuegbar: shell.modes().map(m => m.id) }) });
       if (adv.upBlocked) s.pdata.upReady[r.modeId] = r.level; else delete s.pdata.upReady[r.modeId];
       shell.save();
       shell.lastSummary = sum;
