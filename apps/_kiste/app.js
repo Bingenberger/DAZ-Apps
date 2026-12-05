@@ -764,7 +764,8 @@
     passt: hatSatz('anweisungen'),
     make(id, lp, rng, level, opt) {
       const e = satzZu('anweisungen', id, lp, rng, opt), n = e.b.n;
-      const andere = K.ablenker(n, 3, rng, szeneDinge().filter(K.erlaubt));
+      const bildVon = id => W(id).bild, nb = szeneDinge().filter(K.erlaubt).filter((id, i, a) => bildVon(id) !== bildVon(n) && a.findIndex(x => bildVon(x) === bildVon(id)) === i);      // DaZ K3: je Bild nur ein Ding (Lehrer/Lehrerin)
+      const andere = K.ablenker(n, 3, rng, nb);
       const dinge = rng.shuffle([n].concat(andere));
       const solution = e.b.o ? { ding: n, ort: e.b.o } : { ding: n, farbe: e.b.f };
       return aufgabe('liesmach', n, { prompt: t('p.liesmach'), say: e.s.text, solution, key: 'liesmach:' + e.s.text,

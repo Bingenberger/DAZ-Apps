@@ -24,6 +24,13 @@ Wortliste `daten/woerter.json` (339 Einträge, Kisten K0–K7) mit Anlauttabelle
 Demo-App `z0_demo` (siehe `apps/z0_demo/README.md`). Alle Tests: `./test.sh z0_demo --shots --webkit`, dazu `tests/e2e_learningview.js`,
 `tests/e2e_baukasten.js`, `tests/e2e_komponenten.js`, `tests/e2e_regal.js` (jeweils mit `--webkit`).
 
+## Stand Auftrag 6 (2026-12-05)
+
+Themenkiste **K3 Schulhaus und Schultag** (`dist/k3_schulhaus.html`): Räume, Personen, Fächer, Pause (*Ich gehe auf die Toilette.* → *In der zweiten Stunde haben wir Sport.*).
+„Lies und mach“ (nur N2) bringt Personen in Räume der Schule. Lesetexte: N1 „Wo ist die Turnhalle?“, „Die Pause“; N2 „Leas Stundenplan“, „Der Ausflug“.
+Text- und Vorlese-Liste: `dist/texte/k3_textliste.txt`, `dist/texte/k3_vorlesen.txt` – bitte gegenlesen. *klingeln* steht ohne Bild nur in den Texten (Bild bräuchte eine Freigabe).
+Tests: `./test.sh k3_schulhaus --shots --webkit`.
+
 ## Stand Auftrag 5 (2026-12-05)
 
 Werkstatt **W5 Satzbau-Werkstatt** (`dist/w5_satzbau.html`, siehe `apps/w5_satzbau/README.md`): Satz hören und legen, Satz bauen zum Bild,

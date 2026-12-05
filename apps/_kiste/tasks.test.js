@@ -243,6 +243,7 @@ test('Satzübungen: je Modus × Stufe × Lernweg ' + NS + ' Aufgaben – Satz au
         assert.ok(KISTE.szene.dinge.includes(n) && (KISTE.id !== 'k2' || (W[n].merkmale || []).includes('tragbar')), 'Ding in der Szene (K2: tragbar): ' + n);      // K3: Personen gehen in Räume
         if (o) assert.ok(KISTE.szene.orte.some(x => x.id === o), 'Ort in der Szene: ' + o);
         assert.ok(t.data.dinge.includes(n) && new Set(t.data.dinge).size === t.data.dinge.length);
+        assert.strictEqual(new Set(t.data.dinge.map(d => W[d].bild)).size, t.data.dinge.length, 'Dinge mit verschiedenen Bildern: ' + t.data.dinge);      // K3: Lehrer/Lehrerin haben dasselbe Bild
       }
       if (!KISTE.wortarten && K.stufe(lv, lp).some(x => LA.app.FORMEN[mode].passt(x, lp))) assert.ok(K.stufe(lv, lp).includes(t.data.id), mode + ' ' + lp + ' ' + lv + ': ' + t.data.id + ' nicht im Paket (K2 füllt nicht auf)');
       if (mode === 'luecke' && !t.data.verb && t.data.teil.art !== 'ohne') assert.ok(/^(der|die|das|den|dem|ein|eine|einen|einem|einer) /i.test(t.solution), 'Lücke beginnt mit dem Artikel (Präposition steht im Satz): ' + t.solution);

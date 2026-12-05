@@ -62,6 +62,25 @@ Abgewählte Wörter erscheinen in keiner Übung, auch nicht als Ablenker oder in
 - **Gleiches Bild:** zwei Wörter mit demselben BildWort-Bild (ängstlich / die Angst) dürfen nicht im selben Paket stehen (`kiste_pruefen`);
   das Hör-Memory nimmt je Bild nur ein Wort.
 
+## Schulhaus-Szene, ohne N1-Zuschaltung (seit K3)
+
+- **`ohneFreischalten`** im Kisten-Manifest (K3: `["liesmach"]`): Übung bleibt (N2), aber ohne Zuschaltung für N1; die Einstellung „… auch in N1“ fällt weg.
+  Hat ein Lernweg trotzdem keinen Satz (z. B. Link mit `modus=liesmach` in N1), nimmt die Übung die Sätze des anderen Lernwegs statt abzustürzen.
+- **„Lies und mach“ mit Personen:** die Szene darf Räume als Orte und Personen als Dinge haben (*Der Hausmeister geht in die Turnhalle.*); „tragbar“ gilt nur für K2.
+- **Silben zählen:** vier Zahlen, die die Lösung enthalten (bis 4 Silben 1–4, *Se-kre-ta-ri-at* 2–5).
+- **Ordnungszahlen** (erste … fünften) gehören zum Grundwortschatz der Lesetexte; Wörter ohne Bild (*die Stunde*, *klingeln*) stehen nur in Sätzen und Texten.
+
+## Abnahme K3 Schulhaus und Schultag (2026-12-05)
+
+B1-Abnahme:
+- [x] Jedes Wort in den Paketen hat ein freigegebenes Bild; Lehrer/Lehrerin (gleiches Bild) in verschiedenen Paketen; ähnliche Bilder (Schüler/melden, Lehrer(in)/lernen, Schulleiterin/Sekretariat, Schule/Schulhof) nie Ablenker füreinander
+- [x] Jeder Satz grammatisch geprüft (Referenzgrammatik in `tests/kisten.test.js`, Präposition passt zum Raum, Fächer ohne Artikel, Textliste) – **Gegenlesen durch eine Lehrkraft steht aus**
+- [x] Satzbau N1 3 Karten, N2 4 Karten (*In der zweiten Stunde haben wir Sport.*)
+- [x] Nichtleser-Modus: 🔇-Übungen ohne Lesen lösbar (E2E)
+- [x] Datei < 1 MB (rund 800 KB, Ziel 700 KB verfehlt wie bei K0–K2)
+
+T12: wie K2 (E2E `tests/e2e_k3.js` in Chromium + WebKit, vier Formate), zusätzlich „Lies und mach“ mit Personen und Räumen (falscher Raum → `PRAEP_FALSCH`), Lückensatz mit Fach.
+
 ## Abnahme K1 Ich und du (2026-12-05)
 
 B1-Abnahme:
