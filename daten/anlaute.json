@@ -1,0 +1,138 @@
+{
+ "A": {
+  "wort": "Apfel",
+  "bild": "apfel"
+ },
+ "B": {
+  "wort": "Ball",
+  "bild": "ball"
+ },
+ "C": {
+  "wort": "Clown",
+  "bild": "clown"
+ },
+ "D": {
+  "wort": "Dach",
+  "bild": "dach"
+ },
+ "E": {
+  "wort": "Esel",
+  "bild": "esel"
+ },
+ "F": {
+  "wort": "Fisch",
+  "bild": "fisch"
+ },
+ "G": {
+  "wort": "Gabel",
+  "bild": "gabel"
+ },
+ "H": {
+  "wort": "Hund",
+  "bild": "hund"
+ },
+ "I": {
+  "wort": "Igel",
+  "bild": "igel"
+ },
+ "J": {
+  "wort": "Jacke",
+  "bild": "jacke"
+ },
+ "K": {
+  "wort": "Katze",
+  "bild": "katze"
+ },
+ "L": {
+  "wort": "Lampe",
+  "bild": "lampe"
+ },
+ "M": {
+  "wort": "Maus",
+  "bild": "maus"
+ },
+ "N": {
+  "wort": "Nase",
+  "bild": "nase"
+ },
+ "O": {
+  "wort": "Ohr",
+  "bild": "ohr"
+ },
+ "P": {
+  "wort": "Pinsel",
+  "bild": "pinsel"
+ },
+ "Q": {
+  "wort": "Qualle",
+  "bild": "qualle"
+ },
+ "R": {
+  "wort": "Rose",
+  "bild": "rose"
+ },
+ "S": {
+  "wort": "Sonne",
+  "bild": "sonne"
+ },
+ "T": {
+  "wort": "Tisch",
+  "bild": "tisch"
+ },
+ "U": {
+  "wort": "Uhr",
+  "bild": "uhr"
+ },
+ "V": {
+  "wort": "Vogel",
+  "bild": "vogel"
+ },
+ "W": {
+  "wort": "Wolke",
+  "bild": "wolke"
+ },
+ "X": {
+  "wort": "Xylophon",
+  "bild": "xylophon"
+ },
+ "Y": {
+  "wort": "Yoga",
+  "bild": "yoga"
+ },
+ "Z": {
+  "wort": "Zebra",
+  "bild": "zebra"
+ },
+ "Ä": {
+  "wort": "Ärmel",
+  "bild": "aermel"
+ },
+ "Ö": {
+  "wort": "Öl",
+  "bild": "oel"
+ },
+ "Ü": {
+  "wort": "Überholen",
+  "bild": "ueberholen"
+ },
+ "Sch": {
+  "wort": "Schaf",
+  "bild": "schaf"
+ },
+ "Ch": {
+  "wort": "Chamäleon",
+  "bild": "chamaeleon"
+ },
+ "Ei": {
+  "wort": "Eis",
+  "bild": "eis"
+ },
+ "Au": {
+  "wort": "Auto",
+  "bild": "auto"
+ },
+ "Eu": {
+  "wort": "Eule",
+  "bild": "eule"
+ }
+}

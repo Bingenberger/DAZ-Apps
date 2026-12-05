@@ -1,575 +1,53 @@
 {
- "stift": {
-  "wort": "Stift",
-  "wortart": "nomen",
-  "genus": "m",
-  "plural": "Stifte",
-  "plMuster": "e",
-  "silben": [
-   "Stift"
-  ],
-  "plSilben": [
-   "Stif",
-   "te"
-  ],
-  "anlaut": "S",
-  "kisten": [
-   "k2"
-  ],
-  "niveau": 1,
-  "haeufigkeit": 1,
-  "bild": "stift",
-  "sprich": null,
-  "gruppen": [],
-  "merkmale": [
-   "schulsache",
-   "tragbar"
-  ],
-  "verwechselbar": [
-   "bleistift"
-  ],
-  "beispiel": "Ich brauche einen Stift."
- },
- "heft": {
-  "wort": "Heft",
-  "wortart": "nomen",
-  "genus": "n",
-  "plural": "Hefte",
-  "plMuster": "e",
-  "silben": [
-   "Heft"
-  ],
-  "plSilben": [
-   "Hef",
-   "te"
-  ],
-  "anlaut": "H",
-  "kisten": [
-   "k2"
-  ],
-  "niveau": 1,
-  "haeufigkeit": 1,
-  "bild": "heft",
-  "sprich": null,
-  "gruppen": [],
-  "merkmale": [
-   "schulsache",
-   "tragbar"
-  ],
-  "verwechselbar": [],
-  "beispiel": "Das Heft ist blau."
- },
- "buch": {
-  "wort": "Buch",
-  "wortart": "nomen",
-  "genus": "n",
-  "plural": "Bücher",
-  "plMuster": "¨er",
-  "silben": [
-   "Buch"
-  ],
-  "plSilben": [
-   "Bü",
-   "cher"
-  ],
-  "anlaut": "B",
-  "kisten": [
-   "k2"
-  ],
-  "niveau": 1,
-  "haeufigkeit": 1,
-  "bild": "buch",
-  "sprich": null,
-  "gruppen": [],
-  "merkmale": [
-   "schulsache",
-   "tragbar"
-  ],
-  "verwechselbar": [],
-  "beispiel": "Ich lese ein Buch."
- },
- "schere": {
-  "wort": "Schere",
-  "wortart": "nomen",
-  "genus": "f",
-  "plural": "Scheren",
-  "plMuster": "n",
-  "silben": [
-   "Sche",
-   "re"
-  ],
-  "plSilben": [
-   "Sche",
-   "ren"
-  ],
-  "anlaut": "S",
-  "kisten": [
-   "k2"
-  ],
-  "niveau": 1,
-  "haeufigkeit": 1,
-  "bild": "schere",
-  "sprich": null,
-  "gruppen": [],
-  "merkmale": [
-   "schulsache",
-   "tragbar"
-  ],
-  "verwechselbar": [],
-  "beispiel": "Die Schere schneidet."
- },
- "lineal": {
-  "wort": "Lineal",
-  "wortart": "nomen",
-  "genus": "n",
-  "plural": "Lineale",
-  "plMuster": "e",
-  "silben": [
-   "Li",
-   "ne",
-   "al"
-  ],
-  "plSilben": [
-   "Li",
-   "ne",
-   "a",
-   "le"
-  ],
-  "anlaut": "L",
-  "kisten": [
-   "k2"
-  ],
-  "niveau": 1,
-  "haeufigkeit": 1,
-  "bild": "lineal",
-  "sprich": null,
-  "gruppen": [],
-  "merkmale": [
-   "schulsache",
-   "tragbar"
-  ],
-  "verwechselbar": [],
-  "beispiel": "Ich brauche ein Lineal."
- },
- "tafel": {
-  "wort": "Tafel",
-  "wortart": "nomen",
-  "genus": "f",
-  "plural": "Tafeln",
-  "plMuster": "n",
-  "silben": [
-   "Ta",
-   "fel"
-  ],
-  "plSilben": [
-   "Ta",
-   "feln"
-  ],
-  "anlaut": "T",
-  "kisten": [
-   "k2"
-  ],
-  "niveau": 1,
-  "haeufigkeit": 1,
-  "bild": "tafel",
-  "sprich": null,
-  "gruppen": [],
-  "merkmale": [
-   "schulsache"
-  ],
-  "verwechselbar": [],
-  "beispiel": "Die Lehrerin schreibt an die Tafel."
- },
- "tisch": {
-  "wort": "Tisch",
-  "wortart": "nomen",
-  "genus": "m",
-  "plural": "Tische",
-  "plMuster": "e",
-  "silben": [
-   "Tisch"
-  ],
-  "plSilben": [
-   "Ti",
-   "sche"
-  ],
-  "anlaut": "T",
-  "kisten": [
-   "k2"
-  ],
-  "niveau": 1,
-  "haeufigkeit": 2,
-  "bild": "tisch",
-  "sprich": null,
-  "gruppen": [],
-  "merkmale": [
-   "moebel"
-  ],
-  "verwechselbar": [],
-  "beispiel": "Das Heft liegt auf dem Tisch."
- },
- "stuhl": {
-  "wort": "Stuhl",
-  "wortart": "nomen",
-  "genus": "m",
-  "plural": "Stühle",
-  "plMuster": "¨e",
-  "silben": [
-   "Stuhl"
-  ],
-  "plSilben": [
-   "Stüh",
-   "le"
-  ],
-  "anlaut": "S",
-  "kisten": [
-   "k2"
-  ],
-  "niveau": 1,
-  "haeufigkeit": 2,
-  "bild": "stuhl",
-  "sprich": null,
-  "gruppen": [],
-  "merkmale": [
-   "moebel"
-  ],
-  "verwechselbar": [],
-  "beispiel": "Ich sitze auf dem Stuhl."
- },
- "kleber": {
-  "wort": "Kleber",
-  "wortart": "nomen",
-  "genus": "m",
-  "plural": "Kleber",
-  "plMuster": "0",
-  "silben": [
-   "Kle",
-   "ber"
-  ],
-  "plSilben": [
-   "Kle",
-   "ber"
-  ],
-  "anlaut": "K",
-  "kisten": [
-   "k2"
-  ],
-  "niveau": 1,
-  "haeufigkeit": 2,
-  "bild": "kleber",
-  "sprich": null,
-  "gruppen": [],
-  "merkmale": [
-   "schulsache",
-   "tragbar"
-  ],
-  "verwechselbar": [],
-  "beispiel": "Der Kleber klebt."
- },
- "radiergummi": {
-  "wort": "Radiergummi",
-  "wortart": "nomen",
-  "genus": "m",
-  "plural": "Radiergummis",
-  "plMuster": "s",
-  "silben": [
-   "Ra",
-   "dier",
-   "gum",
-   "mi"
-  ],
-  "plSilben": [
-   "Ra",
-   "dier",
-   "gum",
-   "mis"
-  ],
-  "anlaut": "R",
-  "kisten": [
-   "k2"
-  ],
-  "niveau": 1,
-  "haeufigkeit": 2,
-  "bild": "radiergummi",
-  "sprich": null,
-  "gruppen": [],
-  "merkmale": [
-   "schulsache",
-   "tragbar"
-  ],
-  "verwechselbar": [],
-  "beispiel": "Ich brauche den Radiergummi."
- },
- "spitzer": {
-  "wort": "Spitzer",
-  "wortart": "nomen",
-  "genus": "m",
-  "plural": "Spitzer",
-  "plMuster": "0",
-  "silben": [
-   "Spit",
-   "zer"
-  ],
-  "plSilben": [
-   "Spit",
-   "zer"
-  ],
-  "anlaut": "S",
-  "kisten": [
-   "k2"
-  ],
-  "niveau": 1,
-  "haeufigkeit": 2,
-  "bild": "spitzer",
-  "sprich": null,
-  "gruppen": [],
-  "merkmale": [
-   "schulsache",
-   "tragbar"
-  ],
-  "verwechselbar": [],
-  "beispiel": "Kann ich den Spitzer haben?"
- },
- "bleistift": {
-  "wort": "Bleistift",
-  "wortart": "nomen",
-  "genus": "m",
-  "plural": "Bleistifte",
-  "plMuster": "e",
-  "silben": [
-   "Blei",
-   "stift"
-  ],
-  "plSilben": [
-   "Blei",
-   "stif",
-   "te"
-  ],
-  "anlaut": "B",
-  "kisten": [
-   "k2"
-  ],
-  "niveau": 1,
-  "haeufigkeit": 2,
-  "bild": "bleistift",
-  "sprich": null,
-  "gruppen": [],
-  "merkmale": [
-   "schulsache",
-   "tragbar"
-  ],
-  "verwechselbar": [
-   "stift"
-  ],
-  "beispiel": "Ich schreibe mit dem Bleistift."
- },
- "schulranzen": {
-  "wort": "Schulranzen",
-  "wortart": "nomen",
-  "genus": "m",
-  "plural": "Schulranzen",
-  "plMuster": "0",
-  "silben": [
-   "Schul",
-   "ran",
-   "zen"
-  ],
-  "plSilben": [
-   "Schul",
-   "ran",
-   "zen"
-  ],
-  "anlaut": "S",
-  "kisten": [
-   "k2"
-  ],
-  "niveau": 1,
-  "haeufigkeit": 2,
-  "bild": "schulranzen",
-  "sprich": null,
-  "gruppen": [],
-  "merkmale": [
-   "schulsache",
-   "tragbar"
-  ],
-  "verwechselbar": [],
-  "beispiel": "Das Buch ist im Schulranzen."
- },
- "federmaeppchen": {
-  "wort": "Federmäppchen",
-  "wortart": "nomen",
-  "genus": "n",
-  "plural": "Federmäppchen",
-  "plMuster": "0",
-  "silben": [
-   "Fe",
-   "der",
-   "mäpp",
-   "chen"
-  ],
-  "plSilben": [
-   "Fe",
-   "der",
-   "mäpp",
-   "chen"
-  ],
-  "anlaut": "F",
-  "kisten": [
-   "k2"
-  ],
-  "niveau": 2,
-  "haeufigkeit": 3,
-  "bild": "federmaeppchen",
-  "sprich": null,
-  "gruppen": [],
-  "merkmale": [
-   "schulsache",
-   "tragbar"
-  ],
-  "verwechselbar": [],
-  "beispiel": "Der Stift liegt im Federmäppchen."
- },
- "pinsel": {
-  "wort": "Pinsel",
-  "wortart": "nomen",
-  "genus": "m",
-  "plural": "Pinsel",
-  "plMuster": "0",
-  "silben": [
-   "Pin",
-   "sel"
-  ],
-  "plSilben": [
-   "Pin",
-   "sel"
-  ],
-  "anlaut": "P",
-  "kisten": [
-   "k2"
-  ],
-  "niveau": 2,
-  "haeufigkeit": 3,
-  "bild": "pinsel",
-  "sprich": null,
-  "gruppen": [],
-  "merkmale": [
-   "schulsache",
-   "tragbar"
-  ],
-  "verwechselbar": [],
-  "beispiel": "Ich male mit dem Pinsel."
- },
- "ball": {
-  "wort": "Ball",
-  "wortart": "nomen",
-  "genus": "m",
-  "plural": "Bälle",
-  "plMuster": "¨e",
-  "silben": [
-   "Ball"
-  ],
-  "plSilben": [
-   "Bäl",
-   "le"
-  ],
-  "anlaut": "B",
-  "kisten": [
-   "k12"
-  ],
-  "niveau": 1,
-  "haeufigkeit": 1,
-  "bild": "ball",
-  "sprich": null,
-  "gruppen": [],
-  "merkmale": [
-   "tragbar"
-  ],
-  "verwechselbar": [],
-  "beispiel": "Der Ball ist rund."
- },
- "kind": {
-  "wort": "Kind",
-  "wortart": "nomen",
-  "genus": "n",
-  "plural": "Kinder",
-  "plMuster": "er",
-  "silben": [
-   "Kind"
-  ],
-  "plSilben": [
-   "Kin",
-   "der"
-  ],
-  "anlaut": "K",
-  "kisten": [
-   "k1"
-  ],
-  "niveau": 1,
-  "haeufigkeit": 1,
-  "bild": "kind",
-  "sprich": null,
-  "gruppen": [],
-  "merkmale": [
-   "belebt",
-   "person"
-  ],
-  "verwechselbar": [],
-  "beispiel": "Das Kind spielt."
- },
- "auto": {
-  "wort": "Auto",
-  "wortart": "nomen",
-  "genus": "n",
-  "plural": "Autos",
-  "plMuster": "s",
-  "silben": [
-   "Au",
-   "to"
-  ],
-  "plSilben": [
-   "Au",
-   "tos"
-  ],
-  "anlaut": "A",
-  "kisten": [
-   "k16"
-  ],
-  "niveau": 1,
-  "haeufigkeit": 1,
-  "bild": "auto",
-  "sprich": null,
-  "gruppen": [],
-  "merkmale": [
-   "fahrzeug"
-  ],
-  "verwechselbar": [],
-  "beispiel": "Das Auto fährt."
- },
- "spielen": {
-  "wort": "spielen",
+ "lesen": {
+  "wort": "lesen",
   "wortart": "verb",
   "praesens": [
-   "spiele",
-   "spielst",
-   "spielt",
-   "spielen",
-   "spielt",
-   "spielen"
+   "lese",
+   "liest",
+   "liest",
+   "lesen",
+   "lest",
+   "lesen"
   ],
-  "partizip": "gespielt",
+  "partizip": "gelesen",
   "hilfsverb": "haben",
   "trennbar": false,
   "silben": [
-   "spie",
-   "len"
+   "le",
+   "sen"
   ],
   "kisten": [
-   "k12"
+   "k0"
   ],
   "niveau": 1,
   "haeufigkeit": 1,
-  "bild": "spielen",
-  "beispiel": "Ich spiele mit dem Ball."
+  "bild": "lesen"
+ },
+ "schreiben": {
+  "wort": "schreiben",
+  "wortart": "verb",
+  "praesens": [
+   "schreibe",
+   "schreibst",
+   "schreibt",
+   "schreiben",
+   "schreibt",
+   "schreiben"
+  ],
+  "partizip": "geschrieben",
+  "hilfsverb": "haben",
+  "trennbar": false,
+  "silben": [
+   "schrei",
+   "ben"
+  ],
+  "kisten": [
+   "k0"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 1,
+  "bild": "schreiben"
  },
  "malen": {
   "wort": "malen",
@@ -594,23 +72,922 @@
   ],
   "niveau": 1,
   "haeufigkeit": 1,
-  "bild": "malen",
-  "beispiel": "Ich male ein Haus."
+  "bild": "malen"
  },
- "rot": {
-  "wort": "rot",
-  "wortart": "adjektiv",
-  "steigerbar": false,
+ "schneiden": {
+  "wort": "schneiden",
+  "wortart": "verb",
+  "praesens": [
+   "schneide",
+   "schneidest",
+   "schneidet",
+   "schneiden",
+   "schneidet",
+   "schneiden"
+  ],
+  "partizip": "geschnitten",
+  "hilfsverb": "haben",
+  "trennbar": false,
   "silben": [
-   "rot"
+   "schnei",
+   "den"
   ],
   "kisten": [
-   "k11"
+   "k0"
   ],
   "niveau": 1,
   "haeufigkeit": 1,
-  "bild": "rot",
-  "beispiel": "Der Ball ist rot."
+  "bild": "schneiden"
+ },
+ "kleben": {
+  "wort": "kleben",
+  "wortart": "verb",
+  "praesens": [
+   "klebe",
+   "klebst",
+   "klebt",
+   "kleben",
+   "klebt",
+   "kleben"
+  ],
+  "partizip": "geklebt",
+  "hilfsverb": "haben",
+  "trennbar": false,
+  "silben": [
+   "kle",
+   "ben"
+  ],
+  "kisten": [
+   "k0"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 1,
+  "bild": "kleben"
+ },
+ "zeigen": {
+  "wort": "zeigen",
+  "wortart": "verb",
+  "praesens": [
+   "zeige",
+   "zeigst",
+   "zeigt",
+   "zeigen",
+   "zeigt",
+   "zeigen"
+  ],
+  "partizip": "gezeigt",
+  "hilfsverb": "haben",
+  "trennbar": false,
+  "silben": [
+   "zei",
+   "gen"
+  ],
+  "kisten": [
+   "k0"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 1,
+  "bild": "zeigen"
+ },
+ "hoeren": {
+  "wort": "hören",
+  "wortart": "verb",
+  "praesens": [
+   "höre",
+   "hörst",
+   "hört",
+   "hören",
+   "hört",
+   "hören"
+  ],
+  "partizip": "gehört",
+  "hilfsverb": "haben",
+  "trennbar": false,
+  "silben": [
+   "hö",
+   "ren"
+  ],
+  "kisten": [
+   "k0"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "hoeren"
+ },
+ "ankreuzen": {
+  "wort": "ankreuzen",
+  "wortart": "verb",
+  "praesens": [
+   "kreuze",
+   "kreuzt",
+   "kreuzt",
+   "kreuzen",
+   "kreuzt",
+   "kreuzen"
+  ],
+  "partizip": "angekreuzt",
+  "hilfsverb": "haben",
+  "trennbar": "an",
+  "silben": [
+   "an",
+   "kreu",
+   "zen"
+  ],
+  "kisten": [
+   "k0"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "ankreuzen"
+ },
+ "einkreisen": {
+  "wort": "einkreisen",
+  "wortart": "verb",
+  "praesens": [
+   "kreise",
+   "kreist",
+   "kreist",
+   "kreisen",
+   "kreist",
+   "kreisen"
+  ],
+  "partizip": "eingekreist",
+  "hilfsverb": "haben",
+  "trennbar": "ein",
+  "silben": [
+   "ein",
+   "krei",
+   "sen"
+  ],
+  "kisten": [
+   "k0"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "einkreisen"
+ },
+ "sprechen": {
+  "wort": "sprechen",
+  "wortart": "verb",
+  "praesens": [
+   "spreche",
+   "sprichst",
+   "spricht",
+   "sprechen",
+   "sprecht",
+   "sprechen"
+  ],
+  "partizip": "gesprochen",
+  "hilfsverb": "haben",
+  "trennbar": false,
+  "silben": [
+   "spre",
+   "chen"
+  ],
+  "kisten": [
+   "k0"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "sagen"
+ },
+ "zaehlen": {
+  "wort": "zählen",
+  "wortart": "verb",
+  "praesens": [
+   "zähle",
+   "zählst",
+   "zählt",
+   "zählen",
+   "zählt",
+   "zählen"
+  ],
+  "partizip": "gezählt",
+  "hilfsverb": "haben",
+  "trennbar": false,
+  "silben": [
+   "zäh",
+   "len"
+  ],
+  "kisten": [
+   "k0"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "zaehlen"
+ },
+ "rechnen": {
+  "wort": "rechnen",
+  "wortart": "verb",
+  "praesens": [
+   "rechne",
+   "rechnest",
+   "rechnet",
+   "rechnen",
+   "rechnet",
+   "rechnen"
+  ],
+  "partizip": "gerechnet",
+  "hilfsverb": "haben",
+  "trennbar": false,
+  "silben": [
+   "rech",
+   "nen"
+  ],
+  "kisten": [
+   "k0"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "rechnen"
+ },
+ "bild": {
+  "wort": "Bild",
+  "wortart": "nomen",
+  "genus": "n",
+  "silben": [
+   "Bild"
+  ],
+  "anlaut": "B",
+  "plural": "Bilder",
+  "plMuster": "er",
+  "plSilben": [
+   "Bil",
+   "der"
+  ],
+  "kisten": [
+   "k0"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "bild",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [],
+  "verwechselbar": [
+   "foto"
+  ]
+ },
+ "wort": {
+  "wort": "Wort",
+  "wortart": "nomen",
+  "genus": "n",
+  "silben": [
+   "Wort"
+  ],
+  "anlaut": "W",
+  "plural": "Wörter",
+  "plMuster": "¨er",
+  "plSilben": [
+   "Wör",
+   "ter"
+  ],
+  "kisten": [
+   "k0"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "wort",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [],
+  "verwechselbar": []
+ },
+ "satz": {
+  "wort": "Satz",
+  "wortart": "nomen",
+  "genus": "m",
+  "silben": [
+   "Satz"
+  ],
+  "anlaut": "S",
+  "plural": "Sätze",
+  "plMuster": "¨e",
+  "plSilben": [
+   "Sät",
+   "ze"
+  ],
+  "kisten": [
+   "k0"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "satz",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [],
+  "verwechselbar": []
+ },
+ "aufgabe": {
+  "wort": "Aufgabe",
+  "wortart": "nomen",
+  "genus": "f",
+  "silben": [
+   "Auf",
+   "ga",
+   "be"
+  ],
+  "anlaut": "A",
+  "plural": "Aufgaben",
+  "plMuster": "n",
+  "plSilben": [
+   "Auf",
+   "ga",
+   "ben"
+  ],
+  "kisten": [
+   "k0"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "aufgabe",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [],
+  "verwechselbar": []
+ },
+ "seite": {
+  "wort": "Seite",
+  "wortart": "nomen",
+  "genus": "f",
+  "silben": [
+   "Sei",
+   "te"
+  ],
+  "anlaut": "S",
+  "plural": "Seiten",
+  "plMuster": "n",
+  "plSilben": [
+   "Sei",
+   "ten"
+  ],
+  "kisten": [
+   "k0"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "seite",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [],
+  "verwechselbar": []
+ },
+ "zeile": {
+  "wort": "Zeile",
+  "wortart": "nomen",
+  "genus": "f",
+  "silben": [
+   "Zei",
+   "le"
+  ],
+  "anlaut": "Z",
+  "plural": "Zeilen",
+  "plMuster": "n",
+  "plSilben": [
+   "Zei",
+   "len"
+  ],
+  "kisten": [
+   "k0"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "mathe-zeile",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [],
+  "verwechselbar": []
+ },
+ "frage": {
+  "wort": "Frage",
+  "wortart": "nomen",
+  "genus": "f",
+  "silben": [
+   "Fra",
+   "ge"
+  ],
+  "anlaut": "F",
+  "plural": "Fragen",
+  "plMuster": "n",
+  "plSilben": [
+   "Fra",
+   "gen"
+  ],
+  "kisten": [
+   "k0"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "frage",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [],
+  "verwechselbar": []
+ },
+ "antwort": {
+  "wort": "Antwort",
+  "wortart": "nomen",
+  "genus": "f",
+  "silben": [
+   "Ant",
+   "wort"
+  ],
+  "anlaut": "A",
+  "plural": "Antworten",
+  "plMuster": "en",
+  "plSilben": [
+   "Ant",
+   "wor",
+   "ten"
+  ],
+  "kisten": [
+   "k0"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "antworten",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [],
+  "verwechselbar": []
+ },
+ "unterstreichen": {
+  "wort": "unterstreichen",
+  "wortart": "verb",
+  "praesens": [
+   "unterstreiche",
+   "unterstreichst",
+   "unterstreicht",
+   "unterstreichen",
+   "unterstreicht",
+   "unterstreichen"
+  ],
+  "partizip": "unterstrichen",
+  "hilfsverb": "haben",
+  "trennbar": false,
+  "silben": [
+   "un",
+   "ter",
+   "strei",
+   "chen"
+  ],
+  "kisten": [
+   "k0"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 3,
+  "bild": "unterstreichen"
+ },
+ "verbinden": {
+  "wort": "verbinden",
+  "wortart": "verb",
+  "praesens": [
+   "verbinde",
+   "verbindest",
+   "verbindet",
+   "verbinden",
+   "verbindet",
+   "verbinden"
+  ],
+  "partizip": "verbunden",
+  "hilfsverb": "haben",
+  "trennbar": false,
+  "silben": [
+   "ver",
+   "bin",
+   "den"
+  ],
+  "kisten": [
+   "k0"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 3,
+  "bild": "verbinden"
+ },
+ "ergaenzen": {
+  "wort": "ergänzen",
+  "wortart": "verb",
+  "praesens": [
+   "ergänze",
+   "ergänzt",
+   "ergänzt",
+   "ergänzen",
+   "ergänzt",
+   "ergänzen"
+  ],
+  "partizip": "ergänzt",
+  "hilfsverb": "haben",
+  "trennbar": false,
+  "silben": [
+   "er",
+   "gän",
+   "zen"
+  ],
+  "kisten": [
+   "k0"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 3,
+  "bild": "ergaenzen"
+ },
+ "ordnen": {
+  "wort": "ordnen",
+  "wortart": "verb",
+  "praesens": [
+   "ordne",
+   "ordnest",
+   "ordnet",
+   "ordnen",
+   "ordnet",
+   "ordnen"
+  ],
+  "partizip": "geordnet",
+  "hilfsverb": "haben",
+  "trennbar": false,
+  "silben": [
+   "ord",
+   "nen"
+  ],
+  "kisten": [
+   "k0"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 3,
+  "bild": "ordnen"
+ },
+ "vergleichen": {
+  "wort": "vergleichen",
+  "wortart": "verb",
+  "praesens": [
+   "vergleiche",
+   "vergleichst",
+   "vergleicht",
+   "vergleichen",
+   "vergleicht",
+   "vergleichen"
+  ],
+  "partizip": "verglichen",
+  "hilfsverb": "haben",
+  "trennbar": false,
+  "silben": [
+   "ver",
+   "glei",
+   "chen"
+  ],
+  "kisten": [
+   "k0"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 3,
+  "bild": "vergleichen"
+ },
+ "erklaeren": {
+  "wort": "erklären",
+  "wortart": "verb",
+  "praesens": [
+   "erkläre",
+   "erklärst",
+   "erklärt",
+   "erklären",
+   "erklärt",
+   "erklären"
+  ],
+  "partizip": "erklärt",
+  "hilfsverb": "haben",
+  "trennbar": false,
+  "silben": [
+   "er",
+   "klä",
+   "ren"
+  ],
+  "kisten": [
+   "k0"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 3,
+  "bild": "erklaeren"
+ },
+ "abschreiben": {
+  "wort": "abschreiben",
+  "wortart": "verb",
+  "praesens": [
+   "schreibe",
+   "schreibst",
+   "schreibt",
+   "schreiben",
+   "schreibt",
+   "schreiben"
+  ],
+  "partizip": "abgeschrieben",
+  "hilfsverb": "haben",
+  "trennbar": "ab",
+  "silben": [
+   "ab",
+   "schrei",
+   "ben"
+  ],
+  "kisten": [
+   "k0"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 3,
+  "bild": "abschreiben"
+ },
+ "ausmalen": {
+  "wort": "ausmalen",
+  "wortart": "verb",
+  "praesens": [
+   "male",
+   "malst",
+   "malt",
+   "malen",
+   "malt",
+   "malen"
+  ],
+  "partizip": "ausgemalt",
+  "hilfsverb": "haben",
+  "trennbar": "aus",
+  "silben": [
+   "aus",
+   "ma",
+   "len"
+  ],
+  "kisten": [
+   "k0"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 3,
+  "bild": "malen"
+ },
+ "nachsprechen": {
+  "wort": "nachsprechen",
+  "wortart": "verb",
+  "praesens": [
+   "spreche",
+   "sprichst",
+   "spricht",
+   "sprechen",
+   "sprecht",
+   "sprechen"
+  ],
+  "partizip": "nachgesprochen",
+  "hilfsverb": "haben",
+  "trennbar": "nach",
+  "silben": [
+   "nach",
+   "spre",
+   "chen"
+  ],
+  "kisten": [
+   "k0"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 3,
+  "bild": null
+ },
+ "luecke": {
+  "wort": "Lücke",
+  "wortart": "nomen",
+  "genus": "f",
+  "silben": [
+   "Lü",
+   "cke"
+  ],
+  "anlaut": "L",
+  "plural": "Lücken",
+  "plMuster": "n",
+  "plSilben": [
+   "Lü",
+   "cken"
+  ],
+  "kisten": [
+   "k0"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 3,
+  "bild": "luecke-reihe",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [],
+  "verwechselbar": []
+ },
+ "tabelle": {
+  "wort": "Tabelle",
+  "wortart": "nomen",
+  "genus": "f",
+  "silben": [
+   "Ta",
+   "bel",
+   "le"
+  ],
+  "anlaut": "T",
+  "plural": "Tabellen",
+  "plMuster": "n",
+  "plSilben": [
+   "Ta",
+   "bel",
+   "len"
+  ],
+  "kisten": [
+   "k0"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 3,
+  "bild": "tabelle",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [],
+  "verwechselbar": []
+ },
+ "reihenfolge": {
+  "wort": "Reihenfolge",
+  "wortart": "nomen",
+  "genus": "f",
+  "silben": [
+   "Rei",
+   "hen",
+   "fol",
+   "ge"
+  ],
+  "anlaut": "R",
+  "plural": "Reihenfolgen",
+  "plMuster": "n",
+  "plSilben": [
+   "Rei",
+   "hen",
+   "fol",
+   "gen"
+  ],
+  "kisten": [
+   "k0"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 3,
+  "bild": "ablauf",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [],
+  "verwechselbar": []
+ },
+ "text": {
+  "wort": "Text",
+  "wortart": "nomen",
+  "genus": "m",
+  "silben": [
+   "Text"
+  ],
+  "anlaut": "T",
+  "plural": "Texte",
+  "plMuster": "e",
+  "plSilben": [
+   "Tex",
+   "te"
+  ],
+  "kisten": [
+   "k0"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 3,
+  "bild": "text",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [],
+  "verwechselbar": []
+ },
+ "beispiel": {
+  "wort": "Beispiel",
+  "wortart": "nomen",
+  "genus": "n",
+  "silben": [
+   "Bei",
+   "spiel"
+  ],
+  "anlaut": "B",
+  "plural": "Beispiele",
+  "plMuster": "e",
+  "plSilben": [
+   "Bei",
+   "spie",
+   "le"
+  ],
+  "kisten": [
+   "k0"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 3,
+  "bild": "beispiel",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [],
+  "verwechselbar": []
+ },
+ "linie": {
+  "wort": "Linie",
+  "wortart": "nomen",
+  "genus": "f",
+  "silben": [
+   "Li",
+   "nie"
+  ],
+  "anlaut": "L",
+  "plural": "Linien",
+  "plMuster": "n",
+  "plSilben": [
+   "Li",
+   "ni",
+   "en"
+  ],
+  "kisten": [
+   "k0"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 3,
+  "bild": "linie-einzeln",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [],
+  "verwechselbar": []
+ },
+ "hallo": {
+  "wort": "hallo",
+  "wortart": "funktion",
+  "silben": [
+   "hal",
+   "lo"
+  ],
+  "kisten": [
+   "k1"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 1,
+  "bild": "hallo"
+ },
+ "tschuess": {
+  "wort": "tschüss",
+  "wortart": "funktion",
+  "silben": [
+   "tschüss"
+  ],
+  "kisten": [
+   "k1"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 1,
+  "bild": "tschuess"
+ },
+ "danke": {
+  "wort": "danke",
+  "wortart": "funktion",
+  "silben": [
+   "dan",
+   "ke"
+  ],
+  "kisten": [
+   "k1"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 1,
+  "bild": "danke"
+ },
+ "bitte": {
+  "wort": "bitte",
+  "wortart": "funktion",
+  "silben": [
+   "bit",
+   "te"
+  ],
+  "kisten": [
+   "k1"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 1,
+  "bild": "bitte"
+ },
+ "ja": {
+  "wort": "ja",
+  "wortart": "funktion",
+  "silben": [
+   "ja"
+  ],
+  "kisten": [
+   "k1"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "ja"
+ },
+ "nein": {
+  "wort": "nein",
+  "wortart": "funktion",
+  "silben": [
+   "nein"
+  ],
+  "kisten": [
+   "k1"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "nein"
  },
  "ich": {
   "wort": "ich",
@@ -624,5 +1001,7604 @@
   "niveau": 1,
   "haeufigkeit": 1,
   "bild": null
+ },
+ "du": {
+  "wort": "du",
+  "wortart": "funktion",
+  "silben": [
+   "du"
+  ],
+  "kisten": [
+   "k1"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": null
+ },
+ "name": {
+  "wort": "Name",
+  "wortart": "nomen",
+  "genus": "m",
+  "silben": [
+   "Na",
+   "me"
+  ],
+  "anlaut": "N",
+  "plural": "Namen",
+  "plMuster": "n",
+  "plSilben": [
+   "Na",
+   "men"
+  ],
+  "kisten": [
+   "k1"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 1,
+  "bild": "name",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [],
+  "verwechselbar": []
+ },
+ "kind": {
+  "wort": "Kind",
+  "wortart": "nomen",
+  "genus": "n",
+  "silben": [
+   "Kind"
+  ],
+  "anlaut": "K",
+  "plural": "Kinder",
+  "plMuster": "er",
+  "plSilben": [
+   "Kin",
+   "der"
+  ],
+  "kisten": [
+   "k1"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "kind",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "belebt",
+   "person"
+  ],
+  "verwechselbar": []
+ },
+ "junge": {
+  "wort": "Junge",
+  "wortart": "nomen",
+  "genus": "m",
+  "silben": [
+   "Jun",
+   "ge"
+  ],
+  "anlaut": "J",
+  "plural": "Jungen",
+  "plMuster": "n",
+  "plSilben": [
+   "Jun",
+   "gen"
+  ],
+  "kisten": [
+   "k1"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "junge",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "belebt",
+   "person"
+  ],
+  "verwechselbar": []
+ },
+ "maedchen": {
+  "wort": "Mädchen",
+  "wortart": "nomen",
+  "genus": "n",
+  "silben": [
+   "Mäd",
+   "chen"
+  ],
+  "anlaut": "M",
+  "plural": "Mädchen",
+  "plMuster": "0",
+  "plSilben": [
+   "Mäd",
+   "chen"
+  ],
+  "kisten": [
+   "k1"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "maedchen",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "belebt",
+   "person"
+  ],
+  "verwechselbar": []
+ },
+ "frau": {
+  "wort": "Frau",
+  "wortart": "nomen",
+  "genus": "f",
+  "silben": [
+   "Frau"
+  ],
+  "anlaut": "F",
+  "plural": "Frauen",
+  "plMuster": "en",
+  "plSilben": [
+   "Frau",
+   "en"
+  ],
+  "kisten": [
+   "k1"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "frau",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "belebt",
+   "person"
+  ],
+  "verwechselbar": []
+ },
+ "mann": {
+  "wort": "Mann",
+  "wortart": "nomen",
+  "genus": "m",
+  "silben": [
+   "Mann"
+  ],
+  "anlaut": "M",
+  "plural": "Männer",
+  "plMuster": "¨er",
+  "plSilben": [
+   "Män",
+   "ner"
+  ],
+  "kisten": [
+   "k1"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "mann",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "belebt",
+   "person"
+  ],
+  "verwechselbar": []
+ },
+ "froh": {
+  "wort": "froh",
+  "wortart": "adjektiv",
+  "steigerbar": true,
+  "silben": [
+   "froh"
+  ],
+  "kisten": [
+   "k1"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "froh",
+  "komparativ": "froher"
+ },
+ "traurig": {
+  "wort": "traurig",
+  "wortart": "adjektiv",
+  "steigerbar": true,
+  "silben": [
+   "trau",
+   "rig"
+  ],
+  "kisten": [
+   "k1"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "traurig",
+  "komparativ": "trauriger"
+ },
+ "wuetend": {
+  "wort": "wütend",
+  "wortart": "adjektiv",
+  "steigerbar": true,
+  "silben": [
+   "wü",
+   "tend"
+  ],
+  "kisten": [
+   "k1"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "wuetend",
+  "komparativ": "wütender"
+ },
+ "heissen": {
+  "wort": "heißen",
+  "wortart": "verb",
+  "praesens": [
+   "heiße",
+   "heißt",
+   "heißt",
+   "heißen",
+   "heißt",
+   "heißen"
+  ],
+  "partizip": "geheißen",
+  "hilfsverb": "haben",
+  "trennbar": false,
+  "silben": [
+   "hei",
+   "ßen"
+  ],
+  "kisten": [
+   "k1"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "heissen"
+ },
+ "wohnen": {
+  "wort": "wohnen",
+  "wortart": "verb",
+  "praesens": [
+   "wohne",
+   "wohnst",
+   "wohnt",
+   "wohnen",
+   "wohnt",
+   "wohnen"
+  ],
+  "partizip": "gewohnt",
+  "hilfsverb": "haben",
+  "trennbar": false,
+  "silben": [
+   "woh",
+   "nen"
+  ],
+  "kisten": [
+   "k1"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "wohnen"
+ },
+ "lachen": {
+  "wort": "lachen",
+  "wortart": "verb",
+  "praesens": [
+   "lache",
+   "lachst",
+   "lacht",
+   "lachen",
+   "lacht",
+   "lachen"
+  ],
+  "partizip": "gelacht",
+  "hilfsverb": "haben",
+  "trennbar": false,
+  "silben": [
+   "la",
+   "chen"
+  ],
+  "kisten": [
+   "k1"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "lachen"
+ },
+ "muede": {
+  "wort": "müde",
+  "wortart": "adjektiv",
+  "steigerbar": true,
+  "silben": [
+   "mü",
+   "de"
+  ],
+  "kisten": [
+   "k1"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 3,
+  "bild": "muede",
+  "komparativ": "müder"
+ },
+ "aengstlich": {
+  "wort": "ängstlich",
+  "wortart": "adjektiv",
+  "steigerbar": true,
+  "silben": [
+   "ängst",
+   "lich"
+  ],
+  "kisten": [
+   "k1"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 3,
+  "bild": "angst",
+  "komparativ": "ängstlicher"
+ },
+ "aufgeregt": {
+  "wort": "aufgeregt",
+  "wortart": "adjektiv",
+  "steigerbar": true,
+  "silben": [
+   "auf",
+   "ge",
+   "regt"
+  ],
+  "kisten": [
+   "k1"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 3,
+  "bild": "aufgeregt",
+  "komparativ": "aufgeregter"
+ },
+ "stolz": {
+  "wort": "stolz",
+  "wortart": "adjektiv",
+  "steigerbar": true,
+  "silben": [
+   "stolz"
+  ],
+  "kisten": [
+   "k1"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 3,
+  "bild": "stolz",
+  "komparativ": "stolzer"
+ },
+ "gluecklich": {
+  "wort": "glücklich",
+  "wortart": "adjektiv",
+  "steigerbar": true,
+  "silben": [
+   "glück",
+   "lich"
+  ],
+  "kisten": [
+   "k1"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 3,
+  "bild": "gluecklich-badd34d0",
+  "komparativ": "glücklicher"
+ },
+ "freund": {
+  "wort": "Freund",
+  "wortart": "nomen",
+  "genus": "m",
+  "silben": [
+   "Freund"
+  ],
+  "anlaut": "F",
+  "plural": "Freunde",
+  "plMuster": "e",
+  "plSilben": [
+   "Freun",
+   "de"
+  ],
+  "kisten": [
+   "k1"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 3,
+  "bild": "freund",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "belebt",
+   "person"
+  ],
+  "verwechselbar": []
+ },
+ "freundin": {
+  "wort": "Freundin",
+  "wortart": "nomen",
+  "genus": "f",
+  "silben": [
+   "Freun",
+   "din"
+  ],
+  "anlaut": "F",
+  "plural": "Freundinnen",
+  "plMuster": "x",
+  "plSilben": [
+   "Freun",
+   "din",
+   "nen"
+  ],
+  "kisten": [
+   "k1"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 3,
+  "bild": "freundin-var-brille",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "belebt",
+   "person"
+  ],
+  "verwechselbar": []
+ },
+ "entschuldigen": {
+  "wort": "entschuldigen",
+  "wortart": "verb",
+  "praesens": [
+   "entschuldige",
+   "entschuldigst",
+   "entschuldigt",
+   "entschuldigen",
+   "entschuldigt",
+   "entschuldigen"
+  ],
+  "partizip": "entschuldigt",
+  "hilfsverb": "haben",
+  "trennbar": false,
+  "silben": [
+   "ent",
+   "schul",
+   "di",
+   "gen"
+  ],
+  "kisten": [
+   "k1"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 3,
+  "bild": "sich-entschuldigen"
+ },
+ "weinen": {
+  "wort": "weinen",
+  "wortart": "verb",
+  "praesens": [
+   "weine",
+   "weinst",
+   "weint",
+   "weinen",
+   "weint",
+   "weinen"
+  ],
+  "partizip": "geweint",
+  "hilfsverb": "haben",
+  "trennbar": false,
+  "silben": [
+   "wei",
+   "nen"
+  ],
+  "kisten": [
+   "k1"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 3,
+  "bild": "weinen"
+ },
+ "streiten": {
+  "wort": "streiten",
+  "wortart": "verb",
+  "praesens": [
+   "streite",
+   "streitest",
+   "streitet",
+   "streiten",
+   "streitet",
+   "streiten"
+  ],
+  "partizip": "gestritten",
+  "hilfsverb": "haben",
+  "trennbar": false,
+  "silben": [
+   "strei",
+   "ten"
+  ],
+  "kisten": [
+   "k1"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 3,
+  "bild": "streiten"
+ },
+ "helfen": {
+  "wort": "helfen",
+  "wortart": "verb",
+  "praesens": [
+   "helfe",
+   "hilfst",
+   "hilft",
+   "helfen",
+   "helft",
+   "helfen"
+  ],
+  "partizip": "geholfen",
+  "hilfsverb": "haben",
+  "trennbar": false,
+  "silben": [
+   "hel",
+   "fen"
+  ],
+  "kisten": [
+   "k1"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 3,
+  "bild": "helfen"
+ },
+ "gefuehl": {
+  "wort": "Gefühl",
+  "wortart": "nomen",
+  "genus": "n",
+  "silben": [
+   "Ge",
+   "fühl"
+  ],
+  "anlaut": "G",
+  "plural": "Gefühle",
+  "plMuster": "e",
+  "plSilben": [
+   "Ge",
+   "füh",
+   "le"
+  ],
+  "kisten": [
+   "k1"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 3,
+  "bild": "gefuehle",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [],
+  "verwechselbar": []
+ },
+ "angst": {
+  "wort": "Angst",
+  "wortart": "nomen",
+  "genus": "f",
+  "silben": [
+   "Angst"
+  ],
+  "anlaut": "A",
+  "plural": "Ängste",
+  "plMuster": "¨e",
+  "plSilben": [
+   "Ängs",
+   "te"
+  ],
+  "kisten": [
+   "k1"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 3,
+  "bild": "angst",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [],
+  "verwechselbar": []
+ },
+ "sprache": {
+  "wort": "Sprache",
+  "wortart": "nomen",
+  "genus": "f",
+  "silben": [
+   "Spra",
+   "che"
+  ],
+  "anlaut": "S",
+  "plural": "Sprachen",
+  "plMuster": "n",
+  "plSilben": [
+   "Spra",
+   "chen"
+  ],
+  "kisten": [
+   "k1"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 3,
+  "bild": "sprache",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [],
+  "verwechselbar": []
+ },
+ "land": {
+  "wort": "Land",
+  "wortart": "nomen",
+  "genus": "n",
+  "silben": [
+   "Land"
+  ],
+  "anlaut": "L",
+  "plural": "Länder",
+  "plMuster": "¨er",
+  "plSilben": [
+   "Län",
+   "der"
+  ],
+  "kisten": [
+   "k1"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 3,
+  "bild": "land",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [],
+  "verwechselbar": []
+ },
+ "stift": {
+  "wort": "Stift",
+  "wortart": "nomen",
+  "genus": "m",
+  "silben": [
+   "Stift"
+  ],
+  "anlaut": "S",
+  "plural": "Stifte",
+  "plMuster": "e",
+  "plSilben": [
+   "Stif",
+   "te"
+  ],
+  "kisten": [
+   "k2"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 1,
+  "bild": "stift",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "schulsache",
+   "tragbar"
+  ],
+  "verwechselbar": [
+   "bleistift",
+   "buntstift",
+   "fueller"
+  ]
+ },
+ "heft": {
+  "wort": "Heft",
+  "wortart": "nomen",
+  "genus": "n",
+  "silben": [
+   "Heft"
+  ],
+  "anlaut": "H",
+  "plural": "Hefte",
+  "plMuster": "e",
+  "plSilben": [
+   "Hef",
+   "te"
+  ],
+  "kisten": [
+   "k2"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 1,
+  "bild": "heft",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "schulsache",
+   "tragbar"
+  ],
+  "verwechselbar": []
+ },
+ "buch": {
+  "wort": "Buch",
+  "wortart": "nomen",
+  "genus": "n",
+  "silben": [
+   "Buch"
+  ],
+  "anlaut": "B",
+  "plural": "Bücher",
+  "plMuster": "¨er",
+  "plSilben": [
+   "Bü",
+   "cher"
+  ],
+  "kisten": [
+   "k2"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 1,
+  "bild": "buch",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "schulsache",
+   "tragbar"
+  ],
+  "verwechselbar": []
+ },
+ "schere": {
+  "wort": "Schere",
+  "wortart": "nomen",
+  "genus": "f",
+  "silben": [
+   "Sche",
+   "re"
+  ],
+  "anlaut": "S",
+  "plural": "Scheren",
+  "plMuster": "n",
+  "plSilben": [
+   "Sche",
+   "ren"
+  ],
+  "kisten": [
+   "k2"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 1,
+  "bild": "bastelschere",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "schulsache",
+   "tragbar"
+  ],
+  "verwechselbar": []
+ },
+ "lineal": {
+  "wort": "Lineal",
+  "wortart": "nomen",
+  "genus": "n",
+  "silben": [
+   "Li",
+   "ne",
+   "al"
+  ],
+  "anlaut": "L",
+  "plural": "Lineale",
+  "plMuster": "e",
+  "plSilben": [
+   "Li",
+   "ne",
+   "a",
+   "le"
+  ],
+  "kisten": [
+   "k2"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 1,
+  "bild": "lineal",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "schulsache",
+   "tragbar"
+  ],
+  "verwechselbar": []
+ },
+ "kleber": {
+  "wort": "Kleber",
+  "wortart": "nomen",
+  "genus": "m",
+  "silben": [
+   "Kle",
+   "ber"
+  ],
+  "anlaut": "K",
+  "plural": "Kleber",
+  "plMuster": "0",
+  "plSilben": [
+   "Kle",
+   "ber"
+  ],
+  "kisten": [
+   "k2"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 1,
+  "bild": "kleber",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "schulsache",
+   "tragbar"
+  ],
+  "verwechselbar": []
+ },
+ "radiergummi": {
+  "wort": "Radiergummi",
+  "wortart": "nomen",
+  "genus": "m",
+  "silben": [
+   "Ra",
+   "dier",
+   "gum",
+   "mi"
+  ],
+  "anlaut": "R",
+  "plural": "Radiergummis",
+  "plMuster": "s",
+  "plSilben": [
+   "Ra",
+   "dier",
+   "gum",
+   "mis"
+  ],
+  "kisten": [
+   "k2"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "radiergummi",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "schulsache",
+   "tragbar"
+  ],
+  "verwechselbar": []
+ },
+ "spitzer": {
+  "wort": "Spitzer",
+  "wortart": "nomen",
+  "genus": "m",
+  "silben": [
+   "Spit",
+   "zer"
+  ],
+  "anlaut": "S",
+  "plural": "Spitzer",
+  "plMuster": "0",
+  "plSilben": [
+   "Spit",
+   "zer"
+  ],
+  "kisten": [
+   "k2"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "spitzer",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "schulsache",
+   "tragbar"
+  ],
+  "verwechselbar": []
+ },
+ "tafel": {
+  "wort": "Tafel",
+  "wortart": "nomen",
+  "genus": "f",
+  "silben": [
+   "Ta",
+   "fel"
+  ],
+  "anlaut": "T",
+  "plural": "Tafeln",
+  "plMuster": "n",
+  "plSilben": [
+   "Ta",
+   "feln"
+  ],
+  "kisten": [
+   "k2"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "tafel",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "schulsache"
+  ],
+  "verwechselbar": []
+ },
+ "tisch": {
+  "wort": "Tisch",
+  "wortart": "nomen",
+  "genus": "m",
+  "silben": [
+   "Tisch"
+  ],
+  "anlaut": "T",
+  "plural": "Tische",
+  "plMuster": "e",
+  "plSilben": [
+   "Ti",
+   "sche"
+  ],
+  "kisten": [
+   "k2"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "tisch",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "moebel"
+  ],
+  "verwechselbar": []
+ },
+ "stuhl": {
+  "wort": "Stuhl",
+  "wortart": "nomen",
+  "genus": "m",
+  "silben": [
+   "Stuhl"
+  ],
+  "anlaut": "S",
+  "plural": "Stühle",
+  "plMuster": "¨e",
+  "plSilben": [
+   "Stüh",
+   "le"
+  ],
+  "kisten": [
+   "k2"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "stuhl",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "moebel"
+  ],
+  "verwechselbar": []
+ },
+ "schulranzen": {
+  "wort": "Schulranzen",
+  "wortart": "nomen",
+  "genus": "m",
+  "silben": [
+   "Schul",
+   "ran",
+   "zen"
+  ],
+  "anlaut": "S",
+  "plural": "Schulranzen",
+  "plMuster": "0",
+  "plSilben": [
+   "Schul",
+   "ran",
+   "zen"
+  ],
+  "kisten": [
+   "k2"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "schulranzen",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "schulsache",
+   "tragbar"
+  ],
+  "verwechselbar": []
+ },
+ "bleistift": {
+  "wort": "Bleistift",
+  "wortart": "nomen",
+  "genus": "m",
+  "silben": [
+   "Blei",
+   "stift"
+  ],
+  "anlaut": "B",
+  "plural": "Bleistifte",
+  "plMuster": "e",
+  "plSilben": [
+   "Blei",
+   "stif",
+   "te"
+  ],
+  "kisten": [
+   "k2"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "bleistift",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "schulsache",
+   "tragbar"
+  ],
+  "verwechselbar": [
+   "stift",
+   "buntstift"
+  ]
+ },
+ "buntstift": {
+  "wort": "Buntstift",
+  "wortart": "nomen",
+  "genus": "m",
+  "silben": [
+   "Bunt",
+   "stift"
+  ],
+  "anlaut": "B",
+  "plural": "Buntstifte",
+  "plMuster": "e",
+  "plSilben": [
+   "Bunt",
+   "stif",
+   "te"
+  ],
+  "kisten": [
+   "k2"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "buntstift",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "schulsache",
+   "tragbar"
+  ],
+  "verwechselbar": [
+   "stift",
+   "bleistift"
+  ]
+ },
+ "papier": {
+  "wort": "Papier",
+  "wortart": "nomen",
+  "genus": "n",
+  "silben": [
+   "Pa",
+   "pier"
+  ],
+  "anlaut": "P",
+  "plural": "Papiere",
+  "plMuster": "e",
+  "plSilben": [
+   "Pa",
+   "pie",
+   "re"
+  ],
+  "kisten": [
+   "k2"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "papier",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "schulsache",
+   "tragbar"
+  ],
+  "verwechselbar": []
+ },
+ "blatt": {
+  "wort": "Blatt",
+  "wortart": "nomen",
+  "genus": "n",
+  "silben": [
+   "Blatt"
+  ],
+  "anlaut": "B",
+  "plural": "Blätter",
+  "plMuster": "¨er",
+  "plSilben": [
+   "Blät",
+   "ter"
+  ],
+  "kisten": [
+   "k2"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "blatt",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "schulsache",
+   "tragbar"
+  ],
+  "verwechselbar": []
+ },
+ "mappe": {
+  "wort": "Mappe",
+  "wortart": "nomen",
+  "genus": "f",
+  "silben": [
+   "Map",
+   "pe"
+  ],
+  "anlaut": "M",
+  "plural": "Mappen",
+  "plMuster": "n",
+  "plSilben": [
+   "Map",
+   "pen"
+  ],
+  "kisten": [
+   "k2"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "mappe",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "schulsache",
+   "tragbar"
+  ],
+  "verwechselbar": []
+ },
+ "brauchen": {
+  "wort": "brauchen",
+  "wortart": "verb",
+  "praesens": [
+   "brauche",
+   "brauchst",
+   "braucht",
+   "brauchen",
+   "braucht",
+   "brauchen"
+  ],
+  "partizip": "gebraucht",
+  "hilfsverb": "haben",
+  "trennbar": false,
+  "silben": [
+   "brau",
+   "chen"
+  ],
+  "kisten": [
+   "k2"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "brauchen"
+ },
+ "haben": {
+  "wort": "haben",
+  "wortart": "verb",
+  "praesens": [
+   "habe",
+   "hast",
+   "hat",
+   "haben",
+   "habt",
+   "haben"
+  ],
+  "partizip": "gehabt",
+  "hilfsverb": "haben",
+  "trennbar": false,
+  "silben": [
+   "ha",
+   "ben"
+  ],
+  "kisten": [
+   "k2"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "haben"
+ },
+ "legen": {
+  "wort": "legen",
+  "wortart": "verb",
+  "praesens": [
+   "lege",
+   "legst",
+   "legt",
+   "legen",
+   "legt",
+   "legen"
+  ],
+  "partizip": "gelegt",
+  "hilfsverb": "haben",
+  "trennbar": false,
+  "silben": [
+   "le",
+   "gen"
+  ],
+  "kisten": [
+   "k2"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "hinlegen"
+ },
+ "federmaeppchen": {
+  "wort": "Federmäppchen",
+  "wortart": "nomen",
+  "genus": "n",
+  "silben": [
+   "Fe",
+   "der",
+   "mäpp",
+   "chen"
+  ],
+  "anlaut": "F",
+  "plural": "Federmäppchen",
+  "plMuster": "0",
+  "plSilben": [
+   "Fe",
+   "der",
+   "mäpp",
+   "chen"
+  ],
+  "kisten": [
+   "k2"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 3,
+  "bild": "federmaeppchen",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "schulsache",
+   "tragbar"
+  ],
+  "verwechselbar": []
+ },
+ "klebestift": {
+  "wort": "Klebestift",
+  "wortart": "nomen",
+  "genus": "m",
+  "silben": [
+   "Kle",
+   "be",
+   "stift"
+  ],
+  "anlaut": "K",
+  "plural": "Klebestifte",
+  "plMuster": "e",
+  "plSilben": [
+   "Kle",
+   "be",
+   "stif",
+   "te"
+  ],
+  "kisten": [
+   "k2"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 3,
+  "bild": "klebestift",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "schulsache",
+   "tragbar"
+  ],
+  "verwechselbar": []
+ },
+ "fueller": {
+  "wort": "Füller",
+  "wortart": "nomen",
+  "genus": "m",
+  "silben": [
+   "Fül",
+   "ler"
+  ],
+  "anlaut": "F",
+  "plural": "Füller",
+  "plMuster": "0",
+  "plSilben": [
+   "Fül",
+   "ler"
+  ],
+  "kisten": [
+   "k2"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 3,
+  "bild": "fueller",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "schulsache",
+   "tragbar"
+  ],
+  "verwechselbar": [
+   "stift"
+  ]
+ },
+ "ordner": {
+  "wort": "Ordner",
+  "wortart": "nomen",
+  "genus": "m",
+  "silben": [
+   "Ord",
+   "ner"
+  ],
+  "anlaut": "O",
+  "plural": "Ordner",
+  "plMuster": "0",
+  "plSilben": [
+   "Ord",
+   "ner"
+  ],
+  "kisten": [
+   "k2"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 3,
+  "bild": "ordner",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "schulsache",
+   "tragbar"
+  ],
+  "verwechselbar": []
+ },
+ "arbeitsblatt": {
+  "wort": "Arbeitsblatt",
+  "wortart": "nomen",
+  "genus": "n",
+  "silben": [
+   "Ar",
+   "beits",
+   "blatt"
+  ],
+  "anlaut": "A",
+  "plural": "Arbeitsblätter",
+  "plMuster": "¨er",
+  "plSilben": [
+   "Ar",
+   "beits",
+   "blät",
+   "ter"
+  ],
+  "kisten": [
+   "k2"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 3,
+  "bild": "arbeitsblatt",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "schulsache",
+   "tragbar"
+  ],
+  "verwechselbar": []
+ },
+ "malkasten": {
+  "wort": "Malkasten",
+  "wortart": "nomen",
+  "genus": "m",
+  "silben": [
+   "Mal",
+   "kas",
+   "ten"
+  ],
+  "anlaut": "M",
+  "plural": "Malkästen",
+  "plMuster": "¨0",
+  "plSilben": [
+   "Mal",
+   "käs",
+   "ten"
+  ],
+  "kisten": [
+   "k2"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 3,
+  "bild": "wasserfarbe",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "schulsache",
+   "tragbar"
+  ],
+  "verwechselbar": []
+ },
+ "pinsel": {
+  "wort": "Pinsel",
+  "wortart": "nomen",
+  "genus": "m",
+  "silben": [
+   "Pin",
+   "sel"
+  ],
+  "anlaut": "P",
+  "plural": "Pinsel",
+  "plMuster": "0",
+  "plSilben": [
+   "Pin",
+   "sel"
+  ],
+  "kisten": [
+   "k2"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 3,
+  "bild": "pinsel",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "schulsache",
+   "tragbar"
+  ],
+  "verwechselbar": []
+ },
+ "regal": {
+  "wort": "Regal",
+  "wortart": "nomen",
+  "genus": "n",
+  "silben": [
+   "Re",
+   "gal"
+  ],
+  "anlaut": "R",
+  "plural": "Regale",
+  "plMuster": "e",
+  "plSilben": [
+   "Re",
+   "ga",
+   "le"
+  ],
+  "kisten": [
+   "k2"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 3,
+  "bild": "regal",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "moebel"
+  ],
+  "verwechselbar": []
+ },
+ "kreide": {
+  "wort": "Kreide",
+  "wortart": "nomen",
+  "genus": "f",
+  "silben": [
+   "Krei",
+   "de"
+  ],
+  "anlaut": "K",
+  "plural": "Kreiden",
+  "plMuster": "n",
+  "plSilben": [
+   "Krei",
+   "den"
+  ],
+  "kisten": [
+   "k2"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 3,
+  "bild": "kreide",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "schulsache",
+   "tragbar"
+  ],
+  "verwechselbar": []
+ },
+ "schwamm": {
+  "wort": "Schwamm",
+  "wortart": "nomen",
+  "genus": "m",
+  "silben": [
+   "Schwamm"
+  ],
+  "anlaut": "S",
+  "plural": "Schwämme",
+  "plMuster": "¨e",
+  "plSilben": [
+   "Schwäm",
+   "me"
+  ],
+  "kisten": [
+   "k2"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 3,
+  "bild": "schwamm",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "schulsache",
+   "tragbar"
+  ],
+  "verwechselbar": []
+ },
+ "locher": {
+  "wort": "Locher",
+  "wortart": "nomen",
+  "genus": "m",
+  "silben": [
+   "Lo",
+   "cher"
+  ],
+  "anlaut": "L",
+  "plural": "Locher",
+  "plMuster": "0",
+  "plSilben": [
+   "Lo",
+   "cher"
+  ],
+  "kisten": [
+   "k2"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 3,
+  "bild": "locher",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "schulsache",
+   "tragbar"
+  ],
+  "verwechselbar": []
+ },
+ "klebeband": {
+  "wort": "Klebeband",
+  "wortart": "nomen",
+  "genus": "n",
+  "silben": [
+   "Kle",
+   "be",
+   "band"
+  ],
+  "anlaut": "K",
+  "plural": "Klebebänder",
+  "plMuster": "¨er",
+  "plSilben": [
+   "Kle",
+   "be",
+   "bän",
+   "der"
+  ],
+  "kisten": [
+   "k2"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 3,
+  "bild": "klebeband",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "schulsache",
+   "tragbar"
+  ],
+  "verwechselbar": []
+ },
+ "tasche": {
+  "wort": "Tasche",
+  "wortart": "nomen",
+  "genus": "f",
+  "silben": [
+   "Ta",
+   "sche"
+  ],
+  "anlaut": "T",
+  "plural": "Taschen",
+  "plMuster": "n",
+  "plSilben": [
+   "Ta",
+   "schen"
+  ],
+  "kisten": [
+   "k2"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 3,
+  "bild": "tasche",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "schulsache",
+   "tragbar"
+  ],
+  "verwechselbar": []
+ },
+ "computer": {
+  "wort": "Computer",
+  "wortart": "nomen",
+  "genus": "m",
+  "silben": [
+   "Com",
+   "pu",
+   "ter"
+  ],
+  "anlaut": "C",
+  "plural": "Computer",
+  "plMuster": "0",
+  "plSilben": [
+   "Com",
+   "pu",
+   "ter"
+  ],
+  "kisten": [
+   "k2"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 3,
+  "bild": "computer",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [],
+  "verwechselbar": []
+ },
+ "ausleihen": {
+  "wort": "ausleihen",
+  "wortart": "verb",
+  "praesens": [
+   "leihe",
+   "leihst",
+   "leiht",
+   "leihen",
+   "leiht",
+   "leihen"
+  ],
+  "partizip": "ausgeliehen",
+  "hilfsverb": "haben",
+  "trennbar": "aus",
+  "silben": [
+   "aus",
+   "lei",
+   "hen"
+  ],
+  "kisten": [
+   "k2"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 3,
+  "bild": "ausleihen"
+ },
+ "schule": {
+  "wort": "Schule",
+  "wortart": "nomen",
+  "genus": "f",
+  "silben": [
+   "Schu",
+   "le"
+  ],
+  "anlaut": "S",
+  "plural": "Schulen",
+  "plMuster": "n",
+  "plSilben": [
+   "Schu",
+   "len"
+  ],
+  "kisten": [
+   "k3"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 1,
+  "bild": "schule",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "ort"
+  ],
+  "verwechselbar": []
+ },
+ "klasse": {
+  "wort": "Klasse",
+  "wortart": "nomen",
+  "genus": "f",
+  "silben": [
+   "Klas",
+   "se"
+  ],
+  "anlaut": "K",
+  "plural": "Klassen",
+  "plMuster": "n",
+  "plSilben": [
+   "Klas",
+   "sen"
+  ],
+  "kisten": [
+   "k3"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 1,
+  "bild": "schulklasse",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "ort"
+  ],
+  "verwechselbar": []
+ },
+ "toilette": {
+  "wort": "Toilette",
+  "wortart": "nomen",
+  "genus": "f",
+  "silben": [
+   "Toi",
+   "let",
+   "te"
+  ],
+  "anlaut": "T",
+  "plural": "Toiletten",
+  "plMuster": "n",
+  "plSilben": [
+   "Toi",
+   "let",
+   "ten"
+  ],
+  "kisten": [
+   "k3"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 1,
+  "bild": "toilette",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "ort"
+  ],
+  "verwechselbar": []
+ },
+ "turnhalle": {
+  "wort": "Turnhalle",
+  "wortart": "nomen",
+  "genus": "f",
+  "silben": [
+   "Turn",
+   "hal",
+   "le"
+  ],
+  "anlaut": "T",
+  "plural": "Turnhallen",
+  "plMuster": "n",
+  "plSilben": [
+   "Turn",
+   "hal",
+   "len"
+  ],
+  "kisten": [
+   "k3"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 1,
+  "bild": "turnhalle",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "ort"
+  ],
+  "verwechselbar": []
+ },
+ "schulhof": {
+  "wort": "Schulhof",
+  "wortart": "nomen",
+  "genus": "m",
+  "silben": [
+   "Schul",
+   "hof"
+  ],
+  "anlaut": "S",
+  "plural": "Schulhöfe",
+  "plMuster": "¨e",
+  "plSilben": [
+   "Schul",
+   "hö",
+   "fe"
+  ],
+  "kisten": [
+   "k3"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 1,
+  "bild": "schulhof",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "ort"
+  ],
+  "verwechselbar": []
+ },
+ "pause": {
+  "wort": "Pause",
+  "wortart": "nomen",
+  "genus": "f",
+  "silben": [
+   "Pau",
+   "se"
+  ],
+  "anlaut": "P",
+  "plural": "Pausen",
+  "plMuster": "n",
+  "plSilben": [
+   "Pau",
+   "sen"
+  ],
+  "kisten": [
+   "k3"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 1,
+  "bild": "pause",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [],
+  "verwechselbar": []
+ },
+ "lehrerin": {
+  "wort": "Lehrerin",
+  "wortart": "nomen",
+  "genus": "f",
+  "silben": [
+   "Leh",
+   "re",
+   "rin"
+  ],
+  "anlaut": "L",
+  "plural": "Lehrerinnen",
+  "plMuster": "x",
+  "plSilben": [
+   "Leh",
+   "re",
+   "rin",
+   "nen"
+  ],
+  "kisten": [
+   "k3"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "lehrkraft",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "belebt",
+   "person"
+  ],
+  "verwechselbar": [
+   "lehrer"
+  ]
+ },
+ "lehrer": {
+  "wort": "Lehrer",
+  "wortart": "nomen",
+  "genus": "m",
+  "silben": [
+   "Leh",
+   "rer"
+  ],
+  "anlaut": "L",
+  "plural": "Lehrer",
+  "plMuster": "0",
+  "plSilben": [
+   "Leh",
+   "rer"
+  ],
+  "kisten": [
+   "k3"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "lehrkraft",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "belebt",
+   "person"
+  ],
+  "verwechselbar": [
+   "lehrerin"
+  ]
+ },
+ "tuer": {
+  "wort": "Tür",
+  "wortart": "nomen",
+  "genus": "f",
+  "silben": [
+   "Tür"
+  ],
+  "anlaut": "T",
+  "plural": "Türen",
+  "plMuster": "en",
+  "plSilben": [
+   "Tü",
+   "ren"
+  ],
+  "kisten": [
+   "k3"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "tuer",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [],
+  "verwechselbar": []
+ },
+ "fenster": {
+  "wort": "Fenster",
+  "wortart": "nomen",
+  "genus": "n",
+  "silben": [
+   "Fens",
+   "ter"
+  ],
+  "anlaut": "F",
+  "plural": "Fenster",
+  "plMuster": "0",
+  "plSilben": [
+   "Fens",
+   "ter"
+  ],
+  "kisten": [
+   "k3"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "fenster",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [],
+  "verwechselbar": []
+ },
+ "deutsch": {
+  "wort": "Deutsch",
+  "wortart": "nomen",
+  "genus": "n",
+  "silben": [
+   "Deutsch"
+  ],
+  "anlaut": "D",
+  "nurEinzahl": true,
+  "kisten": [
+   "k3"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "deutsch-sprache",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [],
+  "verwechselbar": []
+ },
+ "mathe": {
+  "wort": "Mathe",
+  "wortart": "nomen",
+  "genus": "f",
+  "silben": [
+   "Ma",
+   "the"
+  ],
+  "anlaut": "M",
+  "nurEinzahl": true,
+  "kisten": [
+   "k3"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "mathematik",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [],
+  "verwechselbar": []
+ },
+ "sport": {
+  "wort": "Sport",
+  "wortart": "nomen",
+  "genus": "m",
+  "silben": [
+   "Sport"
+  ],
+  "anlaut": "S",
+  "nurEinzahl": true,
+  "kisten": [
+   "k3"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "sport",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [],
+  "verwechselbar": []
+ },
+ "musik": {
+  "wort": "Musik",
+  "wortart": "nomen",
+  "genus": "f",
+  "silben": [
+   "Mu",
+   "sik"
+  ],
+  "anlaut": "M",
+  "nurEinzahl": true,
+  "kisten": [
+   "k3"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "musik",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [],
+  "verwechselbar": []
+ },
+ "kunst": {
+  "wort": "Kunst",
+  "wortart": "nomen",
+  "genus": "f",
+  "silben": [
+   "Kunst"
+  ],
+  "anlaut": "K",
+  "nurEinzahl": true,
+  "kisten": [
+   "k3"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "kunst",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [],
+  "verwechselbar": []
+ },
+ "gehen": {
+  "wort": "gehen",
+  "wortart": "verb",
+  "praesens": [
+   "gehe",
+   "gehst",
+   "geht",
+   "gehen",
+   "geht",
+   "gehen"
+  ],
+  "partizip": "gegangen",
+  "hilfsverb": "sein",
+  "trennbar": false,
+  "silben": [
+   "ge",
+   "hen"
+  ],
+  "kisten": [
+   "k3"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "gehen"
+ },
+ "lernen": {
+  "wort": "lernen",
+  "wortart": "verb",
+  "praesens": [
+   "lerne",
+   "lernst",
+   "lernt",
+   "lernen",
+   "lernt",
+   "lernen"
+  ],
+  "partizip": "gelernt",
+  "hilfsverb": "haben",
+  "trennbar": false,
+  "silben": [
+   "ler",
+   "nen"
+  ],
+  "kisten": [
+   "k3"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "lernen"
+ },
+ "fragen": {
+  "wort": "fragen",
+  "wortart": "verb",
+  "praesens": [
+   "frage",
+   "fragst",
+   "fragt",
+   "fragen",
+   "fragt",
+   "fragen"
+  ],
+  "partizip": "gefragt",
+  "hilfsverb": "haben",
+  "trennbar": false,
+  "silben": [
+   "fra",
+   "gen"
+  ],
+  "kisten": [
+   "k3"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "fragen"
+ },
+ "sitzen": {
+  "wort": "sitzen",
+  "wortart": "verb",
+  "praesens": [
+   "sitze",
+   "sitzt",
+   "sitzt",
+   "sitzen",
+   "sitzt",
+   "sitzen"
+  ],
+  "partizip": "gesessen",
+  "hilfsverb": "haben",
+  "trennbar": false,
+  "silben": [
+   "sit",
+   "zen"
+  ],
+  "kisten": [
+   "k3"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "sitzen"
+ },
+ "antworten": {
+  "wort": "antworten",
+  "wortart": "verb",
+  "praesens": [
+   "antworte",
+   "antwortest",
+   "antwortet",
+   "antworten",
+   "antwortet",
+   "antworten"
+  ],
+  "partizip": "geantwortet",
+  "hilfsverb": "haben",
+  "trennbar": false,
+  "silben": [
+   "ant",
+   "wor",
+   "ten"
+  ],
+  "kisten": [
+   "k3"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "antworten"
+ },
+ "sekretariat": {
+  "wort": "Sekretariat",
+  "wortart": "nomen",
+  "genus": "n",
+  "silben": [
+   "Sek",
+   "re",
+   "ta",
+   "ri",
+   "at"
+  ],
+  "anlaut": "S",
+  "plural": "Sekretariate",
+  "plMuster": "e",
+  "plSilben": [
+   "Sek",
+   "re",
+   "ta",
+   "ri",
+   "a",
+   "te"
+  ],
+  "kisten": [
+   "k3"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 3,
+  "bild": "sekretariat",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "ort"
+  ],
+  "verwechselbar": []
+ },
+ "hausmeister": {
+  "wort": "Hausmeister",
+  "wortart": "nomen",
+  "genus": "m",
+  "silben": [
+   "Haus",
+   "meis",
+   "ter"
+  ],
+  "anlaut": "H",
+  "plural": "Hausmeister",
+  "plMuster": "0",
+  "plSilben": [
+   "Haus",
+   "meis",
+   "ter"
+  ],
+  "kisten": [
+   "k3"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 3,
+  "bild": "hausmeister",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "belebt",
+   "person"
+  ],
+  "verwechselbar": []
+ },
+ "mensa": {
+  "wort": "Mensa",
+  "wortart": "nomen",
+  "genus": "f",
+  "silben": [
+   "Men",
+   "sa"
+  ],
+  "anlaut": "M",
+  "plural": "Mensen",
+  "plMuster": "x",
+  "plSilben": [
+   "Men",
+   "sen"
+  ],
+  "kisten": [
+   "k3"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 3,
+  "bild": "mensa",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "ort"
+  ],
+  "verwechselbar": []
+ },
+ "buecherei": {
+  "wort": "Bücherei",
+  "wortart": "nomen",
+  "genus": "f",
+  "silben": [
+   "Bü",
+   "che",
+   "rei"
+  ],
+  "anlaut": "B",
+  "plural": "Büchereien",
+  "plMuster": "en",
+  "plSilben": [
+   "Bü",
+   "che",
+   "rei",
+   "en"
+  ],
+  "kisten": [
+   "k3"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 3,
+  "bild": "bibliothek",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "ort"
+  ],
+  "verwechselbar": []
+ },
+ "stundenplan": {
+  "wort": "Stundenplan",
+  "wortart": "nomen",
+  "genus": "m",
+  "silben": [
+   "Stun",
+   "den",
+   "plan"
+  ],
+  "anlaut": "S",
+  "plural": "Stundenpläne",
+  "plMuster": "¨e",
+  "plSilben": [
+   "Stun",
+   "den",
+   "plä",
+   "ne"
+  ],
+  "kisten": [
+   "k3"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 3,
+  "bild": "stundenplan",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [],
+  "verwechselbar": []
+ },
+ "hausaufgabe": {
+  "wort": "Hausaufgabe",
+  "wortart": "nomen",
+  "genus": "f",
+  "silben": [
+   "Haus",
+   "auf",
+   "ga",
+   "be"
+  ],
+  "anlaut": "H",
+  "plural": "Hausaufgaben",
+  "plMuster": "n",
+  "plSilben": [
+   "Haus",
+   "auf",
+   "ga",
+   "ben"
+  ],
+  "kisten": [
+   "k3"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 3,
+  "bild": "hausaufgabe",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [],
+  "verwechselbar": []
+ },
+ "flur": {
+  "wort": "Flur",
+  "wortart": "nomen",
+  "genus": "m",
+  "silben": [
+   "Flur"
+  ],
+  "anlaut": "F",
+  "plural": "Flure",
+  "plMuster": "e",
+  "plSilben": [
+   "Flu",
+   "re"
+  ],
+  "kisten": [
+   "k3"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 3,
+  "bild": "flur",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "ort"
+  ],
+  "verwechselbar": []
+ },
+ "treppe": {
+  "wort": "Treppe",
+  "wortart": "nomen",
+  "genus": "f",
+  "silben": [
+   "Trep",
+   "pe"
+  ],
+  "anlaut": "T",
+  "plural": "Treppen",
+  "plMuster": "n",
+  "plSilben": [
+   "Trep",
+   "pen"
+  ],
+  "kisten": [
+   "k3"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 3,
+  "bild": "treppe",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [],
+  "verwechselbar": []
+ },
+ "schulleiterin": {
+  "wort": "Schulleiterin",
+  "wortart": "nomen",
+  "genus": "f",
+  "silben": [
+   "Schul",
+   "lei",
+   "te",
+   "rin"
+  ],
+  "anlaut": "S",
+  "plural": "Schulleiterinnen",
+  "plMuster": "x",
+  "plSilben": [
+   "Schul",
+   "lei",
+   "te",
+   "rin",
+   "nen"
+  ],
+  "kisten": [
+   "k3"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 3,
+  "bild": "schulleiterin-auswahl-brille",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "belebt",
+   "person"
+  ],
+  "verwechselbar": []
+ },
+ "schueler": {
+  "wort": "Schüler",
+  "wortart": "nomen",
+  "genus": "m",
+  "silben": [
+   "Schü",
+   "ler"
+  ],
+  "anlaut": "S",
+  "plural": "Schüler",
+  "plMuster": "0",
+  "plSilben": [
+   "Schü",
+   "ler"
+  ],
+  "kisten": [
+   "k3"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 3,
+  "bild": "schueler",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "belebt",
+   "person"
+  ],
+  "verwechselbar": []
+ },
+ "schuelerin": {
+  "wort": "Schülerin",
+  "wortart": "nomen",
+  "genus": "f",
+  "silben": [
+   "Schü",
+   "le",
+   "rin"
+  ],
+  "anlaut": "S",
+  "plural": "Schülerinnen",
+  "plMuster": "x",
+  "plSilben": [
+   "Schü",
+   "le",
+   "rin",
+   "nen"
+  ],
+  "kisten": [
+   "k3"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 3,
+  "bild": "schulkind-var-kopftuch",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "belebt",
+   "person"
+  ],
+  "verwechselbar": []
+ },
+ "garderobe": {
+  "wort": "Garderobe",
+  "wortart": "nomen",
+  "genus": "f",
+  "silben": [
+   "Gar",
+   "de",
+   "ro",
+   "be"
+  ],
+  "anlaut": "G",
+  "plural": "Garderoben",
+  "plMuster": "n",
+  "plSilben": [
+   "Gar",
+   "de",
+   "ro",
+   "ben"
+  ],
+  "kisten": [
+   "k3"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 3,
+  "bild": "garderobe",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [],
+  "verwechselbar": []
+ },
+ "ausflug": {
+  "wort": "Ausflug",
+  "wortart": "nomen",
+  "genus": "m",
+  "silben": [
+   "Aus",
+   "flug"
+  ],
+  "anlaut": "A",
+  "plural": "Ausflüge",
+  "plMuster": "¨e",
+  "plSilben": [
+   "Aus",
+   "flü",
+   "ge"
+  ],
+  "kisten": [
+   "k3"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 3,
+  "bild": "ausflug",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [],
+  "verwechselbar": []
+ },
+ "aufpassen": {
+  "wort": "aufpassen",
+  "wortart": "verb",
+  "praesens": [
+   "passe",
+   "passt",
+   "passt",
+   "passen",
+   "passt",
+   "passen"
+  ],
+  "partizip": "aufgepasst",
+  "hilfsverb": "haben",
+  "trennbar": "auf",
+  "silben": [
+   "auf",
+   "pas",
+   "sen"
+  ],
+  "kisten": [
+   "k3"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 3,
+  "bild": "vorsichtig"
+ },
+ "melden": {
+  "wort": "melden",
+  "wortart": "verb",
+  "praesens": [
+   "melde",
+   "meldest",
+   "meldet",
+   "melden",
+   "meldet",
+   "melden"
+  ],
+  "partizip": "gemeldet",
+  "hilfsverb": "haben",
+  "trennbar": false,
+  "silben": [
+   "mel",
+   "den"
+  ],
+  "kisten": [
+   "k3"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 3,
+  "bild": "melden"
+ },
+ "mama": {
+  "wort": "Mama",
+  "wortart": "nomen",
+  "genus": "f",
+  "silben": [
+   "Ma",
+   "ma"
+  ],
+  "anlaut": "M",
+  "plural": "Mamas",
+  "plMuster": "s",
+  "plSilben": [
+   "Ma",
+   "mas"
+  ],
+  "kisten": [
+   "k4"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 1,
+  "bild": "mutter",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "belebt",
+   "person"
+  ],
+  "verwechselbar": [
+   "mutter"
+  ]
+ },
+ "papa": {
+  "wort": "Papa",
+  "wortart": "nomen",
+  "genus": "m",
+  "silben": [
+   "Pa",
+   "pa"
+  ],
+  "anlaut": "P",
+  "plural": "Papas",
+  "plMuster": "s",
+  "plSilben": [
+   "Pa",
+   "pas"
+  ],
+  "kisten": [
+   "k4"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 1,
+  "bild": "vater",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "belebt",
+   "person"
+  ],
+  "verwechselbar": [
+   "vater"
+  ]
+ },
+ "mutter": {
+  "wort": "Mutter",
+  "wortart": "nomen",
+  "genus": "f",
+  "silben": [
+   "Mut",
+   "ter"
+  ],
+  "anlaut": "M",
+  "plural": "Mütter",
+  "plMuster": "¨0",
+  "plSilben": [
+   "Müt",
+   "ter"
+  ],
+  "kisten": [
+   "k4"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 1,
+  "bild": "mutter",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "belebt",
+   "person"
+  ],
+  "verwechselbar": [
+   "mama"
+  ]
+ },
+ "vater": {
+  "wort": "Vater",
+  "wortart": "nomen",
+  "genus": "m",
+  "silben": [
+   "Va",
+   "ter"
+  ],
+  "anlaut": "V",
+  "plural": "Väter",
+  "plMuster": "¨0",
+  "plSilben": [
+   "Vä",
+   "ter"
+  ],
+  "kisten": [
+   "k4"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 1,
+  "bild": "vater",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "belebt",
+   "person"
+  ],
+  "verwechselbar": [
+   "papa"
+  ]
+ },
+ "schwester": {
+  "wort": "Schwester",
+  "wortart": "nomen",
+  "genus": "f",
+  "silben": [
+   "Schwes",
+   "ter"
+  ],
+  "anlaut": "S",
+  "plural": "Schwestern",
+  "plMuster": "n",
+  "plSilben": [
+   "Schwes",
+   "tern"
+  ],
+  "kisten": [
+   "k4"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 1,
+  "bild": "schwester",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "belebt",
+   "person"
+  ],
+  "verwechselbar": []
+ },
+ "bruder": {
+  "wort": "Bruder",
+  "wortart": "nomen",
+  "genus": "m",
+  "silben": [
+   "Bru",
+   "der"
+  ],
+  "anlaut": "B",
+  "plural": "Brüder",
+  "plMuster": "¨0",
+  "plSilben": [
+   "Brü",
+   "der"
+  ],
+  "kisten": [
+   "k4"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 1,
+  "bild": "bruder",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "belebt",
+   "person"
+  ],
+  "verwechselbar": []
+ },
+ "baby": {
+  "wort": "Baby",
+  "wortart": "nomen",
+  "genus": "n",
+  "silben": [
+   "Ba",
+   "by"
+  ],
+  "anlaut": "B",
+  "plural": "Babys",
+  "plMuster": "s",
+  "plSilben": [
+   "Ba",
+   "bys"
+  ],
+  "kisten": [
+   "k4"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "baby",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "belebt",
+   "person"
+  ],
+  "verwechselbar": []
+ },
+ "oma": {
+  "wort": "Oma",
+  "wortart": "nomen",
+  "genus": "f",
+  "silben": [
+   "O",
+   "ma"
+  ],
+  "anlaut": "O",
+  "plural": "Omas",
+  "plMuster": "s",
+  "plSilben": [
+   "O",
+   "mas"
+  ],
+  "kisten": [
+   "k4"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "oma",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "belebt",
+   "person"
+  ],
+  "verwechselbar": []
+ },
+ "opa": {
+  "wort": "Opa",
+  "wortart": "nomen",
+  "genus": "m",
+  "silben": [
+   "O",
+   "pa"
+  ],
+  "anlaut": "O",
+  "plural": "Opas",
+  "plMuster": "s",
+  "plSilben": [
+   "O",
+   "pas"
+  ],
+  "kisten": [
+   "k4"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "opa",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "belebt",
+   "person"
+  ],
+  "verwechselbar": []
+ },
+ "familie": {
+  "wort": "Familie",
+  "wortart": "nomen",
+  "genus": "f",
+  "silben": [
+   "Fa",
+   "mi",
+   "lie"
+  ],
+  "anlaut": "F",
+  "plural": "Familien",
+  "plMuster": "n",
+  "plSilben": [
+   "Fa",
+   "mi",
+   "li",
+   "en"
+  ],
+  "kisten": [
+   "k4"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "familie",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [],
+  "verwechselbar": []
+ },
+ "eltern": {
+  "wort": "Eltern",
+  "wortart": "nomen",
+  "silben": [
+   "El",
+   "tern"
+  ],
+  "anlaut": "E",
+  "nurMehrzahl": true,
+  "plural": "Eltern",
+  "plSilben": [
+   "El",
+   "tern"
+  ],
+  "plMuster": "x",
+  "kisten": [
+   "k4"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "eltern",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "belebt",
+   "person"
+  ],
+  "verwechselbar": []
+ },
+ "sohn": {
+  "wort": "Sohn",
+  "wortart": "nomen",
+  "genus": "m",
+  "silben": [
+   "Sohn"
+  ],
+  "anlaut": "S",
+  "plural": "Söhne",
+  "plMuster": "¨e",
+  "plSilben": [
+   "Söh",
+   "ne"
+  ],
+  "kisten": [
+   "k4"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "sohn",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "belebt",
+   "person"
+  ],
+  "verwechselbar": []
+ },
+ "haus": {
+  "wort": "Haus",
+  "wortart": "nomen",
+  "genus": "n",
+  "silben": [
+   "Haus"
+  ],
+  "anlaut": "H",
+  "plural": "Häuser",
+  "plMuster": "¨er",
+  "plSilben": [
+   "Häu",
+   "ser"
+  ],
+  "kisten": [
+   "k4"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "haus",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "ort"
+  ],
+  "verwechselbar": []
+ },
+ "wohnung": {
+  "wort": "Wohnung",
+  "wortart": "nomen",
+  "genus": "f",
+  "silben": [
+   "Woh",
+   "nung"
+  ],
+  "anlaut": "W",
+  "plural": "Wohnungen",
+  "plMuster": "en",
+  "plSilben": [
+   "Woh",
+   "nun",
+   "gen"
+  ],
+  "kisten": [
+   "k4"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "wohnung",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "ort"
+  ],
+  "verwechselbar": []
+ },
+ "zimmer": {
+  "wort": "Zimmer",
+  "wortart": "nomen",
+  "genus": "n",
+  "silben": [
+   "Zim",
+   "mer"
+  ],
+  "anlaut": "Z",
+  "plural": "Zimmer",
+  "plMuster": "0",
+  "plSilben": [
+   "Zim",
+   "mer"
+  ],
+  "kisten": [
+   "k4"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "zimmer",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "ort"
+  ],
+  "verwechselbar": []
+ },
+ "tochter": {
+  "wort": "Tochter",
+  "wortart": "nomen",
+  "genus": "f",
+  "silben": [
+   "Toch",
+   "ter"
+  ],
+  "anlaut": "T",
+  "plural": "Töchter",
+  "plMuster": "¨0",
+  "plSilben": [
+   "Töch",
+   "ter"
+  ],
+  "kisten": [
+   "k4"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "tochter",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "belebt",
+   "person"
+  ],
+  "verwechselbar": []
+ },
+ "lieben": {
+  "wort": "lieben",
+  "wortart": "verb",
+  "praesens": [
+   "liebe",
+   "liebst",
+   "liebt",
+   "lieben",
+   "liebt",
+   "lieben"
+  ],
+  "partizip": "geliebt",
+  "hilfsverb": "haben",
+  "trennbar": false,
+  "silben": [
+   "lie",
+   "ben"
+  ],
+  "kisten": [
+   "k4"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "lieben"
+ },
+ "besuchen": {
+  "wort": "besuchen",
+  "wortart": "verb",
+  "praesens": [
+   "besuche",
+   "besuchst",
+   "besucht",
+   "besuchen",
+   "besucht",
+   "besuchen"
+  ],
+  "partizip": "besucht",
+  "hilfsverb": "haben",
+  "trennbar": false,
+  "silben": [
+   "be",
+   "su",
+   "chen"
+  ],
+  "kisten": [
+   "k4"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "besuchen"
+ },
+ "alt": {
+  "wort": "alt",
+  "wortart": "adjektiv",
+  "steigerbar": true,
+  "silben": [
+   "alt"
+  ],
+  "kisten": [
+   "k4"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "alt",
+  "komparativ": "älter"
+ },
+ "jung": {
+  "wort": "jung",
+  "wortart": "adjektiv",
+  "steigerbar": true,
+  "silben": [
+   "jung"
+  ],
+  "kisten": [
+   "k4"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "jung",
+  "komparativ": "jünger"
+ },
+ "tante": {
+  "wort": "Tante",
+  "wortart": "nomen",
+  "genus": "f",
+  "silben": [
+   "Tan",
+   "te"
+  ],
+  "anlaut": "T",
+  "plural": "Tanten",
+  "plMuster": "n",
+  "plSilben": [
+   "Tan",
+   "ten"
+  ],
+  "kisten": [
+   "k4"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 3,
+  "bild": "tante",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "belebt",
+   "person"
+  ],
+  "verwechselbar": []
+ },
+ "onkel": {
+  "wort": "Onkel",
+  "wortart": "nomen",
+  "genus": "m",
+  "silben": [
+   "On",
+   "kel"
+  ],
+  "anlaut": "O",
+  "plural": "Onkel",
+  "plMuster": "0",
+  "plSilben": [
+   "On",
+   "kel"
+  ],
+  "kisten": [
+   "k4"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 3,
+  "bild": "onkel",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "belebt",
+   "person"
+  ],
+  "verwechselbar": []
+ },
+ "cousin": {
+  "wort": "Cousin",
+  "wortart": "nomen",
+  "genus": "m",
+  "silben": [
+   "Cou",
+   "sin"
+  ],
+  "anlaut": "C",
+  "plural": "Cousins",
+  "plMuster": "s",
+  "plSilben": [
+   "Cou",
+   "sins"
+  ],
+  "kisten": [
+   "k4"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 3,
+  "bild": "cousin",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "belebt",
+   "person"
+  ],
+  "verwechselbar": []
+ },
+ "cousine": {
+  "wort": "Cousine",
+  "wortart": "nomen",
+  "genus": "f",
+  "silben": [
+   "Cou",
+   "si",
+   "ne"
+  ],
+  "anlaut": "C",
+  "plural": "Cousinen",
+  "plMuster": "n",
+  "plSilben": [
+   "Cou",
+   "si",
+   "nen"
+  ],
+  "kisten": [
+   "k4"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 3,
+  "bild": "cousine",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "belebt",
+   "person"
+  ],
+  "verwechselbar": []
+ },
+ "geschwister": {
+  "wort": "Geschwister",
+  "wortart": "nomen",
+  "silben": [
+   "Ge",
+   "schwis",
+   "ter"
+  ],
+  "anlaut": "G",
+  "nurMehrzahl": true,
+  "plural": "Geschwister",
+  "plSilben": [
+   "Ge",
+   "schwis",
+   "ter"
+  ],
+  "plMuster": "x",
+  "kisten": [
+   "k4"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 3,
+  "bild": "geschwister",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "belebt",
+   "person"
+  ],
+  "verwechselbar": []
+ },
+ "grosseltern": {
+  "wort": "Großeltern",
+  "wortart": "nomen",
+  "silben": [
+   "Groß",
+   "el",
+   "tern"
+  ],
+  "anlaut": "G",
+  "nurMehrzahl": true,
+  "plural": "Großeltern",
+  "plSilben": [
+   "Groß",
+   "el",
+   "tern"
+  ],
+  "plMuster": "x",
+  "kisten": [
+   "k4"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 3,
+  "bild": "grosseltern",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "belebt",
+   "person"
+  ],
+  "verwechselbar": []
+ },
+ "zwilling": {
+  "wort": "Zwilling",
+  "wortart": "nomen",
+  "genus": "m",
+  "silben": [
+   "Zwil",
+   "ling"
+  ],
+  "anlaut": "Z",
+  "plural": "Zwillinge",
+  "plMuster": "e",
+  "plSilben": [
+   "Zwil",
+   "lin",
+   "ge"
+  ],
+  "kisten": [
+   "k4"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 3,
+  "bild": "zwillinge",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "belebt",
+   "person"
+  ],
+  "verwechselbar": []
+ },
+ "nachbar": {
+  "wort": "Nachbar",
+  "wortart": "nomen",
+  "genus": "m",
+  "silben": [
+   "Nach",
+   "bar"
+  ],
+  "anlaut": "N",
+  "plural": "Nachbarn",
+  "plMuster": "n",
+  "plSilben": [
+   "Nach",
+   "barn"
+  ],
+  "kisten": [
+   "k4"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 3,
+  "bild": "nachbar",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "belebt",
+   "person"
+  ],
+  "verwechselbar": []
+ },
+ "nachbarin": {
+  "wort": "Nachbarin",
+  "wortart": "nomen",
+  "genus": "f",
+  "silben": [
+   "Nach",
+   "ba",
+   "rin"
+  ],
+  "anlaut": "N",
+  "plural": "Nachbarinnen",
+  "plMuster": "x",
+  "plSilben": [
+   "Nach",
+   "ba",
+   "rin",
+   "nen"
+  ],
+  "kisten": [
+   "k4"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 3,
+  "bild": "nachbarin-auswahl-kurze-haare",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "belebt",
+   "person"
+  ],
+  "verwechselbar": []
+ },
+ "haustier": {
+  "wort": "Haustier",
+  "wortart": "nomen",
+  "genus": "n",
+  "silben": [
+   "Haus",
+   "tier"
+  ],
+  "anlaut": "H",
+  "plural": "Haustiere",
+  "plMuster": "e",
+  "plSilben": [
+   "Haus",
+   "tie",
+   "re"
+  ],
+  "kisten": [
+   "k4"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 3,
+  "bild": "haustier",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "belebt"
+  ],
+  "verwechselbar": []
+ },
+ "erzaehlen": {
+  "wort": "erzählen",
+  "wortart": "verb",
+  "praesens": [
+   "erzähle",
+   "erzählst",
+   "erzählt",
+   "erzählen",
+   "erzählt",
+   "erzählen"
+  ],
+  "partizip": "erzählt",
+  "hilfsverb": "haben",
+  "trennbar": false,
+  "silben": [
+   "er",
+   "zäh",
+   "len"
+  ],
+  "kisten": [
+   "k4"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 3,
+  "bild": "erzaehlen"
+ },
+ "hochzeit": {
+  "wort": "Hochzeit",
+  "wortart": "nomen",
+  "genus": "f",
+  "silben": [
+   "Hoch",
+   "zeit"
+  ],
+  "anlaut": "H",
+  "plural": "Hochzeiten",
+  "plMuster": "en",
+  "plSilben": [
+   "Hoch",
+   "zei",
+   "ten"
+  ],
+  "kisten": [
+   "k4"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 3,
+  "bild": "heiraten",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [],
+  "verwechselbar": []
+ },
+ "foto": {
+  "wort": "Foto",
+  "wortart": "nomen",
+  "genus": "n",
+  "silben": [
+   "Fo",
+   "to"
+  ],
+  "anlaut": "F",
+  "plural": "Fotos",
+  "plMuster": "s",
+  "plSilben": [
+   "Fo",
+   "tos"
+  ],
+  "kisten": [
+   "k4"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 3,
+  "bild": "bild",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [],
+  "verwechselbar": [
+   "bild"
+  ]
+ },
+ "geburtstag": {
+  "wort": "Geburtstag",
+  "wortart": "nomen",
+  "genus": "m",
+  "silben": [
+   "Ge",
+   "burts",
+   "tag"
+  ],
+  "anlaut": "G",
+  "plural": "Geburtstage",
+  "plMuster": "e",
+  "plSilben": [
+   "Ge",
+   "burts",
+   "ta",
+   "ge"
+  ],
+  "kisten": [
+   "k4"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 3,
+  "bild": "geburtstag",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [],
+  "verwechselbar": []
+ },
+ "feier": {
+  "wort": "Feier",
+  "wortart": "nomen",
+  "genus": "f",
+  "silben": [
+   "Fei",
+   "er"
+  ],
+  "anlaut": "F",
+  "plural": "Feiern",
+  "plMuster": "n",
+  "plSilben": [
+   "Fei",
+   "ern"
+  ],
+  "kisten": [
+   "k4"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 3,
+  "bild": "fest",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [],
+  "verwechselbar": []
+ },
+ "kopf": {
+  "wort": "Kopf",
+  "wortart": "nomen",
+  "genus": "m",
+  "silben": [
+   "Kopf"
+  ],
+  "anlaut": "K",
+  "plural": "Köpfe",
+  "plMuster": "¨e",
+  "plSilben": [
+   "Köp",
+   "fe"
+  ],
+  "kisten": [
+   "k5"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 1,
+  "bild": "kopf",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "koerper"
+  ],
+  "verwechselbar": []
+ },
+ "auge": {
+  "wort": "Auge",
+  "wortart": "nomen",
+  "genus": "n",
+  "silben": [
+   "Au",
+   "ge"
+  ],
+  "anlaut": "A",
+  "plural": "Augen",
+  "plMuster": "n",
+  "plSilben": [
+   "Au",
+   "gen"
+  ],
+  "kisten": [
+   "k5"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 1,
+  "bild": "auge",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "koerper"
+  ],
+  "verwechselbar": []
+ },
+ "ohr": {
+  "wort": "Ohr",
+  "wortart": "nomen",
+  "genus": "n",
+  "silben": [
+   "Ohr"
+  ],
+  "anlaut": "O",
+  "plural": "Ohren",
+  "plMuster": "en",
+  "plSilben": [
+   "Oh",
+   "ren"
+  ],
+  "kisten": [
+   "k5"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 1,
+  "bild": "ohr",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "koerper"
+  ],
+  "verwechselbar": []
+ },
+ "nase": {
+  "wort": "Nase",
+  "wortart": "nomen",
+  "genus": "f",
+  "silben": [
+   "Na",
+   "se"
+  ],
+  "anlaut": "N",
+  "plural": "Nasen",
+  "plMuster": "n",
+  "plSilben": [
+   "Na",
+   "sen"
+  ],
+  "kisten": [
+   "k5"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 1,
+  "bild": "nase",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "koerper"
+  ],
+  "verwechselbar": []
+ },
+ "mund": {
+  "wort": "Mund",
+  "wortart": "nomen",
+  "genus": "m",
+  "silben": [
+   "Mund"
+  ],
+  "anlaut": "M",
+  "plural": "Münder",
+  "plMuster": "¨er",
+  "plSilben": [
+   "Mün",
+   "der"
+  ],
+  "kisten": [
+   "k5"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 1,
+  "bild": "mund",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "koerper"
+  ],
+  "verwechselbar": []
+ },
+ "hand": {
+  "wort": "Hand",
+  "wortart": "nomen",
+  "genus": "f",
+  "silben": [
+   "Hand"
+  ],
+  "anlaut": "H",
+  "plural": "Hände",
+  "plMuster": "¨e",
+  "plSilben": [
+   "Hän",
+   "de"
+  ],
+  "kisten": [
+   "k5"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 1,
+  "bild": "hand-einzeln-hell",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "koerper"
+  ],
+  "verwechselbar": []
+ },
+ "arm": {
+  "wort": "Arm",
+  "wortart": "nomen",
+  "genus": "m",
+  "silben": [
+   "Arm"
+  ],
+  "anlaut": "A",
+  "plural": "Arme",
+  "plMuster": "e",
+  "plSilben": [
+   "Ar",
+   "me"
+  ],
+  "kisten": [
+   "k5"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "arm",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "koerper"
+  ],
+  "verwechselbar": []
+ },
+ "bein": {
+  "wort": "Bein",
+  "wortart": "nomen",
+  "genus": "n",
+  "silben": [
+   "Bein"
+  ],
+  "anlaut": "B",
+  "plural": "Beine",
+  "plMuster": "e",
+  "plSilben": [
+   "Bei",
+   "ne"
+  ],
+  "kisten": [
+   "k5"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "bein",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "koerper"
+  ],
+  "verwechselbar": []
+ },
+ "fuss": {
+  "wort": "Fuß",
+  "wortart": "nomen",
+  "genus": "m",
+  "silben": [
+   "Fuß"
+  ],
+  "anlaut": "F",
+  "plural": "Füße",
+  "plMuster": "¨e",
+  "plSilben": [
+   "Fü",
+   "ße"
+  ],
+  "kisten": [
+   "k5"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "fuss",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "koerper"
+  ],
+  "verwechselbar": []
+ },
+ "bauch": {
+  "wort": "Bauch",
+  "wortart": "nomen",
+  "genus": "m",
+  "silben": [
+   "Bauch"
+  ],
+  "anlaut": "B",
+  "plural": "Bäuche",
+  "plMuster": "¨e",
+  "plSilben": [
+   "Bäu",
+   "che"
+  ],
+  "kisten": [
+   "k5"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "bauch",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "koerper"
+  ],
+  "verwechselbar": []
+ },
+ "haar": {
+  "wort": "Haar",
+  "wortart": "nomen",
+  "genus": "n",
+  "silben": [
+   "Haar"
+  ],
+  "anlaut": "H",
+  "plural": "Haare",
+  "plMuster": "e",
+  "plSilben": [
+   "Haa",
+   "re"
+  ],
+  "kisten": [
+   "k5"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "haar",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "koerper"
+  ],
+  "verwechselbar": []
+ },
+ "zahn": {
+  "wort": "Zahn",
+  "wortart": "nomen",
+  "genus": "m",
+  "silben": [
+   "Zahn"
+  ],
+  "anlaut": "Z",
+  "plural": "Zähne",
+  "plMuster": "¨e",
+  "plSilben": [
+   "Zäh",
+   "ne"
+  ],
+  "kisten": [
+   "k5"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "zahn",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "koerper"
+  ],
+  "verwechselbar": []
+ },
+ "finger": {
+  "wort": "Finger",
+  "wortart": "nomen",
+  "genus": "m",
+  "silben": [
+   "Fin",
+   "ger"
+  ],
+  "anlaut": "F",
+  "plural": "Finger",
+  "plMuster": "0",
+  "plSilben": [
+   "Fin",
+   "ger"
+  ],
+  "kisten": [
+   "k5"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "finger",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "koerper"
+  ],
+  "verwechselbar": []
+ },
+ "koerper": {
+  "wort": "Körper",
+  "wortart": "nomen",
+  "genus": "m",
+  "silben": [
+   "Kör",
+   "per"
+  ],
+  "anlaut": "K",
+  "plural": "Körper",
+  "plMuster": "0",
+  "plSilben": [
+   "Kör",
+   "per"
+  ],
+  "kisten": [
+   "k5"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "koerper",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [],
+  "verwechselbar": []
+ },
+ "hals": {
+  "wort": "Hals",
+  "wortart": "nomen",
+  "genus": "m",
+  "silben": [
+   "Hals"
+  ],
+  "anlaut": "H",
+  "plural": "Hälse",
+  "plMuster": "¨e",
+  "plSilben": [
+   "Häl",
+   "se"
+  ],
+  "kisten": [
+   "k5"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "hals",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "koerper"
+  ],
+  "verwechselbar": []
+ },
+ "waschen": {
+  "wort": "waschen",
+  "wortart": "verb",
+  "praesens": [
+   "wasche",
+   "wäschst",
+   "wäscht",
+   "waschen",
+   "wascht",
+   "waschen"
+  ],
+  "partizip": "gewaschen",
+  "hilfsverb": "haben",
+  "trennbar": false,
+  "silben": [
+   "wa",
+   "schen"
+  ],
+  "kisten": [
+   "k5",
+   "w3"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "waschen"
+ },
+ "sehen": {
+  "wort": "sehen",
+  "wortart": "verb",
+  "praesens": [
+   "sehe",
+   "siehst",
+   "sieht",
+   "sehen",
+   "seht",
+   "sehen"
+  ],
+  "partizip": "gesehen",
+  "hilfsverb": "haben",
+  "trennbar": false,
+  "silben": [
+   "se",
+   "hen"
+  ],
+  "kisten": [
+   "k5"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "sehen"
+ },
+ "riechen": {
+  "wort": "riechen",
+  "wortart": "verb",
+  "praesens": [
+   "rieche",
+   "riechst",
+   "riecht",
+   "riechen",
+   "riecht",
+   "riechen"
+  ],
+  "partizip": "gerochen",
+  "hilfsverb": "haben",
+  "trennbar": false,
+  "silben": [
+   "rie",
+   "chen"
+  ],
+  "kisten": [
+   "k5"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "riechen"
+ },
+ "schmecken": {
+  "wort": "schmecken",
+  "wortart": "verb",
+  "praesens": [
+   "schmecke",
+   "schmeckst",
+   "schmeckt",
+   "schmecken",
+   "schmeckt",
+   "schmecken"
+  ],
+  "partizip": "geschmeckt",
+  "hilfsverb": "haben",
+  "trennbar": false,
+  "silben": [
+   "schme",
+   "cken"
+  ],
+  "kisten": [
+   "k5"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "schmecken"
+ },
+ "fuehlen": {
+  "wort": "fühlen",
+  "wortart": "verb",
+  "praesens": [
+   "fühle",
+   "fühlst",
+   "fühlt",
+   "fühlen",
+   "fühlt",
+   "fühlen"
+  ],
+  "partizip": "gefühlt",
+  "hilfsverb": "haben",
+  "trennbar": false,
+  "silben": [
+   "füh",
+   "len"
+  ],
+  "kisten": [
+   "k5"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "fuehlen"
+ },
+ "zeh": {
+  "wort": "Zeh",
+  "wortart": "nomen",
+  "genus": "m",
+  "silben": [
+   "Zeh"
+  ],
+  "anlaut": "Z",
+  "plural": "Zehen",
+  "plMuster": "en",
+  "plSilben": [
+   "Ze",
+   "hen"
+  ],
+  "kisten": [
+   "k5"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 3,
+  "bild": "zeh",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "koerper"
+  ],
+  "verwechselbar": []
+ },
+ "knie": {
+  "wort": "Knie",
+  "wortart": "nomen",
+  "genus": "n",
+  "silben": [
+   "Knie"
+  ],
+  "anlaut": "K",
+  "plural": "Knie",
+  "plMuster": "0",
+  "plSilben": [
+   "Knie"
+  ],
+  "kisten": [
+   "k5"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 3,
+  "bild": "knie",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "koerper"
+  ],
+  "verwechselbar": []
+ },
+ "ellenbogen": {
+  "wort": "Ellenbogen",
+  "wortart": "nomen",
+  "genus": "m",
+  "silben": [
+   "El",
+   "len",
+   "bo",
+   "gen"
+  ],
+  "anlaut": "E",
+  "plural": "Ellenbogen",
+  "plMuster": "0",
+  "plSilben": [
+   "El",
+   "len",
+   "bo",
+   "gen"
+  ],
+  "kisten": [
+   "k5"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 3,
+  "bild": "ellbogen",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "koerper"
+  ],
+  "verwechselbar": []
+ },
+ "schulter": {
+  "wort": "Schulter",
+  "wortart": "nomen",
+  "genus": "f",
+  "silben": [
+   "Schul",
+   "ter"
+  ],
+  "anlaut": "S",
+  "plural": "Schultern",
+  "plMuster": "n",
+  "plSilben": [
+   "Schul",
+   "tern"
+  ],
+  "kisten": [
+   "k5"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 3,
+  "bild": "schulter",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "koerper"
+  ],
+  "verwechselbar": []
+ },
+ "ruecken": {
+  "wort": "Rücken",
+  "wortart": "nomen",
+  "genus": "m",
+  "silben": [
+   "Rü",
+   "cken"
+  ],
+  "anlaut": "R",
+  "plural": "Rücken",
+  "plMuster": "0",
+  "plSilben": [
+   "Rü",
+   "cken"
+  ],
+  "kisten": [
+   "k5"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 3,
+  "bild": "ruecken",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "koerper"
+  ],
+  "verwechselbar": []
+ },
+ "gesicht": {
+  "wort": "Gesicht",
+  "wortart": "nomen",
+  "genus": "n",
+  "silben": [
+   "Ge",
+   "sicht"
+  ],
+  "anlaut": "G",
+  "plural": "Gesichter",
+  "plMuster": "er",
+  "plSilben": [
+   "Ge",
+   "sich",
+   "ter"
+  ],
+  "kisten": [
+   "k5"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 3,
+  "bild": "gesicht",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "koerper"
+  ],
+  "verwechselbar": []
+ },
+ "lippe": {
+  "wort": "Lippe",
+  "wortart": "nomen",
+  "genus": "f",
+  "silben": [
+   "Lip",
+   "pe"
+  ],
+  "anlaut": "L",
+  "plural": "Lippen",
+  "plMuster": "n",
+  "plSilben": [
+   "Lip",
+   "pen"
+  ],
+  "kisten": [
+   "k5"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 3,
+  "bild": "lippe",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "koerper"
+  ],
+  "verwechselbar": []
+ },
+ "zunge": {
+  "wort": "Zunge",
+  "wortart": "nomen",
+  "genus": "f",
+  "silben": [
+   "Zun",
+   "ge"
+  ],
+  "anlaut": "Z",
+  "plural": "Zungen",
+  "plMuster": "n",
+  "plSilben": [
+   "Zun",
+   "gen"
+  ],
+  "kisten": [
+   "k5"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 3,
+  "bild": "zunge",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "koerper"
+  ],
+  "verwechselbar": []
+ },
+ "stirn": {
+  "wort": "Stirn",
+  "wortart": "nomen",
+  "genus": "f",
+  "silben": [
+   "Stirn"
+  ],
+  "anlaut": "S",
+  "plural": "Stirnen",
+  "plMuster": "en",
+  "plSilben": [
+   "Stir",
+   "nen"
+  ],
+  "kisten": [
+   "k5"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 3,
+  "bild": "stirn",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "koerper"
+  ],
+  "verwechselbar": []
+ },
+ "wange": {
+  "wort": "Wange",
+  "wortart": "nomen",
+  "genus": "f",
+  "silben": [
+   "Wan",
+   "ge"
+  ],
+  "anlaut": "W",
+  "plural": "Wangen",
+  "plMuster": "n",
+  "plSilben": [
+   "Wan",
+   "gen"
+  ],
+  "kisten": [
+   "k5"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 3,
+  "bild": "wange",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "koerper"
+  ],
+  "verwechselbar": []
+ },
+ "herz": {
+  "wort": "Herz",
+  "wortart": "nomen",
+  "genus": "n",
+  "silben": [
+   "Herz"
+  ],
+  "anlaut": "H",
+  "plural": "Herzen",
+  "plMuster": "x",
+  "plSilben": [
+   "Her",
+   "zen"
+  ],
+  "kisten": [
+   "k5"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 3,
+  "bild": "herz",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "koerper"
+  ],
+  "verwechselbar": []
+ },
+ "haut": {
+  "wort": "Haut",
+  "wortart": "nomen",
+  "genus": "f",
+  "silben": [
+   "Haut"
+  ],
+  "anlaut": "H",
+  "plural": "Häute",
+  "plMuster": "¨e",
+  "plSilben": [
+   "Häu",
+   "te"
+  ],
+  "kisten": [
+   "k5"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 3,
+  "bild": "haut",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "koerper"
+  ],
+  "verwechselbar": []
+ },
+ "daumen": {
+  "wort": "Daumen",
+  "wortart": "nomen",
+  "genus": "m",
+  "silben": [
+   "Dau",
+   "men"
+  ],
+  "anlaut": "D",
+  "plural": "Daumen",
+  "plMuster": "0",
+  "plSilben": [
+   "Dau",
+   "men"
+  ],
+  "kisten": [
+   "k5"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 3,
+  "bild": "daumen",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "koerper"
+  ],
+  "verwechselbar": []
+ },
+ "knochen": {
+  "wort": "Knochen",
+  "wortart": "nomen",
+  "genus": "m",
+  "silben": [
+   "Kno",
+   "chen"
+  ],
+  "anlaut": "K",
+  "plural": "Knochen",
+  "plMuster": "0",
+  "plSilben": [
+   "Kno",
+   "chen"
+  ],
+  "kisten": [
+   "k5"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 3,
+  "bild": "knochen",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "koerper"
+  ],
+  "verwechselbar": []
+ },
+ "bewegen": {
+  "wort": "bewegen",
+  "wortart": "verb",
+  "praesens": [
+   "bewege",
+   "bewegst",
+   "bewegt",
+   "bewegen",
+   "bewegt",
+   "bewegen"
+  ],
+  "partizip": "bewegt",
+  "hilfsverb": "haben",
+  "trennbar": false,
+  "silben": [
+   "be",
+   "we",
+   "gen"
+  ],
+  "kisten": [
+   "k5"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 3,
+  "bild": "bewegen"
+ },
+ "hose": {
+  "wort": "Hose",
+  "wortart": "nomen",
+  "genus": "f",
+  "silben": [
+   "Ho",
+   "se"
+  ],
+  "anlaut": "H",
+  "plural": "Hosen",
+  "plMuster": "n",
+  "plSilben": [
+   "Ho",
+   "sen"
+  ],
+  "kisten": [
+   "k6"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 1,
+  "bild": "hose",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "kleidung",
+   "tragbar"
+  ],
+  "verwechselbar": []
+ },
+ "pullover": {
+  "wort": "Pullover",
+  "wortart": "nomen",
+  "genus": "m",
+  "silben": [
+   "Pul",
+   "lo",
+   "ver"
+  ],
+  "anlaut": "P",
+  "plural": "Pullover",
+  "plMuster": "0",
+  "plSilben": [
+   "Pul",
+   "lo",
+   "ver"
+  ],
+  "kisten": [
+   "k6"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 1,
+  "bild": "pullover",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "kleidung",
+   "tragbar"
+  ],
+  "verwechselbar": []
+ },
+ "jacke": {
+  "wort": "Jacke",
+  "wortart": "nomen",
+  "genus": "f",
+  "silben": [
+   "Ja",
+   "cke"
+  ],
+  "anlaut": "J",
+  "plural": "Jacken",
+  "plMuster": "n",
+  "plSilben": [
+   "Ja",
+   "cken"
+  ],
+  "kisten": [
+   "k6"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 1,
+  "bild": "jacke",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "kleidung",
+   "tragbar"
+  ],
+  "verwechselbar": [
+   "regenjacke",
+   "mantel"
+  ]
+ },
+ "muetze": {
+  "wort": "Mütze",
+  "wortart": "nomen",
+  "genus": "f",
+  "silben": [
+   "Müt",
+   "ze"
+  ],
+  "anlaut": "M",
+  "plural": "Mützen",
+  "plMuster": "n",
+  "plSilben": [
+   "Müt",
+   "zen"
+  ],
+  "kisten": [
+   "k6"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 1,
+  "bild": "muetze",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "kleidung",
+   "tragbar"
+  ],
+  "verwechselbar": []
+ },
+ "schuh": {
+  "wort": "Schuh",
+  "wortart": "nomen",
+  "genus": "m",
+  "silben": [
+   "Schuh"
+  ],
+  "anlaut": "S",
+  "plural": "Schuhe",
+  "plMuster": "e",
+  "plSilben": [
+   "Schu",
+   "he"
+  ],
+  "kisten": [
+   "k6"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 1,
+  "bild": "schuh",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "kleidung",
+   "tragbar"
+  ],
+  "verwechselbar": [
+   "turnschuh",
+   "sandale",
+   "stiefel"
+  ]
+ },
+ "socke": {
+  "wort": "Socke",
+  "wortart": "nomen",
+  "genus": "f",
+  "silben": [
+   "So",
+   "cke"
+  ],
+  "anlaut": "S",
+  "plural": "Socken",
+  "plMuster": "n",
+  "plSilben": [
+   "So",
+   "cken"
+  ],
+  "kisten": [
+   "k6"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "socke",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "kleidung",
+   "tragbar"
+  ],
+  "verwechselbar": []
+ },
+ "kleid": {
+  "wort": "Kleid",
+  "wortart": "nomen",
+  "genus": "n",
+  "silben": [
+   "Kleid"
+  ],
+  "anlaut": "K",
+  "plural": "Kleider",
+  "plMuster": "er",
+  "plSilben": [
+   "Klei",
+   "der"
+  ],
+  "kisten": [
+   "k6"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "kleid",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "kleidung",
+   "tragbar"
+  ],
+  "verwechselbar": []
+ },
+ "hemd": {
+  "wort": "Hemd",
+  "wortart": "nomen",
+  "genus": "n",
+  "silben": [
+   "Hemd"
+  ],
+  "anlaut": "H",
+  "plural": "Hemden",
+  "plMuster": "en",
+  "plSilben": [
+   "Hem",
+   "den"
+  ],
+  "kisten": [
+   "k6"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "hemd",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "kleidung",
+   "tragbar"
+  ],
+  "verwechselbar": []
+ },
+ "unterhose": {
+  "wort": "Unterhose",
+  "wortart": "nomen",
+  "genus": "f",
+  "silben": [
+   "Un",
+   "ter",
+   "ho",
+   "se"
+  ],
+  "anlaut": "U",
+  "plural": "Unterhosen",
+  "plMuster": "n",
+  "plSilben": [
+   "Un",
+   "ter",
+   "ho",
+   "sen"
+  ],
+  "kisten": [
+   "k6"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "unterhose",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "kleidung",
+   "tragbar"
+  ],
+  "verwechselbar": []
+ },
+ "strumpfhose": {
+  "wort": "Strumpfhose",
+  "wortart": "nomen",
+  "genus": "f",
+  "silben": [
+   "Strumpf",
+   "ho",
+   "se"
+  ],
+  "anlaut": "S",
+  "plural": "Strumpfhosen",
+  "plMuster": "n",
+  "plSilben": [
+   "Strumpf",
+   "ho",
+   "sen"
+  ],
+  "kisten": [
+   "k6"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "strumpfhose",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "kleidung",
+   "tragbar"
+  ],
+  "verwechselbar": []
+ },
+ "sandale": {
+  "wort": "Sandale",
+  "wortart": "nomen",
+  "genus": "f",
+  "silben": [
+   "San",
+   "da",
+   "le"
+  ],
+  "anlaut": "S",
+  "plural": "Sandalen",
+  "plMuster": "n",
+  "plSilben": [
+   "San",
+   "da",
+   "len"
+  ],
+  "kisten": [
+   "k6"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "sandalen",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "kleidung",
+   "tragbar"
+  ],
+  "verwechselbar": [
+   "schuh"
+  ]
+ },
+ "brille": {
+  "wort": "Brille",
+  "wortart": "nomen",
+  "genus": "f",
+  "silben": [
+   "Bril",
+   "le"
+  ],
+  "anlaut": "B",
+  "plural": "Brillen",
+  "plMuster": "n",
+  "plSilben": [
+   "Bril",
+   "len"
+  ],
+  "kisten": [
+   "k6"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "brille",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "tragbar"
+  ],
+  "verwechselbar": []
+ },
+ "kleidung": {
+  "wort": "Kleidung",
+  "wortart": "nomen",
+  "genus": "f",
+  "silben": [
+   "Klei",
+   "dung"
+  ],
+  "anlaut": "K",
+  "nurEinzahl": true,
+  "kisten": [
+   "k6"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "kleidung",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [],
+  "verwechselbar": []
+ },
+ "schlafanzug": {
+  "wort": "Schlafanzug",
+  "wortart": "nomen",
+  "genus": "m",
+  "silben": [
+   "Schlaf",
+   "an",
+   "zug"
+  ],
+  "anlaut": "S",
+  "plural": "Schlafanzüge",
+  "plMuster": "¨e",
+  "plSilben": [
+   "Schlaf",
+   "an",
+   "zü",
+   "ge"
+  ],
+  "kisten": [
+   "k6"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "pyjama",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "kleidung",
+   "tragbar"
+  ],
+  "verwechselbar": []
+ },
+ "turnschuh": {
+  "wort": "Turnschuh",
+  "wortart": "nomen",
+  "genus": "m",
+  "silben": [
+   "Turn",
+   "schuh"
+  ],
+  "anlaut": "T",
+  "plural": "Turnschuhe",
+  "plMuster": "e",
+  "plSilben": [
+   "Turn",
+   "schu",
+   "he"
+  ],
+  "kisten": [
+   "k6"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "sportschuh",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "kleidung",
+   "tragbar"
+  ],
+  "verwechselbar": [
+   "schuh"
+  ]
+ },
+ "warm": {
+  "wort": "warm",
+  "wortart": "adjektiv",
+  "steigerbar": true,
+  "silben": [
+   "warm"
+  ],
+  "kisten": [
+   "k6",
+   "w7"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "warm",
+  "komparativ": "wärmer"
+ },
+ "anziehen": {
+  "wort": "anziehen",
+  "wortart": "verb",
+  "praesens": [
+   "ziehe",
+   "ziehst",
+   "zieht",
+   "ziehen",
+   "zieht",
+   "ziehen"
+  ],
+  "partizip": "angezogen",
+  "hilfsverb": "haben",
+  "trennbar": "an",
+  "silben": [
+   "an",
+   "zie",
+   "hen"
+  ],
+  "kisten": [
+   "k6"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "anziehen"
+ },
+ "ausziehen": {
+  "wort": "ausziehen",
+  "wortart": "verb",
+  "praesens": [
+   "ziehe",
+   "ziehst",
+   "zieht",
+   "ziehen",
+   "zieht",
+   "ziehen"
+  ],
+  "partizip": "ausgezogen",
+  "hilfsverb": "haben",
+  "trennbar": "aus",
+  "silben": [
+   "aus",
+   "zie",
+   "hen"
+  ],
+  "kisten": [
+   "k6"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "ausziehen"
+ },
+ "tragen": {
+  "wort": "tragen",
+  "wortart": "verb",
+  "praesens": [
+   "trage",
+   "trägst",
+   "trägt",
+   "tragen",
+   "tragt",
+   "tragen"
+  ],
+  "partizip": "getragen",
+  "hilfsverb": "haben",
+  "trennbar": false,
+  "silben": [
+   "tra",
+   "gen"
+  ],
+  "kisten": [
+   "k6"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "tragen"
+ },
+ "schal": {
+  "wort": "Schal",
+  "wortart": "nomen",
+  "genus": "m",
+  "silben": [
+   "Schal"
+  ],
+  "anlaut": "S",
+  "plural": "Schals",
+  "plMuster": "s",
+  "plSilben": [
+   "Schals"
+  ],
+  "kisten": [
+   "k6"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 3,
+  "bild": "schal-kleidung",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "kleidung",
+   "tragbar"
+  ],
+  "verwechselbar": []
+ },
+ "handschuh": {
+  "wort": "Handschuh",
+  "wortart": "nomen",
+  "genus": "m",
+  "silben": [
+   "Hand",
+   "schuh"
+  ],
+  "anlaut": "H",
+  "plural": "Handschuhe",
+  "plMuster": "e",
+  "plSilben": [
+   "Hand",
+   "schu",
+   "he"
+  ],
+  "kisten": [
+   "k6"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 3,
+  "bild": "handschuh",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "kleidung",
+   "tragbar"
+  ],
+  "verwechselbar": []
+ },
+ "rock": {
+  "wort": "Rock",
+  "wortart": "nomen",
+  "genus": "m",
+  "silben": [
+   "Rock"
+  ],
+  "anlaut": "R",
+  "plural": "Röcke",
+  "plMuster": "¨e",
+  "plSilben": [
+   "Rö",
+   "cke"
+  ],
+  "kisten": [
+   "k6"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 3,
+  "bild": "rock",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "kleidung",
+   "tragbar"
+  ],
+  "verwechselbar": []
+ },
+ "stiefel": {
+  "wort": "Stiefel",
+  "wortart": "nomen",
+  "genus": "m",
+  "silben": [
+   "Stie",
+   "fel"
+  ],
+  "anlaut": "S",
+  "plural": "Stiefel",
+  "plMuster": "0",
+  "plSilben": [
+   "Stie",
+   "fel"
+  ],
+  "kisten": [
+   "k6"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 3,
+  "bild": "stiefel",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "kleidung",
+   "tragbar"
+  ],
+  "verwechselbar": [
+   "schuh"
+  ]
+ },
+ "mantel": {
+  "wort": "Mantel",
+  "wortart": "nomen",
+  "genus": "m",
+  "silben": [
+   "Man",
+   "tel"
+  ],
+  "anlaut": "M",
+  "plural": "Mäntel",
+  "plMuster": "¨0",
+  "plSilben": [
+   "Män",
+   "tel"
+  ],
+  "kisten": [
+   "k6"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 3,
+  "bild": "mantel",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "kleidung",
+   "tragbar"
+  ],
+  "verwechselbar": [
+   "jacke"
+  ]
+ },
+ "regenjacke": {
+  "wort": "Regenjacke",
+  "wortart": "nomen",
+  "genus": "f",
+  "silben": [
+   "Re",
+   "gen",
+   "ja",
+   "cke"
+  ],
+  "anlaut": "R",
+  "plural": "Regenjacken",
+  "plMuster": "n",
+  "plSilben": [
+   "Re",
+   "gen",
+   "ja",
+   "cken"
+  ],
+  "kisten": [
+   "k6"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 3,
+  "bild": "regenjacke",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "kleidung",
+   "tragbar"
+  ],
+  "verwechselbar": [
+   "jacke"
+  ]
+ },
+ "guertel": {
+  "wort": "Gürtel",
+  "wortart": "nomen",
+  "genus": "m",
+  "silben": [
+   "Gür",
+   "tel"
+  ],
+  "anlaut": "G",
+  "plural": "Gürtel",
+  "plMuster": "0",
+  "plSilben": [
+   "Gür",
+   "tel"
+  ],
+  "kisten": [
+   "k6"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 3,
+  "bild": "guertel",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "kleidung",
+   "tragbar"
+  ],
+  "verwechselbar": []
+ },
+ "knopf": {
+  "wort": "Knopf",
+  "wortart": "nomen",
+  "genus": "m",
+  "silben": [
+   "Knopf"
+  ],
+  "anlaut": "K",
+  "plural": "Knöpfe",
+  "plMuster": "¨e",
+  "plSilben": [
+   "Knöp",
+   "fe"
+  ],
+  "kisten": [
+   "k6"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 3,
+  "bild": "knopf",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [],
+  "verwechselbar": []
+ },
+ "reissverschluss": {
+  "wort": "Reißverschluss",
+  "wortart": "nomen",
+  "genus": "m",
+  "silben": [
+   "Reiß",
+   "ver",
+   "schluss"
+  ],
+  "anlaut": "R",
+  "plural": "Reißverschlüsse",
+  "plMuster": "¨e",
+  "plSilben": [
+   "Reiß",
+   "ver",
+   "schlüs",
+   "se"
+  ],
+  "kisten": [
+   "k6"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 3,
+  "bild": "reissverschluss",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [],
+  "verwechselbar": []
+ },
+ "groesse": {
+  "wort": "Größe",
+  "wortart": "nomen",
+  "genus": "f",
+  "silben": [
+   "Grö",
+   "ße"
+  ],
+  "anlaut": "G",
+  "plural": "Größen",
+  "plMuster": "n",
+  "plSilben": [
+   "Grö",
+   "ßen"
+  ],
+  "kisten": [
+   "k6"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 3,
+  "bild": "groesse",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [],
+  "verwechselbar": []
+ },
+ "badehose": {
+  "wort": "Badehose",
+  "wortart": "nomen",
+  "genus": "f",
+  "silben": [
+   "Ba",
+   "de",
+   "ho",
+   "se"
+  ],
+  "anlaut": "B",
+  "plural": "Badehosen",
+  "plMuster": "n",
+  "plSilben": [
+   "Ba",
+   "de",
+   "ho",
+   "sen"
+  ],
+  "kisten": [
+   "k6"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 3,
+  "bild": "badehose",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "kleidung",
+   "tragbar"
+  ],
+  "verwechselbar": []
+ },
+ "badeanzug": {
+  "wort": "Badeanzug",
+  "wortart": "nomen",
+  "genus": "m",
+  "silben": [
+   "Ba",
+   "de",
+   "an",
+   "zug"
+  ],
+  "anlaut": "B",
+  "plural": "Badeanzüge",
+  "plMuster": "¨e",
+  "plSilben": [
+   "Ba",
+   "de",
+   "an",
+   "zü",
+   "ge"
+  ],
+  "kisten": [
+   "k6"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 3,
+  "bild": "badeanzug",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "kleidung",
+   "tragbar"
+  ],
+  "verwechselbar": []
+ },
+ "kapuze": {
+  "wort": "Kapuze",
+  "wortart": "nomen",
+  "genus": "f",
+  "silben": [
+   "Ka",
+   "pu",
+   "ze"
+  ],
+  "anlaut": "K",
+  "plural": "Kapuzen",
+  "plMuster": "n",
+  "plSilben": [
+   "Ka",
+   "pu",
+   "zen"
+  ],
+  "kisten": [
+   "k6"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 3,
+  "bild": "kapuze",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [],
+  "verwechselbar": []
+ },
+ "aermel": {
+  "wort": "Ärmel",
+  "wortart": "nomen",
+  "genus": "m",
+  "silben": [
+   "Är",
+   "mel"
+  ],
+  "anlaut": "Ä",
+  "plural": "Ärmel",
+  "plMuster": "0",
+  "plSilben": [
+   "Är",
+   "mel"
+  ],
+  "kisten": [
+   "k6"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 3,
+  "bild": "aermel",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [],
+  "verwechselbar": []
+ },
+ "passen": {
+  "wort": "passen",
+  "wortart": "verb",
+  "praesens": [
+   "passe",
+   "passt",
+   "passt",
+   "passen",
+   "passt",
+   "passen"
+  ],
+  "partizip": "gepasst",
+  "hilfsverb": "haben",
+  "trennbar": false,
+  "silben": [
+   "pas",
+   "sen"
+  ],
+  "kisten": [
+   "k6"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 3,
+  "bild": "passen"
+ },
+ "apfel": {
+  "wort": "Apfel",
+  "wortart": "nomen",
+  "genus": "m",
+  "silben": [
+   "Ap",
+   "fel"
+  ],
+  "anlaut": "A",
+  "plural": "Äpfel",
+  "plMuster": "¨0",
+  "plSilben": [
+   "Äp",
+   "fel"
+  ],
+  "kisten": [
+   "k7"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 1,
+  "bild": "apfel",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "essbar"
+  ],
+  "verwechselbar": []
+ },
+ "banane": {
+  "wort": "Banane",
+  "wortart": "nomen",
+  "genus": "f",
+  "silben": [
+   "Ba",
+   "na",
+   "ne"
+  ],
+  "anlaut": "B",
+  "plural": "Bananen",
+  "plMuster": "n",
+  "plSilben": [
+   "Ba",
+   "na",
+   "nen"
+  ],
+  "kisten": [
+   "k7"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 1,
+  "bild": "banane",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "essbar"
+  ],
+  "verwechselbar": []
+ },
+ "brot": {
+  "wort": "Brot",
+  "wortart": "nomen",
+  "genus": "n",
+  "silben": [
+   "Brot"
+  ],
+  "anlaut": "B",
+  "plural": "Brote",
+  "plMuster": "e",
+  "plSilben": [
+   "Bro",
+   "te"
+  ],
+  "kisten": [
+   "k7"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 1,
+  "bild": "brot",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "essbar"
+  ],
+  "verwechselbar": []
+ },
+ "kaese": {
+  "wort": "Käse",
+  "wortart": "nomen",
+  "genus": "m",
+  "silben": [
+   "Kä",
+   "se"
+  ],
+  "anlaut": "K",
+  "plural": "Käse",
+  "plMuster": "0",
+  "plSilben": [
+   "Kä",
+   "se"
+  ],
+  "kisten": [
+   "k7"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 1,
+  "bild": "kaese",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "essbar"
+  ],
+  "verwechselbar": []
+ },
+ "milch": {
+  "wort": "Milch",
+  "wortart": "nomen",
+  "genus": "f",
+  "silben": [
+   "Milch"
+  ],
+  "anlaut": "M",
+  "nurEinzahl": true,
+  "kisten": [
+   "k7"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 1,
+  "bild": "milch",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "trinkbar"
+  ],
+  "verwechselbar": []
+ },
+ "wasser": {
+  "wort": "Wasser",
+  "wortart": "nomen",
+  "genus": "n",
+  "silben": [
+   "Was",
+   "ser"
+  ],
+  "anlaut": "W",
+  "nurEinzahl": true,
+  "kisten": [
+   "k7"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 1,
+  "bild": "wasser",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "trinkbar"
+  ],
+  "verwechselbar": []
+ },
+ "saft": {
+  "wort": "Saft",
+  "wortart": "nomen",
+  "genus": "m",
+  "silben": [
+   "Saft"
+  ],
+  "anlaut": "S",
+  "plural": "Säfte",
+  "plMuster": "¨e",
+  "plSilben": [
+   "Säf",
+   "te"
+  ],
+  "kisten": [
+   "k7"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "saft",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "trinkbar"
+  ],
+  "verwechselbar": []
+ },
+ "tomate": {
+  "wort": "Tomate",
+  "wortart": "nomen",
+  "genus": "f",
+  "silben": [
+   "To",
+   "ma",
+   "te"
+  ],
+  "anlaut": "T",
+  "plural": "Tomaten",
+  "plMuster": "n",
+  "plSilben": [
+   "To",
+   "ma",
+   "ten"
+  ],
+  "kisten": [
+   "k7"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "tomate",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "essbar"
+  ],
+  "verwechselbar": []
+ },
+ "moehre": {
+  "wort": "Möhre",
+  "wortart": "nomen",
+  "genus": "f",
+  "silben": [
+   "Möh",
+   "re"
+  ],
+  "anlaut": "M",
+  "plural": "Möhren",
+  "plMuster": "n",
+  "plSilben": [
+   "Möh",
+   "ren"
+  ],
+  "kisten": [
+   "k7"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "karotte",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "essbar"
+  ],
+  "verwechselbar": []
+ },
+ "ei": {
+  "wort": "Ei",
+  "wortart": "nomen",
+  "genus": "n",
+  "silben": [
+   "Ei"
+  ],
+  "anlaut": "E",
+  "plural": "Eier",
+  "plMuster": "er",
+  "plSilben": [
+   "Ei",
+   "er"
+  ],
+  "kisten": [
+   "k7"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "ei",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "essbar"
+  ],
+  "verwechselbar": []
+ },
+ "birne": {
+  "wort": "Birne",
+  "wortart": "nomen",
+  "genus": "f",
+  "silben": [
+   "Bir",
+   "ne"
+  ],
+  "anlaut": "B",
+  "plural": "Birnen",
+  "plMuster": "n",
+  "plSilben": [
+   "Bir",
+   "nen"
+  ],
+  "kisten": [
+   "k7"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "birne",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "essbar"
+  ],
+  "verwechselbar": []
+ },
+ "orange": {
+  "wort": "Orange",
+  "wortart": "nomen",
+  "genus": "f",
+  "silben": [
+   "O",
+   "ran",
+   "ge"
+  ],
+  "anlaut": "O",
+  "plural": "Orangen",
+  "plMuster": "n",
+  "plSilben": [
+   "O",
+   "ran",
+   "gen"
+  ],
+  "kisten": [
+   "k7"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "orange",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "essbar"
+  ],
+  "verwechselbar": []
+ },
+ "butter": {
+  "wort": "Butter",
+  "wortart": "nomen",
+  "genus": "f",
+  "silben": [
+   "But",
+   "ter"
+  ],
+  "anlaut": "B",
+  "nurEinzahl": true,
+  "kisten": [
+   "k7"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "butter",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "essbar"
+  ],
+  "verwechselbar": []
+ },
+ "erdbeere": {
+  "wort": "Erdbeere",
+  "wortart": "nomen",
+  "genus": "f",
+  "silben": [
+   "Erd",
+   "bee",
+   "re"
+  ],
+  "anlaut": "E",
+  "plural": "Erdbeeren",
+  "plMuster": "n",
+  "plSilben": [
+   "Erd",
+   "bee",
+   "ren"
+  ],
+  "kisten": [
+   "k7"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "erdbeere",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "essbar"
+  ],
+  "verwechselbar": []
+ },
+ "traube": {
+  "wort": "Traube",
+  "wortart": "nomen",
+  "genus": "f",
+  "silben": [
+   "Trau",
+   "be"
+  ],
+  "anlaut": "T",
+  "plural": "Trauben",
+  "plMuster": "n",
+  "plSilben": [
+   "Trau",
+   "ben"
+  ],
+  "kisten": [
+   "k7"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "trauben",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "essbar"
+  ],
+  "verwechselbar": []
+ },
+ "essen": {
+  "wort": "essen",
+  "wortart": "verb",
+  "praesens": [
+   "esse",
+   "isst",
+   "isst",
+   "essen",
+   "esst",
+   "essen"
+  ],
+  "partizip": "gegessen",
+  "hilfsverb": "haben",
+  "trennbar": false,
+  "silben": [
+   "es",
+   "sen"
+  ],
+  "kisten": [
+   "k7"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "essen"
+ },
+ "trinken": {
+  "wort": "trinken",
+  "wortart": "verb",
+  "praesens": [
+   "trinke",
+   "trinkst",
+   "trinkt",
+   "trinken",
+   "trinkt",
+   "trinken"
+  ],
+  "partizip": "getrunken",
+  "hilfsverb": "haben",
+  "trennbar": false,
+  "silben": [
+   "trin",
+   "ken"
+  ],
+  "kisten": [
+   "k7"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "trinken"
+ },
+ "moegen": {
+  "wort": "mögen",
+  "wortart": "verb",
+  "praesens": [
+   "mag",
+   "magst",
+   "mag",
+   "mögen",
+   "mögt",
+   "mögen"
+  ],
+  "partizip": "gemocht",
+  "hilfsverb": "haben",
+  "trennbar": false,
+  "silben": [
+   "mö",
+   "gen"
+  ],
+  "kisten": [
+   "k7"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "moegen"
+ },
+ "lecker": {
+  "wort": "lecker",
+  "wortart": "adjektiv",
+  "steigerbar": true,
+  "silben": [
+   "le",
+   "cker"
+  ],
+  "kisten": [
+   "k7"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "lecker",
+  "komparativ": "leckerer"
+ },
+ "suess": {
+  "wort": "süß",
+  "wortart": "adjektiv",
+  "steigerbar": true,
+  "silben": [
+   "süß"
+  ],
+  "kisten": [
+   "k7"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "suess",
+  "komparativ": "süßer"
+ },
+ "kartoffel": {
+  "wort": "Kartoffel",
+  "wortart": "nomen",
+  "genus": "f",
+  "silben": [
+   "Kar",
+   "tof",
+   "fel"
+  ],
+  "anlaut": "K",
+  "plural": "Kartoffeln",
+  "plMuster": "n",
+  "plSilben": [
+   "Kar",
+   "tof",
+   "feln"
+  ],
+  "kisten": [
+   "k7"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 3,
+  "bild": "kartoffel",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "essbar"
+  ],
+  "verwechselbar": []
+ },
+ "gurke": {
+  "wort": "Gurke",
+  "wortart": "nomen",
+  "genus": "f",
+  "silben": [
+   "Gur",
+   "ke"
+  ],
+  "anlaut": "G",
+  "plural": "Gurken",
+  "plMuster": "n",
+  "plSilben": [
+   "Gur",
+   "ken"
+  ],
+  "kisten": [
+   "k7"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 3,
+  "bild": "gurke",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "essbar"
+  ],
+  "verwechselbar": []
+ },
+ "joghurt": {
+  "wort": "Joghurt",
+  "wortart": "nomen",
+  "genus": "m",
+  "silben": [
+   "Jo",
+   "ghurt"
+  ],
+  "anlaut": "J",
+  "plural": "Joghurts",
+  "plMuster": "s",
+  "plSilben": [
+   "Jo",
+   "ghurts"
+  ],
+  "kisten": [
+   "k7"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 3,
+  "bild": "joghurt",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "essbar"
+  ],
+  "verwechselbar": []
+ },
+ "nudel": {
+  "wort": "Nudel",
+  "wortart": "nomen",
+  "genus": "f",
+  "silben": [
+   "Nu",
+   "del"
+  ],
+  "anlaut": "N",
+  "plural": "Nudeln",
+  "plMuster": "n",
+  "plSilben": [
+   "Nu",
+   "deln"
+  ],
+  "kisten": [
+   "k7"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 3,
+  "bild": "nudeln",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "essbar"
+  ],
+  "verwechselbar": []
+ },
+ "reis": {
+  "wort": "Reis",
+  "wortart": "nomen",
+  "genus": "m",
+  "silben": [
+   "Reis"
+  ],
+  "anlaut": "R",
+  "nurEinzahl": true,
+  "kisten": [
+   "k7"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 3,
+  "bild": "reis",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "essbar"
+  ],
+  "verwechselbar": []
+ },
+ "muesli": {
+  "wort": "Müsli",
+  "wortart": "nomen",
+  "genus": "n",
+  "silben": [
+   "Müs",
+   "li"
+  ],
+  "anlaut": "M",
+  "plural": "Müslis",
+  "plMuster": "s",
+  "plSilben": [
+   "Müs",
+   "lis"
+  ],
+  "kisten": [
+   "k7"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 3,
+  "bild": "muesli",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "essbar"
+  ],
+  "verwechselbar": []
+ },
+ "zitrone": {
+  "wort": "Zitrone",
+  "wortart": "nomen",
+  "genus": "f",
+  "silben": [
+   "Zi",
+   "tro",
+   "ne"
+  ],
+  "anlaut": "Z",
+  "plural": "Zitronen",
+  "plMuster": "n",
+  "plSilben": [
+   "Zi",
+   "tro",
+   "nen"
+  ],
+  "kisten": [
+   "k7"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 3,
+  "bild": "zitrone",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "essbar"
+  ],
+  "verwechselbar": []
+ },
+ "salat": {
+  "wort": "Salat",
+  "wortart": "nomen",
+  "genus": "m",
+  "silben": [
+   "Sa",
+   "lat"
+  ],
+  "anlaut": "S",
+  "plural": "Salate",
+  "plMuster": "e",
+  "plSilben": [
+   "Sa",
+   "la",
+   "te"
+  ],
+  "kisten": [
+   "k7"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 3,
+  "bild": "salat",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "essbar"
+  ],
+  "verwechselbar": []
+ },
+ "suppe": {
+  "wort": "Suppe",
+  "wortart": "nomen",
+  "genus": "f",
+  "silben": [
+   "Sup",
+   "pe"
+  ],
+  "anlaut": "S",
+  "plural": "Suppen",
+  "plMuster": "n",
+  "plSilben": [
+   "Sup",
+   "pen"
+  ],
+  "kisten": [
+   "k7"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 3,
+  "bild": "suppe",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "essbar"
+  ],
+  "verwechselbar": []
+ },
+ "fleisch": {
+  "wort": "Fleisch",
+  "wortart": "nomen",
+  "genus": "n",
+  "silben": [
+   "Fleisch"
+  ],
+  "anlaut": "F",
+  "nurEinzahl": true,
+  "kisten": [
+   "k7"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 3,
+  "bild": "fleisch",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "essbar"
+  ],
+  "verwechselbar": []
+ },
+ "schinken": {
+  "wort": "Schinken",
+  "wortart": "nomen",
+  "genus": "m",
+  "silben": [
+   "Schin",
+   "ken"
+  ],
+  "anlaut": "S",
+  "plural": "Schinken",
+  "plMuster": "0",
+  "plSilben": [
+   "Schin",
+   "ken"
+  ],
+  "kisten": [
+   "k7"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 3,
+  "bild": "schinken",
+  "sprich": null,
+  "gruppen": [
+   "schwein"
+  ],
+  "merkmale": [
+   "essbar"
+  ],
+  "verwechselbar": []
+ },
+ "sauer": {
+  "wort": "sauer",
+  "wortart": "adjektiv",
+  "steigerbar": true,
+  "silben": [
+   "sau",
+   "er"
+  ],
+  "kisten": [
+   "k7"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 3,
+  "bild": "sauer-geschmack",
+  "komparativ": "saurer"
+ },
+ "satt": {
+  "wort": "satt",
+  "wortart": "adjektiv",
+  "steigerbar": true,
+  "silben": [
+   "satt"
+  ],
+  "kisten": [
+   "k7"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 3,
+  "bild": "satt",
+  "komparativ": "satter"
+ },
+ "hungrig": {
+  "wort": "hungrig",
+  "wortart": "adjektiv",
+  "steigerbar": true,
+  "silben": [
+   "hung",
+   "rig"
+  ],
+  "kisten": [
+   "k7"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 3,
+  "bild": "hungrig",
+  "komparativ": "hungriger"
+ },
+ "hunger": {
+  "wort": "Hunger",
+  "wortart": "nomen",
+  "genus": "m",
+  "silben": [
+   "Hun",
+   "ger"
+  ],
+  "anlaut": "H",
+  "nurEinzahl": true,
+  "kisten": [
+   "k7"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 3,
+  "bild": "hungrig",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [],
+  "verwechselbar": []
+ },
+ "durst": {
+  "wort": "Durst",
+  "wortart": "nomen",
+  "genus": "m",
+  "silben": [
+   "Durst"
+  ],
+  "anlaut": "D",
+  "nurEinzahl": true,
+  "kisten": [
+   "k7"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 3,
+  "bild": "durstig",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [],
+  "verwechselbar": []
+ },
+ "spielen": {
+  "wort": "spielen",
+  "wortart": "verb",
+  "praesens": [
+   "spiele",
+   "spielst",
+   "spielt",
+   "spielen",
+   "spielt",
+   "spielen"
+  ],
+  "partizip": "gespielt",
+  "hilfsverb": "haben",
+  "trennbar": false,
+  "silben": [
+   "spie",
+   "len"
+  ],
+  "kisten": [
+   "w3"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 1,
+  "bild": "spielen"
+ },
+ "laufen": {
+  "wort": "laufen",
+  "wortart": "verb",
+  "praesens": [
+   "laufe",
+   "läufst",
+   "läuft",
+   "laufen",
+   "lauft",
+   "laufen"
+  ],
+  "partizip": "gelaufen",
+  "hilfsverb": "sein",
+  "trennbar": false,
+  "silben": [
+   "lau",
+   "fen"
+  ],
+  "kisten": [
+   "w3"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 1,
+  "bild": "laufen"
+ },
+ "springen": {
+  "wort": "springen",
+  "wortart": "verb",
+  "praesens": [
+   "springe",
+   "springst",
+   "springt",
+   "springen",
+   "springt",
+   "springen"
+  ],
+  "partizip": "gesprungen",
+  "hilfsverb": "sein",
+  "trennbar": false,
+  "silben": [
+   "sprin",
+   "gen"
+  ],
+  "kisten": [
+   "w3"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 1,
+  "bild": "springen"
+ },
+ "schlafen": {
+  "wort": "schlafen",
+  "wortart": "verb",
+  "praesens": [
+   "schlafe",
+   "schläfst",
+   "schläft",
+   "schlafen",
+   "schlaft",
+   "schlafen"
+  ],
+  "partizip": "geschlafen",
+  "hilfsverb": "haben",
+  "trennbar": false,
+  "silben": [
+   "schla",
+   "fen"
+  ],
+  "kisten": [
+   "w3"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 1,
+  "bild": "schlafen"
+ },
+ "fahren": {
+  "wort": "fahren",
+  "wortart": "verb",
+  "praesens": [
+   "fahre",
+   "fährst",
+   "fährt",
+   "fahren",
+   "fahrt",
+   "fahren"
+  ],
+  "partizip": "gefahren",
+  "hilfsverb": "sein",
+  "trennbar": false,
+  "silben": [
+   "fah",
+   "ren"
+  ],
+  "kisten": [
+   "w3"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "fahren"
+ },
+ "stehen": {
+  "wort": "stehen",
+  "wortart": "verb",
+  "praesens": [
+   "stehe",
+   "stehst",
+   "steht",
+   "stehen",
+   "steht",
+   "stehen"
+  ],
+  "partizip": "gestanden",
+  "hilfsverb": "haben",
+  "trennbar": false,
+  "silben": [
+   "ste",
+   "hen"
+  ],
+  "kisten": [
+   "w3"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "stehen"
+ },
+ "liegen": {
+  "wort": "liegen",
+  "wortart": "verb",
+  "praesens": [
+   "liege",
+   "liegst",
+   "liegt",
+   "liegen",
+   "liegt",
+   "liegen"
+  ],
+  "partizip": "gelegen",
+  "hilfsverb": "haben",
+  "trennbar": false,
+  "silben": [
+   "lie",
+   "gen"
+  ],
+  "kisten": [
+   "w3"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "liegen"
+ },
+ "kochen": {
+  "wort": "kochen",
+  "wortart": "verb",
+  "praesens": [
+   "koche",
+   "kochst",
+   "kocht",
+   "kochen",
+   "kocht",
+   "kochen"
+  ],
+  "partizip": "gekocht",
+  "hilfsverb": "haben",
+  "trennbar": false,
+  "silben": [
+   "ko",
+   "chen"
+  ],
+  "kisten": [
+   "w3"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "kochen"
+ },
+ "singen": {
+  "wort": "singen",
+  "wortart": "verb",
+  "praesens": [
+   "singe",
+   "singst",
+   "singt",
+   "singen",
+   "singt",
+   "singen"
+  ],
+  "partizip": "gesungen",
+  "hilfsverb": "haben",
+  "trennbar": false,
+  "silben": [
+   "sin",
+   "gen"
+  ],
+  "kisten": [
+   "w3"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "singen"
+ },
+ "tanzen": {
+  "wort": "tanzen",
+  "wortart": "verb",
+  "praesens": [
+   "tanze",
+   "tanzt",
+   "tanzt",
+   "tanzen",
+   "tanzt",
+   "tanzen"
+  ],
+  "partizip": "getanzt",
+  "hilfsverb": "haben",
+  "trennbar": false,
+  "silben": [
+   "tan",
+   "zen"
+  ],
+  "kisten": [
+   "w3"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "tanzen"
+ },
+ "werfen": {
+  "wort": "werfen",
+  "wortart": "verb",
+  "praesens": [
+   "werfe",
+   "wirfst",
+   "wirft",
+   "werfen",
+   "werft",
+   "werfen"
+  ],
+  "partizip": "geworfen",
+  "hilfsverb": "haben",
+  "trennbar": false,
+  "silben": [
+   "wer",
+   "fen"
+  ],
+  "kisten": [
+   "w3"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "werfen"
+ },
+ "schwimmen": {
+  "wort": "schwimmen",
+  "wortart": "verb",
+  "praesens": [
+   "schwimme",
+   "schwimmst",
+   "schwimmt",
+   "schwimmen",
+   "schwimmt",
+   "schwimmen"
+  ],
+  "partizip": "geschwommen",
+  "hilfsverb": "sein",
+  "trennbar": false,
+  "silben": [
+   "schwim",
+   "men"
+  ],
+  "kisten": [
+   "w3"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "schwimmen"
+ },
+ "kaufen": {
+  "wort": "kaufen",
+  "wortart": "verb",
+  "praesens": [
+   "kaufe",
+   "kaufst",
+   "kauft",
+   "kaufen",
+   "kauft",
+   "kaufen"
+  ],
+  "partizip": "gekauft",
+  "hilfsverb": "haben",
+  "trennbar": false,
+  "silben": [
+   "kau",
+   "fen"
+  ],
+  "kisten": [
+   "w3"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "kaufen"
+ },
+ "machen": {
+  "wort": "machen",
+  "wortart": "verb",
+  "praesens": [
+   "mache",
+   "machst",
+   "macht",
+   "machen",
+   "macht",
+   "machen"
+  ],
+  "partizip": "gemacht",
+  "hilfsverb": "haben",
+  "trennbar": false,
+  "silben": [
+   "ma",
+   "chen"
+  ],
+  "kisten": [
+   "w3"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "machen"
+ },
+ "suchen": {
+  "wort": "suchen",
+  "wortart": "verb",
+  "praesens": [
+   "suche",
+   "suchst",
+   "sucht",
+   "suchen",
+   "sucht",
+   "suchen"
+  ],
+  "partizip": "gesucht",
+  "hilfsverb": "haben",
+  "trennbar": false,
+  "silben": [
+   "su",
+   "chen"
+  ],
+  "kisten": [
+   "w3"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "suchen"
+ },
+ "finden": {
+  "wort": "finden",
+  "wortart": "verb",
+  "praesens": [
+   "finde",
+   "findest",
+   "findet",
+   "finden",
+   "findet",
+   "finden"
+  ],
+  "partizip": "gefunden",
+  "hilfsverb": "haben",
+  "trennbar": false,
+  "silben": [
+   "fin",
+   "den"
+  ],
+  "kisten": [
+   "w3"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "finden"
+ },
+ "geben": {
+  "wort": "geben",
+  "wortart": "verb",
+  "praesens": [
+   "gebe",
+   "gibst",
+   "gibt",
+   "geben",
+   "gebt",
+   "geben"
+  ],
+  "partizip": "gegeben",
+  "hilfsverb": "haben",
+  "trennbar": false,
+  "silben": [
+   "ge",
+   "ben"
+  ],
+  "kisten": [
+   "w3"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 3,
+  "bild": "geben-alltag"
+ },
+ "nehmen": {
+  "wort": "nehmen",
+  "wortart": "verb",
+  "praesens": [
+   "nehme",
+   "nimmst",
+   "nimmt",
+   "nehmen",
+   "nehmt",
+   "nehmen"
+  ],
+  "partizip": "genommen",
+  "hilfsverb": "haben",
+  "trennbar": false,
+  "silben": [
+   "neh",
+   "men"
+  ],
+  "kisten": [
+   "w3"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 3,
+  "bild": "nehmen"
+ },
+ "holen": {
+  "wort": "holen",
+  "wortart": "verb",
+  "praesens": [
+   "hole",
+   "holst",
+   "holt",
+   "holen",
+   "holt",
+   "holen"
+  ],
+  "partizip": "geholt",
+  "hilfsverb": "haben",
+  "trennbar": false,
+  "silben": [
+   "ho",
+   "len"
+  ],
+  "kisten": [
+   "w3"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 3,
+  "bild": "holen"
+ },
+ "bringen": {
+  "wort": "bringen",
+  "wortart": "verb",
+  "praesens": [
+   "bringe",
+   "bringst",
+   "bringt",
+   "bringen",
+   "bringt",
+   "bringen"
+  ],
+  "partizip": "gebracht",
+  "hilfsverb": "haben",
+  "trennbar": false,
+  "silben": [
+   "brin",
+   "gen"
+  ],
+  "kisten": [
+   "w3"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 3,
+  "bild": "bringen"
+ },
+ "oeffnen": {
+  "wort": "öffnen",
+  "wortart": "verb",
+  "praesens": [
+   "öffne",
+   "öffnest",
+   "öffnet",
+   "öffnen",
+   "öffnet",
+   "öffnen"
+  ],
+  "partizip": "geöffnet",
+  "hilfsverb": "haben",
+  "trennbar": false,
+  "silben": [
+   "öff",
+   "nen"
+  ],
+  "kisten": [
+   "w3"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 3,
+  "bild": "aufmachen"
+ },
+ "aufstehen": {
+  "wort": "aufstehen",
+  "wortart": "verb",
+  "praesens": [
+   "stehe",
+   "stehst",
+   "steht",
+   "stehen",
+   "steht",
+   "stehen"
+  ],
+  "partizip": "aufgestanden",
+  "hilfsverb": "sein",
+  "trennbar": "auf",
+  "silben": [
+   "auf",
+   "ste",
+   "hen"
+  ],
+  "kisten": [
+   "w3"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 3,
+  "bild": "aufstehen"
+ },
+ "aufraeumen": {
+  "wort": "aufräumen",
+  "wortart": "verb",
+  "praesens": [
+   "räume",
+   "räumst",
+   "räumt",
+   "räumen",
+   "räumt",
+   "räumen"
+  ],
+  "partizip": "aufgeräumt",
+  "hilfsverb": "haben",
+  "trennbar": "auf",
+  "silben": [
+   "auf",
+   "räu",
+   "men"
+  ],
+  "kisten": [
+   "w3"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 3,
+  "bild": "aufraeumen"
+ },
+ "kommen": {
+  "wort": "kommen",
+  "wortart": "verb",
+  "praesens": [
+   "komme",
+   "kommst",
+   "kommt",
+   "kommen",
+   "kommt",
+   "kommen"
+  ],
+  "partizip": "gekommen",
+  "hilfsverb": "sein",
+  "trennbar": false,
+  "silben": [
+   "kom",
+   "men"
+  ],
+  "kisten": [
+   "w3"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "kommen"
+ },
+ "sein": {
+  "wort": "sein",
+  "wortart": "verb",
+  "praesens": [
+   "bin",
+   "bist",
+   "ist",
+   "sind",
+   "seid",
+   "sind"
+  ],
+  "partizip": "gewesen",
+  "hilfsverb": "sein",
+  "trennbar": false,
+  "silben": [
+   "sein"
+  ],
+  "kisten": [
+   "w3"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 1,
+  "bild": "sein"
+ },
+ "koennen": {
+  "wort": "können",
+  "wortart": "verb",
+  "praesens": [
+   "kann",
+   "kannst",
+   "kann",
+   "können",
+   "könnt",
+   "können"
+  ],
+  "partizip": "gekonnt",
+  "hilfsverb": "haben",
+  "trennbar": false,
+  "silben": [
+   "kön",
+   "nen"
+  ],
+  "kisten": [
+   "w3"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 3,
+  "bild": "koennen"
+ },
+ "wollen": {
+  "wort": "wollen",
+  "wortart": "verb",
+  "praesens": [
+   "will",
+   "willst",
+   "will",
+   "wollen",
+   "wollt",
+   "wollen"
+  ],
+  "partizip": "gewollt",
+  "hilfsverb": "haben",
+  "trennbar": false,
+  "silben": [
+   "wol",
+   "len"
+  ],
+  "kisten": [
+   "w3"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 3,
+  "bild": "moechten"
+ },
+ "muessen": {
+  "wort": "müssen",
+  "wortart": "verb",
+  "praesens": [
+   "muss",
+   "musst",
+   "muss",
+   "müssen",
+   "müsst",
+   "müssen"
+  ],
+  "partizip": "gemusst",
+  "hilfsverb": "haben",
+  "trennbar": false,
+  "silben": [
+   "müs",
+   "sen"
+  ],
+  "kisten": [
+   "w3"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 3,
+  "bild": "muessen"
+ },
+ "rot": {
+  "wort": "rot",
+  "wortart": "adjektiv",
+  "steigerbar": false,
+  "silben": [
+   "rot"
+  ],
+  "kisten": [
+   "w7"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 1,
+  "bild": "rot"
+ },
+ "blau": {
+  "wort": "blau",
+  "wortart": "adjektiv",
+  "steigerbar": false,
+  "silben": [
+   "blau"
+  ],
+  "kisten": [
+   "w7"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 1,
+  "bild": "blau"
+ },
+ "gelb": {
+  "wort": "gelb",
+  "wortart": "adjektiv",
+  "steigerbar": false,
+  "silben": [
+   "gelb"
+  ],
+  "kisten": [
+   "w7"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 1,
+  "bild": "gelb"
+ },
+ "gruen": {
+  "wort": "grün",
+  "wortart": "adjektiv",
+  "steigerbar": false,
+  "silben": [
+   "grün"
+  ],
+  "kisten": [
+   "w7"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 1,
+  "bild": "gruen"
+ },
+ "schwarz": {
+  "wort": "schwarz",
+  "wortart": "adjektiv",
+  "steigerbar": false,
+  "silben": [
+   "schwarz"
+  ],
+  "kisten": [
+   "w7"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 1,
+  "bild": "schwarz"
+ },
+ "weiss": {
+  "wort": "weiß",
+  "wortart": "adjektiv",
+  "steigerbar": false,
+  "silben": [
+   "weiß"
+  ],
+  "kisten": [
+   "w7"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 1,
+  "bild": "weiss-farbe"
+ },
+ "gross": {
+  "wort": "groß",
+  "wortart": "adjektiv",
+  "steigerbar": true,
+  "silben": [
+   "groß"
+  ],
+  "kisten": [
+   "w7"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 1,
+  "bild": "gross",
+  "komparativ": "größer"
+ },
+ "klein": {
+  "wort": "klein",
+  "wortart": "adjektiv",
+  "steigerbar": true,
+  "silben": [
+   "klein"
+  ],
+  "kisten": [
+   "w7"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 1,
+  "bild": "klein",
+  "komparativ": "kleiner"
+ },
+ "neu": {
+  "wort": "neu",
+  "wortart": "adjektiv",
+  "steigerbar": true,
+  "silben": [
+   "neu"
+  ],
+  "kisten": [
+   "w7"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "neu",
+  "komparativ": "neuer"
+ },
+ "lang": {
+  "wort": "lang",
+  "wortart": "adjektiv",
+  "steigerbar": true,
+  "silben": [
+   "lang"
+  ],
+  "kisten": [
+   "w7"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "lang",
+  "komparativ": "länger"
+ },
+ "kurz": {
+  "wort": "kurz",
+  "wortart": "adjektiv",
+  "steigerbar": true,
+  "silben": [
+   "kurz"
+  ],
+  "kisten": [
+   "w7"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "kurz",
+  "komparativ": "kürzer"
+ },
+ "kalt": {
+  "wort": "kalt",
+  "wortart": "adjektiv",
+  "steigerbar": true,
+  "silben": [
+   "kalt"
+  ],
+  "kisten": [
+   "w7"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "kalt",
+  "komparativ": "kälter"
+ },
+ "schnell": {
+  "wort": "schnell",
+  "wortart": "adjektiv",
+  "steigerbar": true,
+  "silben": [
+   "schnell"
+  ],
+  "kisten": [
+   "w7"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 3,
+  "bild": "schnell",
+  "komparativ": "schneller"
+ },
+ "langsam": {
+  "wort": "langsam",
+  "wortart": "adjektiv",
+  "steigerbar": true,
+  "silben": [
+   "lang",
+   "sam"
+  ],
+  "kisten": [
+   "w7"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 3,
+  "bild": "langsam",
+  "komparativ": "langsamer"
+ },
+ "laut": {
+  "wort": "laut",
+  "wortart": "adjektiv",
+  "steigerbar": true,
+  "silben": [
+   "laut"
+  ],
+  "kisten": [
+   "w7"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 3,
+  "bild": "laut",
+  "komparativ": "lauter"
+ },
+ "leise": {
+  "wort": "leise",
+  "wortart": "adjektiv",
+  "steigerbar": true,
+  "silben": [
+   "lei",
+   "se"
+  ],
+  "kisten": [
+   "w7"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 3,
+  "bild": "leise",
+  "komparativ": "leiser"
+ },
+ "er": {
+  "wort": "er",
+  "wortart": "funktion",
+  "silben": [
+   "er"
+  ],
+  "kisten": [
+   "w5"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": null
+ },
+ "sie": {
+  "wort": "sie",
+  "wortart": "funktion",
+  "silben": [
+   "sie"
+  ],
+  "kisten": [
+   "w5"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": null
+ },
+ "es": {
+  "wort": "es",
+  "wortart": "funktion",
+  "silben": [
+   "es"
+  ],
+  "kisten": [
+   "w5"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": null
+ },
+ "wir": {
+  "wort": "wir",
+  "wortart": "funktion",
+  "silben": [
+   "wir"
+  ],
+  "kisten": [
+   "w5"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": null
+ },
+ "ihr": {
+  "wort": "ihr",
+  "wortart": "funktion",
+  "silben": [
+   "ihr"
+  ],
+  "kisten": [
+   "w5"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": null
+ },
+ "in": {
+  "wort": "in",
+  "wortart": "funktion",
+  "silben": [
+   "in"
+  ],
+  "kisten": [
+   "w4"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "in"
+ },
+ "auf": {
+  "wort": "auf",
+  "wortart": "funktion",
+  "silben": [
+   "auf"
+  ],
+  "kisten": [
+   "w4"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "auf"
+ },
+ "unter": {
+  "wort": "unter",
+  "wortart": "funktion",
+  "silben": [
+   "un",
+   "ter"
+  ],
+  "kisten": [
+   "w4"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "unter"
+ },
+ "neben": {
+  "wort": "neben",
+  "wortart": "funktion",
+  "silben": [
+   "ne",
+   "ben"
+  ],
+  "kisten": [
+   "w4"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "neben"
+ },
+ "hinter": {
+  "wort": "hinter",
+  "wortart": "funktion",
+  "silben": [
+   "hin",
+   "ter"
+  ],
+  "kisten": [
+   "w4"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "hinter"
+ },
+ "vor": {
+  "wort": "vor",
+  "wortart": "funktion",
+  "silben": [
+   "vor"
+  ],
+  "kisten": [
+   "w4"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "vor"
+ },
+ "zwischen": {
+  "wort": "zwischen",
+  "wortart": "funktion",
+  "silben": [
+   "zwi",
+   "schen"
+  ],
+  "kisten": [
+   "w4"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "zwischen"
+ },
+ "ueber": {
+  "wort": "über",
+  "wortart": "funktion",
+  "silben": [
+   "ü",
+   "ber"
+  ],
+  "kisten": [
+   "w4"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "ueber"
+ },
+ "an": {
+  "wort": "an",
+  "wortart": "funktion",
+  "silben": [
+   "an"
+  ],
+  "kisten": [
+   "w4"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "an"
+ },
+ "t-shirt": {
+  "wort": "T-Shirt",
+  "wortart": "nomen",
+  "genus": "n",
+  "silben": [
+   "T-Shirt"
+  ],
+  "anlaut": "T",
+  "plural": "T-Shirts",
+  "plMuster": "s",
+  "plSilben": [
+   "T-Shirts"
+  ],
+  "kisten": [
+   "k6"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 1,
+  "bild": "t-shirt",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "kleidung",
+   "tragbar"
+  ],
+  "verwechselbar": []
  }
 }

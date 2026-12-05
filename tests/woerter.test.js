@@ -72,4 +72,24 @@ test('ablenker: aus vorgegebenem Pool', () => {
   assert.ok(a.every(x => pool.includes(x)));
 });
 
+test('Genus: Pflicht, außer bei Wörtern nur in der Mehrzahl', () => {
+  const ohne = Object.assign({}, W.stift); delete ohne.genus;
+  assert.ok(pruefeEintrag('x', ohne, BM).includes('genus fehlt'));
+  const eltern = Object.values(W).find(e => e.nurMehrzahl);
+  if (eltern) assert.deepStrictEqual(pruefeEintrag('x', eltern, BM), []);
+});
+test('Gegenleseliste dist/texte/woerterliste.txt', () => {
+  const ART = { m: 'der', f: 'die', n: 'das' };
+  const lines = ['Wortliste der DaZ-Lernapps – bitte gegenlesen (Artikel, Mehrzahl, Silben, Verbformen).', ''];
+  for (const [id, e] of Object.entries(W)) {
+    let l;
+    if (e.wortart === 'nomen') l = (e.nurMehrzahl ? 'die ' + e.wort + ' (nur Mehrzahl)' : ART[e.genus] + ' ' + e.wort + ' – ' + (e.nurEinzahl ? '(nur Einzahl)' : 'die ' + e.plural + ' (' + e.plSilben.join('·') + ')'));
+    else if (e.wortart === 'verb') l = e.wort + ' – ' + e.praesens.join(', ') + ' – ' + (e.hilfsverb === 'sein' ? 'ist ' : 'hat ') + e.partizip + (e.trennbar ? ' – trennbar: ' + e.trennbar : '');
+    else if (e.wortart === 'adjektiv') l = e.wort + (e.komparativ ? ' – ' + e.komparativ : '');
+    else l = e.wort;
+    lines.push(l + ' – Silben ' + e.silben.join('·') + ' – ' + e.kisten.join(',').toUpperCase() + ' – N' + e.niveau + ' – Bild: ' + (e.bild || '–'));
+  }
+  fs.mkdirSync(path.join(ROOT, 'dist', 'texte'), { recursive: true });
+  fs.writeFileSync(path.join(ROOT, 'dist', 'texte', 'woerterliste.txt'), lines.join('\n') + '\n');
+});
 console.log(n + ' Tests bestanden (Wortliste).');

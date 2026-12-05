@@ -56,8 +56,8 @@ def bild_ids() -> dict:
             out.setdefault(e["bild"], e["wort"])
     an = ROOT / "daten" / "anlaute.json"
     if an.exists():
-        for wid in json.loads(an.read_text(encoding="utf-8")).values():
-            out.setdefault(wid, wid)
+        for e in json.loads(an.read_text(encoding="utf-8")).values():     # {"A": {"wort": "Apfel", "bild": "apfel"}, …}
+            out.setdefault(e["bild"], e["wort"])
     return out
 
 
@@ -113,6 +113,16 @@ def kontaktbogen(manifest: dict) -> Path:
             st = "kein Bild" if not e.get("bild") else ("fehlt" if not b else ("freigegeben" if b.get("approved") else ("abgelehnt" if b.get("abgelehnt") else "offen")))
             rows.append(f'<tr><td>{img}</td><td>{wort} <small>N{e["niveau"]}</small></td><td>{html.escape(pl)}</td><td>{html.escape(sil)}</td>'
                         f'<td><button onclick="say(\'{say}\')">🔊</button></td><td><code>{html.escape(e.get("bild") or "")}</code></td><td class="s-{st.replace(" ", "")}">{st}</td></tr>')
+        rows.append("</table>")
+    an = ROOT / "daten" / "anlaute.json"
+    if an.exists():
+        rows.append("<h2>Anlauttabelle</h2><table><tr><th>Bild</th><th>Laut</th><th>Wort</th><th></th><th>Bild-ID</th></tr>")
+        for laut, e in json.loads(an.read_text(encoding="utf-8")).items():
+            b = manifest.get(e["bild"])
+            img = f'<img src="{html.escape(b["file"])}" alt="">' if b else "–"
+            hinweis = " <small>(Laut im Wort, nicht eindeutig am Anfang)</small>" if laut in ("X", "Y") else ""
+            rows.append(f'<tr><td>{img}</td><td><b>{html.escape(laut)}</b></td><td>{html.escape(e["wort"])}{hinweis}</td>'
+                        f'<td><button onclick="say(\'{html.escape(e["wort"], quote=True)}\')">🔊</button></td><td><code>{html.escape(e["bild"])}</code></td></tr>')
         rows.append("</table>")
     page = f"""<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><title>Kontaktbogen BildWort – DaZ-Lernapps</title>
 <style>body{{font-family:sans-serif;margin:1.5rem;color:#2f3437}} table{{border-collapse:collapse;margin-bottom:1.5rem}} td,th{{border:1px solid #d9dde0;padding:.3rem .6rem;text-align:left}}

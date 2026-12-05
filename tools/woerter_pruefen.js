@@ -17,7 +17,7 @@ function pruefeEintrag(id, e, bm) {
   if (!e || typeof e !== 'object') return ['kein Objekt'];
   if (!e.wort) f.push('wort fehlt');
   if (!WORTARTEN.includes(e.wortart)) return f.concat('wortart unbekannt');
-  for (const k of PFLICHT[e.wortart]) if (e[k] == null) f.push(k + ' fehlt');
+  for (const k of PFLICHT[e.wortart]) if (e[k] == null && !(k === 'genus' && e.nurMehrzahl)) f.push(k + ' fehlt');
   if (![1, 2].includes(e.niveau)) f.push('niveau muss 1 oder 2 sein');
   if (!Array.isArray(e.kisten) || !e.kisten.length) f.push('kisten fehlt');
   if (Array.isArray(e.silben) && e.silben.join('') !== e.wort) f.push('silben ≠ wort');

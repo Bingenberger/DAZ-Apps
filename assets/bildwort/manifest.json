@@ -1,4 +1,4548 @@
 {
+ "ablauf": {
+  "id": "ablauf",
+  "revision": "ablauf-grund-01",
+  "word": "Reihenfolge",
+  "label": "Ablauf",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/fecf3e3c7459d1f73279a8a27c9b4079067c186243b0d97a3bbdeea0691e4823.png",
+  "file": "ablauf.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "abschreiben": {
+  "id": "abschreiben",
+  "revision": "abschreiben-grund-01",
+  "word": "abschreiben",
+  "label": "abschreiben",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/256cb88fed87b2a191dc1b78f369c70ffbf8678393aa7137668e406f230d7fc0.svg",
+  "file": "abschreiben.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "aermel": {
+  "id": "aermel",
+  "revision": "aermel-grund-01",
+  "word": "Ärmel",
+  "label": "Ärmel",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/2584aea07b3e040b85b4ca7c2e9c9ac8f5f81ab36aa859980e9671f4765af06d.png",
+  "file": "aermel.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "alt": {
+  "id": "alt",
+  "revision": "alt-grund-01",
+  "word": "alt",
+  "label": "alt",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/aae64ddf3a2782bdee176a7db6f69fdaf207d5a04d98985ac8c0277f3262dad1.png",
+  "file": "alt.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "an": {
+  "id": "an",
+  "revision": "an-grund-01",
+  "word": "an",
+  "label": "an",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/c51e8eba9c341a3cba144cff1b2dfae2ae24c8b54f1c8606283e872b1858a90e.svg",
+  "file": "an.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "angst": {
+  "id": "angst",
+  "revision": "angst-grund-01",
+  "word": "ängstlich",
+  "label": "Angst",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/0d34d0d5076fb7a11942a07f1f62918bb56f7ddf7fa3906337591deb5bb5136a.png",
+  "file": "angst.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "ankreuzen": {
+  "id": "ankreuzen",
+  "revision": "ankreuzen-grund-01",
+  "word": "ankreuzen",
+  "label": "ankreuzen",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/121c04841901d9b8cd36aabdcaf9b27234c1cf2596af803357a9009d54798df1.png",
+  "file": "ankreuzen.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "antworten": {
+  "id": "antworten",
+  "revision": "antworten-grund-01",
+  "word": "Antwort",
+  "label": "antworten",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/977efe808172fb9ff7be3451ecce101045f308b28db42a930f3a913ec88d0913.png",
+  "file": "antworten.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "anziehen": {
+  "id": "anziehen",
+  "revision": "anziehen-grund-01",
+  "word": "anziehen",
+  "label": "anziehen",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/28ce6a58cb17377702b450d35918f5b22a19c9e71d9303f84b2075f97489927b.svg",
+  "file": "anziehen.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "apfel": {
+  "id": "apfel",
+  "revision": "apfel-kueche-01",
+  "word": "Apfel",
+  "label": "Apfel",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/a1f42b7995e02e29d96422d0fc7da1c9b45d728b09628c9e6f42b5c332aec16f.png",
+  "file": "apfel.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "arbeitsblatt": {
+  "id": "arbeitsblatt",
+  "revision": "arbeitsblatt-grund-01",
+  "word": "Arbeitsblatt",
+  "label": "Arbeitsblatt",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/bc0934f64d131a5f17c2ee74ba656ec24b754b73922a1aa685c9350a2566269c.svg",
+  "file": "arbeitsblatt.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "arm": {
+  "id": "arm",
+  "revision": "arm-grund-01",
+  "word": "Arm",
+  "label": "Arm",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/ec2308a98ef4cd01df9e5aa2fd50e3bfee63f5945beb5dc49dd5e489fbec689b.png",
+  "file": "arm.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "auf": {
+  "id": "auf",
+  "revision": "auf-01",
+  "word": "auf",
+  "label": "auf",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/6f420f1dbe632a555b8f1c5d0c1fea0c7404daa68ec9de0b584f96c8afd709dd.svg",
+  "file": "auf.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "aufgabe": {
+  "id": "aufgabe",
+  "revision": "aufgabe-grund-01",
+  "word": "Aufgabe",
+  "label": "Aufgabe",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/e72329c63fe63e9c6a2d4eb963d6b315064ee9edd775b7ffbd53b66adfaa006a.svg",
+  "file": "aufgabe.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "aufgeregt": {
+  "id": "aufgeregt",
+  "revision": "aufgeregt-grund-01",
+  "word": "aufgeregt",
+  "label": "aufgeregt",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/5f648423ddd8e41c42ab822ce00204ee80805ba51c1367a11887d1f5b417fc35.svg",
+  "file": "aufgeregt.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "aufmachen": {
+  "id": "aufmachen",
+  "revision": "aufmachen-01",
+  "word": "öffnen",
+  "label": "aufmachen",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/5cd372dcb867302b313d3325f725424a5f61ac280fc4b178b4a5fae4f2c4cf9c.svg",
+  "file": "aufmachen.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "aufraeumen": {
+  "id": "aufraeumen",
+  "revision": "aufraeumen-kueche-01",
+  "word": "aufräumen",
+  "label": "aufräumen",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/0a13ce1613723dc5049b60c2b4bfd694d5e4d67a2559dcc0bf73a0197100edeb.svg",
+  "file": "aufraeumen.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "aufstehen": {
+  "id": "aufstehen",
+  "revision": "aufstehen-grund-01",
+  "word": "aufstehen",
+  "label": "aufstehen",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/f07238764b859bd9bd5b06968c3520e0dd0fce39707b45f559c072a3813c1e10.png",
+  "file": "aufstehen.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "auge": {
+  "id": "auge",
+  "revision": "auge-grund-01",
+  "word": "Auge",
+  "label": "Auge",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/3ed08a4bb3e2d6574073b7437c062f1e3fa4133d95f98acfc2ee970edc337d26.png",
+  "file": "auge.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "ausflug": {
+  "id": "ausflug",
+  "revision": "ausflug-grund-01",
+  "word": "Ausflug",
+  "label": "Ausflug",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/cf240362e2b0edf619851a5adee35fe534b5a06a1a91159a77b72922549e8771.svg",
+  "file": "ausflug.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "ausleihen": {
+  "id": "ausleihen",
+  "revision": "ausleihen-grund-01",
+  "word": "ausleihen",
+  "label": "ausleihen",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/dc006e0c51702cb804f72b688315c7c275c3f38b6f56fd230f752a7099b357db.png",
+  "file": "ausleihen.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "ausziehen": {
+  "id": "ausziehen",
+  "revision": "ausziehen-grund-01",
+  "word": "ausziehen",
+  "label": "ausziehen",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/a4c2af4db45516190b8dc080c1e90d7054857904fba838d2292717bd8050f92f.svg",
+  "file": "ausziehen.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "auto": {
+  "id": "auto",
+  "revision": "auto-grund-01",
+  "word": "Auto",
+  "label": "Auto",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/e83a4fceca770fa6dc3324489b9d76c4346dcf75a1c06f924026ebcad770d93c.png",
+  "file": "auto.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "baby": {
+  "id": "baby",
+  "revision": "baby-grund-01",
+  "word": "Baby",
+  "label": "Baby",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/255df8bf63ceb9f96a1b6c76a82e7a1fbedbfd37d33b08a41df30e3672f513f2.png",
+  "file": "baby.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "badeanzug": {
+  "id": "badeanzug",
+  "revision": "badeanzug-grund-01",
+  "word": "Badeanzug",
+  "label": "Badeanzug",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/7de67385896b9d92f97362e280dad6412add5d9620bfb4f45bb06b75f5f99d7e.svg",
+  "file": "badeanzug.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "badehose": {
+  "id": "badehose",
+  "revision": "badehose-grund-01",
+  "word": "Badehose",
+  "label": "Badehose",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/52e029eb757d287c8c3c31cbd74882f5b12c527d17903a8c9f5894d2e9030951.svg",
+  "file": "badehose.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "ball": {
+  "id": "ball",
+  "revision": "ball-grund-01",
+  "word": "Ball",
+  "label": "Ball",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/d282bd33d0840bb1582eb9911e7cc95a262c65f5be1526d6187e8e84ff90a272.png",
+  "file": "ball.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "banane": {
+  "id": "banane",
+  "revision": "banane-kueche-01",
+  "word": "Banane",
+  "label": "Banane",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/8b26e91ac1fcebfc42cfb2241b7406eb2e7d65ea37a22d9f9cf19e0e58c2f09b.svg",
+  "file": "banane.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "bastelschere": {
+  "id": "bastelschere",
+  "revision": "bastelschere-grund-01",
+  "word": "Schere",
+  "label": "Bastelschere",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/5c5e761c3c7d08f5b32a6eb7c9ac386e38a091c179bec87e0f65a6ef74a6637d.svg",
+  "file": "bastelschere.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "bauch": {
+  "id": "bauch",
+  "revision": "bauch-grund-01",
+  "word": "Bauch",
+  "label": "Bauch",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/c360b62512863b6e8cc9602c28e37916aee3f9f490f0d274755289f1af087a3d.png",
+  "file": "bauch.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "bein": {
+  "id": "bein",
+  "revision": "bein-grund-01",
+  "word": "Bein",
+  "label": "Bein",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/18379ca37c7b61e53a148591184b397dc65d1fa447fbf62568abd2fca1693ae2.png",
+  "file": "bein.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "beispiel": {
+  "id": "beispiel",
+  "revision": "beispiel-grund-01",
+  "word": "Beispiel",
+  "label": "Beispiel",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/1080cc4aebc01118f3ffdb3439b8f6c76f785e4bd15fb08a635227cd4e8f6fa6.png",
+  "file": "beispiel.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "besuchen": {
+  "id": "besuchen",
+  "revision": "besuchen-grund-01",
+  "word": "besuchen",
+  "label": "besuchen",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/ea9ad5c95444e7ee3cc9acbd3658c10a839164fb12f49d74352cef2a57307559.svg",
+  "file": "besuchen.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "bewegen": {
+  "id": "bewegen",
+  "revision": "bewegen-grund-01",
+  "word": "bewegen",
+  "label": "bewegen",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/e7b59ed3f24481adc47350fbd05fd3f5c844baff024dfd43b21deae260cdc54b.svg",
+  "file": "bewegen.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "bibliothek": {
+  "id": "bibliothek",
+  "revision": "bibliothek-grund-01",
+  "word": "Bücherei",
+  "label": "Bibliothek",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/9875436d81d091805d25ad751375993c7a4617095591e19350423e1fe6d31bd0.png",
+  "file": "bibliothek.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "bild": {
+  "id": "bild",
+  "revision": "bild-grund-01",
+  "word": "Bild",
+  "label": "Bild",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/c3d77ff371a9cc96b30871d1f3c0ee4f672412fc1159b34025e25dc08bac738b.svg",
+  "file": "bild.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "birne": {
+  "id": "birne",
+  "revision": "birne-kueche-01",
+  "word": "Birne",
+  "label": "Birne",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/293199d689daaac6e5bd28167ec763bfc53eeba2b0cbfbe124b48371b6071854.png",
+  "file": "birne.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "bitte": {
+  "id": "bitte",
+  "revision": "bitte-grund-01",
+  "word": "bitte",
+  "label": "bitte",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/35ff0ee92c5bc3bf4ca029c2e4354af7e79e64e8c75552d09fa3a5b2e180bb9e.png",
+  "file": "bitte.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "blatt": {
+  "id": "blatt",
+  "revision": "blatt-grund-01",
+  "word": "Blatt",
+  "label": "Blatt",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/2694e92279bbd66504581eaa6ed252013feab3f78172e992d1d505931490347d.png",
+  "file": "blatt.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "blau": {
+  "id": "blau",
+  "revision": "blau-grund-01",
+  "word": "blau",
+  "label": "blau",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/15e61f9ded6ae28a5bf8143fd121834fc95c715989c7e06231a0b383a592fffb.png",
+  "file": "blau.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "bleistift": {
+  "id": "bleistift",
+  "revision": "bleistift-grund-01",
+  "word": "Bleistift",
+  "label": "Bleistift",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/aec9a70718dbbc282807abb4bfc009664d36a38e62060a2391644b7cc8c4a3ae.png",
+  "file": "bleistift.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "brauchen": {
+  "id": "brauchen",
+  "revision": "brauchen-grund-01",
+  "word": "brauchen",
+  "label": "brauchen",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/a36ff90af3077ecf821810a37db88006250b5d7fc28e2335aac83df9818a4b58.png",
+  "file": "brauchen.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "brille": {
+  "id": "brille",
+  "revision": "brille-grund-01",
+  "word": "Brille",
+  "label": "Brille",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/5aeee477cc4adb9570a4362a8c40dd0e53e64cebd9711c122d1ea45d70032a67.png",
+  "file": "brille.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "bringen": {
+  "id": "bringen",
+  "revision": "bringen-grund-01",
+  "word": "bringen",
+  "label": "bringen",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/5e5db986df7821342968670783674e762d76a035ab8ef65b19d1e1fc859a38c4.svg",
+  "file": "bringen.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "brot": {
+  "id": "brot",
+  "revision": "brot-grund-01",
+  "word": "Brot",
+  "label": "Brot",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/c247697cff3db645341f3647bb608210dcf7d93344c08ca2888ae3d13043e85c.png",
+  "file": "brot.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "bruder": {
+  "id": "bruder",
+  "revision": "bruder-grund-01",
+  "word": "Bruder",
+  "label": "Bruder",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/c4ad330670ab724a92c968134f9f44be22ddcebe1e96882c0cb9587df0c873d8.png",
+  "file": "bruder.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "buch": {
+  "id": "buch",
+  "revision": "buch-grund-01",
+  "word": "Buch",
+  "label": "Buch",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/a13c5b03bfadcf269b38d2541e3510c6a64f2b62ef6dd3dc40992aa0ce8acbfc.png",
+  "file": "buch.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "buntstift": {
+  "id": "buntstift",
+  "revision": "buntstift-grund-01",
+  "word": "Buntstift",
+  "label": "Buntstift",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/6756c3c79ca0cc69ec198ba21d7740f89726515836792603f88d165ad758175e.svg",
+  "file": "buntstift.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "butter": {
+  "id": "butter",
+  "revision": "butter-kueche-01",
+  "word": "Butter",
+  "label": "Butter",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/d81b897eef3c63a156df6fc1d728eadffb35a3065413da28d94fb9695e9b58e1.png",
+  "file": "butter.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "chamaeleon": {
+  "id": "chamaeleon",
+  "revision": "chamaeleon-grund-01",
+  "word": "Chamäleon",
+  "label": "Chamäleon",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/8d354fb2cc4dfe9779f8a8386defa37e4522fe9f0f983554157c2410d05fd73b.png",
+  "file": "chamaeleon.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "clown": {
+  "id": "clown",
+  "revision": "clown-grund-01",
+  "word": "Clown",
+  "label": "Clown",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/97a3aa82ba76a44a3bb1a725d4c71ac4100cc42a506535355097552441365461.png",
+  "file": "clown.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "computer": {
+  "id": "computer",
+  "revision": "computer-grund-01",
+  "word": "Computer",
+  "label": "Computer",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/ca763bd27679d21f578bf68350871abe129e29b1b6a11079270a163f1041219b.svg",
+  "file": "computer.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "cousin": {
+  "id": "cousin",
+  "revision": "cousin-grund-01",
+  "word": "Cousin",
+  "label": "Cousin",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/698161d0f6c1090a3abb060ce6bf7b212e5ef09e56e5c8ac785d409cb774f7ff.svg",
+  "file": "cousin.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "cousine": {
+  "id": "cousine",
+  "revision": "cousine-grund-01",
+  "word": "Cousine",
+  "label": "Cousine",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/8e33d2f07eae9fbe609106fa4e1aae28062944e8791c157a1c10f38adc4ef50f.svg",
+  "file": "cousine.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "dach": {
+  "id": "dach",
+  "revision": "dach-grund-01",
+  "word": "Dach",
+  "label": "Dach",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/329cfc43b891245d76b297d6479cdcc431beed0f561546951f93a176c057f803.svg",
+  "file": "dach.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "danke": {
+  "id": "danke",
+  "revision": "danke-grund-01",
+  "word": "danke",
+  "label": "danke",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/36d87f7bdd4c4cfd3069c57d418e426c87c948c2042bdb87d37b8e2db789b4fb.svg",
+  "file": "danke.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "daumen": {
+  "id": "daumen",
+  "revision": "daumen-grund-01",
+  "word": "Daumen",
+  "label": "Daumen",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/cac6717fbfd09beaff52691fca38609b63af9945e3fa5027c0dc0f181bd13308.png",
+  "file": "daumen.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "deutsch-sprache": {
+  "id": "deutsch-sprache",
+  "revision": "deutsch-sprache-grund-01",
+  "word": "Deutsch",
+  "label": "Deutsch (Sprache)",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/f7d2aa1ee8da2ac00668c6e4c93ada0b452f358521321c61173cbe73b6aa3e66.png",
+  "file": "deutsch-sprache.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "durstig": {
+  "id": "durstig",
+  "revision": "durstig-grund-01",
+  "word": "Durst",
+  "label": "durstig",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/2fe0a46fc9e1cae700a8689c7ee4b60b5bea7e5d6a62bd09b3c548976850ca3b.svg",
+  "file": "durstig.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "ei": {
+  "id": "ei",
+  "revision": "ei-kueche-01",
+  "word": "Ei",
+  "label": "Ei",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/d219cf0f73b5aff1ca49da17714ad0fe24b79ec110a7e1cd8e1b1f0caad8d421.png",
+  "file": "ei.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "einkreisen": {
+  "id": "einkreisen",
+  "revision": "einkreisen-grund-01",
+  "word": "einkreisen",
+  "label": "einkreisen",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/768fec5bdefcbba284ea3828ee720137558932953660f01795cdbaf8ce46c84a.svg",
+  "file": "einkreisen.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "eis": {
+  "id": "eis",
+  "revision": "eis-grund-01",
+  "word": "Eis",
+  "label": "Eis",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/dd4231685ee7e667b8999aab5019d1453c91b9ed6631a023de4b538443d9bafc.png",
+  "file": "eis.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "ellbogen": {
+  "id": "ellbogen",
+  "revision": "ellbogen-grund-01",
+  "word": "Ellenbogen",
+  "label": "Ellbogen",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/7287cb985c223c605f379463b239b7710245d0cbd77c2c95c63227aa198d9566.svg",
+  "file": "ellbogen.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "eltern": {
+  "id": "eltern",
+  "revision": "eltern-grund-01",
+  "word": "Eltern",
+  "label": "Eltern",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/0b6471d49e575e640f1a0c761c080d0e3bbfcd0bc2523783d1180b7529f509fc.svg",
+  "file": "eltern.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "erdbeere": {
+  "id": "erdbeere",
+  "revision": "erdbeere-kueche-01",
+  "word": "Erdbeere",
+  "label": "Erdbeere",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/c97d1cec26e7eca11e8cb317b2066b6e3390b8e9fe584dd96b03dfef76f6ced9.png",
+  "file": "erdbeere.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "ergaenzen": {
+  "id": "ergaenzen",
+  "revision": "ergaenzen-grund-01",
+  "word": "ergänzen",
+  "label": "ergänzen",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/004bf04e7e268feabf15a6f602926a355159baf01be6ff2f75f56e6ad14361e6.svg",
+  "file": "ergaenzen.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "erklaeren": {
+  "id": "erklaeren",
+  "revision": "erklaeren-grund-01",
+  "word": "erklären",
+  "label": "erklären",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/50b12c4133cf53dd896c879792d9fc4f0de91da62ab04b50ae1d3750079bcd14.png",
+  "file": "erklaeren.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "erzaehlen": {
+  "id": "erzaehlen",
+  "revision": "erzaehlen-grund-01",
+  "word": "erzählen",
+  "label": "erzählen",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/c68d7c6e84f4882afd576447c1034033a3065040709ae6c9d6f4b079e1463414.svg",
+  "file": "erzaehlen.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "esel": {
+  "id": "esel",
+  "revision": "esel-grund-01",
+  "word": "Esel",
+  "label": "Esel",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/a9edb5e2d6346b5e17117cd73508875715b621e572f0cbfda629603ec9eba428.png",
+  "file": "esel.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "essen": {
+  "id": "essen",
+  "revision": "essen-01",
+  "word": "essen",
+  "label": "essen",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/57cb72bed3a2eda0e6aa1f2a98cb9c05ebddd967a860b1dc34efcde2e5e085e6.svg",
+  "file": "essen.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "eule": {
+  "id": "eule",
+  "revision": "eule-grund-01",
+  "word": "Eule",
+  "label": "Eule",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/d8906667e5354d4b55fc4f109f31c919bcd7df7658b9c26c189ef598eb886070.png",
+  "file": "eule.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "fahren": {
+  "id": "fahren",
+  "revision": "fahren-grund-01",
+  "word": "fahren",
+  "label": "fahren",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/079f5eb0abc2632aa0df48c03f29812f39252764d79d2b93b78a13522192a955.svg",
+  "file": "fahren.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "familie": {
+  "id": "familie",
+  "revision": "familie-grund-01",
+  "word": "Familie",
+  "label": "Familie",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/44f2f8c7af004599cb26bbf7dc3aad571d0e5495b2db99cbacbde5c4712fa203.png",
+  "file": "familie.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "federmaeppchen": {
+  "id": "federmaeppchen",
+  "revision": "federmaeppchen-grund-01",
+  "word": "Federmäppchen",
+  "label": "Federmäppchen",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/58cb2aa6e98e971fb38d57011019acc0d87a11840d8a9fe418acf53278defe53.png",
+  "file": "federmaeppchen.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "fenster": {
+  "id": "fenster",
+  "revision": "fenster-grund-01",
+  "word": "Fenster",
+  "label": "Fenster",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/6b65898806ce83a9b2e385b7352a542c268628d7a1b504cc48af937dd477f546.png",
+  "file": "fenster.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "fest": {
+  "id": "fest",
+  "revision": "fest-grund-01",
+  "word": "Feier",
+  "label": "Fest",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/eb416334aa1aad921cab368e597d11cd85ed53a7ec1792353ad0704e1b215d86.png",
+  "file": "fest.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "finden": {
+  "id": "finden",
+  "revision": "finden-grund-01",
+  "word": "finden",
+  "label": "finden",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/cb8d691ba078e376cb57e0b96a2b970f89f647fc672ebfdadecb775b228a46e9.png",
+  "file": "finden.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "finger": {
+  "id": "finger",
+  "revision": "finger-grund-01",
+  "word": "Finger",
+  "label": "Finger",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/5039b3d66bdd142cb6e8523c9ddc05e4501b6a1ed9406768e3008c1ffcd810b2.svg",
+  "file": "finger.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "fisch": {
+  "id": "fisch",
+  "revision": "fisch-grund-01",
+  "word": "Fisch",
+  "label": "Fisch",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/5bf19973777c4007badf87e4cde71ba9e3066b561446c30a4aa9f6cb5a34d78f.png",
+  "file": "fisch.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "fleisch": {
+  "id": "fleisch",
+  "revision": "fleisch-grund-01",
+  "word": "Fleisch",
+  "label": "Fleisch",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/597d743c0820d1d0b84a81fdf2eb45036908675c74c65c80f0f712c49825d3bd.png",
+  "file": "fleisch.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "flur": {
+  "id": "flur",
+  "revision": "flur-grund-01",
+  "word": "Flur",
+  "label": "Flur",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/2496ff9c640d5ef348b27593f73d5073733cc9448ade249ade8b22d3f5258420.svg",
+  "file": "flur.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "frage": {
+  "id": "frage",
+  "revision": "frage-grund-01",
+  "word": "Frage",
+  "label": "Frage",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/2f1a95b1c056bb50f8a18924bc99dad53d4299be91a38b62a9e2f1242791872a.png",
+  "file": "frage.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "fragen": {
+  "id": "fragen",
+  "revision": "fragen-grund-01",
+  "word": "fragen",
+  "label": "fragen",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/63f6e85fbe250eca57bca73a3adf1aa61f0a9d7d2135b0c8ed89ea4b9ac59d73.png",
+  "file": "fragen.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "frau": {
+  "id": "frau",
+  "revision": "frau-grund-01",
+  "word": "Frau",
+  "label": "Frau",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/b3b2f9d7914f3f4f89e0565197ef5c2b7f2609cafa96e87146a293c952a2fc6e.svg",
+  "file": "frau.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "freund": {
+  "id": "freund",
+  "revision": "freund-grund-01",
+  "word": "Freund",
+  "label": "Freund",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/ade77c947744cd438f58fd5b197aaffe909fc4caf5978cdbb2bf5085e5f8047c.png",
+  "file": "freund.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "freundin-var-brille": {
+  "id": "freundin-var-brille",
+  "revision": "freundin-var-brille-grund-01",
+  "word": "Freundin",
+  "label": "Freundin (Brille)",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/0213dacabbf649ed322e8380b6332e8fa33579b66909b0f5240818f55609cf74.svg",
+  "file": "freundin-var-brille.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "froh": {
+  "id": "froh",
+  "revision": "froh-grund-01",
+  "word": "froh",
+  "label": "froh",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/e55a487c7a16b6820509a91253c93a0405ee98778d3a726599ced637d434318f.svg",
+  "file": "froh.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "fuehlen": {
+  "id": "fuehlen",
+  "revision": "fuehlen-grund-01",
+  "word": "fühlen",
+  "label": "fühlen",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/d8d8e637899aa6521e1a7a2324619122e709b3e3b5f7fe2bc7a7e87ea2eb7a2c.png",
+  "file": "fuehlen.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "fueller": {
+  "id": "fueller",
+  "revision": "fueller-grund-01",
+  "word": "Füller",
+  "label": "Füller",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/d24bc5b58b22a3758b6dc2c101ab1b9fb2470296320f4bc5bf50b1a34f9f7666.svg",
+  "file": "fueller.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "fuss": {
+  "id": "fuss",
+  "revision": "fuss-grund-01",
+  "word": "Fuß",
+  "label": "Fuß",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/66f69ae05e131d1db53254bba8bbe354753750f6ab4ee09eaf27a460c4158bdd.svg",
+  "file": "fuss.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "gabel": {
+  "id": "gabel",
+  "revision": "gabel-kueche-01",
+  "word": "Gabel",
+  "label": "Gabel",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/4503fb53062f5df59850c13e8b1f5e66e790dc122ba4a98d74e222dc46f44176.png",
+  "file": "gabel.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "garderobe": {
+  "id": "garderobe",
+  "revision": "garderobe-grund-01",
+  "word": "Garderobe",
+  "label": "Garderobe",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/05c18fbd96b6a437948786036ccf32760d1880be17b6d7cd80df314088b1a53a.svg",
+  "file": "garderobe.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "geben-alltag": {
+  "id": "geben-alltag",
+  "revision": "geben-alltag-grund-01",
+  "word": "geben",
+  "label": "geben",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/681e3bd8c957b43a9aa5b28ecbcc1f456a9c86b1dfec9fd4ad4c6ed549fd0ada.png",
+  "file": "geben-alltag.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "geburtstag": {
+  "id": "geburtstag",
+  "revision": "geburtstag-grund-01",
+  "word": "Geburtstag",
+  "label": "Geburtstag",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/e380f2be052a8640760a64787aebaaa5ccd4be70f38080aafa61f95ae0fa642c.svg",
+  "file": "geburtstag.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "gefuehle": {
+  "id": "gefuehle",
+  "revision": "gefuehle-grund-01",
+  "word": "Gefühl",
+  "label": "Gefühle",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/b8797607e65d0bd419df0b20bee686c5e2a664b8d4699456d4552d6cb89539aa.svg",
+  "file": "gefuehle.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "gehen": {
+  "id": "gehen",
+  "revision": "gehen-grund-01",
+  "word": "gehen",
+  "label": "gehen",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/0682d9e47b94983deb8d839968c1ccafe51d6a0f6b311738573cfc470772feb8.png",
+  "file": "gehen.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "gelb": {
+  "id": "gelb",
+  "revision": "gelb-grund-01",
+  "word": "gelb",
+  "label": "gelb",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/87db21878efc0180dd4329f5d1e7a7ac20f725d70fcb7cc0ef0c687e18e5535a.png",
+  "file": "gelb.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "geschwister": {
+  "id": "geschwister",
+  "revision": "geschwister-grund-01",
+  "word": "Geschwister",
+  "label": "Geschwister",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/141bf4cd5885bbe3909e5e70b516546b9d77e35c86e8c5c355510ebb2ba4f856.svg",
+  "file": "geschwister.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "gesicht": {
+  "id": "gesicht",
+  "revision": "gesicht-grund-01",
+  "word": "Gesicht",
+  "label": "Gesicht",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/b8cc594dc6caa341bea45d90a7de50b44ca74033603b32095a9e2b56125a9fc5.png",
+  "file": "gesicht.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "gluecklich-badd34d0": {
+  "id": "gluecklich-badd34d0",
+  "revision": "gluecklich-badd34d0-redaktion-badd34d0641b5aa96ab49d950d9412f2",
+  "word": "glücklich",
+  "label": "glücklich",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/4cd53547c44387d7f1c6f58e987749497f1633582ba1aa685867846ed0b2d6a4.svg",
+  "file": "gluecklich-badd34d0.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "groesse": {
+  "id": "groesse",
+  "revision": "groesse-grund-01",
+  "word": "Größe",
+  "label": "Größe",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/1d9cb0936f03e05950750baf3211311104cef6dedca6350572f29e06788f9fbe.svg",
+  "file": "groesse.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "gross": {
+  "id": "gross",
+  "revision": "gross-grund-01",
+  "word": "groß",
+  "label": "groß",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/1ff2257a5dba2e6343e0f162bfc6d1768725a148851cdeabd5dc7cbcbe235362.png",
+  "file": "gross.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "grosseltern": {
+  "id": "grosseltern",
+  "revision": "grosseltern-grund-01",
+  "word": "Großeltern",
+  "label": "Großeltern",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/fc47ebfb020bde75bafeb4d963791e193068b0d7615dbf1720571f6848186b23.png",
+  "file": "grosseltern.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "gruen": {
+  "id": "gruen",
+  "revision": "gruen-grund-01",
+  "word": "grün",
+  "label": "grün",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/4157d5ce60897d9e857986c40272c34599f0b4bcfb9d8e5a0465db4aea77f3b1.png",
+  "file": "gruen.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "guertel": {
+  "id": "guertel",
+  "revision": "guertel-grund-01",
+  "word": "Gürtel",
+  "label": "Gürtel",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/b26d1588413196305dc18b78dfb49043b340dc94e996a20cbc947af5201aa3c2.svg",
+  "file": "guertel.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "gurke": {
+  "id": "gurke",
+  "revision": "gurke-kueche-01",
+  "word": "Gurke",
+  "label": "Gurke",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/280c4da249bfc6756828b292f1cf3c2977b91ad48221a992a9ed846623513bf5.png",
+  "file": "gurke.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "haar": {
+  "id": "haar",
+  "revision": "haar-grund-01",
+  "word": "Haar",
+  "label": "Haar",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/92503403094131112e11a3858ab565b1aa242910ab144daec6d4c1c047ef50da.png",
+  "file": "haar.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "haben": {
+  "id": "haben",
+  "revision": "haben-grund-01",
+  "word": "haben",
+  "label": "haben",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/75358c4c29a85ecfb108b008083df763301b544bf6d7f12cabc01bda316a32e3.svg",
+  "file": "haben.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "hallo": {
+  "id": "hallo",
+  "revision": "hallo-grund-01",
+  "word": "hallo",
+  "label": "hallo",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/14ebdc6fd33c2e184d31a6f8d68a168d345b8aff0252ca8a1ea11a4c9c0a6746.svg",
+  "file": "hallo.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "hals": {
+  "id": "hals",
+  "revision": "hals-grund-01",
+  "word": "Hals",
+  "label": "Hals",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/28e069347199ce9624cda7628d75fd9bb84712e8c34e3b889c073657e2671d3f.svg",
+  "file": "hals.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "hand-einzeln-hell": {
+  "id": "hand-einzeln-hell",
+  "revision": "hand-einzeln-hell-grund-01",
+  "word": "Hand",
+  "label": "Hand",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/4db4997c9568d6c527f1f49815e3fca4210bd0e55e758cbd7f99f0517fd64702.png",
+  "file": "hand-einzeln-hell.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "handschuh": {
+  "id": "handschuh",
+  "revision": "handschuh-grund-01",
+  "word": "Handschuh",
+  "label": "Handschuh",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/c28f68085e6cca4f1481d3059be045ba1c50870cb679c1c96b761d9b265693d5.png",
+  "file": "handschuh.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "haus": {
+  "id": "haus",
+  "revision": "haus-grund-01",
+  "word": "Haus",
+  "label": "Haus",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/6ec62dc0b7ad6c8602ef14decefc74c6b123db57de618eb3c7159ebd964ca7f9.svg",
+  "file": "haus.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "hausaufgabe": {
+  "id": "hausaufgabe",
+  "revision": "hausaufgabe-grund-01",
+  "word": "Hausaufgabe",
+  "label": "Hausaufgabe",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/7860d418baab8567740fea9ace062999f8e7cc11d7be86b8c3e73657b4c4aab2.svg",
+  "file": "hausaufgabe.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "hausmeister": {
+  "id": "hausmeister",
+  "revision": "hausmeister-grund-01",
+  "word": "Hausmeister",
+  "label": "Hausmeister",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/04e10a8e8f4494df13696c3009da5511124e2b8c8cb08212c18026831a0ec2aa.svg",
+  "file": "hausmeister.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "haustier": {
+  "id": "haustier",
+  "revision": "haustier-grund-01",
+  "word": "Haustier",
+  "label": "Haustier",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/a32460d55dc71e365239455ef71485ad133182d8eab9d9c729065e8af41819e1.svg",
+  "file": "haustier.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "haut": {
+  "id": "haut",
+  "revision": "haut-grund-01",
+  "word": "Haut",
+  "label": "Haut",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/9a60658346bf2f406c4b22489e0c30518fc8e93c0c6be40d6ddbdb305ea17aaf.svg",
+  "file": "haut.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "heft": {
+  "id": "heft",
+  "revision": "heft-grund-01",
+  "word": "Heft",
+  "label": "Heft",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/6603f5353a0d2b3a4d80e4e2def3d6c175722acd866b833c67a62ea08c904516.svg",
+  "file": "heft.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "heiraten": {
+  "id": "heiraten",
+  "revision": "heiraten-grund-01",
+  "word": "Hochzeit",
+  "label": "heiraten",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/1ea7fbbf490fed6ae62f7b92595eb8065cd4ff3a58dd5cd8f64337a70f000d05.png",
+  "file": "heiraten.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "heissen": {
+  "id": "heissen",
+  "revision": "heissen-grund-01",
+  "word": "heißen",
+  "label": "heißen",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/175cba2a6e1ec50a506f99093b00fb7fd675851cd83039b3180193e0a9131129.svg",
+  "file": "heissen.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "helfen": {
+  "id": "helfen",
+  "revision": "helfen-redaktion-7dd2584a5844d3192df030eb3a1b9fa7",
+  "word": "helfen",
+  "label": "helfen",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/ffe341678586322f74fd8ef4b3c40d47444d74174d349f8a8f8764a1df3e2ddd.png",
+  "file": "helfen.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "hemd": {
+  "id": "hemd",
+  "revision": "hemd-grund-01",
+  "word": "Hemd",
+  "label": "Hemd",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/977c737a792b35fe92f062eb784b04f85263a3447ef04da1968a929dd30a1daa.png",
+  "file": "hemd.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "herz": {
+  "id": "herz",
+  "revision": "herz-grund-01",
+  "word": "Herz",
+  "label": "Herz",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/b0a5030fa6e7743b4db37e914efd20ebd217c3a5d87d30ca9cdd1d119d63fd6b.png",
+  "file": "herz.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "hinlegen": {
+  "id": "hinlegen",
+  "revision": "hinlegen-kueche-01",
+  "word": "legen",
+  "label": "hinlegen",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/570946ab394511ff55fb00a034d7d8cb47909efa9866b5f24855b37affb6d91c.svg",
+  "file": "hinlegen.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "hinter": {
+  "id": "hinter",
+  "revision": "hinter-grund-01",
+  "word": "hinter",
+  "label": "hinter",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/9d57f192be967656063889bb31d970340a0943a1e0ea3968b6983dd8e1b09d53.png",
+  "file": "hinter.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "hoeren": {
+  "id": "hoeren",
+  "revision": "hoeren-grund-01",
+  "word": "hören",
+  "label": "hören",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/1dce1496d8d71a9a4fb87684f2b841f227ddc7349aa671a2960993dc89460306.svg",
+  "file": "hoeren.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "holen": {
+  "id": "holen",
+  "revision": "holen-grund-01",
+  "word": "holen",
+  "label": "holen",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/fd202fb55d325b720d4613d8efc0da9a5b6b976701d5e2980501b08c9f9c4a7c.svg",
+  "file": "holen.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "hose": {
+  "id": "hose",
+  "revision": "hose-grund-01",
+  "word": "Hose",
+  "label": "Hose",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/a8aa107a0f2aea33ba150a2ccc3d9eceb30775ae5c3b5ec22953f92946af8ca5.png",
+  "file": "hose.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "hund": {
+  "id": "hund",
+  "revision": "hund-grund-01",
+  "word": "Hund",
+  "label": "Hund",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/77d4a2338252d3c23fb3a6f2d3a07d989b8fc447bf24cddf4d4fbe6891c017c7.png",
+  "file": "hund.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "hungrig": {
+  "id": "hungrig",
+  "revision": "hungrig-grund-01",
+  "word": "hungrig",
+  "label": "hungrig",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/432d95f2ccdf031afd0f34550be7900465fc01351d4a0158d00e679bbdd25d8b.svg",
+  "file": "hungrig.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "igel": {
+  "id": "igel",
+  "revision": "igel-grund-01",
+  "word": "Igel",
+  "label": "Igel",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/26b7be3de1df5c23a3fceac3a8f161ed07ccfb6da823eda9965439c59272de72.png",
+  "file": "igel.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "in": {
+  "id": "in",
+  "revision": "in-01",
+  "word": "in",
+  "label": "in",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/709b66dec6eb4f8a973f766e138948233355fa4f9c93307d171492f37be63149.png",
+  "file": "in.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "ja": {
+  "id": "ja",
+  "revision": "ja-01",
+  "word": "ja",
+  "label": "ja",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/5ef599cdf7c34578f228ea79e9fbabb4399c9f4f659c1ab1e2a3f7d1cb2aba16.svg",
+  "file": "ja.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "jacke": {
+  "id": "jacke",
+  "revision": "jacke-grund-01",
+  "word": "Jacke",
+  "label": "Jacke",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/d44673393f7ca68c14e0c910470b77734c1f77cdd4e10dbdc1fd83c1239c1ec8.svg",
+  "file": "jacke.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "joghurt": {
+  "id": "joghurt",
+  "revision": "joghurt-kueche-01",
+  "word": "Joghurt",
+  "label": "Joghurt",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/6a72afc27759f75cf7ab7e9b75f6d21a3bf48494005bb7fa4a0f24934b833153.svg",
+  "file": "joghurt.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "jung": {
+  "id": "jung",
+  "revision": "jung-grund-01",
+  "word": "jung",
+  "label": "jung",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/f055c48c2a6d0d40f9bfb57dd64e1490150aeff4eb1a054c5bb595585e782cfc.svg",
+  "file": "jung.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "junge": {
+  "id": "junge",
+  "revision": "junge-grund-01",
+  "word": "Junge",
+  "label": "Junge",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/b0beb27657c409b0cb17ec130af1d60a476d09c5c83d2a2d09f0e8476b04e841.png",
+  "file": "junge.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "kaese": {
+  "id": "kaese",
+  "revision": "kaese-kueche-01",
+  "word": "Käse",
+  "label": "Käse",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/7e61818376cda9ff7083b34af4d3a2c6226325292da3039de2c61c708a5f5d77.png",
+  "file": "kaese.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "kalt": {
+  "id": "kalt",
+  "revision": "kalt-grund-01",
+  "word": "kalt",
+  "label": "kalt",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/3dec7dd2e57d7adfe92d8768ce2dc79560ebe8ca98dab79bc977b4143097c6c6.png",
+  "file": "kalt.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "kapuze": {
+  "id": "kapuze",
+  "revision": "kapuze-grund-01",
+  "word": "Kapuze",
+  "label": "Kapuze",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/a2df33ad2faab427259118d59acf059ee36359e80ce5d7a7783ca2d08a0720ec.png",
+  "file": "kapuze.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "karotte": {
+  "id": "karotte",
+  "revision": "karotte-kueche-01",
+  "word": "Möhre",
+  "label": "Karotte",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/554bc5e3056cc59d3ad215abddaf0c3956e6b8f2b4f1d6baee75a36d0d43e0b1.svg",
+  "file": "karotte.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "kartoffel": {
+  "id": "kartoffel",
+  "revision": "kartoffel-kueche-01",
+  "word": "Kartoffel",
+  "label": "Kartoffel",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/73692d475fe55cb39a3611871b29c46ef15abf55a9dfc7dedf8d6a67cf871a5f.png",
+  "file": "kartoffel.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "katze": {
+  "id": "katze",
+  "revision": "katze-grund-01",
+  "word": "Katze",
+  "label": "Katze",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/ae5eb119977b8492056c4b1ed3f38435c83fc7e21fa61336680c6d0ef248dd8a.png",
+  "file": "katze.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "kaufen": {
+  "id": "kaufen",
+  "revision": "kaufen-grund-01",
+  "word": "kaufen",
+  "label": "kaufen",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/4f67686beff6c08901cefe8234e2ddd9802c961ffc13662b06b34d34ecbb0809.png",
+  "file": "kaufen.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "kind": {
+  "id": "kind",
+  "revision": "kind-grund-01",
+  "word": "Kind",
+  "label": "Kind",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/6f80c9909aac6962f119a728ef38d614d80baf0df6f20e43a142c8299a4cbb29.png",
+  "file": "kind.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "klebeband": {
+  "id": "klebeband",
+  "revision": "klebeband-grund-01",
+  "word": "Klebeband",
+  "label": "Klebeband",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/fb0df4da72d79d30ce0ae1b60f268a746ce323c7c2e1c59f9b1b3ff21aec544f.svg",
+  "file": "klebeband.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "kleben": {
+  "id": "kleben",
+  "revision": "kleben-grund-01",
+  "word": "kleben",
+  "label": "kleben",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/a5df2766a3ae8a44bf7bdacd04efb12b6cebf605d12c80c04d4c4d44b0d0a90f.png",
+  "file": "kleben.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "kleber": {
+  "id": "kleber",
+  "revision": "kleber-grund-01",
+  "word": "Kleber",
+  "label": "Kleber",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/337118f50efc4bb4a7f320ef28ed0489f8629b522ee619b93d22aedccb127dc1.svg",
+  "file": "kleber.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "klebestift": {
+  "id": "klebestift",
+  "revision": "klebestift-grund-01",
+  "word": "Klebestift",
+  "label": "Klebestift",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/5da356dedc1e5064e2964ac7ef5375a42912507e483b712275743d16346097d1.svg",
+  "file": "klebestift.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "kleid": {
+  "id": "kleid",
+  "revision": "kleid-grund-01",
+  "word": "Kleid",
+  "label": "Kleid",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/2a89e205c42b1061bcc96d6b53a2bb622ac1406298c8341eb9ff18c2e46929ef.svg",
+  "file": "kleid.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "kleidung": {
+  "id": "kleidung",
+  "revision": "kleidung-grund-01",
+  "word": "Kleidung",
+  "label": "Kleidung",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/016d2ef16c6158de423993f0ff09b7e59a3a63101ed0409352e8abe190eac9ea.svg",
+  "file": "kleidung.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "klein": {
+  "id": "klein",
+  "revision": "klein-grund-01",
+  "word": "klein",
+  "label": "klein",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/d4bbf2b59a7a981997aba1c21f4f6701b251e8d3d29658803bcfb5dcf53ec9a4.png",
+  "file": "klein.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "knie": {
+  "id": "knie",
+  "revision": "knie-grund-01",
+  "word": "Knie",
+  "label": "Knie",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/51d7e0453a520d70cce4e510b30d659e89f4ade7378be6c2c464dccfbe79a53b.svg",
+  "file": "knie.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "knochen": {
+  "id": "knochen",
+  "revision": "knochen-grund-01",
+  "word": "Knochen",
+  "label": "Knochen",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/a03fbe86c5cc40137934582a5e96d6d33222ed8baea279d675f574f1daa89f09.png",
+  "file": "knochen.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "knopf": {
+  "id": "knopf",
+  "revision": "knopf-grund-01",
+  "word": "Knopf",
+  "label": "Knopf",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/520c5378e7ca7567abf42cf1b88353baf0af7a45d002e6df06c8564130dd0d7a.png",
+  "file": "knopf.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "kochen": {
+  "id": "kochen",
+  "revision": "kochen-kueche-01",
+  "word": "kochen",
+  "label": "kochen",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/330771f527fb0630b7657d1481c8c6de3ba78b089a85715e764c0327b55e036f.svg",
+  "file": "kochen.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "koennen": {
+  "id": "koennen",
+  "revision": "koennen-grund-01",
+  "word": "können",
+  "label": "können",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/2eec0cf42dfc0da04abccb9f4b5321aa95a3c062087c461c4515f93e6af937b8.svg",
+  "file": "koennen.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "koerper": {
+  "id": "koerper",
+  "revision": "koerper-grund-01",
+  "word": "Körper",
+  "label": "Körper",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/324e2bf4ce3cf70ed2e6e5ea34d7ed7e4a3fe13936fb69bdd01948a2c5050db6.svg",
+  "file": "koerper.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "kommen": {
+  "id": "kommen",
+  "revision": "kommen-grund-01",
+  "word": "kommen",
+  "label": "kommen",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/dbc38bf1588818cac8e756748da87a6ab070f556393e643cc687a065094f30aa.svg",
+  "file": "kommen.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "kopf": {
+  "id": "kopf",
+  "revision": "kopf-grund-01",
+  "word": "Kopf",
+  "label": "Kopf",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/100154889ed809206f6d2a9571dd19985e960fceaadfe90284d7419e9c640a5a.png",
+  "file": "kopf.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "kreide": {
+  "id": "kreide",
+  "revision": "kreide-grund-01",
+  "word": "Kreide",
+  "label": "Kreide",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/24e0ef0f044cfc09084031a9d27a881a205553fd68bc7c933812ca864c04328b.svg",
+  "file": "kreide.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "kunst": {
+  "id": "kunst",
+  "revision": "kunst-grund-01",
+  "word": "Kunst",
+  "label": "Kunst",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/8663b91d286f72a6ee3639ceb4b8ab20bd5fe17f658c4353630bdae95f5b5fe3.svg",
+  "file": "kunst.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "kurz": {
+  "id": "kurz",
+  "revision": "kurz-grund-01",
+  "word": "kurz",
+  "label": "kurz",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/63210064cad328dfbb28164674566674713b5351a2ff54c01900ab07af6c954e.png",
+  "file": "kurz.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "lachen": {
+  "id": "lachen",
+  "revision": "lachen-grund-01",
+  "word": "lachen",
+  "label": "lachen",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/4f459323e0faf87fbaf05f4b07a0b10cccab3809d563e0ba7569a51628e4867b.svg",
+  "file": "lachen.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "lampe": {
+  "id": "lampe",
+  "revision": "lampe-grund-01",
+  "word": "Lampe",
+  "label": "Lampe",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/6d97a303f3ea64460a48b7faaf06288d8f818d28b6868a04f07a829102b4c3db.png",
+  "file": "lampe.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "land": {
+  "id": "land",
+  "revision": "land-grund-01",
+  "word": "Land",
+  "label": "Land (Staat)",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/eb4f048dcd2be3f6c96b7f3101321532ad5877c44552067a9cd2f728c3561369.png",
+  "file": "land.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "lang": {
+  "id": "lang",
+  "revision": "lang-grund-01",
+  "word": "lang",
+  "label": "lang",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/7f9b1af6af1ecce275f5210d5f36654dbee270934aa1103107f7e426b9b6d440.png",
+  "file": "lang.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "langsam": {
+  "id": "langsam",
+  "revision": "langsam-grund-01",
+  "word": "langsam",
+  "label": "langsam",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/c7fb3bb7aaee55c859d335dcc11af157be2b01bca7f035bcbdc1038e7a0a5668.svg",
+  "file": "langsam.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "laufen": {
+  "id": "laufen",
+  "revision": "laufen-grund-01",
+  "word": "laufen",
+  "label": "laufen",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/fd54da43c4b49cdd9cc16b369f036ae26cb2184cb2a1a36e18d31ab87ff131b0.png",
+  "file": "laufen.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "laut": {
+  "id": "laut",
+  "revision": "laut-grund-01",
+  "word": "laut",
+  "label": "laut",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/e54227b55051a545acbc698d295d8ce117f17b96a768fa7c9ccf83b43bdede7c.svg",
+  "file": "laut.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "lecker": {
+  "id": "lecker",
+  "revision": "lecker-grund-01",
+  "word": "lecker",
+  "label": "lecker",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/c1e1b27f563f456f0c7ddfb2727ebe90f378a33585ae6fa9527c0cec41a02ed2.svg",
+  "file": "lecker.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "lehrkraft": {
+  "id": "lehrkraft",
+  "revision": "lehrkraft-grund-01",
+  "word": "Lehrerin",
+  "label": "Lehrkraft",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/70604bc25ccc057b286f4ed2e2663736423caa0632f9afb9a9598641eb42fe76.png",
+  "file": "lehrkraft.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "leise": {
+  "id": "leise",
+  "revision": "leise-grund-01",
+  "word": "leise",
+  "label": "leise",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/a2734bc5b75600e41f95c79743e7bd2187f5d6f41571bca8c5d24c0021ccc2da.svg",
+  "file": "leise.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "lernen": {
+  "id": "lernen",
+  "revision": "lernen-grund-01",
+  "word": "lernen",
+  "label": "lernen",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/68be8f46a1bec2264dca681dd55cb37532dd29a1d787431400a8a0030bc1bca0.svg",
+  "file": "lernen.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "lesen": {
+  "id": "lesen",
+  "revision": "lesen-grund-01",
+  "word": "lesen",
+  "label": "lesen",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/9105b1b8f282ef9d1390c28b29c5056f8192d7d8f9bddd97f780e8a194a19454.svg",
+  "file": "lesen.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "lieben": {
+  "id": "lieben",
+  "revision": "lieben-grund-01",
+  "word": "lieben",
+  "label": "lieben",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/06c4ce860dd14b83b8a310f31121a8ef15bb247a9288f4447b29de3a28519fa3.svg",
+  "file": "lieben.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "liegen": {
+  "id": "liegen",
+  "revision": "liegen-grund-01",
+  "word": "liegen",
+  "label": "liegen",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/703ac105f402cba629c8b3ed902477cb95b08424998bbcf0ddad68259470e2a2.svg",
+  "file": "liegen.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "lineal": {
+  "id": "lineal",
+  "revision": "lineal-grund-01",
+  "word": "Lineal",
+  "label": "Lineal",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/4fd5cd3f5ef90447391c40ae866355888f20cc646e231c35f824292f2b4b41f0.png",
+  "file": "lineal.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "linie-einzeln": {
+  "id": "linie-einzeln",
+  "revision": "linie-einzeln-grund-01",
+  "word": "Linie",
+  "label": "Linie",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/cd73b4b4527ac0b941d77986f85972150cba22dd0b628e43e6bffa199177e010.svg",
+  "file": "linie-einzeln.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "lippe": {
+  "id": "lippe",
+  "revision": "lippe-grund-01",
+  "word": "Lippe",
+  "label": "Lippe",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/c558ef9247b4824e657c4dcc0f171a2f4cdd4d922e1fdf8c8262388955aadb65.svg",
+  "file": "lippe.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "locher": {
+  "id": "locher",
+  "revision": "locher-grund-01",
+  "word": "Locher",
+  "label": "Locher",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/798498ca544f7b46094afbf861686a84094d3a999bf1a9aaf7151269729e614f.svg",
+  "file": "locher.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "luecke-reihe": {
+  "id": "luecke-reihe",
+  "revision": "luecke-reihe-grund-02",
+  "word": "Lücke",
+  "label": "Lücke",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/496074a53ac5b2348b01cecbeda5524520bcf47124bc0e11121845b2b898c66c.png",
+  "file": "luecke-reihe.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "machen": {
+  "id": "machen",
+  "revision": "machen-grund-01",
+  "word": "machen",
+  "label": "machen",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/d92e2aceeffb1a3b808f92fd25f11bc4a427ad73995b2f88778921ed4206e23a.svg",
+  "file": "machen.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "maedchen": {
+  "id": "maedchen",
+  "revision": "maedchen-grund-01",
+  "word": "Mädchen",
+  "label": "Mädchen",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/0fdc5f80d8a1900e971f87ca09a91a64d28642d01bc9ee6f125ccb3424c227f2.png",
+  "file": "maedchen.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "malen": {
+  "id": "malen",
+  "revision": "malen-grund-01",
+  "word": "malen",
+  "label": "malen",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/361dad7e074c0296d99689109ce2b438499ad5ebe57514f729b3807ad73b076c.svg",
+  "file": "malen.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "mann": {
+  "id": "mann",
+  "revision": "mann-grund-01",
+  "word": "Mann",
+  "label": "Mann",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/e25a3d772da11237e0d081124467ad380fb1ec99f001c29187e6f55059b373bb.svg",
+  "file": "mann.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "mantel": {
+  "id": "mantel",
+  "revision": "mantel-grund-01",
+  "word": "Mantel",
+  "label": "Mantel",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/eff911dba7b331eaac0a3f0feba5d4eac7a09faf54119632d7f1a0a0c92046f7.png",
+  "file": "mantel.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "mappe": {
+  "id": "mappe",
+  "revision": "mappe-grund-01",
+  "word": "Mappe",
+  "label": "Mappe",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/a40891d263bc0d95aa4f6319b513220bca0a5fc586ab17e1587b1f7f824f9edd.png",
+  "file": "mappe.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "mathe-zeile": {
+  "id": "mathe-zeile",
+  "revision": "mathe-zeile-grund-01",
+  "word": "Zeile",
+  "label": "Zeile (Tabelle)",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/5f9ef08910b72f04cf2c0c5fa4afe0c98ec91a0a0362b9f5ceb551457bf634eb.png",
+  "file": "mathe-zeile.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "mathematik": {
+  "id": "mathematik",
+  "revision": "mathematik-grund-01",
+  "word": "Mathe",
+  "label": "Mathematik",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/3a8c854a53f6464ba6e6d68fce3866e1f8a85217ba0006acb6bf1bf21aa90bff.svg",
+  "file": "mathematik.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "maus": {
+  "id": "maus",
+  "revision": "maus-grund-01",
+  "word": "Maus",
+  "label": "Maus",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/251dfdda7f3bccabbbf968a5caa2f5f7eff877a60914b291f8caaac6ab45e564.png",
+  "file": "maus.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "melden": {
+  "id": "melden",
+  "revision": "melden-grund-01",
+  "word": "melden",
+  "label": "melden",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/d8e2064e1d6dd772eed42100cf1c614db899bbd11951a2274c8eb6aa734aeda0.svg",
+  "file": "melden.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "mensa": {
+  "id": "mensa",
+  "revision": "mensa-grund-01",
+  "word": "Mensa",
+  "label": "Mensa",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/ef367cf73057cf31c9d89a326ab4ff46ea1b46cbbd1d0ce0aebfa30af8d4803a.png",
+  "file": "mensa.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "milch": {
+  "id": "milch",
+  "revision": "milch-kueche-01",
+  "word": "Milch",
+  "label": "Milch",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/8ae98d6b2071b121a72d060ecd2afca5cd385f5ad268b1c50ae46228082b9908.png",
+  "file": "milch.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "moechten": {
+  "id": "moechten",
+  "revision": "moechten-grund-01",
+  "word": "wollen",
+  "label": "möchten",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/0894e735620da7c05712ce8612afeff8528cee0cef36b93420d7d98632c449b5.svg",
+  "file": "moechten.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "moegen": {
+  "id": "moegen",
+  "revision": "moegen-grund-01",
+  "word": "mögen",
+  "label": "mögen",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/ced07dae177bd0631aa7fef1b4fe13c4018a64f2560f312912f2836040338837.png",
+  "file": "moegen.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "muede": {
+  "id": "muede",
+  "revision": "muede-01",
+  "word": "müde",
+  "label": "müde",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/0790c1b28ccce61b0e632382d96a5cdabdb326bd223d299a8c9cf3f7061bbab7.png",
+  "file": "muede.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "muesli": {
+  "id": "muesli",
+  "revision": "muesli-grund-01",
+  "word": "Müsli",
+  "label": "Müsli",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/e1c678f389dba00fe11e9def586ae0882431aa83c2549b4767ed242d96338e02.png",
+  "file": "muesli.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "muessen": {
+  "id": "muessen",
+  "revision": "muessen-grund-01",
+  "word": "müssen",
+  "label": "müssen",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/68e18851f08eff0c01f972998d903e7874b56b1955ba04aceedd41a7e187b0cb.png",
+  "file": "muessen.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "muetze": {
+  "id": "muetze",
+  "revision": "muetze-grund-01",
+  "word": "Mütze",
+  "label": "Mütze",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/5536afedd4a0b846bce76a1e519e347d169deddfb0c82a6ff59217bfdf5ba2a1.png",
+  "file": "muetze.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "mund": {
+  "id": "mund",
+  "revision": "mund-grund-01",
+  "word": "Mund",
+  "label": "Mund",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/6e4ee4e470f22a071bfe16957ae243cf15ed65c8afe461848e26301d652d7d6a.png",
+  "file": "mund.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "musik": {
+  "id": "musik",
+  "revision": "musik-grund-01",
+  "word": "Musik",
+  "label": "Musik",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/41bc35e14bda927d4d7555452daa129bc7a876872ae165c7ba76c54e3b921d4a.svg",
+  "file": "musik.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "mutter": {
+  "id": "mutter",
+  "revision": "mutter-grund-01",
+  "word": "Mama",
+  "label": "Mutter",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/37405f5f6a9a1e8486b8d851ea175adca197750d93f97dfbe4a0887213957486.png",
+  "file": "mutter.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "nachbar": {
+  "id": "nachbar",
+  "revision": "nachbar-grund-01",
+  "word": "Nachbar",
+  "label": "Nachbar",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/6d131b64ff7e97028d358768f62598b24f2fa581ad416df2ca939b1bf13277d2.png",
+  "file": "nachbar.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "nachbarin-auswahl-kurze-haare": {
+  "id": "nachbarin-auswahl-kurze-haare",
+  "revision": "nachbarin-auswahl-kurze-haare-grund-01",
+  "word": "Nachbarin",
+  "label": "Nachbarin (Bob)",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/7d862ed83f4ed8ec4fde819bf67d23eecb1781b4e0558c4efd6776c89be71eb0.svg",
+  "file": "nachbarin-auswahl-kurze-haare.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "name": {
+  "id": "name",
+  "revision": "name-grund-01",
+  "word": "Name",
+  "label": "Name",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/73f289b36093825ccd7f84a6f917c81bc3a54f638ced4beab1a21802fd3c7992.svg",
+  "file": "name.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "nase": {
+  "id": "nase",
+  "revision": "nase-grund-01",
+  "word": "Nase",
+  "label": "Nase",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/ae835d756746b56e7e6176c703ee198e2a492deddb578be9fb4d452ae917e06d.png",
+  "file": "nase.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "neben": {
+  "id": "neben",
+  "revision": "neben-01",
+  "word": "neben",
+  "label": "neben",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/ab4c72557ce8515c3c1dc813efb44683ccb7a6ad95ed77958a12db173dabd3a5.svg",
+  "file": "neben.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "nehmen": {
+  "id": "nehmen",
+  "revision": "nehmen-kueche-01",
+  "word": "nehmen",
+  "label": "nehmen",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/ed598cd1b334d210a7b5762f7d585279f19935cb63221d630c5fe1f2fb8618a6.png",
+  "file": "nehmen.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "nein": {
+  "id": "nein",
+  "revision": "nein-01",
+  "word": "nein",
+  "label": "nein",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/5947ad5f3c66d3af779d2ab332f2492552b7570cc762d787bc3f464d27bed3bf.png",
+  "file": "nein.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "neu": {
+  "id": "neu",
+  "revision": "neu-grund-01",
+  "word": "neu",
+  "label": "neu",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/e1d58699b0e6983a1a4daf797acc138fff9d701bedb56e44f01854fc87952ed4.svg",
+  "file": "neu.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "nudeln": {
+  "id": "nudeln",
+  "revision": "nudeln-kueche-01",
+  "word": "Nudel",
+  "label": "Nudeln",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/c1ed15783c63859211facccfe2621eeb702b9cde29ec010066ab54fdf86b2e4c.svg",
+  "file": "nudeln.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "oel": {
+  "id": "oel",
+  "revision": "oel-kueche-01",
+  "word": "Öl",
+  "label": "Öl",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/8b48ae250b0b9ccfdcd71eca00f41802f3b6ddaf0f1851b9fce4c60f4d7911cb.svg",
+  "file": "oel.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "ohr": {
+  "id": "ohr",
+  "revision": "ohr-grund-01",
+  "word": "Ohr",
+  "label": "Ohr",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/1602e5adc6789f8a98751c4f10243ebf07fda240356c34f28ba4e9b56033af28.png",
+  "file": "ohr.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "oma": {
+  "id": "oma",
+  "revision": "oma-grund-01",
+  "word": "Oma",
+  "label": "Oma",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/03f3b64e0a04d4e7086f90d05b49cdad513196db7f56cd409c14daf4ef812131.png",
+  "file": "oma.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "onkel": {
+  "id": "onkel",
+  "revision": "onkel-grund-01",
+  "word": "Onkel",
+  "label": "Onkel",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/14965125d71172339a14380b1c4f0ba45595260a80d467ca000f58ab1fea624e.png",
+  "file": "onkel.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "opa": {
+  "id": "opa",
+  "revision": "opa-grund-01",
+  "word": "Opa",
+  "label": "Opa",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/cfdbd8a281b5e98bb66be1dda7673e650bd8d87b9db87d2fbf5034a08708616f.png",
+  "file": "opa.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "orange": {
+  "id": "orange",
+  "revision": "orange-kueche-01",
+  "word": "Orange",
+  "label": "Orange",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/6c9aaf0793f1b4b4e8fc577915b09abd8e8f0a90696a67492bbfebd76b11250d.svg",
+  "file": "orange.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "ordnen": {
+  "id": "ordnen",
+  "revision": "ordnen-grund-01",
+  "word": "ordnen",
+  "label": "ordnen",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/274a03aa8d265668d02f9e11836f5e9f0d373d6634ba479d5be43bae66d38c5c.png",
+  "file": "ordnen.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "ordner": {
+  "id": "ordner",
+  "revision": "ordner-grund-01",
+  "word": "Ordner",
+  "label": "Ordner",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/20fa504b58eaf2b7702bb2289639ee15e02f6e00e77639750581505f66d78b2d.png",
+  "file": "ordner.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "papier": {
+  "id": "papier",
+  "revision": "papier-grund-01",
+  "word": "Papier",
+  "label": "Papier",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/db56694151ec08d72935c7069dfe260266476d8d1c9b1cabe6522472acfbe805.png",
+  "file": "papier.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "passen": {
+  "id": "passen",
+  "revision": "passen-grund-01",
+  "word": "passen",
+  "label": "passen",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/09531d5139ecc2e84a245a760f6cc8a9c85867c2d4bfc11bdc4d0ecc12c2693f.png",
+  "file": "passen.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "pause": {
+  "id": "pause",
+  "revision": "pause-01",
+  "word": "Pause",
+  "label": "Pause",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/7fdcdad8230ee76c6b2ac3d0347ab4adc3d7fe0fb1090d7fe02b17e0fe012e6c.svg",
+  "file": "pause.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "pinsel": {
+  "id": "pinsel",
+  "revision": "pinsel-grund-01",
+  "word": "Pinsel",
+  "label": "Pinsel",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/51fb8f290368d722a664de31b8ed42a7b34852a41eed926f8e66ee385b4741df.png",
+  "file": "pinsel.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "pullover": {
+  "id": "pullover",
+  "revision": "pullover-grund-01",
+  "word": "Pullover",
+  "label": "Pullover",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/818c98e4d58216ed30a5f384e2abeaf283f6b44a347e755cd3cee60cb497d184.png",
+  "file": "pullover.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "pyjama": {
+  "id": "pyjama",
+  "revision": "pyjama-grund-01",
+  "word": "Schlafanzug",
+  "label": "Pyjama",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/2d733240a02dc8984a545df7aef0c3f827cd79b439f5a2b87aedeac4f319bca6.svg",
+  "file": "pyjama.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "qualle": {
+  "id": "qualle",
+  "revision": "qualle-grund-01",
+  "word": "Qualle",
+  "label": "Qualle",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/54f8a89d7430c4592b0a0354830a216c0559e42fe91da4abc519a90840814bfe.png",
+  "file": "qualle.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "radiergummi": {
+  "id": "radiergummi",
+  "revision": "radiergummi-grund-01",
+  "word": "Radiergummi",
+  "label": "Radiergummi",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/4b4c3677b2df34ad1a658298818e31cc3df0097858b466296e9e2494519d15a9.png",
+  "file": "radiergummi.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "rechnen": {
+  "id": "rechnen",
+  "revision": "rechnen-grund-01",
+  "word": "rechnen",
+  "label": "rechnen",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/bb952beef8bca155bcb8afb73f5e36cd6ead61bf20a9db61870342477f2f51aa.svg",
+  "file": "rechnen.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "regal": {
+  "id": "regal",
+  "revision": "regal-grund-01",
+  "word": "Regal",
+  "label": "Regal",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/42eb3cdf654be67ca57bf37c40cfba067d11e34a83cad82ab8b93c9b690c4561.svg",
+  "file": "regal.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "regenjacke": {
+  "id": "regenjacke",
+  "revision": "regenjacke-grund-01",
+  "word": "Regenjacke",
+  "label": "Regenjacke",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/5ba20eeda4a7584267704f83eccc4d47fb3cc2024e883d0e230693c996934246.svg",
+  "file": "regenjacke.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "reis": {
+  "id": "reis",
+  "revision": "reis-kueche-01",
+  "word": "Reis",
+  "label": "Reis",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/36915490f9c9e1507685b1acdf7fc7826de0bb562b48e3eb67204f004391526e.svg",
+  "file": "reis.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "reissverschluss": {
+  "id": "reissverschluss",
+  "revision": "reissverschluss-grund-01",
+  "word": "Reißverschluss",
+  "label": "Reißverschluss",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/49a72e1b70fc4a96f47627089339fca275138697f0cecd409cbec834313d6e59.svg",
+  "file": "reissverschluss.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "riechen": {
+  "id": "riechen",
+  "revision": "riechen-grund-01",
+  "word": "riechen",
+  "label": "riechen",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/3e9dfe62e0de7f619bc3b3806261976ed1c82de015d6d64a61436ff627697e39.svg",
+  "file": "riechen.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "rock": {
+  "id": "rock",
+  "revision": "rock-grund-01",
+  "word": "Rock",
+  "label": "Rock",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/c4263487951430239297771bafa51441397a8d59bd2bc518b39d92270491e6bb.png",
+  "file": "rock.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "rose": {
+  "id": "rose",
+  "revision": "rose-grund-01",
+  "word": "Rose",
+  "label": "Rose",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/a336ee96992b16c3f2f74e19a4459e0af23ecfec86d17dadcf5cfc6dea8b923f.svg",
+  "file": "rose.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "rot": {
+  "id": "rot",
+  "revision": "rot-grund-01",
+  "word": "rot",
+  "label": "rot",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/a77194842139ce19d0baa474c6f6f91d8697127dce06318507a8a4afbc1904c4.png",
+  "file": "rot.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "ruecken": {
+  "id": "ruecken",
+  "revision": "ruecken-grund-01",
+  "word": "Rücken",
+  "label": "Rücken",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/838afd91561412bdb204ce7632f98c0d5dea3f7c0fd50538a285ceace752c6ef.svg",
+  "file": "ruecken.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "saft": {
+  "id": "saft",
+  "revision": "saft-kueche-01",
+  "word": "Saft",
+  "label": "Saft",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/54c0407b6cf283dac6b0f97b21954081646f6703acd91386a9eaf97767a87af0.svg",
+  "file": "saft.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "sagen": {
+  "id": "sagen",
+  "revision": "sagen-grund-01",
+  "word": "sprechen",
+  "label": "sagen",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/3364f09db67ff0e18bf1c5de02b72257de9dcfb68faa58f3daaf9eaafebb66c5.svg",
+  "file": "sagen.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "salat": {
+  "id": "salat",
+  "revision": "salat-kueche-01",
+  "word": "Salat",
+  "label": "Salat",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/89cc8dea3715107c181a64d99982210060ccacecd25e69d77f1831ec6ba32040.png",
+  "file": "salat.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "sandalen": {
+  "id": "sandalen",
+  "revision": "sandalen-grund-01",
+  "word": "Sandale",
+  "label": "Sandalen",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/73552f85206dbe4a3e49153c6a5e3281610b55c31dbfd874ce34a383f7699c89.svg",
+  "file": "sandalen.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "satt": {
+  "id": "satt",
+  "revision": "satt-grund-01",
+  "word": "satt",
+  "label": "satt",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/7065c473b3fffeebaac19be4afa71e2a025fc27c3439cbab25849a61e1138360.svg",
+  "file": "satt.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "satz": {
+  "id": "satz",
+  "revision": "satz-grund-01",
+  "word": "Satz",
+  "label": "Satz",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/1741b7cd93f7c8ee4d91cb23c4686b9d27c402886198dab1929b7a4680f1e912.svg",
+  "file": "satz.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "sauer-geschmack": {
+  "id": "sauer-geschmack",
+  "revision": "sauer-geschmack-grund-02",
+  "word": "sauer",
+  "label": "sauer (Geschmack)",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/61bdf4c8bc9174af51a6116003270fe8f310697cda333031da1595c448222d12.png",
+  "file": "sauer-geschmack.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "schaf": {
+  "id": "schaf",
+  "revision": "schaf-grund-01",
+  "word": "Schaf",
+  "label": "Schaf",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/41aa2500c7a73242b31ddab4f33e72601dc1197c3f9fe8adbab4a2d7d59a8f08.png",
+  "file": "schaf.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "schal-kleidung": {
+  "id": "schal-kleidung",
+  "revision": "schal-kleidung-grund-01",
+  "word": "Schal",
+  "label": "Schal (Kleidung)",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/165fc33ab8241126c46c17fd81200c4f4185adc4f508a2461b13b010260df428.png",
+  "file": "schal-kleidung.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "schinken": {
+  "id": "schinken",
+  "revision": "schinken-kueche-01",
+  "word": "Schinken",
+  "label": "Schinken",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/a829787cd48d306664ea53836bdcf4cb0c27aa8c310e21fdf1f059ce016cee0a.png",
+  "file": "schinken.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "schlafen": {
+  "id": "schlafen",
+  "revision": "schlafen-grund-01",
+  "word": "schlafen",
+  "label": "schlafen",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/7a0f2186fc31e10aec3cf4aec05c6a7b848fe50266f2bc711ba266ffd2e3a2cd.png",
+  "file": "schlafen.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "schmecken": {
+  "id": "schmecken",
+  "revision": "schmecken-grund-01",
+  "word": "schmecken",
+  "label": "schmecken",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/12d46be02aeb78b49863ce42d8a60f5b8f6dfa08de443808d96f19f7395348d8.svg",
+  "file": "schmecken.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "schneiden": {
+  "id": "schneiden",
+  "revision": "schneiden-kueche-01",
+  "word": "schneiden",
+  "label": "schneiden",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/adc8baf7a9386e0d0558033f87ad89a0d4d7e97d795a425fda1c2398721b4afd.png",
+  "file": "schneiden.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "schnell": {
+  "id": "schnell",
+  "revision": "schnell-grund-01",
+  "word": "schnell",
+  "label": "schnell",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/ac8f70528e60176afd3a885ec3832eba12a9b57b7ad5dd81a7c395df443cf396.svg",
+  "file": "schnell.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "schreiben": {
+  "id": "schreiben",
+  "revision": "schreiben-grund-01",
+  "word": "schreiben",
+  "label": "schreiben",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/8c3b905fe58ee42ebb953a9d229c394e32d74a59dbcbb444ad25d9295f7a42eb.svg",
+  "file": "schreiben.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "schueler": {
+  "id": "schueler",
+  "revision": "schueler-grund-01",
+  "word": "Schüler",
+  "label": "Schüler",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/1aca00e4f31b31869ee70ca26a3bcee4753cbf9aef9c94ddc3ed788ff0577cf9.svg",
+  "file": "schueler.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "schuh": {
+  "id": "schuh",
+  "revision": "schuh-grund-01",
+  "word": "Schuh",
+  "label": "Schuh",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/fdca887cb32be199fca1f3f379996dff7e5d52725fa1a62b21c7d77e60e77529.svg",
+  "file": "schuh.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "schule": {
+  "id": "schule",
+  "revision": "schule-grund-01",
+  "word": "Schule",
+  "label": "Schule",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/dc2672e03e8693a14d3418f20795a1ca28fd9d76c0b58df2a7152efe072fa854.svg",
+  "file": "schule.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "schulhof": {
+  "id": "schulhof",
+  "revision": "schulhof-grund-01",
+  "word": "Schulhof",
+  "label": "Schulhof",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/7b52bbebba9645e60478f025d953e61c72cbff614b4762492063448b82e81da5.png",
+  "file": "schulhof.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "schulkind-var-kopftuch": {
+  "id": "schulkind-var-kopftuch",
+  "revision": "schulkind-var-kopftuch-grund-01",
+  "word": "Schülerin",
+  "label": "Schulkind (Kopftuch)",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/8f79a8a6c3e39cd7575b39051ec4713075d95e1f352e73dcafc89fc29da1cd2d.png",
+  "file": "schulkind-var-kopftuch.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "schulklasse": {
+  "id": "schulklasse",
+  "revision": "schulklasse-grund-01",
+  "word": "Klasse",
+  "label": "Schulklasse",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/1192f58b22407189b5b64c6cd7c0da2a83bd3c8eecf5c8c039aafe4ead845295.png",
+  "file": "schulklasse.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "schulleiterin-auswahl-brille": {
+  "id": "schulleiterin-auswahl-brille",
+  "revision": "schulleiterin-auswahl-brille-grund-01",
+  "word": "Schulleiterin",
+  "label": "Schulleiterin (Brille)",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/bf3cc95f6480deb5e65fc73f9ba74996ca4038a23375eac1f5b49c7311bf612b.svg",
+  "file": "schulleiterin-auswahl-brille.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "schulranzen": {
+  "id": "schulranzen",
+  "revision": "schulranzen-grund-01",
+  "word": "Schulranzen",
+  "label": "Schulranzen",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/3462e14b16cdc018f69b9000e917f695fb97e5e0d56de5f521fa90a05455eb2f.png",
+  "file": "schulranzen.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "schulter": {
+  "id": "schulter",
+  "revision": "schulter-grund-01",
+  "word": "Schulter",
+  "label": "Schulter",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/b98848c8334af607de2fd76cffd04506b93b867220c1c24cb611729207488282.png",
+  "file": "schulter.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "schwamm": {
+  "id": "schwamm",
+  "revision": "schwamm-grund-01",
+  "word": "Schwamm",
+  "label": "Schwamm",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/5c89d462f666f67abc3adf0a86c8b41c32f4a6d7a012c0bc8ebe3312e4c6118a.png",
+  "file": "schwamm.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "schwarz": {
+  "id": "schwarz",
+  "revision": "schwarz-grund-01",
+  "word": "schwarz",
+  "label": "schwarz",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/40e5f2f6aa0d162d3db763a1ed713a7896c8f5d59ee4cc103e221d0e3349c4ce.png",
+  "file": "schwarz.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "schwester": {
+  "id": "schwester",
+  "revision": "schwester-grund-01",
+  "word": "Schwester",
+  "label": "Schwester",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/4cc4c211027842722136e64bf82d4bc10d8ba4418532922dd0ed269bd4d86da4.png",
+  "file": "schwester.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "schwimmen": {
+  "id": "schwimmen",
+  "revision": "schwimmen-grund-01",
+  "word": "schwimmen",
+  "label": "schwimmen",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/2aff755a6e2abb2a30ce572472ddad7283696dc364786768049723e638cc3cf6.svg",
+  "file": "schwimmen.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "sehen": {
+  "id": "sehen",
+  "revision": "sehen-grund-01",
+  "word": "sehen",
+  "label": "sehen",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/14944b84b57f7e32b58acfcbb164a5aafe289daabd035cccc7a0b5b0159ecd81.png",
+  "file": "sehen.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "sein": {
+  "id": "sein",
+  "revision": "sein-grund-01",
+  "word": "sein",
+  "label": "sein",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/019560c37f55fff70c0ac0bd72c4db36fe48cba842e6761c281585fe0ce8916b.svg",
+  "file": "sein.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "seite": {
+  "id": "seite",
+  "revision": "seite-grund-01",
+  "word": "Seite",
+  "label": "Seite",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/52f5a3550277bed87b57cb1c969320acc37fb95d7fd2216e36cba16b345d5ce5.png",
+  "file": "seite.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "sekretariat": {
+  "id": "sekretariat",
+  "revision": "sekretariat-grund-01",
+  "word": "Sekretariat",
+  "label": "Sekretariat",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/c76576d352abf40d1d3ae1da7861c855d1ed24c43a1e818f2218fcccc11e5a33.png",
+  "file": "sekretariat.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "sich-entschuldigen": {
+  "id": "sich-entschuldigen",
+  "revision": "sich-entschuldigen-grund-01",
+  "word": "entschuldigen",
+  "label": "sich entschuldigen",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/8694df321a580cf9251eeb97e784b620253d22d25d65963b14e5d39962602b8b.png",
+  "file": "sich-entschuldigen.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "singen": {
+  "id": "singen",
+  "revision": "singen-grund-01",
+  "word": "singen",
+  "label": "singen",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/2c8d629f6253aa7d88a1514fbeea4b9a7ab26e66c059f2c6eea61764c007627e.svg",
+  "file": "singen.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "sitzen": {
+  "id": "sitzen",
+  "revision": "sitzen-grund-01",
+  "word": "sitzen",
+  "label": "sitzen",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/d72b6687a56eeb9e46da471dcb9f58415803f2b7d3ae26049c68cb5f0eaa135c.svg",
+  "file": "sitzen.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "socke": {
+  "id": "socke",
+  "revision": "socke-grund-01",
+  "word": "Socke",
+  "label": "Socke",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/93d11a161a9222a22fb10615fc8d21efc4359efbd5c39999d681051ec731dc67.png",
+  "file": "socke.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "sohn": {
+  "id": "sohn",
+  "revision": "sohn-grund-01",
+  "word": "Sohn",
+  "label": "Sohn",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/506754e8c328fd515a0cfefa9a397e57c7b3f0ddbb85bf198e14d4937ca265a9.svg",
+  "file": "sohn.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "sonne": {
+  "id": "sonne",
+  "revision": "sonne-grund-01",
+  "word": "Sonne",
+  "label": "Sonne",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/ab05f4593c1cf0ea144edd5a379c5532333d7a6a62899d051106f1205628abcc.png",
+  "file": "sonne.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "spielen": {
+  "id": "spielen",
+  "revision": "spielen-grund-01",
+  "word": "spielen",
+  "label": "spielen",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/3af277b4539787e418508d756241deb311af348110c2bb6df344468fc689f2f0.svg",
+  "file": "spielen.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "spitzer": {
+  "id": "spitzer",
+  "revision": "spitzer-grund-01",
+  "word": "Spitzer",
+  "label": "Spitzer",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/2e61b0fd013d5cd7002b6a29d92b0872e4d5e092eff2f6e13b651b375598a6f4.png",
+  "file": "spitzer.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "sport": {
+  "id": "sport",
+  "revision": "sport-grund-01",
+  "word": "Sport",
+  "label": "Sport",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/f297abb7f6fd0ac6edadaaa34b5e384f0e68099a78346a24bb4366ad7cebf6e5.svg",
+  "file": "sport.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "sportschuh": {
+  "id": "sportschuh",
+  "revision": "sportschuh-grund-01",
+  "word": "Turnschuh",
+  "label": "Sportschuh",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/cde9a669b2a04b250b7c234caecd3df8ccd54f55f3a6a910bf823959669a1414.png",
+  "file": "sportschuh.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "sprache": {
+  "id": "sprache",
+  "revision": "sprache-grund-01",
+  "word": "Sprache",
+  "label": "Sprache",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/e5e8cb39ba8bc24be9b027ee582f7f8632388abb9c73dfd659fb1e9471dd0ddf.svg",
+  "file": "sprache.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "springen": {
+  "id": "springen",
+  "revision": "springen-grund-01",
+  "word": "springen",
+  "label": "springen",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/8409c36a803232ab586a3fc7d6e0b2e3b326dc653f09a0ab5950182ea50a8d0e.svg",
+  "file": "springen.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "stehen": {
+  "id": "stehen",
+  "revision": "stehen-grund-01",
+  "word": "stehen",
+  "label": "stehen",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/454764777654cf9d3235bd18f60d92c30834666610ce09ebf8c4d81a46ac2821.svg",
+  "file": "stehen.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "stiefel": {
+  "id": "stiefel",
+  "revision": "stiefel-grund-01",
+  "word": "Stiefel",
+  "label": "Stiefel",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/02e5a6e11b7fdbe7d5fc1788252a7e46f7f6e2f2258fa593dbac2edc4b2d8e59.png",
+  "file": "stiefel.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
  "stift": {
   "id": "stift",
   "revision": "stift-grund-01",
@@ -10,6 +4554,1046 @@
   "source": "https://symbole.urff.app",
   "imageUrl": "https://bilder.bildwort.app/images/fa374bcac54811e71d52458809702f055d36ef034b2f3f11fed006e87cbd524f.png",
   "file": "stift.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "stirn": {
+  "id": "stirn",
+  "revision": "stirn-grund-01",
+  "word": "Stirn",
+  "label": "Stirn",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/2cef015641a51f2982b1473b3eac8d618b3cab117e3c5017f39ef6e04398bbb7.png",
+  "file": "stirn.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "stolz": {
+  "id": "stolz",
+  "revision": "stolz-grund-01",
+  "word": "stolz",
+  "label": "stolz",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/2140e2b704d8e0135c370e6b9a7534190bc580cb25bfeda864699925de5b9164.png",
+  "file": "stolz.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "streiten": {
+  "id": "streiten",
+  "revision": "streiten-grund-01",
+  "word": "streiten",
+  "label": "streiten",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/9c38c6aa4bac4b0e2cc2fbfb1c2ca01e982085a6c1a9d7363dde6016be4746d5.png",
+  "file": "streiten.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "strumpfhose": {
+  "id": "strumpfhose",
+  "revision": "strumpfhose-grund-01",
+  "word": "Strumpfhose",
+  "label": "Strumpfhose",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/a0069d396f3f1833a0b11a16abc8e4fcc7df6aa398bf579ae12439b923831782.png",
+  "file": "strumpfhose.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "stuhl": {
+  "id": "stuhl",
+  "revision": "stuhl-grund-01",
+  "word": "Stuhl",
+  "label": "Stuhl",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/38c1d351756c8a4676ea07061b32664accf22820e49d0748dfbed02150826cfb.svg",
+  "file": "stuhl.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "stundenplan": {
+  "id": "stundenplan",
+  "revision": "stundenplan-grund-01",
+  "word": "Stundenplan",
+  "label": "Stundenplan",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/79e6fcce2005b186f5d54fbe6353f27cd72383b9fee1570a6590523c9fb1fc74.png",
+  "file": "stundenplan.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "suchen": {
+  "id": "suchen",
+  "revision": "suchen-grund-01",
+  "word": "suchen",
+  "label": "suchen",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/65fbbfd70ad9eda7927ab4bebbb1100220d0766fe52b721f1a93ce022a37d7f9.svg",
+  "file": "suchen.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "suess": {
+  "id": "suess",
+  "revision": "suess-grund-01",
+  "word": "süß",
+  "label": "süß",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/aa27ff0166d930ce51adf927ccc0b86070888cd49f0f19508630c540080afaef.svg",
+  "file": "suess.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "suppe": {
+  "id": "suppe",
+  "revision": "suppe-kueche-01",
+  "word": "Suppe",
+  "label": "Suppe",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/8bcb0c1b18ff61e15a37b0913aa8a7b6d5d9c8ac449a8b72384b6e0fd10215f0.svg",
+  "file": "suppe.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "t-shirt": {
+  "id": "t-shirt",
+  "revision": "t-shirt-grund-01",
+  "word": "T-Shirt",
+  "label": "T-Shirt",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/0901548dafdaaf4ec594b0069d6fdf6b254ee5d1e106d56553a23f0de586d92b.svg",
+  "file": "t-shirt.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "tabelle": {
+  "id": "tabelle",
+  "revision": "tabelle-grund-01",
+  "word": "Tabelle",
+  "label": "Tabelle",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/fd410f2a244b7dbc1160d7c2c030aedd578dfef9ef51d2e7c06581da70fa6c3f.svg",
+  "file": "tabelle.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "tafel": {
+  "id": "tafel",
+  "revision": "tafel-grund-01",
+  "word": "Tafel",
+  "label": "Tafel",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/2d2d68d9a3d6c5c017e5dd68a32d4847fbba72f24c8cba9b4c3ee4b49dc90cd3.png",
+  "file": "tafel.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "tante": {
+  "id": "tante",
+  "revision": "tante-grund-01",
+  "word": "Tante",
+  "label": "Tante",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/a8265a1b4c176f97afe7b8b9cc3cc77a8a606aa9530e027ef22b0a15e4dbbf28.png",
+  "file": "tante.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "tanzen": {
+  "id": "tanzen",
+  "revision": "tanzen-grund-01",
+  "word": "tanzen",
+  "label": "tanzen",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/ea15b240a141c6685823ec723c71b608ac0e4656b2633d399a682297132c52a8.svg",
+  "file": "tanzen.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "tasche": {
+  "id": "tasche",
+  "revision": "tasche-grund-01",
+  "word": "Tasche",
+  "label": "Tasche",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/56572acade4034ba8b96b7f819e6c6ff8c38aa06e16caa5ddb61bfe3e0312528.svg",
+  "file": "tasche.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "text": {
+  "id": "text",
+  "revision": "text-grund-01",
+  "word": "Text",
+  "label": "Text",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/f2ed4f9b11b64a145d63187d586755c14f9f54040ef9a9cacda3da87473d1b4c.png",
+  "file": "text.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "tisch": {
+  "id": "tisch",
+  "revision": "tisch-grund-01",
+  "word": "Tisch",
+  "label": "Tisch",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/b7cb202b0607e64f83037a2b990319282ec6488725fc7de902806534bedcf771.png",
+  "file": "tisch.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "tochter": {
+  "id": "tochter",
+  "revision": "tochter-grund-01",
+  "word": "Tochter",
+  "label": "Tochter",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/210727c27792f262dbf8163d387efcd4acde65362aec4d9a4319fed7d43e1dd3.svg",
+  "file": "tochter.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "toilette": {
+  "id": "toilette",
+  "revision": "toilette-grund-01",
+  "word": "Toilette",
+  "label": "Toilette",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/a625ae7510f0b90d823026d2d73861711555dde9123c023f036d36fc05db279a.svg",
+  "file": "toilette.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "tomate": {
+  "id": "tomate",
+  "revision": "tomate-kueche-01",
+  "word": "Tomate",
+  "label": "Tomate",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/f931dbcffd8b978c1dd33bac60a64e2c6b6d16f1c17f14aae6d99da96345b2b1.png",
+  "file": "tomate.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "tragen": {
+  "id": "tragen",
+  "revision": "tragen-grund-01",
+  "word": "tragen",
+  "label": "tragen",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/fd0acc86c321beba46c0d5d411faaa30ef64594f10bce0dae53086ea094744fe.svg",
+  "file": "tragen.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "trauben": {
+  "id": "trauben",
+  "revision": "trauben-kueche-01",
+  "word": "Traube",
+  "label": "Trauben",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/768aac2084089f3154692a42fef86e9953e5a4deb3ac1d108c8862095f7d1ab0.svg",
+  "file": "trauben.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "traurig": {
+  "id": "traurig",
+  "revision": "traurig-grund-01",
+  "word": "traurig",
+  "label": "traurig",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/4a1931a0db893e40b708888f24efae5918277a99be696e438ad7dd4867e4233e.png",
+  "file": "traurig.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "treppe": {
+  "id": "treppe",
+  "revision": "treppe-grund-01",
+  "word": "Treppe",
+  "label": "Treppe",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/b2db926a9b17b83a45aef1ca150b1ff0cae3479a1cc30a04ca170e6cfa1c875a.svg",
+  "file": "treppe.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "trinken": {
+  "id": "trinken",
+  "revision": "trinken-01",
+  "word": "trinken",
+  "label": "trinken",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/055ea5476feb2c9d0b39f2d593a5a38ad9d26e234f072686e9392eddd5d5c7c8.svg",
+  "file": "trinken.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "tschuess": {
+  "id": "tschuess",
+  "revision": "tschuess-grund-01",
+  "word": "tschüss",
+  "label": "tschüss",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/969ae7c43325a7e6111a1af66339bcc769df5b0848aaeb2568bc89bc83ed703c.svg",
+  "file": "tschuess.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "tuer": {
+  "id": "tuer",
+  "revision": "tuer-grund-01",
+  "word": "Tür",
+  "label": "Tür",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/72b2e66d3e4fc0cc92bfe9af0ad28ad901f4c581ce9a21349036b9ce4bbac731.png",
+  "file": "tuer.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "turnhalle": {
+  "id": "turnhalle",
+  "revision": "turnhalle-grund-01",
+  "word": "Turnhalle",
+  "label": "Turnhalle",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/a972c36e5c64bfd7b8acc0c99c9a61985f6390bf553ef54994053d2aeb4027ac.svg",
+  "file": "turnhalle.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "ueber": {
+  "id": "ueber",
+  "revision": "ueber-grund-01",
+  "word": "über",
+  "label": "über",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/0c29df2daf5c4d74fa504d2d873a7bd863c8e98a193586726733032f874754b6.png",
+  "file": "ueber.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "ueberholen": {
+  "id": "ueberholen",
+  "revision": "ueberholen-grund-01",
+  "word": "Überholen",
+  "label": "überholen (Verkehr)",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/0da272c03fd5eeb44dc05d0f0a7b4a4fba7f6a1f8aec8b6356966dc9e39a54a5.png",
+  "file": "ueberholen.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "uhr": {
+  "id": "uhr",
+  "revision": "uhr-grund-01",
+  "word": "Uhr",
+  "label": "Uhr",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/3764860db59109934bc3c19684bbcb40b55f426412edcac5e2a4e6341eff03dd.png",
+  "file": "uhr.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "unter": {
+  "id": "unter",
+  "revision": "unter-01",
+  "word": "unter",
+  "label": "unter",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/4ef0b0e9c34b8388b14be59d0c5d0b5512b0a29ee55ba3398e91f74b159dc14d.svg",
+  "file": "unter.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "unterhose": {
+  "id": "unterhose",
+  "revision": "unterhose-grund-01",
+  "word": "Unterhose",
+  "label": "Unterhose",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/444e7c5d7d44a8e428ea10ce701ec0c8d2e1a9e5bedf43e9fe67eecf75f8758b.png",
+  "file": "unterhose.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "unterstreichen": {
+  "id": "unterstreichen",
+  "revision": "unterstreichen-grund-01",
+  "word": "unterstreichen",
+  "label": "unterstreichen",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/d4657d79080116cf2ba6548b95ed10d26f1edc32ccc2d6052ab070e1bf67e541.png",
+  "file": "unterstreichen.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "vater": {
+  "id": "vater",
+  "revision": "vater-grund-01",
+  "word": "Papa",
+  "label": "Vater",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/5916a9a37ca312e135498fc2905987e301b3ed27403f763e7c505889f5d1785d.png",
+  "file": "vater.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "verbinden": {
+  "id": "verbinden",
+  "revision": "verbinden-grund-01",
+  "word": "verbinden",
+  "label": "verbinden",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/61c86e4d5f218df9f76090168b41f146b178defd6468fd7550025726115e9106.svg",
+  "file": "verbinden.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "vergleichen": {
+  "id": "vergleichen",
+  "revision": "vergleichen-grund-01",
+  "word": "vergleichen",
+  "label": "vergleichen",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/85d7769b8b6102b35ec91571dcca249141cc0f9037ca1950277d26f6ea904339.png",
+  "file": "vergleichen.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "vogel": {
+  "id": "vogel",
+  "revision": "vogel-grund-01",
+  "word": "Vogel",
+  "label": "Vogel",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/3519f817ecc51808ce5c5f4c3361b653daf5477e10d92f8a508b27d7bd6a14e7.png",
+  "file": "vogel.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "vor": {
+  "id": "vor",
+  "revision": "vor-grund-01",
+  "word": "vor",
+  "label": "vor",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/5a08becd1b1ff59535ac4dbbc8319bb2e4ec202c446aef1e678712f7a28fd93d.png",
+  "file": "vor.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "vorsichtig": {
+  "id": "vorsichtig",
+  "revision": "vorsichtig-grund-01",
+  "word": "aufpassen",
+  "label": "vorsichtig",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/2c8c2d7b517e40c6cc7204cbc63048147bb33ae5f6311f6dfdfb79fb8c232a94.svg",
+  "file": "vorsichtig.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "wange": {
+  "id": "wange",
+  "revision": "wange-grund-01",
+  "word": "Wange",
+  "label": "Wange",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/ec582d787fb4e519e34bd5554b408cfc0feed903f8de248cc4eb4a95eff90544.png",
+  "file": "wange.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "warm": {
+  "id": "warm",
+  "revision": "warm-grund-01",
+  "word": "warm",
+  "label": "warm",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/de2287ee16a6bc7cd81b5e1f66d6c2000577fdad558974ff9b16a8314a4fdb12.png",
+  "file": "warm.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "waschen": {
+  "id": "waschen",
+  "revision": "waschen-kueche-01",
+  "word": "waschen",
+  "label": "waschen",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/e1d8537d42907b653f60e24f4e457e6c363025e78a358285afa8dc2fdb810a5c.png",
+  "file": "waschen.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "wasser": {
+  "id": "wasser",
+  "revision": "wasser-kueche-01",
+  "word": "Wasser",
+  "label": "Wasser",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/2c61feded790730e4e823e52c6812ba8b8751c45e90d2c605ffee55c673434fb.svg",
+  "file": "wasser.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "wasserfarbe": {
+  "id": "wasserfarbe",
+  "revision": "wasserfarbe-grund-01",
+  "word": "Malkasten",
+  "label": "Wasserfarbe",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/e70529524df7a10cf9c51470b1424298263bfeb8154a785659b44dfa79527826.svg",
+  "file": "wasserfarbe.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "weinen": {
+  "id": "weinen",
+  "revision": "weinen-grund-01",
+  "word": "weinen",
+  "label": "weinen",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/8601f3bb2df1e1b03d795cbc3d96437e5659377ca356c6367f911fc68b9e116a.png",
+  "file": "weinen.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "weiss-farbe": {
+  "id": "weiss-farbe",
+  "revision": "weiss-farbe-grund-01",
+  "word": "weiß",
+  "label": "weiß (Farbe)",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/cc9d0ec8bcb6001b2000b7d44cd60b3d1806c73a317ab6981140cfb9c55049f5.svg",
+  "file": "weiss-farbe.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "werfen": {
+  "id": "werfen",
+  "revision": "werfen-grund-01",
+  "word": "werfen",
+  "label": "werfen",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/7abb9c25028672eff4ea6ded9c7c692e25d092d6a0a4dbe6739c69e1647a3133.svg",
+  "file": "werfen.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "wohnen": {
+  "id": "wohnen",
+  "revision": "wohnen-grund-01",
+  "word": "wohnen",
+  "label": "wohnen",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/e68a11c3eb9144c1c49b0ce9f188ce4f90263af692fb136b1e1da04dc9594b7f.png",
+  "file": "wohnen.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "wohnung": {
+  "id": "wohnung",
+  "revision": "wohnung-grund-01",
+  "word": "Wohnung",
+  "label": "Wohnung",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/adca93a8b400d4ea00cbd823af34506502bdf517720e2e6901092ab9a3cecd3f.png",
+  "file": "wohnung.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "wolke": {
+  "id": "wolke",
+  "revision": "wolke-grund-01",
+  "word": "Wolke",
+  "label": "Wolke",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/b1192403da7510c8394e6a135d43d7faccccb0ff3dfc6ee4b6305b8dbd1bfac8.png",
+  "file": "wolke.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "wort": {
+  "id": "wort",
+  "revision": "wort-grund-01",
+  "word": "Wort",
+  "label": "Wort",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/fde349783799ddf93315d91d8b9d9746e5a5df9c165f1488d44906613d3ba11a.png",
+  "file": "wort.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "wuetend": {
+  "id": "wuetend",
+  "revision": "wuetend-grund-01",
+  "word": "wütend",
+  "label": "wütend",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/307a1a78eb02548c02f3717cb6a59f553ada806863b65bed7a0d72bc9f57d05a.svg",
+  "file": "wuetend.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "xylophon": {
+  "id": "xylophon",
+  "revision": "xylophon-grund-01",
+  "word": "Xylophon",
+  "label": "Xylophon",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/a528083d411ad8c09f3ece4605b2a6f5d35901232815b75b128539a1a5121395.png",
+  "file": "xylophon.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "yoga": {
+  "id": "yoga",
+  "revision": "yoga-grund-01",
+  "word": "Yoga",
+  "label": "Yoga",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/658a0eee81ba58cc18dce6ed08c7261b426ce4d7d8ea8ca35ffbecb04a852cb9.png",
+  "file": "yoga.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "zaehlen": {
+  "id": "zaehlen",
+  "revision": "zaehlen-grund-01",
+  "word": "zählen",
+  "label": "zählen",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/0381bfb6aa17f89b484ced54686d9dd35bf038e4c04327700df36fd310d77d2a.png",
+  "file": "zaehlen.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "zahn": {
+  "id": "zahn",
+  "revision": "zahn-grund-01",
+  "word": "Zahn",
+  "label": "Zahn",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/b3343b3d2fa2fb5c7d49ef5e96d6612832e8bcf4442792264279d5ef8f434457.svg",
+  "file": "zahn.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "zebra": {
+  "id": "zebra",
+  "revision": "zebra-grund-01",
+  "word": "Zebra",
+  "label": "Zebra",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/b95c81ca005fe0cec6a3411725968d1b260cffea3d59005c30cafae11918963e.png",
+  "file": "zebra.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "zeh": {
+  "id": "zeh",
+  "revision": "zeh-grund-01",
+  "word": "Zeh",
+  "label": "Zeh",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/7dadc6a1bcb5b704344f2e9155b0bd1452433d705163ccf6fae1c5e05dbbd535.png",
+  "file": "zeh.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "zeigen": {
+  "id": "zeigen",
+  "revision": "zeigen-grund-01",
+  "word": "zeigen",
+  "label": "zeigen",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/6933f3c7d650dc5a262a47806785478478ac2d086c0ff3ca458cd5c0e541918c.svg",
+  "file": "zeigen.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "zimmer": {
+  "id": "zimmer",
+  "revision": "zimmer-grund-01",
+  "word": "Zimmer",
+  "label": "Zimmer",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/de9fe8783fb0bec165c540e1555c17b8aa6962d9a31ce6191f2d63e8708cb03d.svg",
+  "file": "zimmer.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "zitrone": {
+  "id": "zitrone",
+  "revision": "zitrone-kueche-01",
+  "word": "Zitrone",
+  "label": "Zitrone",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/949ec9110e5d78eec2271cfc40bd2d1cccb7d8f99782debef4423f7e38b44474.svg",
+  "file": "zitrone.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "zunge": {
+  "id": "zunge",
+  "revision": "zunge-grund-01",
+  "word": "Zunge",
+  "label": "Zunge",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/9f671bebaa72ab1853ca3b2db84976eff659db7af4d2fbd8977ffd49b8a7a163.png",
+  "file": "zunge.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "zwillinge": {
+  "id": "zwillinge",
+  "revision": "zwillinge-grund-01",
+  "word": "Zwilling",
+  "label": "Zwillinge",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/c212a1d6042385d2cd70a52642a1c7d38f5823c209bfb1ea9ac81d89a914df4a.png",
+  "file": "zwillinge.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "zwischen": {
+  "id": "zwischen",
+  "revision": "zwischen-grund-01",
+  "word": "zwischen",
+  "label": "zwischen",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/c7d3cd902f6af8b4452b2cc10605a67c0f2e8760fa44d712aa4bee47472139f4.svg",
+  "file": "zwischen.webp",
   "changes": [
    "in WebP 128 px umgewandelt"
   ],
