@@ -60,3 +60,27 @@
 .kein-x { position: absolute; inset: -6px; pointer-events: none; }
 .kein-x::before, .kein-x::after { content: ''; position: absolute; left: 50%; top: 50%; width: 120%; height: 7px; background: #2f3437; border-radius: 4px; transform: translate(-50%, -50%) rotate(35deg); opacity: .85; }
 .kein-x::after { transform: translate(-50%, -50%) rotate(-35deg); }
+.lk-luecke.is-dran { border-bottom-color: #2f6fb5; border-bottom-width: 4px; }
+.lk-zurueck { align-self: center; }
+.round[data-kind="paare"] .lk-satz { font-size: 1.75rem; }
+
+/* Wörter zusammensetzen */
+.ko-box { display: flex; flex-direction: column; align-items: center; gap: .9rem; margin: auto; }
+.ko-gleichung { display: flex; align-items: center; flex-wrap: wrap; justify-content: center; gap: .6rem; }
+.ko-teil { display: inline-flex; flex-direction: column; align-items: center; gap: .2rem; padding: .4rem .7rem; border: 2px solid #d9dde0; border-radius: 14px; background: #fff; font-size: 1.4rem; font-weight: 600; }
+.ko-teil img { width: 72px; height: 72px; object-fit: contain; }
+.ko-teil.is-letzt { border-color: #2f6fb5; box-shadow: 0 0 0 5px #ffe9a8; }
+.ko-teil.art-m .ko-art { color: var(--art-der); } .ko-teil.art-f .ko-art { color: var(--art-die); } .ko-teil.art-n .ko-art { color: var(--art-das); }
+.w1-ohnefarben .ko-art { color: inherit !important; }
+.ko-op { font-size: 2rem; font-weight: 700; color: #5b6670; }
+.ko-ganz { display: flex; align-items: center; gap: .7rem; font-size: 2rem; font-weight: 700; }
+.ko-ganz img { width: 96px; height: 96px; object-fit: contain; }
+@media (orientation: landscape) {
+  .round.is-wide[data-kind="komposita"] { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); grid-template-areas: "p p" "w e"; }
+  .round.is-wide[data-kind="komposita"] .entry { align-content: center; }
+}
+@media (max-height: 820px) {
+  .lk-bild img { width: 88px; height: 88px; } .lk-bild.is-pl img { width: 64px; height: 64px; }
+  .lk-box { gap: .4rem; } .lk-satz { line-height: 1.35; }
+  .round[data-kind="paare"] .lk-satz { font-size: 1.6rem; }
+}

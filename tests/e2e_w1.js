@@ -19,12 +19,17 @@ const task = page => page.evaluate(() => { const t = LA.shell.task; return t && 
 const bubble = page => page.locator('.bubble-text').textContent();
 const weiter = page => page.locator('.confirm-box .btn-go').click();
 async function answer(page, t, right) {
-  if (t.kind === 'garagen') {
+  if (t.kind === 'garagen' || t.kind === 'komposita') {
     const z = right ? t.solution : await page.locator('.garage:visible:not([data-z="' + t.solution + '"])').first().getAttribute('data-z');
     await page.locator('.art-pool .art-chip').click();
     return page.locator('.garage[data-z="' + z + '"]').click();
   }
-  if (t.kind === 'luecke') {
+  if (t.kind === 'paare') {
+    const [u, b] = right ? t.solution : [t.solution[0], ['der', 'die', 'das'].find(x => x !== t.solution[1])];
+    await page.locator('.lk-art[data-id="' + u + '"]').click();
+    return page.locator('.lk-art[data-id="' + b + '"]').click();
+  }
+  if (t.kind === 'luecke' || t.kind === 'kein') {
     const a = right ? t.solution : t.data.wahl.find(x => x !== t.solution);
     return page.locator('.lk-art[data-id="' + a + '"]').click();
   }
@@ -71,7 +76,8 @@ async function fullRound(page, full, label) {
   await answer(page, t, false);
   ok(await page.locator('.stage.has-solution').count() === 1, label + ': 3. Fehler → Hilfe 2');
   eq(await bubble(page), 'Das heißt: ' + t.loesung + '.', label + ': Hilfe 2 nennt die Lösung');
-  if (t.kind === 'garagen') eq(await page.locator('.garage[data-z="' + t.solution + '"] .art-chip').count(), 1, label + ': Hilfe 2 – Karte in der richtigen Garage');
+  if (t.kind === 'garagen' || t.kind === 'komposita') eq(await page.locator('.garage[data-z="' + t.solution + '"] .art-chip').count(), 1, label + ': Hilfe 2 – Karte in der richtigen Garage');
+  if (t.kind === 'komposita') eq(await page.locator('.ko-teil.is-letzt').count(), 1, label + ': Hilfe 1 – letztes Wort markiert');
   await weiter(page);
   const e = await page.evaluate(() => LA.shell.round.entries[1]);
   eq(e.err.length, 3, label + ': drei Fehler protokolliert (' + e.err.join(',') + ')');

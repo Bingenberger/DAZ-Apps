@@ -234,6 +234,120 @@
     pool: (level, lp) => pool(lp, level, id => !!satzTeile(id, level, 'sg'))
   };
 
+  /* ---------- Form 4: Ein, eine – der, die, das (N2, Stufe 4) ---------- */
+  const WAHL_PAARE = ['ein', 'eine', 'der', 'die', 'das'];
+  const paare = {
+    make(id, level) {
+      const e = W(id), un = art(e.genus, 'unbest'), be = art(e.genus, 'best');
+      const s1 = 'Das ist ' + un + ' ' + e.wort + '.', s2 = gross(be) + ' ' + e.wort + ' ' + praedikat(id, false), loesung = (s1 + ' ' + s2).slice(0, -1);
+      return {
+        key: 'paare:' + id, kind: 'paare', answerType: 'component', wide: true, level,
+        prompt: t('p.paare'), say: s1 + ' ' + s2, spoken: t('p.paare'), solution: [un, be], loesung, wort: un + ' ' + e.wort + ', ' + be + ' ' + e.wort,
+        data: { id, level, zahl: 'sg', wahl: WAHL_PAARE.slice(), nach1: ' ' + e.wort + '.', nach2: ' ' + e.wort + ' ' + praedikat(id, false) }, meta: { competence: 'unbest' },
+        hints: [{ stage: 1, text: t('h1.paare'), spoken: t('h1.paare') + ' ' + un + ' ' + e.wort + '. ' + be + ' ' + e.wort + '.', action: 'h1' }, { stage: 2, text: t('h2', { label: loesung }), action: 'h2' }]
+      };
+    },
+    check(task, a) {
+      const [x, y] = Array.isArray(a) ? a : [a, ''], [u, b] = task.solution;
+      if (x === u && y === b) return { ok: true };
+      if (x !== u) return { ok: false, errorCode: 'ART_UNBEST', data: { richtung: x + '>' + u } };
+      return { ok: false, errorCode: 'ART_GENUS', data: { richtung: (GENUS_VON[y] || y) + '>' + GENUS_VON[b] } };
+    },
+    praise: task => t('ok.satz', { satz: task.loesung }),
+    render(stage, task, ctx) {
+      cur = { task };
+      const rd = stage.closest('.round'); if (rd) rd.dataset.kind = task.kind;
+      stil(stage, ctx);
+      const e = W(task.data.id);
+      cur.luecken = [h('span', { class: 'lk-luecke', 'aria-label': t('luecke') + ' 1' }, ' '), h('span', { class: 'lk-luecke', 'aria-label': t('luecke') + ' 2' }, ' ')];
+      stage.append(h('div', { class: 'lk-box' }, h('div', { class: 'lk-bild' }, LA.symbol(e.bild, '')),
+        h('p', { class: 'lk-satz' }, 'Das ist ', cur.luecken[0], task.data.nach1), h('p', { class: 'lk-satz' }, cur.luecken[1], task.data.nach2)));
+    },
+    input(entry, task, submit) {
+      let wahl = [];
+      const zeige = () => cur.luecken.forEach((l, i) => { const a = wahl[i]; l.textContent = a ? (i ? gross(a) : a) : ' '; l.classList.toggle('is-voll', !!a); l.classList.toggle('is-dran', i === wahl.length); });
+      const reihe = h('div', { class: 'lk-wahl' });
+      cur.wahl = task.data.wahl.map(a => {
+        const b = h('button', { type: 'button', class: 'btn lk-art', 'data-id': a, text: a, onclick: () => {
+          b.blur();
+          if (wahl.length >= 2) return;
+          wahl.push(a); zeige();
+          if (wahl.length === 2) submit(wahl.slice());
+        } });
+        reihe.append(b);
+        return b;
+      });
+      const zurueck = h('button', { type: 'button', class: 'btn btn-small lk-zurueck', text: t('btn.zurueck'), onclick: () => { if (wahl.length && wahl.length < 2) { wahl.pop(); zeige(); } } });
+      reihe.append(zurueck);
+      entry.append(reihe);
+      zeige();
+      return {
+        mark: () => {},
+        retry: () => { wahl = []; zeige(); },
+        solution: tk => { wahl = tk.solution.slice(); zeige(); cur.luecken.forEach(l => l.classList.remove('is-dran')); },
+        lock: () => { cur.wahl.forEach(b => { b.disabled = true; }); zurueck.disabled = true; }
+      };
+    },
+    applyHint(hint, task) {
+      if (hint.action === 'h1' && stimme() && !(LA.shell && LA.shell.autoSpeak && LA.shell.autoSpeak())) LA.speech.speak(task.wort);
+    },
+    pool: (level, lp) => pool(lp, 4, id => !!praedikat(id, false))
+  };
+
+  /* ---------- Form 5: Kein, keine (N2, Stufe 5) – Bild durchgestrichen, Karten ein/eine/kein/keine ---------- */
+  const kein = Object.assign({}, luecke, {
+    make(id, level, lp, rng) {
+      const task = luecke.make(id, 5, lp, rng);
+      return Object.assign(task, { key: 'kein:' + id, kind: 'kein', prompt: t('p.kein'), spoken: t('p.kein') + ' Das ist … ' + W(id).wort, meta: { competence: 'unbest' },
+        data: Object.assign(task.data, { wahl: ['ein', 'eine', 'kein', 'keine'] }) });
+    },
+    pool: (level, lp) => pool(lp, 5)
+  });
+
+  /* ---------- Form 7: Wörter zusammensetzen (N2, Stufe 6) ---------- */
+  const komposita = {
+    make(id, level) {
+      const e = W(id), [a, b] = e.teile, sol = e.genus;
+      return {
+        key: 'komposita:' + id, kind: 'komposita', answerType: 'component', wide: true, level,
+        prompt: t('p.komposita'), say: e.wort, spoken: t('p.komposita') + ' ' + label(a) + ' und ' + label(b), solution: sol, loesung: label(id),
+        data: { id, level, teile: [a, b], gleichung: label(a) + ' + ' + label(b) + ' =' }, meta: { competence: 'komposita' },
+        hints: [{ stage: 1, text: t('h1.komposita', { letzt: label(b) }), action: 'h1' }, { stage: 2, text: t('h2', { label: label(id) }), action: 'h2' }]
+      };
+    },
+    check(task, a) {
+      if (a === task.solution) return { ok: true };
+      if (a === W(task.data.teile[0]).genus) return { ok: false, errorCode: 'KOMP_ERSTES' };
+      return { ok: false, errorCode: 'ART_GENUS', data: { richtung: a + '>' + task.solution } };
+    },
+    praise: task => t('ok', { label: task.loesung }),
+    render(stage, task, ctx) {
+      cur = { task };
+      const rd = stage.closest('.round'); if (rd) rd.dataset.kind = task.kind;
+      stil(stage, ctx);
+      const teil = id => { const e = W(id); return h('span', { class: 'ko-teil art-' + e.genus }, e.bild ? LA.symbol(e.bild, '') : null, h('span', { class: 'ko-np' }, h('span', { class: 'ko-art', text: art(e.genus, 'best') }), ' ' + e.wort)); };
+      const [a, b] = task.data.teile, e = W(task.data.id);
+      cur.teile = [teil(a), teil(b)];
+      stage.append(h('div', { class: 'ko-box' },
+        h('div', { class: 'ko-gleichung' }, cur.teile[0], h('span', { class: 'ko-op', text: '+' }), cur.teile[1], h('span', { class: 'ko-op', text: '=' })),
+        h('div', { class: 'ko-ganz' }, LA.symbol(e.bild, ''), h('span', { class: 'ko-np' }, h('span', { class: 'lk-luecke', 'aria-label': t('luecke') }, ' '), ' ' + e.wort))));
+    },
+    input(entry, task, submit) {
+      const c = chip(task.data.id), { reihe, els } = garagenReihe(['m', 'f', 'n']);
+      cur.garagen = els;
+      entry.append(h('div', { class: 'art-pool' }, c), reihe);
+      cur.dz = new LA.DropZones(entry, { items: [{ id: 'w', el: c }], zones: Object.keys(els).map(z => ({ id: z, el: els[z] })), onDrop: (i, z) => { cur.lastZ = z; submit(z); } });
+      return {
+        mark: k => { if (k === 'ok' && cur.garagen[cur.lastZ]) cur.garagen[cur.lastZ].classList.add('is-ok'); },
+        retry: () => cur.dz.setValue({}),
+        solution: tk => { cur.dz.setValue({ w: tk.solution }); cur.garagen[tk.solution].classList.add('is-solution'); },
+        lock: () => cur.dz.lock()
+      };
+    },
+    applyHint(hint) { if (hint.action === 'h1' && cur.teile) cur.teile[1].classList.add('is-letzt'); },
+    pool: (level, lp) => pool(lp, 6, id => !!W(id).teile)
+  };
+
   /* ---------- Rahmen: Modus aus einer Form ---------- */
   function onResult(task, res) {
     if (res.result !== 'ok' && res.result !== 'solution') return;
@@ -257,7 +371,7 @@
     };
   }
 
-  const FORMEN = { garagen, luecke };
+  const FORMEN = { garagen, luecke, paare, kein, komposita };
   const modes = {};
   for (const m of LA.data.manifest.modes || []) if (FORMEN[m.id]) modes[m.id] = modus(m.id, FORMEN[m.id]);
 

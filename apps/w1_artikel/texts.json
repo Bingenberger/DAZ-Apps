@@ -20,5 +20,11 @@
   "res.0": "Üb noch einmal. Du schaffst das.",
   "p.luecke": "Welcher Artikel fehlt? Tipp auf das Wort.",
   "ok.satz": "Richtig! {satz}.",
-  "luecke": "Lücke"
+  "luecke": "Lücke",
+  "p.paare": "Welche Artikel fehlen? Tipp nacheinander.",
+  "h1.paare": "Erst ein oder eine, dann der, die oder das.",
+  "p.kein": "Das Bild ist durchgestrichen. Welches Wort fehlt?",
+  "p.komposita": "Welcher Artikel passt? Zieh das Wort in die Garage.",
+  "h1.komposita": "Schau auf das letzte Wort: {letzt}.",
+  "btn.zurueck": "Zurück"
 }

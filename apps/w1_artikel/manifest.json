@@ -146,6 +146,45 @@
     5
    ],
    "rp": "P"
+  },
+  {
+   "id": "paare",
+   "title": "Ein, eine – der, die, das",
+   "icon": "lesen",
+   "profiles": [
+    "S"
+   ],
+   "nichtleser": false,
+   "levels": [
+    4
+   ],
+   "rp": "P"
+  },
+  {
+   "id": "kein",
+   "title": "Kein, keine",
+   "icon": "lesen",
+   "profiles": [
+    "S"
+   ],
+   "nichtleser": false,
+   "levels": [
+    5
+   ],
+   "rp": "P"
+  },
+  {
+   "id": "komposita",
+   "title": "Wörter zusammensetzen",
+   "icon": "ziehen",
+   "profiles": [
+    "S"
+   ],
+   "nichtleser": false,
+   "levels": [
+    6
+   ],
+   "rp": "P"
   }
  ],
  "levels": [
@@ -280,6 +319,27 @@
    "weiter": [
     "k2",
     "k3"
+   ]
+  },
+  {
+   "id": "unbest",
+   "title": "ein, eine und kein, keine richtig gebrauchen",
+   "modes": [
+    "paare",
+    "kein"
+   ],
+   "weiter": [
+    "w2"
+   ]
+  },
+  {
+   "id": "komposita",
+   "title": "Zusammengesetzte Wörter: Artikel vom letzten Wort",
+   "modes": [
+    "komposita"
+   ],
+   "weiter": [
+    "w2"
    ]
   }
  ]

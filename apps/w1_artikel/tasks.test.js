@@ -154,6 +154,70 @@ test('Lückensatz: Prüfung, Lob, Hilfe 2', () => {
   assert.strictEqual(l.praise(l.make('apfel', 5, 'S', rng)), 'Richtig! Das ist kein Apfel.');
 });
 
+/* ---------- N2: Ein, eine – der, die, das · Kein, keine · Wörter zusammensetzen ---------- */
+test('Paare: Stufe 4, zwei Lücken, Lösung [unbestimmt, bestimmt]', () => {
+  const m = mode('paare'), rng = LA.rng.mulberry32(4);
+  assert.deepStrictEqual(levelsOf('paare', 'S'), [4]);
+  assert.deepStrictEqual(levelsOf('paare', 'F'), []);
+  for (let i = 0; i < N; i++) {
+    const t = m.generate(4, 'S', rng), e = woerter[t.data.id];
+    assert.deepStrictEqual(t.solution, [e.genus === 'f' ? 'eine' : 'ein', { m: 'der', f: 'die', n: 'das' }[e.genus]]);
+    assert.deepStrictEqual(t.data.wahl, ['ein', 'eine', 'der', 'die', 'das']);
+    assert.ok(!e.nurEinzahl && !e.nurMehrzahl);
+  }
+  const b = m.make('stift', 4, 'S', rng);
+  assert.strictEqual(b.loesung, 'Das ist ein Stift. Der Stift liegt auf dem Tisch');
+  assert.deepStrictEqual(m.check(b, ['ein', 'der']), { ok: true });
+  assert.deepStrictEqual(m.check(b, ['eine', 'der']), { ok: false, errorCode: 'ART_UNBEST', data: { richtung: 'eine>ein' } });
+  assert.deepStrictEqual(m.check(b, ['ein', 'das']), { ok: false, errorCode: 'ART_GENUS', data: { richtung: 'n>m' } });
+  assert.deepStrictEqual(m.check(b, ['der', 'der']), { ok: false, errorCode: 'ART_UNBEST', data: { richtung: 'der>ein' } });
+  assert.strictEqual(m.praise(b), 'Richtig! Das ist ein Stift. Der Stift liegt auf dem Tisch.');
+});
+test('Kein, keine: Stufe 5, Karten ein/eine/kein/keine', () => {
+  const m = mode('kein'), rng = LA.rng.mulberry32(5);
+  assert.deepStrictEqual(levelsOf('kein', 'S'), [5]);
+  for (let i = 0; i < N; i++) {
+    const t = m.generate(5, 'S', rng), e = woerter[t.data.id];
+    assert.strictEqual(t.solution, e.genus === 'f' ? 'keine' : 'kein');
+    assert.deepStrictEqual(t.data.wahl, ['ein', 'eine', 'kein', 'keine']);
+    assert.ok(!e.nurEinzahl);
+  }
+  const a = m.make('apfel', 5, 'S', rng);
+  assert.strictEqual(a.loesung, 'Das ist kein Apfel');
+  assert.deepStrictEqual(m.check(a, 'ein'), { ok: false, errorCode: 'ART_UNBEST', data: { richtung: 'ein>kein' } });
+  assert.strictEqual(m.praise(a), 'Richtig! Das ist kein Apfel.');
+});
+test('Komposita: Stufe 6, nur Wörter mit Teilen, Artikel vom letzten Wort', () => {
+  const m = mode('komposita'), rng = LA.rng.mulberry32(6);
+  assert.deepStrictEqual(levelsOf('komposita', 'S'), [6]);
+  const gesehen = new Set();
+  for (let i = 0; i < N; i++) {
+    const t = m.generate(6, 'S', rng), e = woerter[t.data.id];
+    assert.ok(e.teile, 'Kompositum: ' + t.data.id);
+    assert.deepStrictEqual(t.data.teile, e.teile);
+    assert.strictEqual(t.solution, woerter[e.teile[1]].genus);
+    gesehen.add(t.data.id);
+  }
+  assert.ok(gesehen.size >= 10, 'alle Komposita kommen dran: ' + gesehen.size);
+  const h = m.make('hausaufgabe', 6, 'S', rng);
+  assert.strictEqual(h.data.gleichung, 'das Haus + die Aufgabe =');
+  assert.deepStrictEqual(m.check(h, 'f'), { ok: true });
+  assert.deepStrictEqual(m.check(h, 'n'), { ok: false, errorCode: 'KOMP_ERSTES' });
+  assert.deepStrictEqual(m.check(h, 'm'), { ok: false, errorCode: 'ART_GENUS', data: { richtung: 'm>f' } });
+  assert.strictEqual(h.hints.find(x => x.stage === 1).text, 'Schau auf das letzte Wort: die Aufgabe.');
+  assert.strictEqual(m.praise(h), 'Richtig! Das ist die Hausaufgabe.');
+});
+test('Teilwörter ohne Bild erscheinen nie als Bildaufgabe (Review Focus 3)', () => {
+  for (const id of Object.keys(LA.app.modes)) {
+    const m = mode(id);
+    if (!m.generate) continue;
+    for (const lp of LPS) for (const level of levelsOf(id, lp)) {
+      const rng = LA.rng.mulberry32(level + 50);
+      for (let i = 0; i < 500; i++) assert.ok(woerter[m.generate(level, lp, rng).data.id].bild, id + ': Wort mit Bild');
+    }
+  }
+});
+
 /* ---------- Kisten-Filter (Review Focus 1) ---------- */
 test('Kisten-Filter: nur Wörter der Kiste, Rückfall bei zu wenigen', () => {
   setze({ kiste: 'k6' });
