@@ -201,7 +201,7 @@ test('Final W3: „Was tut sie?“ und Perfekt – Verben mit Ergänzung nennen 
   assert.ok(M.perfekt.check(tk, tk.solution).ok);
 });
 test('Final W3: ähnliche Verbbilder nie zusammen zur Wahl (gehen/laufen, geben/nehmen, schreiben/ankreuzen …)', () => {
-  const GRUPPEN = [['gehen', 'kommen', 'laufen', 'holen', 'tragen'], ['kaufen', 'geben', 'nehmen', 'ausleihen'], ['schreiben', 'ankreuzen', 'einkreisen', 'abschreiben', 'malen', 'ausmalen'],
+  const GRUPPEN = [['gehen', 'kommen', 'laufen', 'holen', 'tragen'], ['kaufen', 'geben', 'nehmen', 'ausleihen'], ['schreiben', 'abschreiben'], ['malen', 'ausmalen'],      /* ankreuzen/einkreisen bleiben Ablenker füreinander: K0 übt den Unterschied */
     ['lernen', 'lesen'], ['fragen', 'sprechen'], ['springen', 'tanzen'], ['zeigen', 'werfen']];
   const rng = LA.rng.mulberry32(6);
   for (let i = 0; i < 800; i++) {

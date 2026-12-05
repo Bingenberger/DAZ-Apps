@@ -54,11 +54,7 @@
   "haeufigkeit": 1,
   "bild": "schreiben",
   "verwechselbar": [
-   "ankreuzen",
-   "einkreisen",
-   "abschreiben",
-   "malen",
-   "ausmalen"
+   "abschreiben"
   ]
  },
  "malen": {
@@ -87,10 +83,6 @@
   "haeufigkeit": 1,
   "bild": "malen",
   "verwechselbar": [
-   "schreiben",
-   "ankreuzen",
-   "einkreisen",
-   "abschreiben",
    "ausmalen"
   ]
  },
@@ -226,14 +218,7 @@
   ],
   "niveau": 1,
   "haeufigkeit": 2,
-  "bild": "ankreuzen",
-  "verwechselbar": [
-   "schreiben",
-   "einkreisen",
-   "abschreiben",
-   "malen",
-   "ausmalen"
-  ]
+  "bild": "ankreuzen"
  },
  "einkreisen": {
   "wort": "einkreisen",
@@ -260,14 +245,7 @@
   ],
   "niveau": 1,
   "haeufigkeit": 2,
-  "bild": "einkreisen",
-  "verwechselbar": [
-   "schreiben",
-   "ankreuzen",
-   "abschreiben",
-   "malen",
-   "ausmalen"
-  ]
+  "bild": "einkreisen"
  },
  "sprechen": {
   "wort": "sprechen",
@@ -749,11 +727,7 @@
   "haeufigkeit": 3,
   "bild": "abschreiben",
   "verwechselbar": [
-   "schreiben",
-   "ankreuzen",
-   "einkreisen",
-   "malen",
-   "ausmalen"
+   "schreiben"
   ]
  },
  "ausmalen": {
@@ -783,10 +757,6 @@
   "haeufigkeit": 3,
   "bild": "malen",
   "verwechselbar": [
-   "schreiben",
-   "ankreuzen",
-   "einkreisen",
-   "abschreiben",
    "malen"
   ]
  },
