@@ -107,6 +107,20 @@ class KisteBuild(unittest.TestCase):
         self.assertNotEqual(r.returncode, 0)
         self.assertIn("Inhalt fehlt: kisten/kx.json", r.stdout + r.stderr)
 
+    def test_text_und_vorleseliste(self):
+        self.inhalt["vorlagen"] = [{"id": "das_ist", "teile": [{"rolle": "subj", "text": "das"}, {"rolle": "verb", "text": "ist"},
+                                   {"rolle": "obj", "slot": "n", "kasus": "nom", "art": "unbest"}], "slots": {"n": {"wortart": "nomen", "kiste": True}}}]
+        self.write_inhalt()
+        r = self.build("kx_test")
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        tl = (self.tmp / "dist" / "texte" / "kx_textliste.txt").read_text(encoding="utf-8")
+        for satz in ("Das ist ein Stift.", "Das ist ein Heft.", "Das ist ein Buch.", "Das ist ein Hund."):      # alle Belegungen, Lesetext vollständig
+            self.assertIn(satz, tl)
+        vl = (self.tmp / "dist" / "texte" / "kx_vorlesen.txt").read_text(encoding="utf-8")
+        self.assertIn("das Buch · die Bücher", vl)
+        self.assertIn("der Hund", vl)                                                                       # Wort-Hilfe des Lesetexts
+        self.assertIn("Das ist ein Stift.", vl)
+
     def test_all_mit_kisten(self):
         r = self.build("--all")
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)

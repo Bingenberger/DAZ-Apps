@@ -314,6 +314,12 @@ def write_texts(app: str) -> Path:
     lines += [f"[modus {m['id']}]  {m['title']}" for m in manifest["modes"]]
     lines += [f"[stufe {l['id']}]  {l['title']}" for l in manifest["levels"]]
     out.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    if manifest.get("inhalt"):                             # DaZ: Themenkiste – Text- und Vorlese-Liste aller Sätze (T13.6)
+        try:
+            subprocess.run(["node", str(ROOT / "tools" / "kiste_texte.js"), str(ROOT / "daten" / "woerter.json"),
+                            str(ROOT / "daten" / manifest["inhalt"]), str(out.parent), app], capture_output=True, text=True, check=True)
+        except FileNotFoundError:
+            print(f"HINWEIS {app}: node fehlt – Text- und Vorlese-Liste nicht geschrieben")
     return out
 
 

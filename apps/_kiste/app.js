@@ -225,7 +225,7 @@
       const box = h('div', { class: 'merk-box' });
       cur.art = null;
       const arts = h('div', { class: 'art-knoepfe' }, GENUS.map(gn => h('button', { type: 'button', class: 'btn art-knopf art-' + gn, 'data-genus': gn, text: LA.grammatik.artikel(gn, 'nom', 'best'),
-        onclick: ev => { cur.art = gn; arts.querySelectorAll('button').forEach(b => b.classList.toggle('is-active', b === ev.currentTarget)); } })));
+        onclick: ev => { cur.art = gn; ev.currentTarget.blur(); arts.querySelectorAll('button').forEach(b => b.classList.toggle('is-active', b === ev.currentTarget)); } })));
       box.append(arts);
       cur.kb = new LA.Keyboard(box, { layout: 'abc', maxLen: W(id).wort.length + 6,
         onOk: tx => { if (tx) submit((cur.art ? LA.grammatik.artikel(cur.art, 'nom', 'best') + ' ' : '') + tx); } });
@@ -622,7 +622,7 @@
       if (tl.art !== 'ohne') {
         const formen = [...new Set(GN.map(gn => G.artikel(gn, tl.kasus, tl.art)).concat(GN.map(gn => G.artikel(gn, 'nom', tl.art))))];
         arts = h('div', { class: 'art-knoepfe' }, formen.map(f => h('button', { type: 'button', class: 'btn art-knopf', 'data-art': f, text: f,
-          onclick: ev => { cur.art = f; arts.querySelectorAll('button').forEach(b => b.classList.toggle('is-active', b === ev.currentTarget)); fuellen(f + ' …'); } })));
+          onclick: ev => { cur.art = f; ev.currentTarget.blur(); arts.querySelectorAll('button').forEach(b => b.classList.toggle('is-active', b === ev.currentTarget)); fuellen(f + ' …'); } })));
         box.append(arts);
       } else box.append(h('div', { class: 'art-knoepfe' }, h('span', { class: 'luecke-zahl', text: tl.zahlwort || '' })));
       cur.kb = new LA.Keyboard(box, { layout: 'abc', maxLen: (tl.zahl === 'pl' ? e.plural : e.wort).length + 6, onOk: tx => {
@@ -707,7 +707,9 @@
       } });
       if (task.data.sub === 'malen') {
         cur.gewaehlt = null;
-        cur.sz.el.addEventListener('click', ev => { const d = ev.target.closest('.sz-ding'); if (d) { cur.gewaehlt = d.dataset.id; cur.sz.highlight(d.dataset.id); } });
+        const waehle = ev => { const d = ev.target.closest('.sz-ding'); if (d) { cur.gewaehlt = d.dataset.id; cur.sz.highlight(d.dataset.id); } };      // DropZones unterdrückt click
+        cur.sz.el.addEventListener('pointerdown', waehle, true);
+        cur.sz.el.addEventListener('keydown', ev => { if (ev.key === 'Enter' || ev.key === ' ') waehle(ev); }, true);
         cur.farben = h('div', { class: 'farb-knoepfe' }, FARBEN.map(f => h('button', { type: 'button', class: 'btn farb-knopf farbe-' + f, 'data-farbe': f, text: f,
           onclick: () => { if (!cur.gewaehlt) return; cur.sz.faerben(cur.gewaehlt, f); submit({ ding: cur.gewaehlt, farbe: f }); } })));
         entry.append(cur.farben);

@@ -44,6 +44,8 @@
         return el;
       });
       this.karte = LA.h('div', { class: 'rd-hilfe', hidden: true, role: 'dialog', 'aria-label': 'Wort-Hilfe' });
+      this._zu = () => { this.karte.hidden = true; };          // Drehen / Fenstergröße: Anker verschiebt sich → Karte schließen
+      g.addEventListener && g.addEventListener('resize', this._zu);
       this.el.append(leiste, this.text, this.karte);
       host.append(this.el);
       this.lauf = 0;
@@ -76,7 +78,7 @@
       if (this.opts.onWortHilfe) this.opts.onWortHilfe(id);
     }
     markStelle(idx) { this.saetze.forEach((el, k) => el.classList.toggle('is-stelle', (idx || []).includes(k))); }
-    destroy() { this.lauf++; if (LA.speech) LA.speech.stop(); this.el.remove(); }
+    destroy() { if (g.removeEventListener) g.removeEventListener('resize', this._zu); this.lauf++; if (LA.speech) LA.speech.stop(); this.el.remove(); }
   }
   LA.Reader = Reader;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

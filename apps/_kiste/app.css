@@ -48,7 +48,7 @@
 .pick-wort.art-m { color: var(--art-der); } .pick-wort.art-f { color: var(--art-die); } .pick-wort.art-n { color: var(--art-das); }
 .lese-wort .art-pl { color: var(--art-pl, #6b4ca0); }
 .kiste-bild { display: grid; place-items: center; margin: auto; }
-.kiste-bild img { width: 9rem; height: 9rem; object-fit: contain; }
+.kiste-bild img { width: min(9rem, 15vh); height: min(9rem, 15vh); object-fit: contain; }   /* knappe Höhe (Laptop 1366×768, Hochformat mit Tastatur): Bild schrumpft */
 .kiste-bild.is-weg img { visibility: hidden; }
 .kiste-bild.is-weg { width: 9rem; height: 9rem; border-radius: 18px; background: #eef1f3; }
 .hoer-btn.klein { width: 4.2rem; height: 4.2rem; } .hoer-btn.klein svg { width: 2rem; height: 2rem; }
@@ -106,7 +106,7 @@
 .satz-glied.is-hl { background: #fff1a8; border-radius: 6px; box-shadow: 0 0 0 3px #fff1a8; }
 .satz-luecke { display: inline-block; min-width: 6.5rem; border-bottom: 4px solid #9aa5ad; color: var(--accent-d, #5b3f8c); text-align: center; }
 .stimmt-box { display: flex; flex-direction: column; align-items: center; gap: .4rem; margin: auto; }
-.stimmt-box .kiste-bild img { width: 7.5rem; height: 7.5rem; }
+.stimmt-box .kiste-bild img { width: min(7.5rem, 12vh); height: min(7.5rem, 12vh); }
 .stimmt-box .pick-drei img { width: 4.5rem; height: 4.5rem; max-width: none; }
 .jn-knopf { display: inline-flex; align-items: center; gap: .5rem; font-size: 1.6rem; font-weight: 700; }
 .jn-sym { font-size: 2rem; } .jn-ja .jn-sym { color: #2f8a4a; } .jn-nein .jn-sym { color: #c7362f; }
@@ -126,6 +126,8 @@
 /* Kleiner Text: Text links, Antworten rechts (Querformat) */
 .round[data-kind="text"] .stage { align-items: flex-start; overflow: auto; }
 .rd-text .silben { white-space: nowrap; }
+.round[data-kind="text"] .rd-text { font-size: 21px; line-height: 48px; }   /* Zeilenhöhe = Tippfläche der Wort-Hilfen (48 px) */
+.round[data-kind="text"] .rd-neu { line-height: 48px; min-height: 48px; vertical-align: top; }
 
 /* Was passt nicht? */
 .pn-karte { display: flex; flex-direction: column; align-items: center; gap: .2rem; }
@@ -142,7 +144,9 @@
   .round.is-wide[data-kind="liesmach"], .round.is-wide[data-kind="text"] { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); grid-template-rows: auto minmax(0, 1fr); grid-template-areas: "p p" "w e"; }
   .round.is-wide[data-kind="liesmach"] .entry, .round.is-wide[data-kind="text"] .entry { align-content: center; }
   .round[data-kind="liesmach"] .sz { width: min(100%, calc((100vh - 13rem) * 4 / 3)); }
+  .round[data-kind="liesmach"][data-sub="malen"] .sz { width: min(100%, calc((100vh - 17rem) * 4 / 3)); }   /* Platz für die Farbknöpfe */
   .round.is-wide[data-kind="text"] .pick-grid.n3 { --cols: 1; }
+  .round.is-wide[data-kind="text"] { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); }
 }
 
 /* Freie Formen */
@@ -174,6 +178,16 @@
 .zg-tuch { width: min(100%, 26rem); min-height: 14rem; border-radius: 18px; border: 0; background: repeating-linear-gradient(45deg, #5b3f8c 0 18px, #6b4ca0 18px 36px); color: #fff; font-size: 1.5rem; font-weight: 700; padding: 1rem; }
 .zg-bild { display: flex; flex-direction: column; align-items: center; }
 .zg-sag, .zg-ergebnis { font-size: 1.3rem; font-weight: 700; text-align: center; margin: 0; }
-.pick.is-falsch { border-color: #c7362f; }
+.pick.is-falsch { opacity: .55; }   /* T12: keine Rotfärbung als Fehlersignal */
 .t-woerter td:not(:first-child) { text-align: center; font-weight: 700; }
 .t-w-sicher { color: #2f8a4a; } .t-w-geuebt { color: #b07a00; }
+
+/* Hochformat: Szene etwas kleiner, damit der Satz Platz hat; Lückensatz mit Tastatur ohne Bild */
+@media (orientation: portrait) {
+  .round[data-kind="liesmach"] .sz { width: min(100%, calc((100vh - 30rem) * 4 / 3)); }
+  .round[data-kind="liesmach"][data-sub="malen"] .sz { width: min(100%, calc((100vh - 35rem) * 4 / 3)); }
+  .round[data-kind="liesmach"] .satz-zeile { font-size: 1.5rem; }
+  .round[data-kind="luecke"][data-sub="tippen"] .kiste-bild { display: none; }
+  .round[data-kind="luecke"][data-sub="tippen"] .satz-zeile { font-size: 1.6rem; }
+}
+.round[data-kind="text"] .rd-neu { min-width: 48px; text-align: center; }

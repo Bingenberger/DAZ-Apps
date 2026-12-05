@@ -1,6 +1,6 @@
 #!/bin/bash
 # übernommen aus lernapps@d87fb1d
-# DaZ: zusätzlich Wortliste, Grammatik, Schreibcheck, Kursbaukasten-Bibliothek
+# DaZ: zusätzlich Wortliste, Grammatik, Schreibcheck, Kursbaukasten-Bibliothek; Themenkisten (Manifest mit logik) mit gemeinsamer Kisten-Logik
 # Baut eine App und führt alle Tests aus:  ./test.sh [app] [--shots] [--webkit]     (Standard: z0_demo)
 # Umgebung: PW_PATH = Pfad zum playwright-Modul, CHROME_PATH = Chromium (optional).
 cd "$(dirname "$0")" || exit 1
@@ -16,6 +16,14 @@ node tests/woerter.test.js | tail -1
 node tests/grammatik.test.js | tail -1
 node tests/schreibcheck.test.js | tail -1
 node tests/baukasten.test.js | tail -1
-node "apps/$app/tasks.test.js" | tail -1
+logik=$(python3 -c "import json,sys; print(json.load(open('apps/$app/manifest.json')).get('logik',''))")
+if [ -n "$logik" ]; then
+  node "apps/$logik/tasks.test.js" "$app" | tail -1
+  node tests/kisten.test.js | tail -1
+  python3 tests/kiste_build_test.py 2>&1 | tail -1
+else
+  node "apps/$app/tasks.test.js" | tail -1
+fi
 python3 tests/check_dist.py
-node "tests/e2e_$app.js" "${flags[@]}"
+e2e="tests/e2e_$app.js"; [ -f "$e2e" ] || e2e="tests/e2e_${app%%_*}.js"
+node "$e2e" "${flags[@]}"

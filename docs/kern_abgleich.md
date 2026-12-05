@@ -9,7 +9,7 @@ Diese Datei wird aus den Dateiköpfen erzeugt: `python3 tools/kern_abgleich.py`.
 |---|---|---|
 | `build.py` | lernapps@d87fb1d | WEB-Adresse (Platzhalter), Größengrenzen 700 KB / 1 MB, Themenkisten aus gemeinsamer Logik (logik/inhalt) |
 | `handbuch.py` | lernapps@d87fb1d | Grundlagen optional, Start-Links mit profil=n1\|n2 |
-| `test.sh` | lernapps@d87fb1d | zusätzlich Wortliste, Grammatik, Schreibcheck, Kursbaukasten-Bibliothek |
+| `test.sh` | lernapps@d87fb1d | zusätzlich Wortliste, Grammatik, Schreibcheck, Kursbaukasten-Bibliothek; Themenkisten (Manifest mit logik) mit gemeinsamer Kisten-Logik |
 | `core/base.js` | lernapps@d87fb1d | Lernwege N1/N2 (LP_LIST, LP_LABEL, LP_SHORT) |
 | `core/baukasten/baukasten.css` | lernapps@d87fb1d | – |
 | `core/baukasten/lib.js` | lernapps@d87fb1d | Lernwege N1/N2 |
@@ -17,7 +17,7 @@ Diese Datei wird aus den Dateiköpfen erzeugt: `python3 tools/kern_abgleich.py`.
 | `core/baukasten/ui.js` | lernapps@d87fb1d | Lernwege N1/N2, „Kind wählt“ bei allen (2) Lernwegen |
 | `core/components/cover.css` | lernapps@d87fb1d | – |
 | `core/components/cover.js` | lernapps@d87fb1d | – |
-| `core/core.css` | lernapps@d87fb1d | ⓘ der Startseite ohne eigene Zeile |
+| `core/core.css` | lernapps@d87fb1d | ⓘ der Startseite ohne eigene Zeile (bei vielen Übungen neben der Eule), gesperrte Kacheln (Lernzyklus), viele Übungen: Schilder neben dem Titel |
 | `core/embed.js` | lernapps@d87fb1d | Speicherschlüssel, Export-, Ergebnis- und Datenbanknamen ggs-daz |
 | `core/engine.js` | lernapps@d87fb1d | Zusatzdaten der Prüfung (check.data) im Protokoll, Stufen mit profiles je Lernweg |
 | `core/feedback.js` | lernapps@d87fb1d | nur Eule lila (N1) und grau (N2) |
@@ -25,17 +25,17 @@ Diese Datei wird aus den Dateiköpfen erzeugt: `python3 tools/kern_abgleich.py`.
 | `core/inputs.js` | lernapps@d87fb1d | – |
 | `core/learningview.js` | lernapps@d87fb1d | Lernwege N1/N2 |
 | `core/link.js` | lernapps@d87fb1d | Lernwege N1/N2, Link mit profil=n1\|n2 |
-| `core/log.js` | lernapps@d87fb1d | Weiter-üben-Verweise statt Heftverweisen |
+| `core/log.js` | lernapps@d87fb1d | Weiter-üben-Verweise statt Heftverweisen, Wortliste je Kind (wortStats) und Zähler im CSV |
 | `core/lvui.js` | lernapps@d87fb1d | kein Forscher-Hinweis, „Kind wählt“ bei allen Lernwegen (2 statt 3) |
 | `core/numpad.js` | lernapps@d87fb1d | – |
 | `core/preset.js` | lernapps@d87fb1d | profil=n1\|n2, kein Fuchs |
 | `core/profiles.js` | lernapps@d87fb1d | Speicherschlüssel, Export-, Ergebnis- und Datenbanknamen ggs-daz |
 | `core/qr.js` | lernapps@d87fb1d | – |
-| `core/recorder.js` | lernapps@d87fb1d | Speicherschlüssel, Export-, Ergebnis- und Datenbanknamen ggs-daz |
+| `core/recorder.js` | lernapps@d87fb1d | Speicherschlüssel, Export-, Ergebnis- und Datenbanknamen ggs-daz; Beschriftung des Knopfs wählbar (meta.label, z. B. Nachsprechen) |
 | `core/rng.js` | lernapps@d87fb1d | – |
 | `core/scorm.js` | lernapps@d87fb1d | – |
-| `core/shell.js` | lernapps@d87fb1d | Lernwege N1/N2, Vorlesetempo nach Lernweg, Nichtleser blendet Übungen mit nichtleser:false aus, Beispiel zeigt eigene Eingaben gelöst |
-| `core/speech.js` | lernapps@d87fb1d | Vorlesetempo nach Lernweg, Silben langsam vorlesen |
+| `core/shell.js` | lernapps@d87fb1d | Lernwege N1/N2, Vorlesetempo nach Lernweg, Nichtleser blendet Übungen mit nichtleser:false aus, Beispiel zeigt eigene Eingaben gelöst, Modus darf die Runde verkleinern, Lernzyklus sperrt Übungen der nächsten Phase (über 12 Übungen nur das Schloss) |
+| `core/speech.js` | lernapps@d87fb1d | Vorlesetempo nach Lernweg, Silben langsam vorlesen, Rückruf am Ende der Äußerung (Leseansicht Satz für Satz) |
 | `core/storage.js` | lernapps@d87fb1d | Speicherschlüssel, Export-, Ergebnis- und Datenbanknamen ggs-daz |
 | `core/teacher.js` | lernapps@d87fb1d | Lernwege N1/N2 |
 | `core/template.html` | lernapps@d87fb1d | – |
@@ -56,6 +56,10 @@ Diese Datei wird aus den Dateiköpfen erzeugt: `python3 tools/kern_abgleich.py`.
 | `core/components/dropzones.js` | Ziehen und Ablegen mit Antippen- und Tastatur-Alternative (DAZ-LERNAPPS.md T4, Grundsatz „Ziehen ist nie die einzige Bedienung“). |
 | `core/components/keyboard.css` | Bildschirmtastatur |
 | `core/components/keyboard.js` | Bildschirmtastatur (DAZ-LERNAPPS.md D3 Schreiben, T4). |
+| `core/components/reader.css` | Leseansicht |
+| `core/components/reader.js` | Leseansicht (DAZ-LERNAPPS.md B1 „Kleiner Text“, B2, T4): Text satzweise, Vorlesen ganz oder Satz für Satz mit Hervorhebung, |
+| `core/components/scene.css` | Szene mit Andockplätzen |
+| `core/components/scene.js` | Szene mit Andockplätzen (DAZ-LERNAPPS.md B1 „Lies und mach“, T4): Dinge auf Orte legen, z. B. „Leg den Stift auf den Tisch.“ |
 | `core/components/sentencestrip.css` | Satzstreifen: Verb gelb oval, Fragewort grün, Konjunktion grau, sonst weiß; Platz 2 gelb gerahmt |
 | `core/components/sentencestrip.js` | Satzstreifen (DAZ-LERNAPPS.md D2 Satzbau nach Grießhaber, T4): Wortkarten in Plätze legen, Platz 2 für das Verb markiert. |
 | `core/components/syllables.css` | Silbendarstellung |
@@ -66,6 +70,7 @@ Diese Datei wird aus den Dateiköpfen erzeugt: `python3 tools/kern_abgleich.py`.
 | `core/schreibcheck.js` | vergleicht eine Schreibung mit dem Zielwort (DAZ-LERNAPPS.md D3.7, Anhang 1): |
 | `core/woerter.js` | Zugriff auf die Wortliste (DAZ-LERNAPPS.md B4, T3): eingebettet als LA_DATA.woerter (nur die Einträge der App). |
 | `tests/bildwort_test.py` | Einbettung der BildWort-Bilder im Build (DAZ-LERNAPPS.md T1, T3.3): python3 tests/bildwort_test.py |
+| `tests/e2e_k2.js` | E2E-Test der Themenkiste K2 Schulsachen: node tests/e2e_k2.js [--shots] [--webkit] |
 | `tests/e2e_komponenten.js` | E2E-Tests der DaZ-Komponenten auf der Testseite tests/lib/komponenten.html: node tests/e2e_komponenten.js [--shots] [--webkit] |
 | `tests/e2e_regal.js` | E2E-Test des DaZ-Regals (dist/index.html): Niveauwahl N1/N2, Bereiche Themen/Sprache, ausgegraute Apps, Lehrkraft-Tabelle ohne Heftspalte, |
 | `tests/e2e_z0_demo.js` | E2E-Test der Demo-App z0 (Hör genau, Der/die/das, Merkwort): node tests/e2e_z0_demo.js [--shots] [--webkit] |
@@ -79,6 +84,7 @@ Diese Datei wird aus den Dateiköpfen erzeugt: `python3 tools/kern_abgleich.py`.
 | `tools/einmalig/wortliste_stufe1.py` | einmaliger Generator der Wortliste Stufe 1; Quelle ist danach daten/woerter.json (Änderungen dort, nicht hier). |
 | `tools/kern_abgleich.py` | schreibt docs/kern_abgleich.md aus den Dateiköpfen. |
 | `tools/kiste_pruefen.js` | Prüfung der Inhaltsdatei einer Themenkiste (DAZ-LERNAPPS.md B1, B2, T13.5) – genutzt von tests/kisten.test.js und build.py (über node). |
+| `tools/kiste_texte.js` | Text- und Vorlese-Liste einer Themenkiste (DAZ-LERNAPPS.md T13.6), aufgerufen von build.py. |
 | `tools/woerter_pruefen.js` | Prüfung eines Wortlisten-Eintrags (DAZ-LERNAPPS.md B4, T13.1) – genutzt von tests/woerter.test.js und build.py (über node). |
 
 ## Für den Mathe-Kern interessant

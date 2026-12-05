@@ -24,9 +24,16 @@ Wortliste `daten/woerter.json` (339 Einträge, Kisten K0–K7) mit Anlauttabelle
 Demo-App `z0_demo` (siehe `apps/z0_demo/README.md`). Alle Tests: `./test.sh z0_demo --shots --webkit`, dazu `tests/e2e_learningview.js`,
 `tests/e2e_baukasten.js`, `tests/e2e_komponenten.js`, `tests/e2e_regal.js` (jeweils mit `--webkit`).
 
+## Stand Auftrag 1 (2026-12-05)
+
+Themenkiste **K2 Schulsachen** (`dist/k2_schulsachen.html`) aus der gemeinsamen Kisten-Logik `apps/_kiste/` (siehe `apps/_kiste/README.md`):
+17 Übungsformen in den Lernzyklus-Phasen 1–4, Wortpakete N1/N2, Satzvorlagen, Szene, Lesetexte mit Wort-Hilfen, Wortliste je Kind,
+Wörter abwählen. Text- und Vorlese-Liste: `dist/texte/k2_textliste.txt`, `dist/texte/k2_vorlesen.txt` – bitte gegenlesen und gegenhören.
+Tests: `./test.sh k2_schulsachen --shots --webkit`.
+
 Offen:
-- Kisten K1–K19 und Werkstätten W1–W10 (Auftrag 1 ff.); die Wortliste deckt bisher K0–K7 ab, K8–K19 folgen mit den Kisten.
-- „Weiter üben in“ nennt noch nicht gebaute Apps mit ihrem Kürzel (K2, W1, W9) – der Build meldet das als HINWEIS.
+- Kisten K0, K1, K3–K19 und Werkstätten W1–W10 (Aufträge 2 ff.); die Wortliste deckt bisher K0–K7 ab, K8–K19 folgen mit den Kisten.
+- „Weiter üben in“ nennt noch nicht gebaute Apps mit ihrem Kürzel (z. B. W1, W9) – der Build meldet das als HINWEIS.
 - Veröffentlichung: Repository und Web-Adresse (`WEB` in `build.py` ist ein Platzhalter).
 - Vorschaubilder für das Regal (`tests/vorschau.js` aus lernapps noch nicht übernommen) und `handbuch/grundlagen.md`.
 - Die Sprachausgabe hängt an der deutschen Gerätestimme; ohne Stimme zeigen die Apps das Wort geschrieben (Hör-Übungen werden zu Lese-Übungen).

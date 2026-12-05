@@ -1,5 +1,5 @@
 /* übernommen aus lernapps@d87fb1d */
-/* DaZ: Lernwege N1/N2, Vorlesetempo nach Lernweg, Nichtleser blendet Übungen mit nichtleser:false aus, Beispiel zeigt eigene Eingaben gelöst, Modus darf die Runde verkleinern, Lernzyklus sperrt Übungen der nächsten Phase */
+/* DaZ: Lernwege N1/N2, Vorlesetempo nach Lernweg, Nichtleser blendet Übungen mit nichtleser:false aus, Beispiel zeigt eigene Eingaben gelöst, Modus darf die Runde verkleinern, Lernzyklus sperrt Übungen der nächsten Phase (über 12 Übungen nur das Schloss) */
 /* shell.js – App-Rahmen: Kopfzeile, Profilwahl, Startbildschirm mit Modus-Kacheln, Rundenansicht, Ergebnisansicht.
    Eine App meldet sich mit LA.app = { modes: { <id>: { generate, check, render, applyHint?, praise?, label?, variant?, example? } }, tool? }
    und wird über LA.shell.start() gestartet (siehe build.py). */
@@ -311,7 +311,7 @@
           if (m.partner) meta.append(h('span', { class: 'tag', html: LA.icon('partner') + '<span' + (modes.length > 12 ? ' class="sr-only"' : '') + '>' + t('home.partner') + '</span>', title: t('home.partner') }));
           if (m.timed) meta.append(h('span', { class: 'tag', html: LA.icon('timer') + '<span' + (modes.length > 12 ? ' class="sr-only"' : '') + '>' + t('home.timed') + '</span>', title: t('home.timed') }));
           if (!offered) meta.append(h('span', { class: 'tag', html: LA.icon('check') + '<span>' + t('home.done') + '</span>' }));
-          if (zu) meta.append(h('span', { class: 'tag tag-lock', html: LA.icon('lock') + '<span>' + LA.esc(erst) + '</span>' }));
+          if (zu) meta.append(h('span', { class: 'tag tag-lock', html: LA.icon('lock') + '<span' + (modes.length > 12 ? ' class="sr-only"' : '') + '>' + LA.esc(erst) + '</span>' }));     // DaZ: viele Übungen – nur das Schloss
           if (meta.childNodes.length) b.append(meta);
           return b;
         }));

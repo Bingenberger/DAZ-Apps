@@ -101,4 +101,14 @@ test('pruefeKiste meldet Fehler: Paket unvollständig, unbekanntes Wort, Frage o
   assert.ok(/ohne Antwortstelle/.test(f), f);
 });
 
+test('K2: Textliste mit mindestens 200 Sätzen, alle Lesetexte vollständig, Vorlese-Liste mit Mehrzahl', () => {
+  const { listen } = require('../tools/kiste_texte.js');
+  const k = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'daten', 'kisten', 'k2.json'), 'utf8'));
+  const l = listen(k, woerter, 'k2_schulsachen');
+  assert.ok(l.saetze >= 200, l.saetze + ' Sätze');
+  for (const tx of Object.values(k.texte).flat()) for (const s of tx.saetze) assert.ok(l.textliste.includes(s), s);
+  assert.ok(l.vorlesen.includes('der Stift · die Stifte'));
+  assert.ok(!/undefined|null|NaN/.test(l.textliste + l.vorlesen));
+});
+
 console.log(n + ' Tests bestanden (Kisten).');
