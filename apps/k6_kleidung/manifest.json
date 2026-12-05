@@ -1,0 +1,13 @@
+{
+  "index": true,
+  "id": "k6",
+  "file": "k6_kleidung.html",
+  "title": "Kleidung",
+  "subtitle": "Themenkiste: Kleidung anziehen und ausziehen",
+  "logik": "_kiste",
+  "inhalt": "kisten/k6.json",
+  "regal": "themen",
+  "ohneModes": [
+    "liesmach"
+  ]
+}

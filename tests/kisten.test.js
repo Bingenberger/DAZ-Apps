@@ -265,4 +265,38 @@ test('Final K5: Lesetext-Fragen mit Bildern – keine falsche Antwort mit gleich
   }
 });
 
+test('k6: an/aus am Satzende, Mehrzahl-Kleidung nur in der Mehrzahl, anziehen nur mit Kleidung, ähnliche Bilder verwechselbar', () => {
+  const k6 = KISTEN.find(k => k.id === 'k6');
+  assert.ok(k6, 'daten/kisten/k6.json fehlt');
+  const PAARE = ['schuh', 'socke', 'stiefel', 'handschuh', 'sandale', 'turnschuh'], KEINE_KLEIDUNG = ['brille', 'knopf', 'aermel', 'reissverschluss', 'groesse', 'kleidung', 'guertel'];
+  for (const v of k6.vorlagen) {
+    const ziehe = v.teile.some(t => t.text === 'ziehe');
+    if (ziehe) {
+      const letzt = v.teile[v.teile.length - 1];
+      assert.ok(['an', 'aus'].includes(letzt.text) && letzt.rolle === 'verb2', v.id + ': an/aus als Satzklammer am Ende');
+    }
+    for (const t of v.teile) {
+      if (!t.slot || !v.slots[t.slot].nur) continue;
+      for (const id of v.slots[t.slot].nur) {
+        if (PAARE.includes(id)) assert.strictEqual(t.zahl, 'pl', v.id + ': ' + id + ' nur in der Mehrzahl');
+        if (ziehe || v.teile.some(x => x.text === 'trage')) assert.ok(!KEINE_KLEIDUNG.includes(id), v.id + ': ' + id + ' ist keine Kleidung zum Anziehen');
+      }
+    }
+  }
+  const ref = id => { const v = k6.vorlagen.find(x => x.id === id); return referenz(v, { n: v.slots.n.nur[0] }); };
+  assert.strictEqual(ref('ich_trage_ein'), 'Ich trage eine Hose.');
+  assert.strictEqual(ref('ich_trage_pl'), 'Ich trage Schuhe.');
+  assert.strictEqual(ref('ich_ziehe_an'), 'Ich ziehe die Hose an.');
+  assert.strictEqual(ref('ich_ziehe_aus'), 'Ich ziehe die Schuhe aus.');
+  assert.strictEqual(ref('heute_ziehe'), 'Heute ziehe ich eine Mütze an.');
+  const kartenN1 = k6.satzbau.N1.map(id => k6.vorlagen.find(x => x.id === id).teile.length);
+  assert.ok(kartenN1.every(n => n === 3), 'Satzbau N1: 3 Karten');
+  assert.ok(k6.satzbau.N2.every(id => { const n = k6.vorlagen.find(x => x.id === id).teile.length; return n >= 4 && n <= 6; }), 'Satzbau N2: 4–6 Karten');
+  for (const [x, y] of [['hose', 'strumpfhose'], ['hose', 'badehose'], ['unterhose', 'badehose'], ['pullover', 't-shirt'], ['pullover', 'hemd'], ['t-shirt', 'hemd'], ['t-shirt', 'kleidung'],
+    ['jacke', 'kapuze'], ['regenjacke', 'kapuze'], ['muetze', 'kapuze'], ['kleid', 'rock'], ['kleid', 'badeanzug'], ['schuh', 'stiefel'], ['turnschuh', 'sandale'], ['stiefel', 'sandale'],
+    ['anziehen', 'ausziehen'], ['anziehen', 'jacke'], ['ausziehen', 'pullover'], ['socke', 'strumpfhose'], ['passen', 'groesse'], ['pullover', 'aermel'], ['schlafanzug', 'pullover']]) {
+    assert.ok((woerter[x].verwechselbar || []).includes(y) && (woerter[y].verwechselbar || []).includes(x), x + '/' + y);
+  }
+});
+
 console.log(n + ' Tests bestanden (Kisten).');

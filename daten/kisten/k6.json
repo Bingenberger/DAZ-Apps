@@ -1,0 +1,767 @@
+{
+ "id": "k6",
+ "titel": "Kleidung",
+ "gruppe": "Kleidung",
+ "grundFremd": "Das passt nicht zu „Kleidung“.",
+ "wortarten": [
+  "nomen",
+  "verb"
+ ],
+ "pakete": {
+  "N1": [
+   [
+    "hose",
+    "pullover",
+    "t-shirt",
+    "kleid",
+    "hemd",
+    "anziehen"
+   ],
+   [
+    "jacke",
+    "muetze",
+    "schuh",
+    "socke",
+    "turnschuh",
+    "sandale",
+    "ausziehen"
+   ],
+   [
+    "unterhose",
+    "strumpfhose",
+    "schlafanzug",
+    "brille",
+    "kleidung",
+    "tragen"
+   ]
+  ],
+  "N2": [
+   [
+    "hose",
+    "pullover",
+    "t-shirt",
+    "kleid",
+    "hemd",
+    "rock",
+    "guertel",
+    "anziehen"
+   ],
+   [
+    "jacke",
+    "mantel",
+    "regenjacke",
+    "kapuze",
+    "muetze",
+    "schal",
+    "handschuh",
+    "reissverschluss",
+    "knopf"
+   ],
+   [
+    "schuh",
+    "socke",
+    "turnschuh",
+    "sandale",
+    "stiefel",
+    "ausziehen",
+    "tragen",
+    "passen",
+    "groesse"
+   ],
+   [
+    "unterhose",
+    "strumpfhose",
+    "schlafanzug",
+    "badehose",
+    "badeanzug",
+    "brille",
+    "kleidung",
+    "aermel"
+   ]
+  ]
+ },
+ "klein": [],
+ "ohneMehrzahl": [
+  "kleidung"
+ ],
+ "vorlagen": [
+  {
+   "id": "das_ist",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "subj",
+     "text": "das"
+    },
+    {
+     "rolle": "verb",
+     "text": "ist"
+    },
+    {
+     "rolle": "obj",
+     "slot": "n",
+     "kasus": "nom",
+     "art": "best"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "kiste": true,
+     "ohne": [
+      "kleidung",
+      "groesse"
+     ]
+    }
+   }
+  },
+  {
+   "id": "ich_trage_ein",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "subj",
+     "text": "ich"
+    },
+    {
+     "rolle": "verb",
+     "text": "trage"
+    },
+    {
+     "rolle": "obj",
+     "slot": "n",
+     "kasus": "akk",
+     "art": "unbest"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "hose",
+      "pullover",
+      "t-shirt",
+      "jacke",
+      "muetze",
+      "kleid",
+      "hemd",
+      "schlafanzug",
+      "rock",
+      "schal",
+      "mantel",
+      "regenjacke",
+      "badehose",
+      "badeanzug",
+      "strumpfhose",
+      "unterhose"
+     ]
+    }
+   }
+  },
+  {
+   "id": "ich_trage_pl",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "subj",
+     "text": "ich"
+    },
+    {
+     "rolle": "verb",
+     "text": "trage"
+    },
+    {
+     "rolle": "obj",
+     "slot": "n",
+     "kasus": "akk",
+     "art": "ohne",
+     "zahl": "pl"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "schuh",
+      "socke",
+      "stiefel",
+      "handschuh",
+      "sandale",
+      "turnschuh"
+     ]
+    }
+   }
+  },
+  {
+   "id": "ist_warm",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "subj",
+     "slot": "n",
+     "kasus": "nom",
+     "art": "best"
+    },
+    {
+     "rolle": "verb",
+     "text": "ist"
+    },
+    {
+     "rolle": "adv",
+     "text": "warm"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "jacke",
+      "pullover",
+      "mantel",
+      "muetze",
+      "schal",
+      "schlafanzug"
+     ]
+    }
+   }
+  },
+  {
+   "id": "ich_ziehe_an",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "subj",
+     "text": "ich"
+    },
+    {
+     "rolle": "verb",
+     "text": "ziehe"
+    },
+    {
+     "rolle": "obj",
+     "slot": "n",
+     "kasus": "akk",
+     "art": "best"
+    },
+    {
+     "rolle": "verb2",
+     "text": "an"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "hose",
+      "pullover",
+      "t-shirt",
+      "jacke",
+      "muetze",
+      "kleid",
+      "hemd",
+      "schlafanzug",
+      "rock",
+      "schal",
+      "mantel",
+      "regenjacke",
+      "badehose",
+      "badeanzug",
+      "strumpfhose"
+     ]
+    }
+   }
+  },
+  {
+   "id": "ich_ziehe_aus",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "subj",
+     "text": "ich"
+    },
+    {
+     "rolle": "verb",
+     "text": "ziehe"
+    },
+    {
+     "rolle": "obj",
+     "slot": "n",
+     "kasus": "akk",
+     "art": "best",
+     "zahl": "pl"
+    },
+    {
+     "rolle": "verb2",
+     "text": "aus"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "schuh",
+      "socke",
+      "stiefel",
+      "handschuh",
+      "sandale",
+      "turnschuh"
+     ]
+    }
+   }
+  },
+  {
+   "id": "heute_ziehe",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "zeit",
+     "text": "heute"
+    },
+    {
+     "rolle": "verb",
+     "text": "ziehe"
+    },
+    {
+     "rolle": "subj",
+     "text": "ich"
+    },
+    {
+     "rolle": "obj",
+     "slot": "n",
+     "kasus": "akk",
+     "art": "unbest"
+    },
+    {
+     "rolle": "verb2",
+     "text": "an"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "muetze",
+      "jacke",
+      "schal",
+      "mantel",
+      "regenjacke",
+      "pullover"
+     ]
+    }
+   }
+  },
+  {
+   "id": "heute_trage",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "zeit",
+     "text": "heute"
+    },
+    {
+     "rolle": "verb",
+     "text": "trage"
+    },
+    {
+     "rolle": "subj",
+     "text": "ich"
+    },
+    {
+     "rolle": "obj",
+     "slot": "n",
+     "kasus": "akk",
+     "art": "unbest"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "schal",
+      "muetze",
+      "rock",
+      "kleid",
+      "mantel",
+      "regenjacke",
+      "badehose",
+      "badeanzug",
+      "hemd"
+     ]
+    }
+   }
+  },
+  {
+   "id": "jetzt_ziehe_aus",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "zeit",
+     "text": "jetzt"
+    },
+    {
+     "rolle": "verb",
+     "text": "ziehe"
+    },
+    {
+     "rolle": "subj",
+     "text": "ich"
+    },
+    {
+     "rolle": "obj",
+     "slot": "n",
+     "kasus": "akk",
+     "art": "best",
+     "zahl": "pl"
+    },
+    {
+     "rolle": "verb2",
+     "text": "aus"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "schuh",
+      "socke",
+      "stiefel",
+      "handschuh",
+      "sandale",
+      "turnschuh"
+     ]
+    }
+   }
+  },
+  {
+   "id": "passt_jetzt",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "subj",
+     "slot": "n",
+     "kasus": "nom",
+     "art": "best"
+    },
+    {
+     "rolle": "verb",
+     "text": "passt"
+    },
+    {
+     "rolle": "zeit",
+     "text": "jetzt"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "hose",
+      "jacke",
+      "rock",
+      "kleid",
+      "mantel",
+      "pullover",
+      "hemd",
+      "guertel",
+      "badeanzug"
+     ]
+    }
+   }
+  }
+ ],
+ "aussagen": {
+  "N1": [
+   "das_ist"
+  ],
+  "N2": [
+   "das_ist"
+  ]
+ },
+ "luecken": {
+  "N1": [
+   "das_ist",
+   "ich_trage_ein",
+   "ich_trage_pl",
+   "ich_ziehe_an",
+   "ist_warm"
+  ],
+  "N2": [
+   "ich_ziehe_aus",
+   "heute_ziehe",
+   "heute_trage",
+   "jetzt_ziehe_aus",
+   "passt_jetzt"
+  ]
+ },
+ "satzbau": {
+  "N1": [
+   "ich_trage_ein",
+   "ich_trage_pl",
+   "ist_warm"
+  ],
+  "N2": [
+   "ich_ziehe_an",
+   "ich_ziehe_aus",
+   "heute_ziehe",
+   "heute_trage",
+   "jetzt_ziehe_aus"
+  ]
+ },
+ "anweisungen": {
+  "N1": [],
+  "N2": []
+ },
+ "szene": {
+  "orte": [],
+  "dinge": []
+ },
+ "texte": {
+  "N1": [
+   {
+    "id": "anziehen",
+    "titel": "Was ziehe ich an?",
+    "saetze": [
+     "Heute ist es kalt.",
+     "Mira zieht eine Hose und einen Pullover an.",
+     "Dann zieht sie die Jacke und die Mütze an.",
+     "Die Jacke ist warm.",
+     "Danach zieht Mira die Schuhe an."
+    ],
+    "fragen": [
+     {
+      "frage": "Was zieht Mira mit der Hose an?",
+      "art": "bild",
+      "antworten": [
+       "pullover",
+       "kleid",
+       "socke"
+      ],
+      "richtig": "pullover",
+      "stelle": [
+       1
+      ],
+      "ebene": "lokal"
+     },
+     {
+      "frage": "Was ist warm?",
+      "art": "bild",
+      "antworten": [
+       "jacke",
+       "socke",
+       "hose"
+      ],
+      "richtig": "jacke",
+      "stelle": [
+       3
+      ],
+      "ebene": "lokal"
+     },
+     {
+      "frage": "Was trägt Mira auf dem Kopf?",
+      "art": "bild",
+      "antworten": [
+       "muetze",
+       "schuh",
+       "hose"
+      ],
+      "richtig": "muetze",
+      "stelle": [
+       2
+      ],
+      "ebene": "schluss"
+     }
+    ],
+    "neu": {
+     "kalt": "kalt"
+    }
+   }
+  ],
+  "N2": [
+   {
+    "id": "handschuh",
+    "titel": "Der verlorene Handschuh",
+    "saetze": [
+     "Heute ist es kalt.",
+     "Elif zieht die Stiefel, den Mantel und den Schal an.",
+     "Dann zieht sie die Handschuhe an.",
+     "In der Schule zieht Elif den Mantel und die Handschuhe aus.",
+     "Nach der Schule sucht Elif die Handschuhe.",
+     "Aber sie findet nur einen Handschuh.",
+     "Elif sucht in der Klasse und auf dem Schulhof.",
+     "Ben sagt: „Elif, hier ist dein Handschuh!“",
+     "Der Handschuh ist in der Kapuze.",
+     "Elif sagt: „Danke, Ben!“",
+     "Jetzt zieht Elif die Handschuhe an."
+    ],
+    "fragen": [
+     {
+      "frage": "Was zieht Elif zuerst an?",
+      "art": "auswahl",
+      "antworten": [
+       "die Stiefel, den Mantel und den Schal",
+       "die Handschuhe",
+       "die Mütze und die Jacke"
+      ],
+      "richtig": 0,
+      "stelle": [
+       1
+      ],
+      "ebene": "lokal"
+     },
+     {
+      "frage": "Was findet Elif nach der Schule nicht?",
+      "art": "bild",
+      "antworten": [
+       "handschuh",
+       "schal",
+       "stiefel"
+      ],
+      "richtig": "handschuh",
+      "stelle": [
+       4,
+       5
+      ],
+      "ebene": "schluss"
+     },
+     {
+      "frage": "Wo ist der Handschuh?",
+      "art": "bild",
+      "antworten": [
+       "kapuze",
+       "aermel",
+       "stiefel"
+      ],
+      "richtig": "kapuze",
+      "stelle": [
+       8
+      ],
+      "ebene": "lokal"
+     },
+     {
+      "frage": "Warum sagt Elif „Danke“?",
+      "art": "auswahl",
+      "antworten": [
+       "Ben findet den Handschuh.",
+       "Ben hat einen Schal.",
+       "Es ist kalt."
+      ],
+      "richtig": 0,
+      "stelle": [
+       7,
+       9
+      ],
+      "ebene": "schluss"
+     }
+    ],
+    "neu": {
+     "kalt": "kalt",
+     "schule": "schule",
+     "sucht": "suchen",
+     "findet": "finden",
+     "klasse": "klasse",
+     "schulhof": "schulhof",
+     "sagt": "sagen"
+    }
+   }
+  ]
+ },
+ "passtNicht": [
+  {
+   "woerter": [
+    "hose",
+    "pullover",
+    "t-shirt",
+    "stift"
+   ],
+   "aus": "stift",
+   "grund": "fremd",
+   "niveau": [
+    1,
+    2
+   ]
+  },
+  {
+   "woerter": [
+    "schuh",
+    "socke",
+    "sandale",
+    "banane"
+   ],
+   "aus": "banane",
+   "grund": "fremd",
+   "niveau": [
+    1,
+    2
+   ]
+  },
+  {
+   "woerter": [
+    "jacke",
+    "muetze",
+    "kleid",
+    "tisch"
+   ],
+   "aus": "tisch",
+   "grund": "fremd",
+   "niveau": [
+    1,
+    2
+   ]
+  },
+  {
+   "woerter": [
+    "anziehen",
+    "ausziehen",
+    "tragen",
+    "fenster"
+   ],
+   "aus": "fenster",
+   "grund": "fremd",
+   "niveau": [
+    1,
+    2
+   ]
+  },
+  {
+   "woerter": [
+    "kleid",
+    "hemd",
+    "unterhose",
+    "apfel"
+   ],
+   "aus": "apfel",
+   "grund": "fremd",
+   "niveau": [
+    1,
+    2
+   ]
+  },
+  {
+   "woerter": [
+    "schal",
+    "handschuh",
+    "stiefel",
+    "schule"
+   ],
+   "aus": "schule",
+   "grund": "fremd",
+   "niveau": [
+    2
+   ]
+  },
+  {
+   "woerter": [
+    "guertel",
+    "knopf",
+    "kapuze",
+    "nase"
+   ],
+   "aus": "nase",
+   "grund": "fremd",
+   "niveau": [
+    2
+   ]
+  }
+ ],
+ "gruppen": {}
+}
