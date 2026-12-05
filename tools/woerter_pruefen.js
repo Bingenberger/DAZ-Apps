@@ -3,8 +3,8 @@
 'use strict';
 const path = require('path');
 globalThis.LA_DATA = globalThis.LA_DATA || { manifest: {}, texts: {}, assets: { mascots: {}, icons: {} }, build: {} };
-require(path.join(__dirname, '..', '..', 'core', 'base.js'));
-require(path.join(__dirname, '..', '..', 'core', 'grammatik.js'));
+require(path.join(__dirname, '..', 'core', 'base.js'));
+require(path.join(__dirname, '..', 'core', 'grammatik.js'));
 const G = globalThis.LA.grammatik;
 
 const WORTARTEN = ['nomen', 'verb', 'adjektiv', 'funktion'];
@@ -42,3 +42,18 @@ function pruefeEintrag(id, e, bm) {
   return f;
 }
 module.exports = { pruefeEintrag, WORTARTEN, MUSTER, MERKMALE };
+
+/* Aufruf aus build.py: node tests/lib/woerter_pruefen.js <woerter.json> <id,id,…> → JSON {id: [Fehler]} nur für fehlerhafte Einträge.
+   Bilder prüft der Build selbst (fehlende/nicht freigegebene Bilder sind kein Abbruchgrund). */
+if (require.main === module) {
+  const fs = require('fs');
+  const W = JSON.parse(fs.readFileSync(process.argv[2], 'utf8'));
+  const ids = (process.argv[3] || '').split(',').filter(Boolean);
+  const out = {};
+  for (const id of ids) {
+    const e = Object.assign({}, W[id]); if (e.bild) e.bild = null;
+    const f = pruefeEintrag(id, e, {});
+    if (f.length) out[id] = f;
+  }
+  process.stdout.write(JSON.stringify(out));
+}

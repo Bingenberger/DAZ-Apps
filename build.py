@@ -15,6 +15,7 @@ Der Quelltext wird nicht minifiziert (Lesbarkeit für spätere Anpassungen ist w
 import base64
 import json
 import re
+import subprocess
 import sys
 import zipfile
 from datetime import date
@@ -26,7 +27,7 @@ VERSION = "1.0"
 WEB = "https://bingenberger.github.io/daz_lernapps/"     # veröffentlichte Fassung: Ziel der Direktlinks und QR-Codes (core/link.js)
 
 # Reihenfolge ist wichtig: base zuerst, shell zuletzt.
-CORE_MODULES = ["base", "rng", "speech", "storage", "profiles", "log", "engine", "feedback",
+CORE_MODULES = ["base", "rng", "grammatik", "woerter", "schreibcheck", "speech", "storage", "profiles", "log", "engine", "feedback",
                 "numpad", "inputs", "embed", "preset", "scorm", "learningview", "recorder", "teacher", "lvui", "qr", "link", "shell"]
 
 SIZE_TARGET, SIZE_LIMIT = 700 * 1024, 1024 * 1024
@@ -89,6 +90,66 @@ def check_manifest(app: str, m: dict) -> None:
                 raise SystemExit(f"{app}/manifest.json: Kompetenz {c['id']} nennt unbekannten Modus {mo}")
 
 
+BILD_MAX, BILDER_MAX = 8 * 1024, 400 * 1024
+
+
+def woerter_auswahl(manifest: dict, alle: dict) -> list[str]:
+    """Manifest „woerter“: Liste von IDs oder {"kisten": [...], "max": n} (Reihenfolge der Wortliste)."""
+    sel = manifest.get("woerter")
+    if not sel:
+        return []
+    if isinstance(sel, list):
+        fehlt = [w for w in sel if w not in alle]
+        if fehlt:
+            raise SystemExit(f"manifest.json: Wörter fehlen in daten/woerter.json: {', '.join(fehlt)}")
+        return sel
+    ids = [i for i, e in alle.items() if set(e.get("kisten", [])) & set(sel.get("kisten", []))]
+    return ids[: sel["max"]] if sel.get("max") else ids
+
+
+def woerter_und_bilder(app: str, manifest: dict) -> tuple[dict, dict]:
+    """DaZ (T3.3): Einträge der Wortliste für diese App und nur freigegebene Bilder (WebP, je ≤ 8 KB, zusammen ≤ 400 KB).
+    Nicht freigegebene oder fehlende Bilder: HINWEIS, das Wort bekommt bild: null. Ungültige Einträge brechen den Build ab."""
+    wpath = ROOT / "daten" / "woerter.json"
+    if not manifest.get("woerter"):
+        return {}, {}
+    alle = json.loads(read(wpath))
+    ids = woerter_auswahl(manifest, alle)
+    try:
+        res = subprocess.run(["node", str(ROOT / "tools" / "woerter_pruefen.js"), str(wpath), ",".join(ids)],
+                             capture_output=True, text=True, check=True)
+        fehler = json.loads(res.stdout or "{}")
+    except FileNotFoundError:
+        fehler = {}
+        print(f"HINWEIS {app}: node fehlt – Wortliste nicht geprüft")
+    if fehler:
+        raise SystemExit(f"{app}: Wortliste ungültig: " + "; ".join(f"{k}: {', '.join(v)}" for k, v in fehler.items()))
+    bm_path = ASSETS / "bildwort" / "manifest.json"
+    bm = json.loads(read(bm_path)) if bm_path.exists() else {}
+    woerter, symbole, total = {}, {}, 0
+    for wid in ids:
+        e = dict(alle[wid])
+        bid = e.get("bild")
+        if bid and bid not in symbole:
+            be = bm.get(bid)
+            if not be or be.get("approved") is not True:
+                print(f"HINWEIS {app}: Bild {bid} ({e['wort']}) {'fehlt' if not be else 'ist nicht freigegeben'} – Wort ohne Bild")
+                bid = None
+            else:
+                raw = (ASSETS / "bildwort" / be["file"]).read_bytes()
+                if len(raw) > BILD_MAX:
+                    raise SystemExit(f"{app}: Bild {bid} ist größer als 8 KB ({len(raw) // 1024} KB)")
+                total += len(raw)
+                symbole[bid] = {"word": be.get("word", e["wort"]), "src": "data:image/webp;base64," + base64.b64encode(raw).decode(),
+                                "changes": be.get("changes", []), "attribution": be.get("attribution", "symbole.urff.app")}
+        e["bild"] = bid
+        woerter[wid] = e
+    if total > BILDER_MAX:
+        raise SystemExit(f"{app}: Bilder zusammen {total // 1024} KB, erlaubt sind 400 KB")
+    return woerter, symbole
+
+
+
 def build_html(app: str, scorm: bool) -> tuple[dict, str]:
     adir = APPS / app
     manifest = json.loads(read(adir / "manifest.json"))
@@ -112,31 +173,12 @@ def build_html(app: str, scorm: bool) -> tuple[dict, str]:
             print(f"HINWEIS {app}: „Weiter üben in“ nennt {rid}, die App gibt es noch nicht")
             continue
         related.append({"id": rm["id"], "file": rm["file"], "title": rm["title"], "subtitle": rm.get("subtitle", "")})
-    symbole = {}                                            # Q3: nur freigegebene Bilder, die die App nennt (manifest „symbole“)
-    if manifest.get("symbole"):
-        sm = json.loads(read(ASSETS / "symbole" / "manifest.json"))
-        total = 0
-        for sid in manifest["symbole"]:
-            e = sm.get(sid)
-            if not e:
-                raise SystemExit(f"{app}/manifest.json: Symbol {sid} fehlt in assets/symbole/manifest.json")
-            if e.get("approved") is not True:
-                print(f"HINWEIS {app}: Symbol {sid} ist noch nicht freigegeben – die App nutzt ihre eigene Zeichnung")
-                continue
-            f = ASSETS / "symbole" / e["file"]
-            raw = f.read_bytes()
-            if len(raw) > 15 * 1024:
-                raise SystemExit(f"{app}: Symbol {sid} ist größer als 15 KB")
-            total += len(raw)
-            mime = "image/svg+xml" if f.suffix == ".svg" else "image/png"
-            symbole[sid] = {"word": e["word"], "src": f"data:{mime};base64,{base64.b64encode(raw).decode()}", "changes": e.get("changes", []),
-                            "attribution": e.get("attribution", "symbole.urff.app"), "mirror": e.get("mirror")}
-        if total > 150 * 1024:
-            raise SystemExit(f"{app}: Bilder zusammen {total // 1024} KB, erlaubt sind 150 KB")
+    woerter, symbole = woerter_und_bilder(app, manifest)   # DaZ: Wortliste und freigegebene BildWort-Bilder
     data = {
         "manifest": manifest,
         "related": related,
         "symbole": symbole,
+        "woerter": woerter,
         "texts": texts,
         "assets": {"mascots": mascots, "icons": icons},
         "build": {"version": VERSION, "date": date.today().isoformat(), "scorm": scorm, "web": WEB},
@@ -210,7 +252,7 @@ def build(app: str, scorm: bool) -> bool:
     out = DIST / manifest["file"]
     out.write_text(html, encoding="utf-8")
     size = out.stat().st_size
-    note = "" if size <= SIZE_TARGET else ("  (über dem Ziel von 400 KB)" if size <= SIZE_LIMIT else "  FEHLER: über 800 KB")
+    note = "" if size <= SIZE_TARGET else ("  (über dem Ziel von 700 KB)" if size <= SIZE_LIMIT else "  FEHLER: über 1 MB")
     print(f"{out.relative_to(ROOT)}  {size / 1024:.0f} KB{note}")
     print(f"{write_texts(app).relative_to(ROOT)}")
     if scorm:

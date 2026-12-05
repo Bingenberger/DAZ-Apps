@@ -1,0 +1,18 @@
+{
+ "stift": {
+  "id": "stift",
+  "revision": "stift-grund-01",
+  "word": "Stift",
+  "label": "Stift",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/fa374bcac54811e71d52458809702f055d36ef034b2f3f11fed006e87cbd524f.png",
+  "file": "stift.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ }
+}
