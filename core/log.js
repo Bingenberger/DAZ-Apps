@@ -1,4 +1,5 @@
 /* übernommen aus lernapps@d87fb1d */
+/* DaZ: Weiter-üben-Verweise statt Heftverweisen */
 /* log.js – Protokoll je Aufgabe (T5.3) und Auswertung für den Lehrkraftbereich (T10).
    Eintrag (Kurzschlüssel): { t, app, mode, level, task, q, answer:[…], ok, tries, hint, ms, err:[…], c, rep, gesture }
      ok   = vom Kind selbst gelöst (bevor die Lösung gezeigt wurde)
@@ -64,7 +65,7 @@
         const trend = [];
         for (let i = 0; i < es.length; i += 10) { const part = es.slice(i, i + 10); if (part.length >= 5) trend.push(Math.round(100 * part.filter(noHelp).length / part.length)); }
         return {
-          id: c.id, title: c.title, hefte: c.hefte || {}, n, ok0,
+          id: c.id, title: c.title, weiter: c.weiter || [], n, ok0,
           pct: n ? Math.round(100 * ok0 / n) : null,
           recentN: rn, recentPct: rn ? Math.round(100 * rok / rn) : null,
           cls: log.classify(rn, rok), avgSec: n ? Math.round(ms / n / 100) / 10 : null, trend: trend.slice(-8)
@@ -96,14 +97,16 @@
     },
 
     /** CSV der Auswertung (Semikolon, für Tabellenprogramme mit deutscher Einstellung). */
+    /** DaZ: Titel der Apps aus competences[].weiter (Daten aus LA.data.related, vom Build eingebettet) */
+    weiterTitles(ids) { const rel = LA.data.related || []; return (ids || []).map(id => (rel.find(r => r.id === id) || {}).title).filter(Boolean); },
     toCSV(rows, manifest) {
       const cell = v => { const s = v == null ? '' : String(v); return /[";\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
-      const lines = [['Kind', 'Lernprofil', 'Kompetenz', 'Aufgaben gesamt', 'ohne Hilfe richtig', 'Prozent gesamt', 'Prozent letzte 20', 'Einstufung', 'Zeit je Aufgabe (s)', 'Häufige Fehler', 'Wiederholen Standardheft', 'Wiederholen F-Heft']];
+      const lines = [['Kind', 'Lernprofil', 'Kompetenz', 'Aufgaben gesamt', 'ohne Hilfe richtig', 'Prozent gesamt', 'Prozent letzte 20', 'Einstufung', 'Zeit je Aufgabe (s)', 'Häufige Fehler', 'Weiter üben in']];
       for (const { profile, pdata } of rows) {
         const errs = log.errorStats(pdata, manifest).slice(0, 3).map(e => e.title + ' (' + e.n + '×)').join(', ');
         for (const c of log.competenceStats(pdata, manifest)) {
           lines.push([profile.name, profile.lp, c.title, c.n, c.ok0, c.pct, c.recentPct, CLASSES[c.cls].label, c.avgSec == null ? '' : String(c.avgSec).replace('.', ','), errs,
-            LA.hefte.list(c.hefte.standard).join(', '), LA.hefte.list(c.hefte.F, true).join(', ')]);
+            log.weiterTitles(c.weiter).join(', ')]);
         }
       }
       return '﻿' + lines.map(l => l.map(cell).join(';')).join('\r\n') + '\r\n';

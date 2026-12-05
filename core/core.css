@@ -2,6 +2,8 @@
 /* core.css – gemeinsame Gestaltung aller Lernapps (T7).
    Größen in rem: die Grundschrift wächst mit dem Bildschirm (20 px am Tablet bis 30 px an der Tafel). */
 :root{
+  /* DaZ: Artikel-, Verb- und Silbenfarben (T7, schulintern änderbar) */
+  --art-der:#2f6fb5; --art-die:#c7362f; --art-das:#2f8a4a; --art-pl:#e0a21b; --verb:#f2c94c; --silbe-1:#2f6fb5; --silbe-2:#c7362f;
   --ink:#2f3437; --mute:#6b7378; --bg:#f6f4fa; --card:#ffffff; --line:#d9dde0;
   --eule:#5d6165;
   --lila:#b49bd8; --lila-d:#7a5ea8;
@@ -15,7 +17,6 @@
   --accent:#5d6165; --accent-d:#3b4043; --on-accent:#ffffff; --accent-soft:#eceef0;
 }
 body[data-lp="F"]{ --accent:#7a5ea8; --accent-d:#55407c; --on-accent:#ffffff; --accent-soft:#efe9f8; }
-body[data-lp="Fuchs"]{ --accent:#e8711a; --accent-d:#6b3410; --on-accent:#371a05; --accent-soft:#fdeede; }
 
 *,*::before,*::after{ box-sizing:border-box; }
 html{ font-size:clamp(20px, min(1.9vw, 2.9vh), 30px); -webkit-text-size-adjust:100%; }
@@ -90,7 +91,7 @@ body.no-speech .speak{ display:none; }
 .profile-tile span{ max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 .profile-tile.is-last{ border-color:var(--accent); }
 .profile-tile:active{ transform:translateY(.1rem); }
-/* Gast wählt die Stufe: drei Kacheln mit Eule lila, Eule grau, Fuchs */
+/* Gast wählt das Niveau: zwei Kacheln mit Eule lila (N1) und Eule grau (N2) */
 .lp-tile{ display:flex; flex-direction:column; align-items:center; gap:.3rem; width:10rem; padding:.8rem .4rem .6rem; border:.12rem solid var(--line); border-bottom-width:.3rem; border-radius:1rem; background:var(--card); font-weight:700; }
 .lp-tile .mascot{ width:5rem; }
 .lp-tile.is-last{ border-color:var(--accent); }

@@ -1,4 +1,5 @@
 /* übernommen aus lernapps@d87fb1d */
+/* DaZ: Lernwege N1/N2, Vorlesetempo nach Lernweg */
 /* shell.js – App-Rahmen: Kopfzeile, Profilwahl, Startbildschirm mit Modus-Kacheln, Rundenansicht, Ergebnisansicht.
    Eine App meldet sich mit LA.app = { modes: { <id>: { generate, check, render, applyHint?, praise?, label?, variant?, example? } }, tool? }
    und wird über LA.shell.start() gestartet (siehe build.py). */
@@ -230,13 +231,13 @@
       shell.setScreen('profiles', node);
     },
 
-    /** Gast: Das Kind wählt, wie es üben möchte (kleine Schritte, Standard, Forscher). Markiert ist die Voreinstellung
+    /** Gast: Das Kind wählt, wie es üben möchte (N1 Ankommen, N2 Ausbauen). Markiert ist die Voreinstellung
         der Lehrkraft („Lernprofil Gast“). Die Wahl gilt für diese Sitzung; mit ?profil=… in der Adresse entfällt sie. */
     showGuestLevels(onPick) {                      // onPick (LearningView): eigene Übernahme der Wahl, ohne Zurück zur Profilwahl
       shell.session = null;
       shell.currentText = () => t('prof.lp.title');
       const guest = LA.profiles.guest(), list = h('div', { class: 'profile-grid' });
-      for (const lp of ['F', 'S', 'Fuchs']) {
+      for (const lp of LA.LP_LIST) {
         const b = h('button', { type: 'button', class: 'lp-tile' + (guest.lp === lp ? ' is-last' : ''), 'data-lp': lp,
           onclick: () => (onPick ? onPick(lp) : shell.selectProfile(Object.assign(LA.profiles.guest(), { lp }))) }, LA.feedback.mascot(lp), h('span', { text: t('prof.lp.' + lp) }));
         list.append(b);
@@ -334,7 +335,6 @@
     /** Bildsymbol einer Übung für Nichtleser: Feld „icon“ im Manifest, sonst nach Phase (Handeln, Bild, Vorstellung, Automatisieren). */
     modeIcon(m) {
       if (m.icon && LA.icon(m.icon)) return m.icon;
-      if ((m.profiles || []).length === 1 && m.profiles[0] === 'Fuchs') return 'fox';
       if (m.partner) return 'partner';
       return ({ 1: 'hand', 2: 'eye', 3: 'cloud', 4: 'bolt' })[m.phase] || 'play';
     },

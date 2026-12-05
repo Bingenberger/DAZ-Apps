@@ -1,12 +1,13 @@
 /* übernommen aus lernapps@d87fb1d */
 /* DaZ: Speicherschlüssel, Export-, Ergebnis- und Datenbanknamen ggs-daz */
+/* DaZ: profil=n1|n2, kein Fuchs */
 /* embed.js – URL-Parameter, Einbettungsmodus, postMessage an das interaktive Heft (T11).
    Beispiel: a1_plaettchenfeld.html?profil=F&modus=blitz&stufe=4&runde=5&embed=1&lock=1 */
 (function (g) {
   'use strict';
   const LA = g.LA = g.LA || {};
 
-  const LPS = { f: 'F', s: 'S', standard: 'S', fuchs: 'Fuchs' };
+  const LPS = { n1: 'F', n2: 'S', f: 'F', s: 'S', standard: 'S' };
 
   function parse(search) {
     const q = new URLSearchParams(search || '');

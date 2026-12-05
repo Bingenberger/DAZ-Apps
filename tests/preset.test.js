@@ -73,7 +73,7 @@ test('applySettings: Übungen aus, App-Einstellungen, Rundenlänge', () => {
   LA.preset.applySettings(s, LA.preset.parse({ v: 1, app: 'b6', modi: ['ergaenzen'], runde: 7, app_settings: { verfahren: 'ergaenzen' } }, M), M);
   assert.deepStrictEqual(s.modesOff.sort(), ['abziehen', 'knobel']);
   assert.strictEqual(s.app.verfahren, 'ergaenzen');
-  assert.deepStrictEqual([s.roundF, s.roundS, s.roundFuchs], [7, 7, 7]);
+  assert.deepStrictEqual([s.roundF, s.roundS], [7, 7]);
 });
 
 test('key: stabil und unterscheidend', () => {

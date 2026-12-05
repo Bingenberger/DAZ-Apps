@@ -1,5 +1,6 @@
 /* übernommen aus lernapps@d87fb1d */
 /* DaZ: Speicherschlüssel, Export-, Ergebnis- und Datenbanknamen ggs-daz */
+/* DaZ: Lernwege N1/N2, Fuchs → N2, Nichtleser nicht automatisch nach Klasse */
 /* profiles.js – Kinderprofile auf dem Gerät (Vorname/Spitzname + Tiersymbol + Lernprofil),
    Einstellungen der Lehrkraft und der Arbeitsstand je Kind. Datensparsam: keine Nachnamen, keine Geburtsdaten. */
 (function (g) {
@@ -10,7 +11,8 @@
     { id: 'katze', name: 'Katze' }, { id: 'hund', name: 'Hund' }, { id: 'hase', name: 'Hase' }, { id: 'baer', name: 'Bär' },
     { id: 'maus', name: 'Maus' }, { id: 'frosch', name: 'Frosch' }, { id: 'pinguin', name: 'Pinguin' }, { id: 'loewe', name: 'Löwe' }
   ];
-  const LP = { F: 'Kleine Schritte (lila Eule)', S: 'Standard (graue Eule)', Fuchs: 'Forscher (Fuchs)' };
+  const LP = LA.LP_LABEL;
+  const lpOk = lp => (LP[lp] ? lp : 'S');            // DaZ: alter Lernweg „Fuchs“ (oder Unbekanntes) wird N2
 
   /* Schlichte Tiergesichter aus Grundformen (eigene Gestaltung). */
   function animalSvg(id) {
@@ -38,10 +40,10 @@
     defaults() {
       const m = LA.data.manifest || {};
       return {
-        roundF: 5, roundS: 8, roundFuchs: 6,
+        roundF: 5, roundS: 8,
         speech: true, autoSpeakF: true, sound: false, numpadSide: 'right',
         timedModes: true, fConfirmLevelUp: false, modesOff: [],
-        noreadK1: true,          // Q2/X6: Profile der Klasse 1 automatisch im Nichtleser-Modus, bis die Lehrkraft es abschaltet
+        noreadK1: false,         // DaZ: kein automatischer Nichtleser-Modus nach Klasse; die Lehrkraft stellt ihn je Kind ein
         recordings: false,       // Q8/X6: Sprachaufnahmen für Begründungen (aus)
         guestKlasse: null, guestNoread: null,
         app: Object.assign({}, m.settings || {})
@@ -52,7 +54,8 @@
       const d = profiles.defaults();
       r.profiles = Array.isArray(r.profiles) ? r.profiles : [];
       r.settings = Object.assign(d, r.settings || {}, { app: Object.assign(d.app, (r.settings || {}).app || {}) });
-      r.guestLp = r.guestLp || 'S';
+      r.profiles.forEach(p => { p.lp = lpOk(p.lp); });
+      r.guestLp = lpOk(r.guestLp);
       profiles.root = r;
       return r;
     },
@@ -105,7 +108,7 @@
       LA.storage.remove(id);
       profiles.save();
     },
-    roundSize(lp) { const s = profiles.settings; return lp === 'F' ? s.roundF : lp === 'Fuchs' ? s.roundFuchs : s.roundS; },
+    roundSize(lp) { const s = profiles.settings; return lp === 'F' ? s.roundF : s.roundS; },
 
     /* Arbeitsstand eines Kindes */
     freshData: () => ({ cur: {}, stars: 0, rounds: 0, log: [], agg: {}, upReady: {} }),
@@ -137,8 +140,8 @@
         const extra = {};
         if (p.klasse != null) extra.klasse = p.klasse;
         if (p.noread === true || p.noread === false) extra.noread = p.noread;
-        if (!mine) { mine = profiles.add(Object.assign({ name, animal: p.animal, lp: p.lp, id: /^p[a-z0-9]+$/.test(p.id || '') ? p.id : null }, extra)); added++; }
-        else profiles.update(mine.id, Object.assign({ animal: p.animal, lp: p.lp }, extra));
+        if (!mine) { mine = profiles.add(Object.assign({ name, animal: p.animal, lp: lpOk(p.lp), id: /^p[a-z0-9]+$/.test(p.id || '') ? p.id : null }, extra)); added++; }
+        else profiles.update(mine.id, Object.assign({ animal: p.animal, lp: lpOk(p.lp) }, extra));
         if (sameApp && obj.data && obj.data[p.id] && mine) { LA.storage.save(mine.id, LA.storage.migrate(obj.data[p.id])); data++; }
       }
       if (sameApp && obj.settings) {

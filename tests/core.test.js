@@ -5,7 +5,7 @@ const assert = require('assert');
 const path = require('path');
 const core = f => require(path.join(__dirname, '..', 'core', f));
 globalThis.LA_DATA = { manifest: {}, texts: require('../core/texts.json'), assets: { mascots: {}, icons: {} }, build: {} };
-['base.js', 'rng.js', 'speech.js', 'storage.js', 'profiles.js', 'log.js', 'engine.js', 'embed.js', 'preset.js', 'scorm.js', 'hefte.js'].forEach(core);
+['base.js', 'rng.js', 'speech.js', 'storage.js', 'profiles.js', 'log.js', 'engine.js', 'embed.js', 'preset.js', 'scorm.js'].forEach(core);
 const LA = globalThis.LA;
 let n = 0;
 const test = (name, fn) => { fn(); n++; console.log('  ✔ ' + name); };
@@ -46,7 +46,7 @@ test('embed: URL-Parameter', () => {
   const p = LA.embed.parse('?profil=F&modus=blitz&stufe=4&runde=5&embed=1&lock=1&seed=abc');
   assert.deepStrictEqual(p, { profil: 'F', modus: 'blitz', stufe: 4, runde: 5, embed: true, lock: true, seed: 'abc', werkzeug: false, nichtleser: false, klasse: null });
   assert.deepStrictEqual([LA.embed.parse('?nichtleser=1&klasse=1').nichtleser, LA.embed.parse('?klasse=1').klasse, LA.embed.parse('?klasse=7').klasse], [true, 1, null]);
-  assert.strictEqual(LA.embed.parse('?profil=fuchs').profil, 'Fuchs');
+  assert.strictEqual(LA.embed.parse('?profil=fuchs').profil, null);   // DaZ: kein Fuchs
   assert.strictEqual(LA.embed.parse('?profil=x&runde=99&stufe=abc').profil, null);
   assert.strictEqual(LA.embed.parse('?runde=99').runde, null);
   assert.strictEqual(LA.embed.parse('?werkzeug=1').werkzeug, true);
@@ -84,18 +84,18 @@ const manifest = {
   modes: [{ id: 'mat', phase: 1 }, { id: 'augenzu', phase: 3 }, { id: 'sym', phase: 4 }, { id: 'zeit', phase: 4, timed: true }, { id: 'fuchs', profiles: ['Fuchs'] }],
   levels: [{ id: 1 }, { id: 2 }, { id: 3 }],
   errorCodes: { 'Z±1': 'Zählfehler um eins' },
-  competences: [{ id: 'k1', title: 'Kompetenz 1', modes: ['mat', 'augenzu', 'sym'], hefte: { standard: ['K1-3 S. ?'], F: [] } }]
+  competences: [{ id: 'k1', title: 'Kompetenz 1', modes: ['mat', 'augenzu', 'sym'], weiter: ['w1'] }]
 };
 
 test('profiles: anlegen, ändern, löschen, Export/Import', () => {
   LA.data.manifest = manifest;
   LA.storage.init('t1', memBackend());
   const P = LA.profiles; P.load();
-  assert.strictEqual(P.settings.roundF, 5); assert.strictEqual(P.settings.roundS, 8); assert.strictEqual(P.settings.roundFuchs, 6);
+  assert.strictEqual(P.settings.roundF, 5); assert.strictEqual(P.settings.roundS, 8);
   assert.strictEqual(P.settings.app.x, 1);
   const mia = P.add({ name: '  Mia  ', lp: 'F' }), ben = P.add({ name: 'Ben', animal: 'hund', lp: 'Fuchs' });
   assert.strictEqual(mia.name, 'Mia'); assert.strictEqual(P.add({ name: '   ' }), null);
-  assert.strictEqual(P.roundSize('F'), 5); assert.strictEqual(P.roundSize('Fuchs'), 6);
+  assert.strictEqual(P.roundSize('F'), 5); assert.strictEqual(P.roundSize('Fuchs'), 8);   // DaZ: unbekannter Lernweg → N2-Runde
   P.saveData(mia.id, Object.assign(P.freshData(), { stars: 7 }));
   const exp = JSON.parse(JSON.stringify(P.exportAll(true)));
   assert.strictEqual(exp.type, 'ggs-daz-export'); assert.strictEqual(exp.data[mia.id].stars, 7);
@@ -108,7 +108,7 @@ test('profiles: anlegen, ändern, löschen, Export/Import', () => {
   LA.storage.init('t2', memBackend()); P.load();
   const res2 = P.importAll(exp);
   assert.deepStrictEqual([res2.ok, res2.added, res2.data, res2.sameApp], [true, 2, 0, false]);
-  assert.strictEqual(P.list().find(p => p.name === 'Ben').lp, 'Fuchs');
+  assert.strictEqual(P.list().find(p => p.name === 'Ben').lp, 'S');   // DaZ: Fuchs → N2
   assert.strictEqual(P.importAll({ foo: 1 }).ok, false);
 });
 
@@ -180,7 +180,7 @@ test('log: Einstufung sicher / teilweise sicher / Förderbedarf / zu wenig Daten
   assert.strictEqual(LA.log.classify(20, 9), 'foerder');
   const c = LA.log.competenceStats(pdataWith(16, 4), manifest)[0];
   assert.deepStrictEqual([c.n, c.ok0, c.pct, c.cls, c.avgSec], [20, 16, 80, 'sicher', 2]);
-  assert.deepStrictEqual(c.hefte.standard, ['K1-3 S. ?']);
+  assert.deepStrictEqual(c.weiter, ['w1']);
   // Einstufung richtet sich nach den letzten 20 Aufgaben: 30 alte mit Hilfe, dann 20 ohne Hilfe
   const p = pdataWith(20, 30);
   const c2 = LA.log.competenceStats(p, manifest)[0];
@@ -318,6 +318,8 @@ test('Stufen: Anzeige-Reihenfolge über „order“, Klassenfilter (Q5)', () => 
 });
 test('Q2/Q5 Profile: Klasse und Nichtleser-Modus', () => {
   LA.storage.init('qtest', null); LA.profiles.load();
+  assert.strictEqual(LA.profiles.settings.noreadK1, false);   // DaZ: Voreinstellung aus
+  LA.profiles.settings.noreadK1 = true;                        // Mechanismus bleibt prüfbar
   const a = LA.profiles.add({ name: 'Ali', lp: 'F', klasse: 1 }), b = LA.profiles.add({ name: 'Bea', klasse: '3' }), c = LA.profiles.add({ name: 'Cem', klasse: 9 });
   assert.deepStrictEqual([a.klasse, b.klasse, c.klasse], [1, 3, undefined]);
   assert.deepStrictEqual([LA.profiles.noread(a), LA.profiles.noread(b), LA.profiles.noread(c)], [true, false, false]);
@@ -335,4 +337,37 @@ test('Q2 Texte mit Vorlese-Fassung', () => {
 
 // DaZ: Tests der Mathe-Komponenten measure und calculator entfernt (Komponenten nicht übernommen)
 
+test('DaZ: profil=n1/n2 in der Adresse', () => {
+  assert.strictEqual(LA.embed.parse('?profil=n1').profil, 'F');
+  assert.strictEqual(LA.embed.parse('?profil=N2').profil, 'S');
+  assert.strictEqual(LA.embed.parse('?profil=f').profil, 'F');
+  assert.strictEqual(LA.embed.parse('?profil=fuchs').profil, null);
+  assert.strictEqual(LA.preset.parse({ v: 1, app: 'z0', profil: 'n1' }, { id: 'z0', modes: [], levels: [] }).profil, 'F');
+});
+test('DaZ: Lernweg Fuchs wird N2 (Speicher und Import)', () => {
+  const m = {}, be = { getItem: k => (k in m ? m[k] : null), setItem: (k, v) => { m[k] = String(v); }, removeItem: k => { delete m[k]; } };
+  LA.storage.init('fx', be);
+  LA.storage.save('profiles', { v: 1, profiles: [{ id: 'pa', name: 'Mira', lp: 'Fuchs', animal: 'katze' }], guestLp: 'Fuchs' });
+  const r = LA.profiles.load();
+  assert.strictEqual(r.profiles[0].lp, 'S');
+  assert.strictEqual(r.guestLp, 'S');
+  const res = LA.profiles.importAll({ type: 'ggs-daz-export', v: 1, app: 'fx', profiles: [{ id: 'pb', name: 'Ben', lp: 'Fuchs', animal: 'hund' }] });
+  assert.ok(res.ok);
+  assert.strictEqual(LA.profiles.list().find(p => p.name === 'Ben').lp, 'S');
+});
+test('DaZ: Bezeichnungen N1/N2 und Vorlesetempo', () => {
+  assert.deepStrictEqual(Object.keys(LA.LP_LABEL), ['F', 'S']);
+  assert.strictEqual(LA.LP_LABEL.F, 'N1 – Ankommen (lila Eule)');
+  assert.strictEqual(LA.LP_LABEL.S, 'N2 – Ausbauen (graue Eule)');
+  assert.strictEqual(LA.speech.rate('F'), 0.85);
+  assert.strictEqual(LA.speech.rate('S'), 0.95);
+});
+test('DaZ: Weiter-üben-Verweise statt Heftverweisen', () => {
+  LA.data.related = [{ id: 'w1', file: 'w1_artikel.html', title: 'Artikel-Werkstatt' }];
+  assert.deepStrictEqual(LA.log.weiterTitles(['w1', 'w9']), ['Artikel-Werkstatt']);
+  const m = { modes: [{ id: 'a' }], errorCodes: {}, competences: [{ id: 'k', title: 'Artikel', modes: ['a'], weiter: ['w1'] }] };
+  const csv = LA.log.toCSV([{ profile: { name: 'Ali', lp: 'F' }, pdata: { log: [] } }], m);
+  assert.ok(csv.split('\r\n')[0].endsWith(';Weiter üben in'));
+  assert.ok(csv.split('\r\n')[1].endsWith(';Artikel-Werkstatt'));
+});
 console.log(n + ' Tests bestanden (Kern).');

@@ -1,4 +1,5 @@
 /* übernommen aus lernapps@d87fb1d */
+/* DaZ: Lernwege N1/N2 (LP_LIST, LP_LABEL, LP_SHORT) */
 /* base.js – Namensraum LA, DOM-Helfer, Texte. Wird als erstes Modul eingebunden.
    Alle Kern-Module hängen sich an das globale Objekt LA (läuft im Browser und in Node-Tests). */
 (function (g) {
@@ -72,6 +73,10 @@
 
   /* Q1: Zahlen bis 1 000 000 wie in den Heften schreiben: ab fünf Stellen Dreiergruppen mit schmalem geschütztem
      Leerzeichen (U+202F), vierstellige Zahlen ohne Abstand (4000, 40 000, 999 999). Komma-Zahlen: nur der ganze Teil. */
+  /* Lernwege: intern F = N1, S = N2 (kein Fuchs) */
+  LA.LP_LIST = ['F', 'S'];
+  LA.LP_LABEL = { F: 'N1 – Ankommen (lila Eule)', S: 'N2 – Ausbauen (graue Eule)' };
+  LA.LP_SHORT = { F: 'N1', S: 'N2' };
   LA.NNBSP = '\u202F';
   LA.fmt = function (n) {
     if (n == null || n === '') return '';

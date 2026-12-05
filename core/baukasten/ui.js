@@ -1,4 +1,5 @@
 /* übernommen aus lernapps@d87fb1d */
+/* DaZ: Lernwege N1/N2 */
 /* ui.js – Bedienung des Kursbaukastens. Daten: BK_DATA = { apps:[…], web }; Logik: BK (lib.js). */
 (function () {
   'use strict';
@@ -12,7 +13,7 @@
     for (const c of kids.flat()) if (c != null) el.append(c);
     return el;
   };
-  const LPNAME = { F: 'Kleine Schritte (F)', S: 'Standard', Fuchs: 'Forscher (Fuchs)' };
+  const LPNAME = { F: 'N1 – Ankommen', S: 'N2 – Ausbauen' };
   const offline = location.protocol === 'file:';
   const cache = {};
   let app = null, titleTouched = false;
@@ -31,7 +32,7 @@
     app = a; titleTouched = false;
     $('app-title').textContent = a.code + ' ' + a.title;
     $('modes').replaceChildren(...a.modes.map(m => h('label', { class: 'chk' }, h('input', { type: 'checkbox', name: 'modus', value: m.id, onchange: update }),
-      ' ' + m.title, m.profiles.length === 1 && m.profiles[0] === 'Fuchs' ? h('small', { text: ' (Forscher)' }) : null)));
+      ' ' + m.title, null)));
     const box = $('appset'), info = a.settingsInfo || {};
     const keys = Object.keys(a.settings || {}).filter(k => info[k]);
     box.replaceChildren(...keys.map(k => {

@@ -1,4 +1,5 @@
 /* übernommen aus lernapps@d87fb1d */
+/* DaZ: Lernwege N1/N2 */
 /* link.js – Direktlink und QR-Code zu einer Übungsform (Knopf in der Kopfzeile).
    Der Link führt zur Online-Fassung: läuft die App selbst im Netz, auf deren Adresse; sonst (Datei, SCORM) auf LA.data.build.web.
    Parameter wie in embed.js: modus, stufe, profil, lock. Einstellungen der App, die von der Voreinstellung abweichen,
@@ -7,8 +8,8 @@
   'use strict';
   const LA = g.LA = g.LA || {};
   const h = (...a) => LA.h(...a);
-  const LP = [['F', 'Kleine Schritte (lila Eule)'], ['S', 'Standard (graue Eule)'], ['Fuchs', 'Forscher (Fuchs)']];
-  const LP_SHORT = { F: 'Kleine Schritte', S: 'Standard', Fuchs: 'Forscher' };
+  const LP = [['F', 'N1 – Ankommen (lila Eule)'], ['S', 'N2 – Ausbauen (graue Eule)']];
+  const LP_SHORT = { F: 'N1', S: 'N2' };
 
   const link = {
     base() {
@@ -92,9 +93,9 @@
         if (!ls.some(l => l.id === st.level)) st.level = ls.length ? ls[0].id : null;
         if (st.level != null) levelSel.value = String(st.level);
         levelRow.hidden = ls.length < 2;
-        const prof = mode.profiles || ['F', 'S', 'Fuchs'];
+        const prof = mode.profiles || ['F', 'S'];
         const opts = LP.filter(([id]) => prof.includes(id));
-        if (prof.length === 3) opts.push(['', 'Nicht festlegen (Kind oder Gast wählt)']);
+        if (prof.length === 2) opts.push(['', 'Nicht festlegen (Kind oder Gast wählt)']);
         lpSel.replaceChildren(...opts.map(([id, t]) => h('option', { value: id, text: t })));
         if (!opts.some(([id]) => id === st.lp)) st.lp = opts[0][0];
         lpSel.value = st.lp;

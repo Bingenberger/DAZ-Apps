@@ -1,9 +1,10 @@
 /* übernommen aus lernapps@d87fb1d */
+/* DaZ: Lernwege N1/N2 */
 /* lib.js – Kursbaukasten (dist/baukasten.html): Vorgabe prüfen, Titel und Dateinamen bilden, Vorgabe in eine App-Datei
    einsetzen, SCORM-1.2-Manifest und ZIP (unkomprimiert) im Browser bauen. In Node: require('core/baukasten/lib.js'). */
 (function (g) {
   'use strict';
-  const LPS = ['F', 'S', 'Fuchs'];
+  const LPS = ['F', 'S'];
   const IMSMANIFEST = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<manifest identifier=\"{ident}\" version=\"1.0\"\n  xmlns=\"http://www.imsproject.org/xsd/imscp_rootv1p1p2\"\n  xmlns:adlcp=\"http://www.adlnet.org/xsd/adlcp_rootv1p2\"\n  xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n  xsi:schemaLocation=\"http://www.imsproject.org/xsd/imscp_rootv1p1p2 imscp_rootv1p1p2.xsd http://www.imsglobal.org/xsd/imsmd_rootv1p2p1 imsmd_rootv1p2p1.xsd http://www.adlnet.org/xsd/adlcp_rootv1p2 adlcp_rootv1p2.xsd\">\n  <metadata>\n    <schema>ADL SCORM</schema>\n    <schemaversion>1.2</schemaversion>\n  </metadata>\n  <organizations default=\"ORG-{ident}\">\n    <organization identifier=\"ORG-{ident}\">\n      <title>{title}</title>\n      <item identifier=\"ITEM-{ident}\" identifierref=\"RES-{ident}\" isvisible=\"true\">\n        <title>{title}</title>\n      </item>\n    </organization>\n  </organizations>\n  <resources>\n    <resource identifier=\"RES-{ident}\" type=\"webcontent\" adlcp:scormtype=\"sco\" href=\"index.html\">\n      <file href=\"index.html\"/>\n    </resource>\n  </resources>\n</manifest>\n";           // gleich wie build.py IMSMANIFEST (Test: tests/baukasten.test.js)
 
   const modesOf = (app, modi) => app.modes.filter(m => (modi || []).includes(m.id));

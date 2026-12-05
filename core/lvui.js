@@ -1,4 +1,5 @@
 /* übernommen aus lernapps@d87fb1d */
+/* DaZ: kein Forscher-Hinweis */
 /* lvui.js – Ansichten für LearningView (Protokoll und Speicherstand: core/learningview.js).
    student: Stand laden, dann normal üben (ein Kind je Aufgabe, ohne Profilwahl) · preview: üben ohne Speichern
    studentReview: Auswertung des gewählten Kindes, nur lesen · class: Klassenübersicht aus den Speicherständen
@@ -117,7 +118,7 @@
       const modeBox = h('div', { class: 't-modes' }, (m.modes || []).map(mo => {
         const cb = h('input', { type: 'checkbox', name: 'modus', value: mo.id, onchange: () => update() });
         cb.checked = (cur.modi || []).includes(mo.id);
-        return h('label', { class: 't-check' }, cb, ' ' + mo.title, (mo.profiles || []).length === 1 && mo.profiles[0] === 'Fuchs' ? h('small', { text: ' (Forscher)' }) : null);
+        return h('label', { class: 't-check' }, cb, ' ' + mo.title, null);
       }));
       const stufe = h('select', { id: 'lv-stufe', 'aria-label': 'Stufe', onchange: () => update() });
       const fest = h('input', { type: 'checkbox', id: 'lv-fest', onchange: () => update() });

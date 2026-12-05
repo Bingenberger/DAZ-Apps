@@ -1,4 +1,5 @@
 /* übernommen aus lernapps@d87fb1d */
+/* DaZ: profil=n1|n2, kein Fuchs */
 /* preset.js – Vorgabe aus dem Kursbaukasten (dist/baukasten.html).
    Quelle: var LA_PRESET = {…} (in die Datei eingesetzt) oder ?vorgabe=<base64url-JSON> (Link).
    Format: { v:1, app, modi?, stufe?, stufeFest?, profil?, runde?, nichtleser?, app_settings?, abschluss?, titel? }
@@ -8,7 +9,7 @@
 (function (g) {
   'use strict';
   const LA = g.LA = g.LA || {};
-  const LPS = { f: 'F', s: 'S', standard: 'S', fuchs: 'Fuchs' };
+  const LPS = { n1: 'F', n2: 'S', f: 'F', s: 'S', standard: 'S' };
   const isInt = (x, min, max) => Number.isInteger(x) && x >= min && x <= max;
 
   function decode(s) {
@@ -98,7 +99,7 @@
       if (!p) return settings;
       if (p.modi) settings.modesOff = (m.modes || []).map(x => x.id).filter(id => !p.modi.includes(id));
       if (p.app_settings) settings.app = Object.assign(settings.app || {}, p.app_settings);
-      if (p.runde) { settings.roundF = p.runde; settings.roundS = p.runde; settings.roundFuchs = p.runde; }
+      if (p.runde) { settings.roundF = p.runde; settings.roundS = p.runde; }
       return settings;
     },
 

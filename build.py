@@ -27,7 +27,7 @@ WEB = "https://bingenberger.github.io/daz_lernapps/"     # veröffentlichte Fass
 
 # Reihenfolge ist wichtig: base zuerst, shell zuletzt.
 CORE_MODULES = ["base", "rng", "speech", "storage", "profiles", "log", "engine", "feedback",
-                "numpad", "inputs", "embed", "preset", "scorm", "learningview", "hefte", "recorder", "teacher", "lvui", "qr", "link", "shell"]
+                "numpad", "inputs", "embed", "preset", "scorm", "learningview", "recorder", "teacher", "lvui", "qr", "link", "shell"]
 
 SIZE_TARGET, SIZE_LIMIT = 700 * 1024, 1024 * 1024
 
@@ -78,7 +78,7 @@ def js_json(obj) -> str:
 
 
 def check_manifest(app: str, m: dict) -> None:
-    need = ["id", "file", "title", "klassen", "leitidee", "components", "modes", "levels", "settings", "errorCodes", "competences"]
+    need = ["id", "file", "title", "klassen", "bereich", "components", "modes", "levels", "settings", "errorCodes", "competences"]
     missing = [k for k in need if k not in m]
     if missing:
         raise SystemExit(f"{app}/manifest.json: Felder fehlen: {', '.join(missing)}")
@@ -102,16 +102,15 @@ def build_html(app: str, scorm: bool) -> tuple[dict, str]:
 
     mascots = {p.stem: svg_inline(p) for p in sorted((ASSETS / "svg").glob("*.svg"))}
     icons = {p.stem: svg_inline(p) for p in sorted((ASSETS / "svg" / "icons").glob("*.svg"))}
-    all_hefte = json.loads(read(CORE / "hefte.json"))
-    used = {r.split()[0] for c in manifest["competences"] for refs in c.get("hefte", {}).values() for r in refs}
-    unknown = sorted(u for u in used if re.match(r"^F?K\d\.", u) and u not in all_hefte)
-    if unknown:
-        raise SystemExit(f"{app}/manifest.json: unbekannte Heft-Themen: {', '.join(unknown)} (core/hefte.json)")
     related = []
-    for rid in manifest.get("related", []):                 # Q7: „Mehr dazu“ – Titel der Nachbar-Apps (Dateien im selben Ordner)
+    rel_ids = list(dict.fromkeys(manifest.get("related", []) + [w for c in manifest["competences"] for w in c.get("weiter", [])]))   # DaZ: auch „Weiter üben in“
+    for rid in rel_ids:                 # Q7: „Mehr dazu“ – Titel der Nachbar-Apps (Dateien im selben Ordner)
         rm = next((json.loads(read(f)) for f in sorted(APPS.glob("*/manifest.json")) if json.loads(read(f))["id"] == rid), None)
         if rm is None:
-            raise SystemExit(f"{app}/manifest.json: related nennt unbekannte App {rid}")
+            if rid in manifest.get("related", []):
+                raise SystemExit(f"{app}/manifest.json: related nennt unbekannte App {rid}")
+            print(f"HINWEIS {app}: „Weiter üben in“ nennt {rid}, die App gibt es noch nicht")
+            continue
         related.append({"id": rm["id"], "file": rm["file"], "title": rm["title"], "subtitle": rm.get("subtitle", "")})
     symbole = {}                                            # Q3: nur freigegebene Bilder, die die App nennt (manifest „symbole“)
     if manifest.get("symbole"):
@@ -138,7 +137,6 @@ def build_html(app: str, scorm: bool) -> tuple[dict, str]:
         "manifest": manifest,
         "related": related,
         "symbole": symbole,
-        "hefte": {k: v for k, v in all_hefte.items() if k in used},
         "texts": texts,
         "assets": {"mascots": mascots, "icons": icons},
         "build": {"version": VERSION, "date": date.today().isoformat(), "scorm": scorm, "web": WEB},
@@ -250,7 +248,7 @@ def zip_files(zpath: Path, files: list[Path]) -> None:
 # Lernapp-Regal (Z0): Bereiche der Kinderansicht. Zuordnung nach dem Kürzel, im Manifest überschreibbar ("regal": "geo").
 KID_AREAS = [("zahl", "Zahlen"), ("rechnen", "Rechnen"), ("mal", "Mal und Geteilt"), ("geo", "Geometrie"), ("groessen", "Größen"), ("knobeln", "Knobeln")]
 KID_AREA_BY_LETTER = {"a": "zahl", "b": "rechnen", "c": "mal", "d": "knobeln", "e": "groessen", "f": "geo", "g": "knobeln"}
-LP_ALL = ["F", "S", "Fuchs"]
+LP_ALL = ["F", "S"]
 
 
 def heft_labels(m: dict, all_hefte: dict) -> list[str]:
@@ -288,7 +286,7 @@ def build_index() -> Path:
     Die Handbuchtexte (apps/<app>/handbuch.md, handbuch/grundlagen.md) stehen bei jeder Karte zum Aufklappen."""
     import handbuch
     area_id = {title: aid for aid, title in AREAS}
-    all_hefte = json.loads(read(CORE / "hefte.json"))
+    all_hefte = {}                                          # DaZ: keine Heftverweise (Regal wird in Task 12 umgebaut)
     apps, htmls, zips = [], [], []
     for adir in sorted(p for p in APPS.iterdir() if (p / "manifest.json").exists()):
         m = json.loads(read(adir / "manifest.json"))
@@ -358,7 +356,7 @@ def build_index() -> Path:
 def build_baukasten() -> Path:
     """Kursbaukasten dist/baukasten.html (nur für Lehrkräfte): Übungen einer App mit fester Vorgabe als HTML, SCORM-Paket oder Link.
     Die Seite holt die fertige App-Datei per fetch von derselben Adresse und setzt die Vorgabe ein (core/baukasten/lib.js)."""
-    all_hefte = json.loads(read(CORE / "hefte.json"))
+    all_hefte = {}                                          # DaZ: keine Heftverweise (Regal wird in Task 12 umgebaut)
     apps = []
     for adir in sorted(p for p in APPS.iterdir() if (p / "manifest.json").exists()):
         m = json.loads(read(adir / "manifest.json"))

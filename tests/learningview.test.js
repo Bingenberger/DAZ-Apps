@@ -151,7 +151,7 @@ test('Ergebnis: Anteil 0…1 als result.score.scaled, auch 0', () => {
 test('Einstellungen: gemeinsame Stufen und Lernwege wie im Kursbaukasten', () => {
   assert.deepStrictEqual(lv.commonLevels(M, ['abziehen', 'ergaenzen']).map(l => l.id), [1, 2, 3]);
   assert.deepStrictEqual(lv.commonLevels(M, []), []);
-  assert.deepStrictEqual(lv.commonProfiles(M, ['abziehen']), ['F', 'S', 'Fuchs']);
+  assert.deepStrictEqual(lv.commonProfiles(M, ['abziehen']), ['F', 'S']);   // DaZ: kein Fuchs
   assert.deepStrictEqual(lv.commonProfiles(M, ['abziehen', 'leicht']), ['F', 'S']);
   assert.deepStrictEqual(lv.commonProfiles(M, ['knobel', 'leicht']), []);
   assert.deepStrictEqual(lv.commonProfiles(M, ['knobel', 'leicht'], { fuchsFrei: true }), ['F', 'S']);

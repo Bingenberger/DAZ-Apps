@@ -1,4 +1,5 @@
 /* übernommen aus lernapps@d87fb1d */
+/* DaZ: Vorlesetempo nach Lernweg, Silben langsam vorlesen */
 /* speech.js – Vorlesen (Web Speech API, de-DE) und Zahlwörter.
    Ist keine deutsche Stimme vorhanden, werden die Vorlese-Knöpfe ausgeblendet (body.no-speech). */
 (function (g) {
@@ -87,16 +88,24 @@
       if (g.document && document.body) document.body.classList.toggle('no-speech', !(speech.available && speech.enabled));
     },
     setEnabled(on) { speech.enabled = !!on; if (!on) speech.stop(); speech._apply(); },
-    speak(text) {
+    /** DaZ: Vorlesetempo nach Lernweg (N1 langsamer) */
+    rate(lp) { return lp === 'F' ? 0.85 : 0.95; },
+    /** opts: { lp, rate } – ohne Angabe gilt der Lernweg der laufenden Sitzung (LA.shell.lp), sonst N2 */
+    speak(text, opts) {
       if (!(speech.available && speech.enabled) || !text) return false;
       try {
         synth.cancel();
         const u = new g.SpeechSynthesisUtterance(sayable(text));
-        u.lang = 'de-DE'; u.voice = speech.voice; u.rate = 0.9;
+        u.lang = 'de-DE'; u.voice = speech.voice; u.rate = (opts && opts.rate) || speech.rate((opts && opts.lp) || (LA.shell && LA.shell.lp) || 'S');
         speech.last = u.text;
         synth.speak(u);
         return true;
       } catch (e) { return false; }
+    },
+    /** DaZ: Silben langsam vorlesen (Knopf 🐢): eine Äußerung mit Komma-Pausen zwischen den Silben, Tempo 0,7 */
+    speakSlow(silben) {
+      if (!silben || !silben.length) return false;
+      return speech.speak(silben.join(', '), { rate: 0.7 });
     },
     stop() { try { if (synth) synth.cancel(); } catch (e) { /* egal */ } },
     /** Vorlese-Knopf; source ist Text oder Funktion, die den aktuellen Text liefert. */

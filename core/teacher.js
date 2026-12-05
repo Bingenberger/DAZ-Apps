@@ -1,4 +1,6 @@
 /* übernommen aus lernapps@d87fb1d */
+/* DaZ: Lernwege N1/N2 */
+/* DaZ: Weiter-üben-Verweise statt Heftverweisen, Lernwege N1/N2 */
 /* teacher.js – Lehrkraftbereich (T10).
    Zugang: Zahnrad 3 Sekunden gedrückt halten → kleine Rechenaufgabe (Kindersicherung, kein Passwortschutz).
    Reiter: Kinder · Auswertung · Klasse · Einstellungen · Daten */
@@ -172,8 +174,8 @@
       for (const c of LA.log.competenceStats(pd, m)) {
         const cl = LA.log.CLASSES[c.cls];
         const refs = [];
-        if ((c.hefte.standard || []).length) refs.push('Wiederholen: ' + LA.hefte.list(c.hefte.standard).join(', '));
-        if ((c.hefte.F || []).length) refs.push('F-Heft ' + LA.hefte.list(c.hefte.F, true).join(', '));
+        const w = LA.log.weiterTitles(c.weiter);
+        if (w.length) refs.push('Weiter üben in: ' + w.join(', '));
         box.append(h('div', { class: 't-comp' },
           h('div', { class: 't-comp-head' }, h('span', { class: 'amp amp-' + c.cls, text: cl.symbol }), h('strong', { text: c.title }), h('span', { class: 'amp-label amp-' + c.cls, text: cl.label })),
           h('p', { text: c.n ? 'Letzte ' + c.recentN + ' Aufgaben: ' + c.recentPct + ' % ohne Hilfe richtig · gesamt ' + c.ok0 + ' von ' + c.n + ' (' + c.pct + ' %) · ' + String(c.avgSec).replace('.', ',') + ' s je Aufgabe' : 'Noch keine Aufgaben bearbeitet.' }),
@@ -221,7 +223,7 @@
       const fixed = (kind, key) => LA.preset && LA.preset.fixed(kind, key);
       const lockIf = (el, on) => { if (on) { el.querySelectorAll('input, select').forEach(x => { x.disabled = true; }); el.classList.add('is-fixed'); el.title = 'vom Kursbaukasten festgelegt'; } return el; };
       if (LA.preset && LA.preset.active) box.append(h('p', { class: 't-note t-preset', text: 'Diese Datei wurde mit dem Kursbaukasten erstellt. Grau dargestellte Einstellungen sind festgelegt.' }));
-      box.append(h('h3', { text: 'Runde' }), lockIf(h('div', { class: 't-row' }, num('Aufgaben je Runde – kleine Schritte (F):', 'roundF', 3, 20), num('Standard:', 'roundS', 3, 20), num('Forscher (Fuchs):', 'roundFuchs', 3, 20)), fixed('round')));
+      box.append(h('h3', { text: 'Runde' }), lockIf(h('div', { class: 't-row' }, num('Aufgaben je Runde – N1 Ankommen:', 'roundF', 3, 20), num('N2 Ausbauen:', 'roundS', 3, 20)), fixed('round')));
       box.append(h('h3', { text: 'Vorlesen und Ton' }),
         check('Vorlesen anbieten (Knopf mit Lautsprecher)', () => s.speech, v => { s.speech = v; }),
         check('Im F-Profil jede Aufgabe automatisch vorlesen', () => s.autoSpeakF, v => { s.autoSpeakF = v; }),

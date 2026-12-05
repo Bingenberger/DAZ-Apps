@@ -1,4 +1,5 @@
 /* übernommen aus lernapps@d87fb1d */
+/* DaZ: Lernwege N1/N2 */
 /* learningview.js – Anbindung an LearningView (Embed API, Beschreibung: learningview.org, Seite embed-api.php).
    Aktiv nur, wenn LearningView vor dem ersten Skript window.learningView setzt und die App eingebettet läuft.
    Nachrichten gehen nur an die feste Origin; Antworten zählen nur von window.parent mit dieser Origin.
@@ -11,7 +12,7 @@
   const LA = g.LA = g.LA || {};
   const ORIGIN = 'https://learningview.org';
   const MODES = ['class', 'student', 'studentReview', 'preview', 'settings'];
-  const LPS = ['F', 'S', 'Fuchs'];
+  const LPS = ['F', 'S'];
 
   const lv = {
     ORIGIN, MAX_BYTES: 1048576, TARGET_BYTES: 1000000, GAP_MS: 2000, DEBOUNCE_MS: 400, RETRY_MS: 5000,

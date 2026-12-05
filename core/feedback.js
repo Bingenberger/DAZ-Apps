@@ -1,4 +1,5 @@
 /* übernommen aus lernapps@d87fb1d */
+/* DaZ: nur Eule lila (N1) und grau (N2) */
 /* feedback.js – einheitliche Rückmeldung (L3.7): Maskottchen mit Sprechblase, grün/orange, sanfter Ton.
    Kein Rot, kein Kreuz, kein Ton bei falsch. Maskottchen-Zustände: neutral, ok (nickt), think (nochmal schauen), point (Hilfe). */
 (function (g) {
@@ -9,7 +10,7 @@
     soundOn: false,
     ctx: null,
 
-    mascotName: lp => (lp === 'Fuchs' ? 'fuchs' : lp === 'F' ? 'eule-lila' : 'eule-grau'),
+    mascotName: lp => (lp === 'F' ? 'eule-lila' : 'eule-grau'),
     mascot(lp, state) {
       const el = LA.h('div', { class: 'mascot', 'data-state': state || 'neutral' });
       el.innerHTML = LA.data.assets.mascots[feedback.mascotName(lp)] || '';
