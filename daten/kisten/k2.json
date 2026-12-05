@@ -1,6 +1,8 @@
 {
   "id": "k2",
   "titel": "Schulsachen",
+  "gruppe": "Schulsachen",
+  "grundFremd": "Das ist keine Schulsache.",
   "pakete": {
     "N1": [
       ["stift", "heft", "buch", "schere", "lineal", "kleber"],

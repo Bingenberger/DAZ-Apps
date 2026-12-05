@@ -476,9 +476,360 @@
     LA.shell.save();
   }
 
+  /* ---------- Satzübungen: Sätze aus den Vorlagen der Inhaltsdatei (grammatik.satz) ---------- */
+  const G = LA.grammatik, KI = LA.kisteInhalt;
+  const WD = () => LA.data.woerter;
+  const satzCache = {};
+  const szeneDinge = () => (KISTE.szene && KISTE.szene.dinge) || [];
+  const szeneOrte = () => ((KISTE.szene && KISTE.szene.orte) || []).map(o => o.id);
+  /** Alle Sätze eines Felds (aussagen, luecken, satzbau, anweisungen) für einen Lernweg: [{ v, b }], nur erlaubte Wörter des Lernwegs. */
+  function saetzeFuer(feld, lp) {
+    const s0 = appSet(), key = feld + '|' + lp + '|' + (s0.woerterAus || []).join(',') + '|' + (s0.gruppenAus || []).join(',');
+    if (satzCache[key]) return satzCache[key];
+    const pool = K.pool(lp), ids = Object.keys(WD()).filter(K.erlaubt), out = [];
+    for (const vid of (KISTE[feld] || {})[NIV[lp]] || []) {
+      const v = KI.vorlage(KISTE.vorlagen.find(x => x.id === vid), KISTE, WD());
+      for (const b of G.belegungen(v, ids, WD())) {
+        if (!pool.includes(b.n)) continue;
+        if (feld === 'anweisungen' && (!szeneDinge().includes(b.n) || (b.o && !szeneOrte().includes(b.o)))) continue;    // ausführbar in der Szene
+        out.push({ v, b });
+      }
+    }
+    return (satzCache[key] = out);
+  }
+  const hatSatz = feld => (id, lp) => saetzeFuer(feld, lp || 'S').some(e => e.b.n === id);
+  /** Satz zu einem Wort (opt.vorlage / opt.belegung legen fest). */
+  function satzZu(feld, id, lp, rng, opt) {
+    const alle = saetzeFuer(feld, lp);
+    let kand = alle.filter(e => e.b.n === id && (!opt || !opt.vorlage || e.v.id === opt.vorlage));
+    if (opt && opt.belegung) kand = kand.filter(e => Object.keys(opt.belegung).every(k => e.b[k] === opt.belegung[k]));
+    if (!kand.length && opt && opt.vorlage) {                 // Test/Vorgabe: Vorlage auch außerhalb der Liste des Lernwegs
+      const v = KI.vorlage(KISTE.vorlagen.find(x => x.id === opt.vorlage), KISTE, WD());
+      kand = G.belegungen(v, Object.keys(WD()), WD()).filter(b => b.n === id && (!opt.belegung || Object.keys(opt.belegung).every(k => b[k] === opt.belegung[k]))).map(b => ({ v, b }));
+    }
+    if (!kand.length) kand = alle.length ? alle : [];
+    const e = rng.pick(kand);
+    return { v: e.v, b: e.b, s: G.satz(e.v, e.b, WD()) };
+  }
+  const satzDaten = (e, extra) => Object.assign({ id: e.b.n, vorlage: e.v.id, belegung: e.b, karten: e.s.karten, satz: e.s.text, typ: e.s.typ, ende: e.s.ende, ablenker: [] }, extra);
+  /** Satz als Text mit hervorhebbaren Satzgliedern (Lücke: index der leeren Karte). */
+  function satzZeile(karten, ende, luecke) {
+    const z = h('div', { class: 'satz-zeile' });
+    karten.forEach((k, i) => {
+      const txt = i === 0 ? k.text.charAt(0).toUpperCase() + k.text.slice(1) : k.text;
+      z.append(i === luecke ? h('span', { class: 'satz-luecke', 'aria-label': 'Lücke', text: ' ' }) : h('span', { class: 'satz-glied' + (k.slot === 'n' ? ' is-wort' : ''), text: txt }));
+      z.append(document.createTextNode(i < karten.length - 1 ? ' ' : ''));
+    });
+    z.append(document.createTextNode(ende));
+    return z;
+  }
+  const sprichSatz = (ctx, text) => { if (stimme()) ctx.speech.speak(text); };
+
+  /* 7 Stimmt das? Bild (bzw. Dreifach-Bild) und Satz → ja / nein, zur Hälfte stimmt es. */
+  FORMEN.stimmt = {
+    passt: hatSatz('aussagen'),
+    make(id, lp, rng, level, opt) {
+      const e = satzZu('aussagen', id, lp, rng, opt), n = e.b.n, idx = e.v.teile.findIndex(x => x.slot === 'n'), zahl = e.v.teile[idx].zahl === 'pl' ? 'pl' : 'sg';
+      let stimmt = opt && 'stimmt' in opt ? opt.stimmt : rng.next() < 0.5;
+      const andere = stimmt ? [] : K.ablenker(n, 1, rng).filter(x => zahl !== 'pl' || mitMehrzahl(x));
+      if (!andere.length) stimmt = true;
+      const bild = stimmt ? n : andere[0];
+      const richtig = G.satz(e.v, Object.assign({}, e.b, { n: bild }), WD()).text;
+      return aufgabe('stimmt', n, { prompt: t('p.stimmt'), say: e.s.text, solution: stimmt ? 'ja' : 'nein', key: 'stimmt:' + e.s.text + ':' + bild,
+        data: satzDaten(e, { bild, zahl, stimmt, ablenker: andere.slice(0, stimmt ? 0 : 1) }),
+        hints: [{ stage: 1, text: t('h1.stimmt'), action: 'h1' }, { stage: 2, text: t(stimmt ? 'h2.stimmt.ja' : 'h2.stimmt.nein', { satz: richtig }), action: 'h2' }],
+        praise: t('ok.satz', { satz: richtig }) });
+    },
+    check: (task, a) => (a === task.solution ? { ok: true } : { ok: false, errorCode: 'LV_LOKAL' }),
+    render(stage, task, ctx) {
+      stage.append(h('div', { class: 'stimmt-box' }, h('div', { class: 'kiste-bild' }, bildN(task.data.bild, task.data.zahl === 'pl' ? 3 : 1)), cur.zeile = satzZeile(task.data.karten, task.data.ende)));
+    },
+    input(entry, task, submit) {
+      return bildKnoepfe(entry, ['ja', 'nein'], submit, { inhalt: v => h('span', { class: 'jn-knopf jn-' + v }, h('span', { class: 'jn-sym', 'aria-hidden': 'true', text: v === 'ja' ? '✓' : '✗' }), t('btn.' + v)), aria: v => t('btn.' + v) });
+    },
+    hint(hint, task, ctx) {
+      if (hint.action !== 'h1') return;
+      sprichSatz(ctx, task.data.satz);
+      if (cur.zeile) cur.zeile.querySelectorAll('.is-wort').forEach(el => el.classList.add('is-hl'));
+    }
+  };
+
+  /* 13 Lückensatz: Nominalgruppe fehlt – N1 drei Karten, N2 Artikel-Knopf + Tastatur. */
+  const GN = ['m', 'f', 'n'];
+  const ohneGross = s => s.charAt(0).toLowerCase() + s.slice(1);
+  FORMEN.luecke = {
+    passt: hatSatz('luecken'),
+    make(id, lp, rng, level, opt) {
+      const e = satzZu('luecken', id, lp, rng, opt), n = e.b.n, ew = W(n);
+      const idx = e.v.teile.findIndex(x => x.slot === 'n'), teil = e.v.teile[idx];
+      const tl = { kasus: teil.kasus || 'nom', art: teil.art || 'best', zahl: teil.zahl || 'sg', zahlwort: teil.zahlwort || null };
+      const solution = e.s.karten[idx].text;
+      const data = satzDaten(e, { idx, teil: tl });
+      let formen = '';
+      if (tl.art === 'ohne') formen = t('h1.luecke.pl', { zahlwort: tl.zahlwort || '' });
+      else formen = t('h1.luecke', { formen: GN.map(gn => G.artikel(gn, tl.kasus, tl.art) + ' ' + { m: '●', f: '▲', n: '■' }[gn]).join('  ·  ') });
+      if (lp === 'F') {
+        const andere = K.ablenker(n, 3, rng).filter(x => !(tl.zahl === 'pl' && !mitMehrzahl(x)));
+        const choices = [solution];
+        if (andere[0]) choices.push(G.satz(e.v, Object.assign({}, e.b, { n: andere[0] }), WD()).karten[idx].text);
+        let falsch;
+        if (tl.art === 'ohne') falsch = (tl.zahlwort ? tl.zahlwort + ' ' : '') + ew.wort;
+        else if (tl.kasus === 'akk' && ew.genus === 'm') falsch = G.np(ew, { kasus: 'nom', art: tl.art, zahl: tl.zahl });
+        else falsch = GN.filter(gn => gn !== ew.genus).map(gn => G.np(Object.assign({}, ew, { genus: gn }), { kasus: tl.kasus, art: tl.art, zahl: tl.zahl })).find(x => x !== solution);
+        if (falsch && !choices.includes(falsch)) choices.push(falsch);
+        for (const a of andere.slice(1)) if (choices.length < 3) { const x = G.satz(e.v, Object.assign({}, e.b, { n: a }), WD()).karten[idx].text; if (!choices.includes(x)) choices.push(x); }
+        data.choices = rng.shuffle(choices);
+        data.ablenker = andere.filter(a => choices.some(c => c.endsWith(' ' + W(a).wort) || c.endsWith(' ' + W(a).plural)));
+      } else data.sub = 'tippen';
+      return aufgabe('luecke', n, { prompt: t('p.luecke' + (lp === 'F' ? '' : '.tippen')), say: e.s.text, solution, key: 'luecke:' + e.s.text, data,
+        hints: [{ stage: 1, text: formen, action: 'h1' }, { stage: 2, text: t('h2.satz', { satz: e.s.text }), action: 'h2' }], praise: t('ok.satz', { satz: e.s.text }) });
+    },
+    check(task, a) {
+      const sol = task.solution, tl = task.data.teil, e = W(task.data.id);
+      const ant = String(a || '').trim().replace(/\s+/g, ' ');
+      if (ant === sol) return { ok: true };
+      const soll = tl.zahl === 'pl' ? e.plural : e.wort;
+      let art = null, nomen = ant;
+      if (tl.art === 'ohne') { if (tl.zahlwort && ant.toLowerCase().startsWith(tl.zahlwort + ' ')) nomen = ant.slice(tl.zahlwort.length + 1); }
+      else { const m = /^(\S+)\s+(.+)$/.exec(ant); if (m) { art = m[1].toLowerCase(); nomen = m[2]; } }
+      if (nomen !== soll) {
+        const anderes = Object.keys(WD()).find(x => x !== task.data.id && WD()[x].wortart === 'nomen' && [WD()[x].wort, WD()[x].plural].includes(nomen));
+        if (anderes) return { ok: false, errorCode: 'WORT_VERWECHSELT' };
+        if (tl.art === 'ohne' && nomen === e.wort && e.wort !== e.plural) return { ok: false, errorCode: 'ART_PL' };
+        const r = LA.schreibcheck.pruefe(nomen, soll);
+        return { ok: false, errorCode: r.codes[0] || 'RS_LAUT_FEHLT', stellen: r.stellen };
+      }
+      if (tl.art === 'ohne') return { ok: true };
+      const sollArt = sol.split(' ')[0].toLowerCase();
+      if (art === sollArt) return { ok: true };
+      if (tl.kasus === 'akk' && art === G.artikel(e.genus, 'nom', tl.art)) return { ok: false, errorCode: 'KASUS_AKK' };
+      return { ok: false, errorCode: 'ART_GENUS' };
+    },
+    render(stage, task) {
+      stage.append(h('div', { class: 'stimmt-box' }, grossesBild(task.data.id), cur.zeile = satzZeile(task.data.karten, task.data.ende, task.data.idx)));
+    },
+    input(entry, task, submit, ctx) {
+      const fuellen = txt => { const l = cur.zeile && cur.zeile.querySelector('.satz-luecke'); if (l) l.textContent = txt || ' '; };
+      if (task.data.choices) {
+        const k = bildKnoepfe(entry, task.data.choices, c => { fuellen(task.data.idx === 0 ? c.charAt(0).toUpperCase() + c.slice(1) : c); submit(c); }, { inhalt: c => textKnopf(c), aria: c => c });
+        const sol = k.solution;
+        k.solution = tk => { sol(tk); fuellen(tk.solution); };
+        return k;
+      }
+      const tl = task.data.teil, e = W(task.data.id), box = h('div', { class: 'merk-box' });
+      cur.art = null;
+      let arts = null;
+      if (tl.art !== 'ohne') {
+        const formen = [...new Set(GN.map(gn => G.artikel(gn, tl.kasus, tl.art)).concat(GN.map(gn => G.artikel(gn, 'nom', tl.art))))];
+        arts = h('div', { class: 'art-knoepfe' }, formen.map(f => h('button', { type: 'button', class: 'btn art-knopf', 'data-art': f, text: f,
+          onclick: ev => { cur.art = f; arts.querySelectorAll('button').forEach(b => b.classList.toggle('is-active', b === ev.currentTarget)); fuellen(f + ' …'); } })));
+        box.append(arts);
+      } else box.append(h('div', { class: 'art-knoepfe' }, h('span', { class: 'luecke-zahl', text: tl.zahlwort || '' })));
+      cur.kb = new LA.Keyboard(box, { layout: 'abc', maxLen: (tl.zahl === 'pl' ? e.plural : e.wort).length + 6, onOk: tx => {
+        if (!tx) return;
+        const ant = tl.art === 'ohne' ? (tl.zahlwort ? tl.zahlwort + ' ' : '') + tx : (cur.art ? cur.art + ' ' : '') + tx;
+        fuellen(ant); submit(ant);
+      } });
+      ctx.onLeave(() => cur.kb && cur.kb.destroy());
+      entry.append(box);
+      return {
+        mark: k => { cur.kb.mark(k); if (k === 'again' && cur.stellen) cur.kb.markStellen(cur.stellen); },
+        solution: tk => { cur.kb.clear(); cur.kb.type(tk.solution.split(' ').slice(tl.art === 'ohne' && !tl.zahlwort ? 0 : 1).join(' '), true); cur.kb.mark(''); fuellen(tk.solution);
+          if (arts) arts.querySelectorAll('button').forEach(b => b.classList.toggle('is-active', b.dataset.art === tk.solution.split(' ')[0])); },
+        lock: () => { cur.kb.lock(); if (arts) arts.querySelectorAll('button').forEach(b => { b.disabled = true; }); }
+      };
+    },
+    hint(hint, task) { if (hint.action === 'h1' && task.data.choices) aufZwei(task); }
+  };
+
+  /* 14 Sätze bauen: Satzstreifen mit den Satzgliedern; Prüfung der Verbstellung (grammatik.pruefeStellung). */
+  FORMEN.saetze = {
+    passt: hatSatz('satzbau'),
+    make(id, lp, rng, level, opt) {
+      const e = satzZu('satzbau', id, lp, rng, opt);
+      return aufgabe('saetze', e.b.n, { prompt: t('p.saetze' + (e.s.typ === 'aussage' ? '' : '.frage')), say: e.s.text, solution: e.s.karten.map((k, i) => i), key: 'saetze:' + e.s.text,
+        data: satzDaten(e, { seed: Math.floor(rng.next() * 1e6) }),
+        hints: [{ stage: 1, text: t(e.s.typ === 'jn' ? 'h1.saetze.jn' : 'h1.saetze'), action: 'h1' }, { stage: 2, text: t('h2.satz', { satz: e.s.text }), action: 'h2' }],
+        praise: t('ok.satz', { satz: e.s.text }) });
+    },
+    check(task, order) {
+      const k = task.data.karten;
+      if (!Array.isArray(order) || order.length !== k.length || new Set(order).size !== k.length) return { ok: false, errorCode: 'V2_FEHLT' };
+      const r = G.pruefeStellung(k, order, task.data.typ);
+      return r.ok ? { ok: true } : { ok: false, errorCode: r.errorCode || 'V2_FEHLT' };
+    },
+    brief: (order, task) => (Array.isArray(order) ? order.map(i => task.data.karten[i].text).join(' ') : String(order)),
+    render(stage, task) { stage.append(grossesBild(task.data.id)); },
+    input(entry, task, submit) {
+      const k = task.data.karten, typ = task.data.typ;
+      cur.ss = new LA.SentenceStrip(entry, { karten: k.map(x => ({ text: x.text, rolle: x.rolle })), satzzeichen: task.data.ende, platz2: typ === 'aussage' || typ === 'w',
+        ende: k.some(x => x.rolle === 'verb2'), seed: task.data.seed, onChange: order => { if (order) submit(order); } });
+      return { retry: () => cur.ss.setValue([]), solution: tk => cur.ss.setValue(tk.solution), lock: () => cur.ss.lock() };
+    },
+    hint(hint, task) {
+      if (hint.action !== 'h1' || !cur.ss) return;
+      cur.ss.setValue([]);
+      cur.ss.highlightPlatz(task.data.typ === 'jn' ? 1 : 2);
+      cur.ss.wackeln(task.data.karten.findIndex(x => x.rolle === 'verb'));
+    }
+  };
+
+  /* 15 Lies und mach: Anweisung lesen, in der Szene ausführen (legen oder färben). */
+  const FARBEN = ['blau', 'rot', 'gelb', 'grün'];
+  FORMEN.liesmach = {
+    passt: hatSatz('anweisungen'),
+    make(id, lp, rng, level, opt) {
+      const e = satzZu('anweisungen', id, lp, rng, opt), n = e.b.n;
+      const andere = K.ablenker(n, 3, rng, szeneDinge().filter(K.erlaubt));
+      const dinge = rng.shuffle([n].concat(andere));
+      const solution = e.b.o ? { ding: n, ort: e.b.o } : { ding: n, farbe: e.b.f };
+      return aufgabe('liesmach', n, { prompt: t('p.liesmach'), say: e.s.text, solution, key: 'liesmach:' + e.s.text,
+        data: satzDaten(e, { dinge, ablenker: andere, sub: e.b.o ? 'legen' : 'malen' }),
+        hints: [{ stage: 1, text: t('h1.liesmach'), action: 'h1' }, { stage: 2, text: t('h2.satz', { satz: e.s.text }), action: 'h2' }], praise: t('ok.liesmach') });
+    },
+    check(task, a) {
+      const sol = task.solution;
+      if (!a || a.ding !== sol.ding) return { ok: false, errorCode: 'WORT_VERWECHSELT' };
+      if (sol.ort) return a.ort === sol.ort ? { ok: true } : { ok: false, errorCode: 'PRAEP_FALSCH' };
+      return a.farbe === sol.farbe ? { ok: true } : { ok: false, errorCode: 'WORT_VERWECHSELT' };
+    },
+    brief: a => (a && typeof a === 'object' ? a.ding + '→' + (a.ort || a.farbe || '?') : String(a)),
+    render(stage, task) { stage.append(cur.zeile = satzZeile(task.data.karten, task.data.ende)); },
+    input(entry, task, submit) {
+      const orte = KISTE.szene.orte.map(o => Object.assign({}, o, { bild: W(o.id) && W(o.id).bild, label: label(o.id) }));
+      const dinge = task.data.dinge.map(id => ({ id, bild: W(id).bild, label: label(id) }));
+      let vorher = {};
+      cur.sz = new LA.Scene(entry, { orte, dinge, onChange: v => {
+        if (task.data.sub !== 'legen') return;
+        const ding = Object.keys(v).find(d => v[d] && v[d] !== vorher[d]);
+        vorher = v;
+        if (ding) submit({ ding, ort: v[ding] });
+      } });
+      if (task.data.sub === 'malen') {
+        cur.gewaehlt = null;
+        cur.sz.el.addEventListener('click', ev => { const d = ev.target.closest('.sz-ding'); if (d) { cur.gewaehlt = d.dataset.id; cur.sz.highlight(d.dataset.id); } });
+        cur.farben = h('div', { class: 'farb-knoepfe' }, FARBEN.map(f => h('button', { type: 'button', class: 'btn farb-knopf farbe-' + f, 'data-farbe': f, text: f,
+          onclick: () => { if (!cur.gewaehlt) return; cur.sz.faerben(cur.gewaehlt, f); submit({ ding: cur.gewaehlt, farbe: f }); } })));
+        entry.append(cur.farben);
+      }
+      return {
+        retry: () => { vorher = {}; cur.sz.setValue({}); task.data.dinge.forEach(d => cur.sz.faerben(d, null)); },
+        solution: tk => { if (tk.solution.ort) cur.sz.setValue({ [tk.solution.ding]: tk.solution.ort }); else cur.sz.faerben(tk.solution.ding, tk.solution.farbe); cur.sz.highlight(tk.solution.ort || tk.solution.ding); },
+        lock: () => { cur.sz.lock(); if (cur.farben) cur.farben.querySelectorAll('button').forEach(b => { b.disabled = true; }); }
+      };
+    },
+    hint(hint, task, ctx) {
+      if (hint.action !== 'h1') return;
+      sprichSatz(ctx, task.data.satz);
+      if (cur.sz) cur.sz.highlight(task.solution.ort || task.solution.ding);
+    }
+  };
+
+  /* 16 Kleiner Text: Leseansicht mit dem Kistentext, Fragen nacheinander (Runde = Fragen eines Texts). */
+  const LV_CODE = { lokal: 'LV_LOKAL', global: 'LV_GLOBAL', schluss: 'LV_SCHLUSS' };
+  const frageFolge = new WeakMap();
+  FORMEN.text = {
+    textFuer(level, lp) { const tx = KISTE.texte[NIV[lp]] || []; return tx[(Math.max(1, level) - 1) % tx.length]; },
+    roundSize(level, lp) { const tx = FORMEN.text.textFuer(level, lp); return tx ? tx.fragen.length : 1; },
+    generate(level, lp, rng) {
+      const tx = FORMEN.text.textFuer(level, lp), i = frageFolge.get(rng) || 0;
+      frageFolge.set(rng, i + 1);
+      return FORMEN.text.frage(tx, i % tx.fragen.length, lp, rng);
+    },
+    frage(tx, i, lp, rng) {
+      const f = tx.fragen[i], data = { text: tx.id, frage: i, sub: f.art, ablenker: [] };
+      let solution;
+      if (f.art === 'bild') { solution = f.richtig; data.choices = rng.shuffle(f.antworten.slice()); data.ablenker = f.antworten.filter(x => x !== f.richtig); }
+      else if (f.art === 'auswahl') { solution = f.richtig; data.choices = rng.shuffle(f.antworten.map((a, k) => k)); }
+      else if (f.art === 'rf') solution = f.richtig ? 'ja' : 'nein';
+      else { solution = f.antworten.map((a, k) => k); data.seed = Math.floor(rng.next() * 1e6); }
+      const loesung = f.art === 'bild' ? label(f.richtig) : f.art === 'auswahl' ? f.antworten[f.richtig] : f.art === 'rf' ? t(f.richtig ? 'btn.ja' : 'btn.nein') : f.antworten.join(' – ');
+      return { key: 'text:' + tx.id + ':' + i, kind: 'text', answerType: 'component', wide: true, prompt: f.frage, say: f.frage, solution, data,
+        meta: { competence: KOMPETENZ.text }, hints: [{ stage: 1, text: t('h1.text'), action: 'h1' }, { stage: 2, text: t('h2.text', { loesung }), action: 'h2' }], praise: t('ok.text') };
+    },
+    variant: (task, rng, lp) => FORMEN.text.frage((KISTE.texte[NIV[lp]] || []).find(x => x.id === task.data.text), task.data.frage, lp, rng),
+    check(task, a) {
+      if (String(a) === String(task.solution)) return { ok: true };
+      const f = FORMEN.text._f(task);
+      return { ok: false, errorCode: f.art === 'reihe' ? 'LV_REIHE' : LV_CODE[f.ebene] || 'LV_LOKAL' };
+    },
+    _f: task => Object.values(KISTE.texte).flat().find(x => x.id === task.data.text).fragen[task.data.frage],
+    brief: a => String(a),
+    render(stage, task, ctx) {
+      const tx = Object.values(KISTE.texte).flat().find(x => x.id === task.data.text);
+      cur.rd = new LA.Reader(stage, { saetze: tx.saetze, neu: tx.neu || {}, silben: ctx.lp === 'F' ? silbenModus(ctx) : null, onWortHilfe: () => { task.wh = (task.wh || 0) + 1; } });
+      ctx.onLeave(() => cur.rd && cur.rd.destroy());
+    },
+    input(entry, task, submit) {
+      const f = FORMEN.text._f(task), sub = task.data.sub;
+      if (sub === 'bild') return bildKnoepfe(entry, task.data.choices, submit);
+      if (sub === 'auswahl') return bildKnoepfe(entry, task.data.choices, k => submit(Number(k)), { inhalt: k => textKnopf(f.antworten[k], 'satz'), aria: k => f.antworten[k] });
+      if (sub === 'rf') return bildKnoepfe(entry, ['ja', 'nein'], submit, { inhalt: v => h('span', { class: 'jn-knopf jn-' + v }, h('span', { class: 'jn-sym', 'aria-hidden': 'true', text: v === 'ja' ? '✓' : '✗' }), t(v === 'ja' ? 'btn.richtig' : 'btn.falsch')), aria: v => t(v === 'ja' ? 'btn.richtig' : 'btn.falsch') });
+      cur.ss = new LA.SentenceStrip(entry, { karten: f.antworten.map(x => ({ text: x, rolle: 'satz' })), platz2: false, seed: task.data.seed, onChange: order => { if (order) submit(order); } });
+      cur.ss.el.classList.add('ss-reihe-text');
+      return { retry: () => cur.ss.setValue([]), solution: tk => cur.ss.setValue(tk.solution), lock: () => cur.ss.lock() };
+    },
+    hint(hint, task) {
+      if (hint.action !== 'h1') return;
+      if (cur.rd) cur.rd.markStelle(FORMEN.text._f(task).stelle);
+      if (task.data.sub === 'bild' || task.data.sub === 'auswahl') aufZwei(task);
+    }
+  };
+
+  /* 17 Was passt nicht? Vier Wörter, eines antippen, dann die Begründung wählen. */
+  const pnFolge = new WeakMap();
+  FORMEN.passtnicht = {
+    liste(lp) { return (KISTE.passtNicht || []).filter(p => p.niveau.includes(lp === 'F' ? 1 : 2) && p.woerter.every(K.erlaubt)); },
+    generate(level, lp, rng) {
+      const l = FORMEN.passtnicht.liste(lp);
+      let q = pnFolge.get(rng);
+      if (!q || !q.length) { q = rng.shuffle(l.map((p, i) => i)); pnFolge.set(rng, q); }
+      return FORMEN.passtnicht.aus(l[q.shift()], rng);
+    },
+    aus(p, rng) {
+      const inK = id => (W(id).kisten || []).includes(KISTE.id);
+      const hilfe = p.grund === 'fremd' ? t('h1.passtnicht.fremd', { gruppe: KISTE.gruppe || KISTE.titel })
+        : t('h1.passtnicht.artikel', { artikel: G.artikel(W(p.woerter.find(x => x !== p.aus)).genus, 'nom', 'best') });
+      const tk = { key: 'passtnicht:' + p.woerter.join(','), kind: 'passtnicht', answerType: 'component', wide: true, prompt: t('p.passtnicht'), say: t('p.passtnicht'),
+        solution: { wort: p.aus, grund: p.grund }, data: { woerter: rng.shuffle(p.woerter.slice()), aus: p.aus, grund: p.grund, ablenker: [] },
+        meta: { competence: KOMPETENZ.passtnicht }, hints: [{ stage: 1, text: hilfe, action: 'h1' }, { stage: 2, text: t('h2.passtnicht', { label: label(p.aus) }), action: 'h2' }],
+        praise: t('ok.passtnicht', { label: label(p.aus) }) };
+      if (inK(p.aus)) tk.w = p.aus;
+      return tk;
+    },
+    variant: (task, rng, lp) => FORMEN.passtnicht.generate(task.level || 1, lp, rng),
+    check(task, a) {
+      const code = task.data.grund === 'fremd' ? 'WORTFELD_FREMD' : 'ART_GENUS';
+      if (!a || a.wort !== task.data.aus || a.grund !== task.data.grund) return { ok: false, errorCode: code };
+      return { ok: true };
+    },
+    brief: a => (a && typeof a === 'object' ? a.wort + (a.grund ? ' / ' + a.grund : '') : String(a)),
+    render() {},
+    input(entry, task, submit) {
+      const grundBox = h('div', { class: 'pn-gruende', hidden: true });
+      const k = bildKnoepfe(entry, task.data.woerter, id => {
+        if (id !== task.data.aus) return submit({ wort: id });
+        cur.picks.forEach(b => b.classList.toggle('is-gewaehlt', b.dataset.id === id));
+        grundBox.hidden = false;
+      }, { inhalt: id => h('span', { class: 'pn-karte' }, W(id).bild ? LA.symbol(W(id).bild, '') : null, h('span', { class: 'pn-wort', text: label(id) })), aria: id => label(id) });
+      setPrompt(t('p.passtnicht'));
+      cur.gruende = ['fremd', 'artikel'].map(gr => h('button', { type: 'button', class: 'btn pn-grund', 'data-grund': gr, text: gr === 'fremd' ? (KISTE.grundFremd || t('grund.fremd')) : t('grund.artikel'),
+        onclick: () => submit({ wort: task.data.aus, grund: gr }) }));
+      grundBox.append(h('span', { class: 'pn-frage', text: t('p.passtnicht.warum') }), ...cur.gruende);
+      entry.append(grundBox);
+      const lock = k.lock;
+      return Object.assign({}, k, {
+        solution: tk => { k.solution({ solution: tk.solution.wort }); grundBox.hidden = false; cur.gruende.forEach(b => b.classList.toggle('is-solution', b.dataset.grund === tk.solution.grund)); },
+        lock: () => { lock(); cur.gruende.forEach(b => { b.disabled = true; }); }
+      });
+    },
+    hint() {}
+  };
+
   /* ---------- Wiederholung in anderer Form (T6) ---------- */
   const ALT = { hoeren: ['lesen', 'wasistdas'], lesen: ['hoeren', 'wasistdas'], einsviele: ['artikel', 'hoeren'], wasistdas: ['artikel', 'merkwort'],
-    artikel: ['einsviele', 'wasistdas'], merkwort: ['wasistdas', 'silben'], silben: ['merkwort', 'hoeren'], blitz: ['lesen', 'wasistdas'] };
+    artikel: ['einsviele', 'wasistdas'], merkwort: ['wasistdas', 'silben'], silben: ['merkwort', 'hoeren'], blitz: ['lesen', 'wasistdas'],
+    stimmt: ['lesen', 'hoeren'], luecke: ['saetze', 'wasistdas'], saetze: ['luecke'], liesmach: ['luecke', 'saetze'] };
   /** Übungen, die das Kind gerade sieht und die auf dieser Stufe freigeschaltet sind. */
   function sichtbar(lp, level) {
     const M = LA.data.manifest, set = (LA.profiles && LA.profiles.root && LA.profiles.settings) || { app: {} };
@@ -490,7 +841,7 @@
   }
   function andereForm(task, rng, lp) {
     const id = task.w || task.data.id, level = task.level || 1, ok = sichtbar(lp, level);
-    const alt = (ALT[task.kind] || []).filter(k => ok.includes(k) && (!FORMEN[k].passt || FORMEN[k].passt(id)));
+    const alt = (ALT[task.kind] || []).filter(k => ok.includes(k) && (!FORMEN[k].passt || FORMEN[k].passt(id, lp)));
     const kind = alt.length ? rng.pick(alt) : task.kind;
     const t2 = FORMEN[kind].make(id, lp, rng, level);
     t2.wh = (task.wh || 0) + 1;
@@ -501,20 +852,22 @@
   const praise = task => (task.praise ? task.praise : W(task.w || task.data.id).wortart === 'nomen' ? t('ok', { label: label(task.w || task.data.id) }) : t('ok.wort', { Wort: W(task.w || task.data.id).wort }));
   const F = task => FORMEN[task.kind];
   function modus(kind) {
-    const make = (id, lp, rng, level) => FORMEN[kind].make(id, lp, rng, level);
+    const FM = FORMEN[kind];
+    const passt = lp => (FM.passt ? id => FM.passt(id, lp) : null);
+    const make = (id, lp, rng, level) => FM.make(id, lp, rng, level);
     return {
       make,
-      generate: (level, lp, rng) => make(K.naechstes(kind, level, lp, rng, FORMEN[kind].passt), lp, rng, level),
-      variant: (task, rng, lp) => (task.w ? andereForm(task, rng, lp) : make(K.naechstes(kind, task.level || 1, lp, rng, FORMEN[kind].passt), lp, rng, task.level || 1)),
-      example: (level, lp, rng) => make(K.stufe(level, lp).find(FORMEN[kind].passt || (() => true)) || K.stufe(level, lp)[0], lp, rng, level),
-      roundSize: (level, lp, size) => K.rundengroesse(level, lp, size),
+      generate: (level, lp, rng) => (FM.generate ? FM.generate(level, lp, rng) : make(K.naechstes(kind, level, lp, rng, passt(lp)), lp, rng, level)),
+      variant: (task, rng, lp) => (F(task).variant ? F(task).variant(task, rng, lp) : task.w ? andereForm(task, rng, lp) : make(K.naechstes(kind, task.level || 1, lp, rng, passt(lp)), lp, rng, task.level || 1)),
+      example: (level, lp, rng) => (FM.generate ? FM.generate(level, lp, rng) : make(K.stufe(level, lp).find(passt(lp) || (() => true)) || K.stufe(level, lp)[0], lp, rng, level)),
+      roundSize: (level, lp, size) => (FM.roundSize ? FM.roundSize(level, lp, size) : K.rundengroesse(level, lp, size)),
       check: (task, a) => F(task).check(task, a),
       render: (stage, task, ctx) => { cur = { task }; const rd = stage.closest && stage.closest('.round'); if (rd) { rd.dataset.kind = task.kind; rd.dataset.sub = task.data.sub || ''; } F(task).render(stage, task, ctx); },
       input: (entry, task, submit, ctx) => F(task).input(entry, task, submit, ctx),
-      applyHint: (hint, task, ctx) => { if (F(task).hint) F(task).hint(hint, task, ctx); if (hint.action === 'h2' && stimme() && task.w) ctx.speech.speak(task.say); },
+      applyHint: (hint, task, ctx) => { if (F(task).hint) F(task).hint(hint, task, ctx); if (hint.action === 'h2' && stimme()) ctx.speech.speak(task.data.satz || (task.w ? task.say : '')); },
       onResult, praise,
-      label: task => (task.w ? label(task.w) : task.prompt),
-      brief: a => String(a),
+      label: task => task.data.satz || (task.kind === 'text' ? task.prompt : task.w ? label(task.w) : task.prompt),
+      brief: (a, task) => (task && F(task).brief ? F(task).brief(a, task) : String(a)),
       resultText: sum => t('res.' + sum.stars)
     };
   }

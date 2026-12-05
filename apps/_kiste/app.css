@@ -100,3 +100,47 @@
   .round.is-wide[data-kind="artikel"] .garage { min-height: 9rem; }
 }
 .round[data-sub="tippen"] .kiste-bild img { width: 6rem; height: 6rem; }
+
+/* Satzübungen */
+.satz-zeile { font-size: 2rem; font-weight: 600; line-height: 1.5; text-align: center; margin: .3rem auto; max-width: 40rem; }
+.satz-glied.is-hl { background: #fff1a8; border-radius: 6px; box-shadow: 0 0 0 3px #fff1a8; }
+.satz-luecke { display: inline-block; min-width: 6.5rem; border-bottom: 4px solid #9aa5ad; color: var(--accent-d, #5b3f8c); text-align: center; }
+.stimmt-box { display: flex; flex-direction: column; align-items: center; gap: .4rem; margin: auto; }
+.stimmt-box .kiste-bild img { width: 7.5rem; height: 7.5rem; }
+.stimmt-box .pick-drei img { width: 4.5rem; height: 4.5rem; max-width: none; }
+.jn-knopf { display: inline-flex; align-items: center; gap: .5rem; font-size: 1.6rem; font-weight: 700; }
+.jn-sym { font-size: 2rem; } .jn-ja .jn-sym { color: #2f8a4a; } .jn-nein .jn-sym { color: #c7362f; }
+.pick-wort.satz { font-size: 1.25rem; font-weight: 600; line-height: 1.3; }
+.luecke-zahl { font-size: 1.6rem; font-weight: 700; padding: .3rem .8rem; border: 2px solid #c9cfd3; border-radius: 10px; background: #fff; }
+.round.is-wide .entry > .ss { flex: 1 1 100%; }
+.ss-reihe-text .ss-karte { font-size: 1.1rem; max-width: 18rem; white-space: normal; }
+
+/* Lies und mach: Satz links, Szene rechts (Querformat); Szene nie höher als der Platz */
+.round[data-kind="liesmach"] .satz-zeile { font-size: 1.8rem; }
+.round[data-kind="liesmach"] .entry { flex-direction: column; align-items: center; }
+.round[data-kind="liesmach"] .sz { width: min(100%, calc((100vh - 15rem) * 4 / 3)); }
+.farb-knoepfe { display: flex; gap: .5rem; justify-content: center; flex-wrap: wrap; }
+.farb-knopf { min-width: 5rem; font-weight: 700; color: #fff; border: 0; }
+.farbe-blau { background: #2f6fd0; } .farbe-rot { background: #c7362f; } .farbe-gelb { background: #d8a800; } .farbe-grün { background: #2f8a4a; }
+
+/* Kleiner Text: Text links, Antworten rechts (Querformat) */
+.round[data-kind="text"] .stage { align-items: flex-start; overflow: auto; }
+.rd-text .silben { white-space: nowrap; }
+
+/* Was passt nicht? */
+.pn-karte { display: flex; flex-direction: column; align-items: center; gap: .2rem; }
+.pn-karte img { max-height: 4.8rem; }
+.pn-wort { font-size: 1.15rem; font-weight: 700; }
+.pick.is-gewaehlt { border-color: var(--accent-d, #5b3f8c); box-shadow: 0 0 0 4px var(--accent-soft, #e9e2f5); }
+.pn-gruende { display: flex; gap: .6rem; flex-wrap: wrap; justify-content: center; align-items: center; width: 100%; margin-top: .6rem; }
+.pn-gruende[hidden] { display: none; }
+.pn-frage { font-size: 1.3rem; font-weight: 700; }
+.pn-grund { font-size: 1.15rem; }
+.pn-grund.is-solution { box-shadow: 0 0 0 4px #cfead7; }
+
+@media (orientation: landscape) {
+  .round.is-wide[data-kind="liesmach"], .round.is-wide[data-kind="text"] { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); grid-template-rows: auto minmax(0, 1fr); grid-template-areas: "p p" "w e"; }
+  .round.is-wide[data-kind="liesmach"] .entry, .round.is-wide[data-kind="text"] .entry { align-content: center; }
+  .round[data-kind="liesmach"] .sz { width: min(100%, calc((100vh - 13rem) * 4 / 3)); }
+  .round.is-wide[data-kind="text"] .pick-grid.n3 { --cols: 1; }
+}

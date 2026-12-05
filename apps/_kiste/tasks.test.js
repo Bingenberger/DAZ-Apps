@@ -13,7 +13,7 @@ const NIV = { F: 'N1', S: 'N2' };
 const setApp = o => { LA.profiles.settings.app = Object.assign({}, M.settings, o || {}); };
 const levelsOf = lp => LA.engine.levels(M, 'hoeren', lp).map(l => l.id);
 const round = (mode, level, lp, seed, size) => new LA.engine.Round({ appId: M.id, modeId: mode, mode: LA.app.modes[mode], level, lp,
-  size: K.rundengroesse(level, lp, size || SIZE[lp]), rng: LA.rng.mulberry32(seed) });
+  size: LA.app.modes[mode].roundSize(level, lp, size || SIZE[lp]), rng: LA.rng.mulberry32(seed) });
 
 /* ---------- Task 3: Grundgerüst ---------- */
 test('Pakete und Stufen kommen aus der Inhaltsdatei; letzte Stufe = alle Wörter', () => {
@@ -205,6 +205,136 @@ test('Wiederholung am Rundenende: selbes Wort in anderer Form, nur sichtbare und
   assert.strictEqual(wiederholung('S', false, {}).t.kind, 'hoeren', 'keine andere Form sichtbar → dieselbe Form');
   LA.profiles.settings.modesOff = [];
   setApp();
+});
+
+/* ---------- Task 8: Satz- und Textübungen ---------- */
+const G = LA.grammatik, KI = LA.kisteInhalt;
+const NS = Math.max(200, Math.floor(N / 5));
+const neuSatz = t => G.satz(KI.vorlage(KISTE.vorlagen.find(v => v.id === t.data.vorlage), KISTE, W), t.data.belegung, W);
+const FELD = { stimmt: 'aussagen', luecke: 'luecken', saetze: 'satzbau', liesmach: 'anweisungen' };
+test('Satzübungen: je Modus × Stufe × Lernweg ' + NS + ' Aufgaben – Satz aus satz(), Vorlage der Kiste, Lösung richtig', () => {
+  setApp({ silbenN2: true, liesmachN1: true, passtnichtN1: true });
+  for (const mode of Object.keys(FELD)) for (const lp of ['F', 'S']) for (const lv of LA.engine.levels(M, mode, lp).map(l => l.id)) {
+    const rng = LA.rng.mulberry32(lv * 7 + lp.length);
+    for (let i = 0; i < NS; i++) {
+      const t = LA.app.modes[mode].generate(lv, lp, rng);
+      assert.strictEqual(t.kind, mode);
+      assert.ok(KISTE[FELD[mode]][NIV[lp]].includes(t.data.vorlage), mode + ': Vorlage ' + t.data.vorlage + ' nicht für ' + NIV[lp]);
+      const s = neuSatz(t);
+      assert.deepStrictEqual(t.data.karten, s.karten, mode + ': Karten aus satz()');
+      if (mode !== 'saetze') assert.strictEqual(t.data.satz, s.text, mode + ': Satz aus satz()');
+      assert.ok(K.pool(lp).includes(t.data.belegung.n), mode + ': Wort im Wortvorrat des Lernwegs');
+      assert.ok(LA.app.modes[mode].check(t, t.solution).ok, mode + ': Lösung richtig');
+      if (mode === 'saetze') {
+        assert.ok(G.pruefeStellung(t.data.karten, t.solution, t.data.typ).ok);
+        if (lp === 'F') assert.strictEqual(t.data.karten.length, 3, 'N1: 3 Karten');
+      }
+      if (mode === 'liesmach') {
+        const n = t.data.belegung.n, o = t.data.belegung.o;
+        assert.ok(KISTE.szene.dinge.includes(n) && (W[n].merkmale || []).includes('tragbar'), 'Ding in der Szene und tragbar: ' + n);
+        if (o) assert.ok(KISTE.szene.orte.some(x => x.id === o), 'Ort in der Szene: ' + o);
+        assert.ok(t.data.dinge.includes(n) && new Set(t.data.dinge).size === t.data.dinge.length);
+      }
+      if (mode === 'luecke' && lp === 'F') { assert.strictEqual(new Set(t.data.choices).size, 3); for (const c of t.data.choices) if (c !== t.solution) assert.ok(!LA.app.modes.luecke.check(t, c).ok); }
+    }
+  }
+  setApp();
+});
+
+test('Stimmt das? ist ausgewogen (45–55 %), H2 nennt den richtigen Satz', () => {
+  setApp();
+  for (const lp of ['F', 'S']) {
+    const rng = LA.rng.mulberry32(3); let ja = 0;
+    for (let i = 0; i < 4000; i++) { const t = LA.app.modes.stimmt.generate(1, lp, rng); if (t.solution === 'ja') ja++; else assert.notStrictEqual(t.data.bild, t.data.belegung.n); }
+    assert.ok(ja / 4000 >= 0.45 && ja / 4000 <= 0.55, lp + ': ' + ja / 4000);
+  }
+  const t = LA.app.FORMEN.stimmt.make('heft', 'F', LA.rng.mulberry32(1), 1, { stimmt: false });
+  assert.ok(t.hints[1].text.includes(LA.woerter.get(t.data.bild).wort), t.hints[1].text);
+});
+
+test('Lückensatz: den Spitzer richtig, der Spitzer im Akkusativ → KASUS_AKK, andere Fehler', () => {
+  const F = LA.app.FORMEN, rng = LA.rng.mulberry32(2);
+  const t = F.luecke.make('spitzer', 'S', rng, 1, { vorlage: 'kann_ich' });
+  assert.strictEqual(t.solution, 'den Spitzer');
+  assert.ok(F.luecke.check(t, 'den Spitzer').ok);
+  assert.strictEqual(F.luecke.check(t, 'der Spitzer').errorCode, 'KASUS_AKK');
+  assert.strictEqual(F.luecke.check(t, 'das Spitzer').errorCode, 'ART_GENUS');
+  assert.strictEqual(F.luecke.check(t, 'den spitzer').errorCode, 'RS_GROSS');
+  assert.strictEqual(F.luecke.check(t, 'den Kleber').errorCode, 'WORT_VERWECHSELT');
+  const z = F.luecke.make('stift', 'S', rng, 1, { vorlage: 'zwei_liegen' });
+  assert.ok(F.luecke.check(z, 'zwei Stifte').ok);
+  assert.strictEqual(F.luecke.check(z, 'zwei Stift').errorCode, 'ART_PL');
+  const n1 = F.luecke.make('heft', 'F', rng, 1, { vorlage: 'ich_brauche' });
+  assert.ok(n1.data.choices.includes('ein Heft'));
+});
+
+test('Sätze bauen: Verbstellung geprüft, Fehlercodes', () => {
+  const F = LA.app.FORMEN, rng = LA.rng.mulberry32(4);
+  const t = F.saetze.make('stift', 'S', rng, 1, { vorlage: 'heute_brauche' });       // heute | brauche | ich | einen Stift
+  assert.ok(F.saetze.check(t, [0, 1, 2, 3]).ok);
+  assert.ok(F.saetze.check(t, [2, 1, 0, 3]).ok, 'ich brauche heute einen Stift');
+  assert.strictEqual(F.saetze.check(t, [0, 2, 1, 3]).errorCode, 'INVERSION_FEHLT');
+  assert.strictEqual(F.saetze.check(t, [2, 0, 3, 1]).errorCode, 'V_ENDE_HS');
+  const j = F.saetze.make('stift', 'S', rng, 1, { vorlage: 'kann_ich' });
+  assert.strictEqual(F.saetze.check(j, [1, 0, 2, 3, 4]).errorCode, 'FRAGE_STELLUNG');
+  assert.strictEqual(F.saetze.check(j, [0, 1, 2, 4, 3]).errorCode, 'KLAMMER_OFFEN');
+});
+
+test('Lies und mach: Ding am richtigen Ort / gefärbt; falscher Ort → PRAEP_FALSCH, falsches Ding → WORT_VERWECHSELT', () => {
+  const F = LA.app.FORMEN, rng = LA.rng.mulberry32(5);
+  const t = F.liesmach.make('stift', 'S', rng, 1, { vorlage: 'leg_auf', belegung: { n: 'stift', o: 'stuhl' } });
+  assert.strictEqual(t.data.satz, 'Leg den Stift auf den Stuhl.');
+  assert.ok(F.liesmach.check(t, { ding: 'stift', ort: 'stuhl' }).ok);
+  assert.strictEqual(F.liesmach.check(t, { ding: 'stift', ort: 'tisch' }).errorCode, 'PRAEP_FALSCH');
+  assert.strictEqual(F.liesmach.check(t, { ding: t.data.dinge.find(d => d !== 'stift'), ort: 'stuhl' }).errorCode, 'WORT_VERWECHSELT');
+  const m = F.liesmach.make('heft', 'S', rng, 1, { vorlage: 'mal_farbe', belegung: { n: 'heft', f: 'blau' } });
+  assert.strictEqual(m.data.satz, 'Mal das Heft blau.');
+  assert.ok(F.liesmach.check(m, { ding: 'heft', farbe: 'blau' }).ok);
+  assert.strictEqual(F.liesmach.check(m, { ding: 'heft', farbe: 'rot' }).errorCode, 'WORT_VERWECHSELT');
+});
+
+test('Kleiner Text: Runde = alle Fragen eines Texts, Codes nach Ebene (Wort-Hilfen: E2E)', () => {
+  setApp();
+  for (const lp of ['F', 'S']) {
+    const texte = KISTE.texte[NIV[lp]];
+    const ls = LA.engine.levels(M, 'text', lp).map(l => l.id), gesehen = new Set();
+    for (const lv of ls) {
+      const r = round('text', lv, lp, lv, 99), fragen = [];
+      assert.strictEqual(r.size, LA.app.FORMEN.text.textFuer(lv, lp).fragen.length, 'Rundengröße = Fragen des Texts');
+      let t;
+      while ((t = r.next())) {
+        fragen.push(t.data.frage); gesehen.add(t.data.text);
+        const f = LA.app.FORMEN.text.textFuer(lv, lp).fragen[t.data.frage];
+        if (lp === 'F') assert.strictEqual(t.data.sub, 'bild');
+        const falsch = t.data.sub === 'reihe' ? t.solution.slice().reverse() : t.data.sub === 'rf' ? (t.solution === 'ja' ? 'nein' : 'ja')
+          : (t.data.choices.find(c => String(c) !== String(t.solution)));
+        const code = LA.app.modes.text.check(t, falsch).errorCode;
+        assert.strictEqual(code, f.art === 'reihe' ? 'LV_REIHE' : { lokal: 'LV_LOKAL', global: 'LV_GLOBAL', schluss: 'LV_SCHLUSS' }[f.ebene], 'Code nach Ebene');
+        r.submit(t.solution);
+      }
+      assert.deepStrictEqual(fragen.sort(), LA.app.FORMEN.text.textFuer(lv, lp).fragen.map((f, i) => i), 'jede Frage genau einmal');
+    }
+    assert.strictEqual(gesehen.size, texte.length, lp + ': alle Texte kommen vor');
+  }
+});
+
+test('Was passt nicht? – Lösung eindeutig, Begründung nötig, Code WORTFELD_FREMD', () => {
+  setApp();
+  const F = LA.app.FORMEN.passtnicht;
+  for (const lp of ['F', 'S']) {
+    const rng = LA.rng.mulberry32(6), seen = new Set();
+    for (let i = 0; i < 200; i++) {
+      const t = LA.app.modes.passtnicht.generate(1, lp, rng);
+      seen.add(t.data.aus);
+      const ws = t.data.woerter, inK = id => (W[id].kisten || []).includes(KISTE.id);
+      const kand = t.data.grund === 'fremd' ? ws.filter(id => !inK(id)) : ws.filter(id => ws.filter(x => W[x].genus === W[id].genus).length === 1);
+      assert.deepStrictEqual(kand, [t.data.aus], 'eindeutig');
+      assert.ok(F.check(t, t.solution).ok);
+      assert.strictEqual(F.check(t, { wort: ws.find(x => x !== t.data.aus) }).errorCode, t.data.grund === 'fremd' ? 'WORTFELD_FREMD' : 'ART_GENUS');
+      assert.ok(!F.check(t, { wort: t.data.aus, grund: t.data.grund === 'fremd' ? 'artikel' : 'fremd' }).ok, 'falsche Begründung');
+    }
+    assert.ok(seen.size >= 5);
+  }
 });
 
 console.log(n + ' Tests bestanden (Kisten-Logik ' + APP + ').');

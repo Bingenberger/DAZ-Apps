@@ -2,7 +2,7 @@
   "klassen": [1, 2, 3, 4],
   "bereich": "Sprechen und Zuhören · Lesen · Schreiben · Sprache untersuchen",
   "lernzyklus": true,
-  "components": ["cover", "wordcard", "syllables", "dropzones", "keyboard", "sentencestrip"],
+  "components": ["cover", "wordcard", "syllables", "dropzones", "keyboard", "sentencestrip", "scene", "reader"],
   "modes": [
     {"id": "entdecken", "title": "Bildkarten entdecken", "phase": 1, "rp": "R", "icon": "hoeren", "profiles": ["F", "S"], "nichtleser": true, "free": true},
     {"id": "hoeren", "title": "Hör genau", "phase": 2, "rp": "R", "icon": "hoeren", "profiles": ["F", "S"], "nichtleser": true},
