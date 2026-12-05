@@ -119,7 +119,8 @@
     cur = { task };
     const rd = stage.closest('.round'); if (rd) rd.dataset.kind = task.kind;
     const m = task.kind, kopf = [];
-    if (m === 'hoeren') kopf.push(h('button', { type: 'button', class: 'btn w5-hoeren', 'aria-label': t('hoeren.nochmal'), html: LA.icon('speaker'), onclick: () => sprich(task.say) }));
+    if (m === 'hoeren' && !stimme()) kopf.push(bildEl(task.data.bild));          // ohne Gerätestimme (nur Leser): Bild statt stummem Hörknopf
+    else if (m === 'hoeren') kopf.push(h('button', { type: 'button', class: 'btn w5-hoeren', 'aria-label': t('hoeren.nochmal'), html: LA.icon('speaker'), onclick: () => sprich(task.say) }));
     else if (m === 'detektiv') kopf.push(h('span', { class: 'w5-lupe', html: LA.icon('eye') }));
     else kopf.push(bildEl(task.data.bild));
     if (m === 'umstellen') kopf.push(h('div', { class: 'w5-vorlage' }, h('p', { class: 'w5-alt', text: task.data.vorlage })));
@@ -132,7 +133,7 @@
     const ohneZeichen = opt.zeichenWahl;
     const ss = new LA.SentenceStrip(host, { karten: k.map(x => ({ text: x.text, rolle: x.rolle })), satzzeichen: ohneZeichen ? '' : task.data.ende,
       platz2: !opt.vorn && (typ === 'aussage' || (typ === 'w' && !task.data.chunk)), ende: k.some(x => x.rolle === 'verb2') || typ === 'ns', seed: task.data.seed, onChange: opt.onChange });
-    host.addEventListener('click', e => {                                     // Nichtleser: Karte antippen liest sie vor
+    ss.el.addEventListener('click', e => {                                    // Nichtleser: Karte antippen liest sie vor (am Streifen, nicht am Eingabebereich: der bleibt über die Runde)
       const el = e.target.closest && e.target.closest('.ss-karte');
       if (el && (nichtleser() || task.kind === 'hoeren')) sprich(el.textContent);
     }, true);                                                                   // Capture: die Karten stoppen den Klick (DropZones)
@@ -188,7 +189,7 @@
       if (cur.phase !== 2) { const b = document.querySelector('.w5-satzwahl[data-i="' + task.solution.pick + '"]'); if (b) b.classList.add('is-hl'); return; }
     }
     if (!cur.ss) return;
-    cur.ss.setValue([]);
+    cur.ss.setValue(task.kind === 'detektiv' ? task.data.falschOrder : []);      // Detektiv: der falsche Satz bleibt zum Reparieren liegen
     const k = task.data.karten, typ = task.data.typ;
     cur.ss.highlightPlatz(task.kind === 'umstellen' || typ === 'jn' ? 1 : typ === 'ns' ? k.length : task.data.chunk ? 1 : 2);
     cur.ss.wackeln(k.findIndex(x => x.rolle === 'verb'));

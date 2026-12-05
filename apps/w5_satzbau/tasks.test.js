@@ -49,7 +49,9 @@ test('Satzvorrat: Bildwort mit Bild; alle Wörter aus Wortliste, Grundwortschatz
 test('Satzvorrat: Satz in Vorlagenreihenfolge und jede berechnete Stellung richtig; Text mit großem Anfang', () => {
   for (const x of W5.SAETZE) {
     assert.deepStrictEqual(W5.pruefe(x, idx(x.karten)), { ok: true }, x.id);
-    for (const o of G.stellungen(x.karten, x.typ)) assert.ok(W5.pruefe(x, o).ok, x.id + ' ' + o.join());
+    const si = x.karten.findIndex(k => k.rolle === 'subj'), vi = x.karten.findIndex(k => k.rolle === 'verb');
+    const subjOk = o => x.typ === 'ns' || si < 0 || o[0] === si || o[o.indexOf(vi) + 1] === si;      // Subjekt vorn oder direkt nach dem Verb
+    for (const o of G.stellungen(x.karten, x.typ)) assert.strictEqual(W5.pruefe(x, o).ok, subjOk(o), x.id + ' ' + o.join());
     assert.match(W5.text(x), /^[A-ZÄÖÜ]/);
     assert.ok(W5.text(x).endsWith(x.ende));
   }
@@ -75,6 +77,32 @@ test('Satzvorrat: typische Lernerstellungen mit dem richtigen Code (≥ 100 Fäl
   assert.ok(faelle >= 100, faelle + ' Fälle');
 });
 
+test('Prüfung: Subjekt nicht im Vorfeld → direkt nach dem Verb (bzw. der Chunk-Karte), sonst Fehler mit Code', () => {
+  const by = id => W5.SAETZE.find(x => x.id === id);
+  const fall = (id, worte, code, chunk) => {
+    const x = chunk ? W5.chunk(by(id)) : by(id), order = worte.map(w => x.karten.findIndex(k => k.text.toLowerCase() === w.toLowerCase()));
+    assert.ok(order.every(i => i >= 0) && order.length === x.karten.length, id + ': Karten ' + worte.join(' '));
+    const r = W5.pruefe(x, order);
+    assert.ok(!r.ok, id + ': „' + worte.join(' ') + '“ muss falsch sein');
+    assert.strictEqual(r.errorCode, code, id + ' ' + worte.join(' '));
+  };
+  fall('j_stift', ['hast', 'einen Stift', 'du'], 'FRAGE_STELLUNG');
+  fall('w_sport', ['wann', 'hast', 'Sport', 'du'], 'FRAGE_STELLUNG');
+  fall('w_sport', ['wann hast', 'Sport', 'du'], 'FRAGE_STELLUNG', true);
+  fall('j_hilft', ['hilft', 'der Lehrerin', 'Jonas'], 'FRAGE_STELLUNG');
+  fall('u_haus', ['heute', 'malt', 'ein Haus', 'Ali'], 'INVERSION_FEHLT');
+  const ok = (id, worte) => { const x = by(id), o = worte.map(w => x.karten.findIndex(k => k.text.toLowerCase() === w.toLowerCase())); assert.ok(W5.pruefe(x, o).ok, id + ': ' + worte.join(' ')); };
+  ok('u_haus', ['heute', 'malt', 'Ali', 'ein Haus']);
+  ok('u_haus', ['Ali', 'malt', 'heute', 'ein Haus']);
+  ok('u_haus', ['ein Haus', 'malt', 'Ali', 'heute']);
+  ok('k_malen', ['ein Bild', 'will', 'Lea', 'malen']);
+});
+test('Satz-Detektiv: falsche Ja/Nein-Frage ist keine Aussagefrage (Subjekt + Verb vorn)', () => {
+  for (const x of W5.SAETZE.filter(y => y.typ === 'jn')) for (const f of W5.fehlstellungen(x)) {
+    const r0 = x.karten[f.order[0]].rolle, r1 = x.karten[f.order[1]].rolle;
+    assert.ok(!(r0 === 'subj' && r1 === 'verb'), x.id + ': „' + W5.text(x, f.order) + '“ klingt gesprochen richtig');
+  }
+});
 test('Prüfung: Frage mit Punkt → SATZZEICHEN, aber nur bei richtiger Reihenfolge', () => {
   const f = W5.SAETZE.find(x => x.typ === 'jn');
   assert.deepStrictEqual(W5.pruefe(f, idx(f.karten), '?'), { ok: true });

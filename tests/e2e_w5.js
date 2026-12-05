@@ -160,6 +160,9 @@ async function run(browser, name) {
   eq(await page.locator('.round').evaluate(() => LA.shell.promptEl.textContent), 'Gut gefunden! Repariere den Satz.', 'nach dem Finden: reparieren');
   eq(await page.locator('.entry .ss-platz .ss-karte').count(), t.data.karten.length, 'falscher Satz liegt im Streifen');
   if (full) await shotAll(page, 'detektiv_reparieren');
+  await legeReihe(page, t.data.falschOrder); await legeReihe(page, t.data.falschOrder);      // zweimal falsch → Hilfe 1
+  ok(await page.locator('.stage.has-hint').count() === 1, 'Reparieren: 2. Fehler → Hilfe 1');
+  eq(await page.locator('.entry .ss-platz .ss-karte').count(), t.data.karten.length, 'Hilfe 1 lässt den falschen Satz zum Reparieren liegen');
   await legeReihe(page, t.solution.order);
   eq(await page.locator('.bubble').getAttribute('data-kind'), 'ok', 'repariert → richtig');
 
@@ -208,12 +211,19 @@ async function run(browser, name) {
   await page.locator('.entry .ss-pool').click({ position: { x: 24, y: 24 } });      // Auswahl aufheben
   await legeReihe(page, t.solution);
   eq(await page.locator('.bubble').getAttribute('data-kind'), 'ok', 'Nichtleser: lösbar mit Stimme');
+  await weiter(page);
+  t = await task(page);
+  const vorher = await page.evaluate(() => window.spoken.length);
+  await page.locator('.entry .ss-karte[data-i="0"]').click();
+  eq(await page.evaluate(n => window.spoken.slice(n), vorher), [t.data.karten[0].text], '2. Aufgabe: Karte antippen liest sie genau einmal vor');
   eq(page.errors, [], 'keine Fehler im Browser');
   await ctx.close();
   ctx = await newContext(browser);
   page = await newPage(ctx);
   await amStart(page, '?nichtleser=1&profil=n1');
   eq(await page.evaluate(() => LA.shell.modes().length), 0, 'ohne Stimme: keine Übung (alle brauchen Lesen oder Hören)');
+  await amStart(page, '?profil=n1&modus=hoeren');
+  eq(await page.locator('.w5-kopf .w5-bild').count(), 1, 'Leser ohne Stimme: Satz hören und legen zeigt das Bild statt des stummen Hörknopfs');
   eq(page.errors, [], 'keine Fehler im Browser');
   await ctx.close();
 

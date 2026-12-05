@@ -97,6 +97,12 @@
     if (satz.chunk) r = order[0] === 0 ? { ok: true } : { ok: false, errorCode: 'FRAGE_STELLUNG' };
     else r = LA.grammatik.pruefeStellung(satz.karten, order, satz.typ);
     if (!r.ok) return r;
+    // Subjekt nicht im Vorfeld → direkt nach dem Verb („Heute malt Ali …“, nicht „Heute malt ein Haus Ali.“; „Hast du …?“, nicht „Hast einen Stift du?“)
+    const si = satz.karten.findIndex(k => k.rolle === 'subj');
+    if (satz.typ !== 'ns' && si >= 0 && order[0] !== si) {
+      const vi = satz.chunk ? 0 : satz.karten.findIndex(k => k.rolle === 'verb');
+      if (order[order.indexOf(vi) + 1] !== si) return { ok: false, errorCode: satz.typ === 'aussage' ? 'INVERSION_FEHLT' : 'FRAGE_STELLUNG' };
+    }
     if (zeichen != null && zeichen !== satz.ende) return { ok: false, errorCode: 'SATZZEICHEN' };
     return { ok: true };
   }
@@ -110,7 +116,7 @@
       out.push(v2 < 0 ? zug(v, last) : zug(v2, v2 - 1));
       if (satz.start != null) out.push([satz.start].concat(o.filter(i => i !== satz.start)));
     }
-    if (satz.typ === 'jn') out.push(zug(0, 1));
+    if (satz.typ === 'jn') out.push(zug(0, last));                  // „Lea ein Bild malt?“ (nicht „Lea malt ein Bild?“ – gesprochen richtig)
     if (satz.typ === 'w') out.push(zug(1, last));
     if (satz.typ === 'ns') out.push(zug(last, 1));
     return out.map(order => ({ order, code: pruefe(satz, order).errorCode })).filter(f => f.code);
