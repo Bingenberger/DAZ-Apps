@@ -33,7 +33,7 @@
   "p.regel.wort": "Schau auf das Ende. Zieh das Wort in die Garage.",
   "h1.regel.wort": "Schau auf das Ende: -{endung}.",
   "h1.regel.regel": "Denk an diese Wörter: {bsp}.",
-  "h1.regel.ausnahme": "Sagt man {label}? Passt das zu {art}?",
+  "h1.regel.ausnahme": "Sagt man „{label}“? Passt das zur Regel?",
   "btn.regel": "passt zur Regel",
   "btn.ausnahme": "Ausnahme",
   "regel.ist.ausnahme": "{Label} ist eine Ausnahme.",
@@ -46,5 +46,7 @@
   "mem.ende": "Geschafft! {n} Züge {sterne}",
   "mem.ende.zwei": "Geschafft! Kind A: {a} · Kind B: {b}",
   "mem.verdeckt": "verdeckte Karte",
-  "btn.nochmalspielen": "Noch einmal spielen"
+  "btn.nochmalspielen": "Noch einmal spielen",
+  "regel.satz.person": "Personen mit -{endung} haben den Artikel {art}.",
+  "p.memory.pl": "Mehrzahl passt nur zu Mehrzahl."
 }

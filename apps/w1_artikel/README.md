@@ -24,14 +24,14 @@ Komposita stehen in `daten/woerter.json` mit `teile: [erstes, letztes]`; `tools/
 | 4 | ein, eine | Garagen-Spiel, Lückensatz, Ein, eine – der, die, das | | ✓ |
 | 5 | kein, keine (Bild durchgestrichen) | Garagen-Spiel, Lückensatz, Kein, keine | | ✓ |
 | 6 | Wörter zusammensetzen (*das Haus + die Aufgabe = die Hausaufgabe*) | Wörter zusammensetzen | | ✓ |
-| 7 | Regel-Detektiv (Profi): -chen → das, -ung → die, -in (Personen) → die, -e → meist die; Ausnahmen | Regel-Detektiv | | ✓ |
+| 7 | Regel-Detektiv (Profi): -chen → das, -ung → die, Personen mit -in → die, -e → meist die; Ausnahmen | Regel-Detektiv | | ✓ |
 
 **Hilfen:** 1. Hilfe – Wort mit Artikel wird vorgelesen, die richtige Garage blinkt sanft (Komposita: letztes Wort markiert, Regeln: Endung markiert).
 2. Hilfe – Karte fährt in die richtige Garage, „Das heißt: der Stift.“
 
 **Fehlercodes:** `ART_GENUS` (mit Richtung gewählt>richtig), `ART_PL`, `ART_UNBEST` (mit Richtung), `KOMP_ERSTES`. `ART_FEHLT` steht im Manifest, wird von keiner Form erzeugt (keine bietet „ohne Artikel“ an).
 
-**Einstellungen** (Lehrkraftbereich → Einstellungen dieser App): Nur Wörter aus Kiste (K0–K7; reicht die Kiste für eine Stufe nicht, kommen alle Wörter),
+**Einstellungen** (Lehrkraftbereich → Einstellungen dieser App): Nur Wörter aus Kiste (K0–K7; füllt die Kiste keine Runde oder fehlt ein Artikel der Stufe, kommen alle Wörter),
 Artikelfarben, Artikel-Symbole, Silben. Der Regel-Detektiv nutzt immer alle Wörter.
 
 **Wörter ohne Einzahl/Mehrzahl:** *die Eltern* nur in Stufe 3; Wörter nur in der Einzahl (*Wasser, Milch, Kleidung, Deutsch*) nie mit ein/eine oder kein/keine.

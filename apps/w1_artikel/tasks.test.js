@@ -314,6 +314,33 @@ test('Memory: Kisten-Filter, Rückfall auf alle Wörter, wenn die Kiste nicht re
   zuruecksetzen();
 });
 
+/* ---------- Schlussprüfung ---------- */
+test('Final #1: Regel -in nur für Personen formuliert', () => {
+  const m = mode('regel'), rng = LA.rng.mulberry32(9);
+  assert.strictEqual(m.make('regel|in', 7, 'S', rng).prompt, 'Personen mit -in haben den Artikel …');
+  assert.strictEqual(m.make('ausnahme|cousin', 7, 'S', rng).prompt, 'Personen mit -in haben den Artikel die. Und der Cousin?');
+});
+test('Final #2: Memory Stufe 3 erklärt, dass Mehrzahl nur zu Mehrzahl passt', () => {
+  assert.strictEqual(W1.memoryText(1), 'Finde zwei Karten mit dem gleichen Artikel.');
+  assert.strictEqual(W1.memoryText(3), 'Finde zwei Karten mit dem gleichen Artikel. Mehrzahl passt nur zu Mehrzahl.');
+});
+test('Final #3: Kisten-Filter nur, wenn die Kiste eine Runde füllt und jede Garage braucht', () => {
+  for (const k of ['k0', 'k1', 'k2', 'k3', 'k4', 'k5', 'k6', 'k7']) {
+    setze({ kiste: k });
+    for (const lp of LPS) for (const level of [1, 2, 3, 4, 5]) {
+      const p = W1.pool(lp, level);
+      assert.ok(p.length >= (lp === 'F' ? 5 : 8), k + lp + level + ': ' + p.length + ' Wörter');
+      const g = new Set(p.map(id => woerter[id].genus));
+      for (const x of (level === 1 ? ['m', 'f'] : level <= 3 ? ['m', 'f', 'n'] : ['f'])) assert.ok(g.has(x), k + lp + level + ': Garage ' + x + ' kommt vor');
+    }
+  }
+  zuruecksetzen();
+});
+test('Final #6: Hilfe bei Regel oder Ausnahme ohne „zu das“', () => {
+  const h = mode('regel').make('ausnahme|knochen', 7, 'S', LA.rng.mulberry32(1)).hints[0].text;
+  assert.strictEqual(h, 'Sagt man „der Knochen“? Passt das zur Regel?');
+});
+
 /* ---------- Kisten-Filter (Review Focus 1) ---------- */
 test('Kisten-Filter: nur Wörter der Kiste, Rückfall bei zu wenigen', () => {
   setze({ kiste: 'k6' });

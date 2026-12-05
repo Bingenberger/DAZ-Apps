@@ -1,7 +1,7 @@
 /* DaZ: neu – Artikel-Werkstatt W1 (DAZ-LERNAPPS.md B3 W1): Garagen der/die/das (+ Mehrzahl-die, ein/eine, kein/keine),
    Artikel-Memory, Lückensätze, bestimmt/unbestimmt, kein/keine, Komposita, Regel-Detektiv.
    Wortvorrat = Wörter des Manifests (Nomen mit Bild); Einstellung „Nur Wörter aus Kiste“ (settings.app.kiste) mit Rückfall auf alle,
-   wenn weniger als 4 Wörter übrig bleiben. Auswahl je Runde ohne Wiederholung, gewichtet über den Leitner-Kasten (pdata.leitner). */
+   wenn die Kiste keine ganze Runde füllt oder eine Garage der Stufe nie richtig wäre. Auswahl je Runde ohne Wiederholung, gewichtet über den Leitner-Kasten (pdata.leitner). */
 (function (g) {
   'use strict';
   const LA = g.LA;
@@ -11,7 +11,7 @@
   const label = (id, zahl) => LA.woerter.label(id, zahl);
   const SYM = { m: '●', f: '▲', n: '■', pl: '◆' };
   const GARAGEN = { 1: ['m', 'f'], 2: ['m', 'f', 'n'], 3: ['m', 'f', 'n', 'pl'], 4: ['ein', 'eine'], 5: ['kein', 'keine'] };
-  const MIN_KISTE = 4;
+  const RUNDE = { F: 5, S: 8 };                          // Kisten-Filter nur, wenn die Kiste eine Runde füllt und jede Garage der Stufe braucht
 
   /* ---------- Einstellungen und Wortvorrat ---------- */
   const einst = () => Object.assign({ kiste: 'alle', farben: true, symbole: true, silben: 'boegen' }, (LA.profiles && LA.profiles.root && LA.profiles.settings.app) || {});
@@ -30,14 +30,15 @@
     if (level >= 4 && e.nurEinzahl) return false;
     return level === 1 ? e.genus !== 'n' : true;
   }
-  /** Wörter für Lernweg und Stufe; filter (optional) schränkt weiter ein. Kisten-Filter fällt bei < 4 Treffern weg. */
+  /** Wörter für Lernweg und Stufe; filter (optional) schränkt weiter ein. Kisten-Filter fällt weg, wenn die Kiste keine Runde füllt oder eine Garage nie vorkäme. */
   function pool(lp, level, filter) {
     let p = basis(lp).filter(id => stufePasst(level, id) && (!filter || filter(id)));
     if (!p.length && lp === 'F') p = basis('S').filter(id => stufePasst(level, id) && (!filter || filter(id)));
     const k = einst().kiste;
     if (k && k !== 'alle') {
-      const nurKiste = p.filter(id => (W(id).kisten || []).includes(k));
-      if (nurKiste.length >= MIN_KISTE) return nurKiste;
+      const nurKiste = p.filter(id => (W(id).kisten || []).includes(k)), g2 = new Set(nurKiste.map(id => W(id).genus));
+      const garagenVoll = level >= 4 ? g2.has('f') && (g2.has('m') || g2.has('n')) : level === 1 ? g2.has('m') && g2.has('f') : level <= 3 ? ['m', 'f', 'n'].every(x => g2.has(x)) : true;
+      if (nurKiste.length >= RUNDE[lp] && garagenVoll) return nurKiste;
     }
     return p;
   }
@@ -353,7 +354,7 @@
   const REGELN = [
     { id: 'chen', genus: 'n', endung: 'chen', gilt: e => /chen$/.test(e.wort) },
     { id: 'ung', genus: 'f', endung: 'ung', gilt: e => /ung$/.test(e.wort) },
-    { id: 'in', genus: 'f', endung: 'in', gilt: e => /in$/.test(e.wort) && (e.merkmale || []).includes('person') },
+    { id: 'in', genus: 'f', endung: 'in', person: true, gilt: e => /in$/.test(e.wort) && (e.merkmale || []).includes('person') },
     { id: 'e', genus: 'f', endung: 'e', meist: true, gilt: e => /e$/.test(e.wort) }
   ];
   function regelVon(id) {
@@ -375,7 +376,7 @@
     }
     return out;
   }
-  const regelSatz = (r, art2) => t(r.meist ? 'regel.satz.meist' : 'regel.satz', { endung: r.endung, art: art2 });
+  const regelSatz = (r, art2) => t(r.person ? 'regel.satz.person' : r.meist ? 'regel.satz.meist' : 'regel.satz', { endung: r.endung, art: art2 });
   const ARTIKEL = { m: 'der', f: 'die', n: 'das' };
   function geteilt(id) {
     const e = W(id), r = REGELN.find(x => x.gilt(e)), n = r ? r.endung.length : 0;
@@ -473,6 +474,7 @@
     if (karten.length < 8) karten = ziehe(alle);                // Kiste reicht nicht: alle Wörter
     return rng.shuffle(karten);
   }
+  const memoryText = level => t('p.memory') + (level === 3 ? ' ' + t('p.memory.pl') : '');
   function memory(box, ctx) {
     const rng = LA.rng.mulberry32(Date.now() % 100000), mitStimme = stimme();
     let zuZweit = false, dran = 0, punkte = [0, 0], zuege = 0, offen = [], gefunden = 0, sperre = false, karten = [];
@@ -530,7 +532,7 @@
     }
     box.classList.add('mem-box');
     stil(box, ctx);
-    box.append(h('p', { class: 'free-hint', text: t('p.memory') }), h('div', { class: 'mem-kopf' }, status, zweiKnopf), feld);
+    box.append(h('p', { class: 'free-hint', text: memoryText(ctx.level) }), h('div', { class: 'mem-kopf' }, status, zweiKnopf), feld);
     neu();
   }
 
@@ -564,6 +566,6 @@
 
   LA.app = {
     modes,
-    W1: { SYM, garagen: level => GARAGEN[level].slice(), memoryKarten, pool, satz, REGELN, regelVon, ausnahmen, basis, stufePasst, reihenfolge }
+    W1: { SYM, garagen: level => GARAGEN[level].slice(), memoryKarten, memoryText, pool, satz, REGELN, regelVon, ausnahmen, basis, stufePasst, reihenfolge }
   };
 })(typeof globalThis !== 'undefined' ? globalThis : this);
