@@ -127,12 +127,15 @@ def load_manifest(app: str) -> tuple[dict, Path, dict | None]:
     ohne = set(m.get("ohneModes", []))                       # Kiste ohne / mit eigenen Übungen (K0: keine Szene, Mini-Aufgaben)
     merged["modes"] = [mo for mo in base["modes"] if mo["id"] not in ohne] + m.get("zusatzModes", [])
     merged["competences"] = [{**c, "modes": [x for x in c.get("modes", []) if x not in ohne]} for c in m.get("competences", base["competences"])]
-    weg = {mo.get("unlock") for mo in base["modes"] if mo["id"] in ohne} - {None}   # Freischalt-Einstellungen entfernter Übungen
+    frei = set(m.get("ohneFreischalten", []))                # DaZ K3: Übung bleibt, aber ohne Zuschaltung für N1 (kein N1-Inhalt)
+    merged["modes"] = [{k: v for k, v in mo.items() if k != "unlock"} if mo["id"] in frei else mo for mo in merged["modes"]]
+    weg = {mo.get("unlock") for mo in base["modes"] if mo["id"] in ohne | frei} - {None}   # Freischalt-Einstellungen entfernter Übungen
     merged["settings"] = {k: v for k, v in merged.get("settings", {}).items() if k not in weg}
     if "settingsInfo" in merged:
         merged["settingsInfo"] = {k: v for k, v in merged["settingsInfo"].items() if k not in weg}
     merged.pop("ohneModes", None)
     merged.pop("zusatzModes", None)
+    merged.pop("ohneFreischalten", None)
     merged["levels"] = paket_stufen(inhalt)
     alle = json.loads(read(ROOT / "daten" / "woerter.json"))
     ids = [i for i, e in alle.items() if m["id"] in e.get("kisten", [])]

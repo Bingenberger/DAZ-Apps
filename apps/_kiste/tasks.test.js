@@ -223,7 +223,7 @@ const neuSatz = t => G.satz(KI.vorlage(KISTE.vorlagen.find(v => v.id === t.data.
 const FELD = { stimmt: 'aussagen', luecke: 'luecken', saetze: 'satzbau', liesmach: 'anweisungen' };
 test('Satzübungen: je Modus × Stufe × Lernweg ' + NS + ' Aufgaben – Satz aus satz(), Vorlage der Kiste, Lösung richtig', () => {
   setApp({ silbenN2: true, liesmachN1: true, passtnichtN1: true });
-  for (const mode of Object.keys(FELD).filter(m => LA.app.modes[m])) for (const lp of ['F', 'S']) for (const lv of LA.engine.levels(M, mode, lp).map(l => l.id)) {
+  for (const mode of Object.keys(FELD).filter(m => LA.app.modes[m])) for (const lp of ['F', 'S'].filter(l => LA.engine.modesFor(M, l, LA.profiles.settings).some(x => x.id === mode))) for (const lv of LA.engine.levels(M, mode, lp).map(l => l.id)) {
     const rng = LA.rng.mulberry32(lv * 7 + lp.length);
     for (let i = 0; i < NS; i++) {
       const t = LA.app.modes[mode].generate(lv, lp, rng);
@@ -240,7 +240,7 @@ test('Satzübungen: je Modus × Stufe × Lernweg ' + NS + ' Aufgaben – Satz au
       }
       if (mode === 'liesmach') {
         const n = t.data.belegung.n, o = t.data.belegung.o;
-        assert.ok(KISTE.szene.dinge.includes(n) && (W[n].merkmale || []).includes('tragbar'), 'Ding in der Szene und tragbar: ' + n);
+        assert.ok(KISTE.szene.dinge.includes(n) && (KISTE.id !== 'k2' || (W[n].merkmale || []).includes('tragbar')), 'Ding in der Szene (K2: tragbar): ' + n);      // K3: Personen gehen in Räume
         if (o) assert.ok(KISTE.szene.orte.some(x => x.id === o), 'Ort in der Szene: ' + o);
         assert.ok(t.data.dinge.includes(n) && new Set(t.data.dinge).size === t.data.dinge.length);
       }

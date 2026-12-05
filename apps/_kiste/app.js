@@ -426,7 +426,7 @@
       if (!sub) { const i = wechsel.get(rng) || 0; wechsel.set(rng, i + 1); sub = ['zahl', 'anlaut', 'legen'][i % 3]; }
       if (sub === 'legen' && !mehr) sub = 'zahl';
       const base = { data: { id, sub, ablenker: [] }, key: 'silben:' + id + ':' + sub, hints: hinweise('silben', id, t('h1.silben.' + sub)) };
-      if (sub === 'zahl') return aufgabe('silben', id, Object.assign(base, { prompt: t('p.silben.zahl'), solution: e.silben.length, data: Object.assign(base.data, { choices: [1, 2, 3, 4] }) }));
+      if (sub === 'zahl') return aufgabe('silben', id, Object.assign(base, { prompt: t('p.silben.zahl'), solution: e.silben.length, data: Object.assign(base.data, { choices: [0, 1, 2, 3].map(i => Math.max(1, e.silben.length - 3) + i) }) }));      // DaZ K3: vier Zahlen mit der Lösung (Se-kre-ta-ri-at → 2–5)
       if (sub === 'anlaut') {
         const sol = anlautVon(e), andere = rng.shuffle(ANLAUTE.filter(x => x !== sol && x[0] !== sol[0])).slice(0, 2);
         return aufgabe('silben', id, Object.assign(base, { prompt: t('p.silben.anlaut'), solution: sol, data: Object.assign(base.data, { choices: rng.shuffle([sol].concat(andere)) }) }));
@@ -528,7 +528,8 @@
   const hatSatz = feld => (id, lp) => saetzeFuer(feld, lp || 'S').some(e => e.b.n === id);
   /** Satz zu einem Wort (opt.vorlage / opt.belegung legen fest). */
   function satzZu(feld, id, lp, rng, opt) {
-    const alle = saetzeFuer(feld, lp);
+    let alle = saetzeFuer(feld, lp);
+    if (!alle.length) alle = saetzeFuer(feld, lp === 'F' ? 'S' : 'F');      // DaZ K3: kein Satz für den Lernweg (Lies und mach ohne N1, Link mit modus) → anderer Lernweg statt Absturz
     let kand = alle.filter(e => e.b.n === id && (!opt || !opt.vorlage || e.v.id === opt.vorlage));
     if (opt && opt.belegung) kand = kand.filter(e => Object.keys(opt.belegung).every(k => e.b[k] === opt.belegung[k]));
     if (!kand.length && opt && opt.vorlage) {                 // Test/Vorgabe: Vorlage auch außerhalb der Liste des Lernwegs

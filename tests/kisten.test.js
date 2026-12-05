@@ -64,6 +64,31 @@ for (const kiste of KISTEN) {
     }
   });
 
+  if (kiste.id === 'k3') test('k3: Präposition passt zum Raum, Fächer ohne Artikel, Lies und mach bringt Personen in Räume', () => {
+    const saetze = id => { const roh = kiste.vorlagen.find(x => x.id === id); assert.ok(roh, 'Vorlage ' + id); const v = KI.vorlage(roh, kiste, woerter);
+      return G.belegungen(v, Object.keys(woerter), woerter).map(b => ({ b, text: G.satz(v, b, woerter).text })); };
+    const AUF = ['toilette', 'schulhof'], IN = ['klasse', 'turnhalle', 'mensa', 'buecherei', 'sekretariat'];
+    for (const id of ['ich_gehe_in', 'ich_gehe_auf', 'person_geht_in', 'person_geht_auf', 'pause_gehe', 'jetzt_geht']) for (const { b, text } of saetze(id)) {
+      assert.ok((/auf$|pause/.test(id) ? AUF : IN).includes(b.o), text);
+      assert.ok(/ (auf die Toilette|auf den Schulhof|in die Klasse|in die Turnhalle|in die Mensa|in die Bücherei|ins Sekretariat)\.$/.test(text), text);
+    }
+    const FACH = ['deutsch', 'mathe', 'sport', 'musik', 'kunst'];
+    for (const id of ['wir_haben', 'heute_haben', 'ich_lerne', 'stunde_1', 'stunde_2']) for (const { b, text } of saetze(id)) {
+      assert.ok(FACH.includes(b.n), text);
+      assert.ok(!/ (der|die|das|den) (Deutsch|Mathe|Sport|Musik|Kunst)\b/.test(text) && new RegExp(' ' + woerter[b.n].wort + '\\.$').test(text), text);
+    }
+    assert.ok(saetze('stunde_2').some(x => x.text === 'In der zweiten Stunde haben wir Sport.'));
+    assert.ok(saetze('ich_gehe_auf').some(x => x.text === 'Ich gehe auf die Toilette.'));
+    const orte = kiste.szene.orte.map(o => o.id);
+    assert.deepStrictEqual(kiste.anweisungen.N1, []);
+    assert.ok(kiste.anweisungen.N2.length >= 2);
+    for (const id of kiste.anweisungen.N2) for (const { b } of saetze(id)) {
+      assert.ok(orte.includes(b.o), id + ': Ort ' + b.o + ' in der Szene');
+      assert.ok(kiste.szene.dinge.includes(b.n) && (woerter[b.n].merkmale || []).includes('person'), id + ': Person ' + b.n + ' in der Szene');
+    }
+    for (const niv of ['N1', 'N2']) for (const p of kiste.pakete[niv]) assert.ok(!(p.includes('lehrer') && p.includes('lehrerin')), 'Lehrer/Lehrerin (gleiches Bild) getrennt');
+  });
+
   if (kiste.id === 'k2') test('k2: Bedingungen – nichts Unsinniges im Mäppchen, auf dem Tisch nur Tragbares', () => {
     const v = KI.vorlage(kiste.vorlagen.find(x => x.id === 'liegt_im'), kiste, woerter);
     for (const b of G.belegungen(v, Object.keys(woerter), woerter)) assert.ok(!['tisch', 'stuhl', 'tafel', 'regal', 'heft', 'buch', 'schulranzen'].includes(b.n), b.n);
@@ -173,6 +198,7 @@ test('K0: Textliste mit Anweisungen und Mini-Aufgaben, Vorlese-Liste mit Verben 
   assert.ok(!/undefined|null|NaN/.test(l.textliste + l.vorlesen));
 });
 
+test('K3: Inhaltsdatei vorhanden (Bedingungen oben laufen)', () => assert.ok(KISTEN.some(k => k.id === 'k3')));
 test('K3: Ordnungszahlen und Wörter ohne Bild (Stunde, klingeln) in Texten erlaubt, sonst nichts Neues', () => {
   const k3 = { id: 'k3' };
   assert.deepStrictEqual(woerterImText({ saetze: ['In der zweiten Stunde haben wir Sport.', 'In der fünften Stunde hat Lea Kunst.', 'Es klingelt.'] }, k3, woerter).fremd, []);

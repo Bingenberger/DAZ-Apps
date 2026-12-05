@@ -1,0 +1,13 @@
+{
+  "index": true,
+  "id": "k3",
+  "file": "k3_schulhaus.html",
+  "title": "Schulhaus und Schultag",
+  "subtitle": "Themenkiste: Räume, Personen, Fächer, Pause",
+  "logik": "_kiste",
+  "inhalt": "kisten/k3.json",
+  "regal": "themen",
+  "ohneFreischalten": [
+    "liesmach"
+  ]
+}

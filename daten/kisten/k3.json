@@ -1,0 +1,1109 @@
+{
+ "id": "k3",
+ "titel": "Schulhaus und Schultag",
+ "gruppe": "Schulhaus und Schultag",
+ "grundFremd": "Das passt nicht zu „Schulhaus und Schultag“.",
+ "wortarten": [
+  "nomen",
+  "verb"
+ ],
+ "pakete": {
+  "N1": [
+   [
+    "schule",
+    "klasse",
+    "toilette",
+    "turnhalle",
+    "gehen",
+    "lehrerin",
+    "sitzen"
+   ],
+   [
+    "schulhof",
+    "tuer",
+    "fenster",
+    "pause",
+    "lehrer",
+    "fragen",
+    "antworten"
+   ],
+   [
+    "deutsch",
+    "mathe",
+    "sport",
+    "musik",
+    "kunst",
+    "lernen"
+   ]
+  ],
+  "N2": [
+   [
+    "schule",
+    "klasse",
+    "toilette",
+    "turnhalle",
+    "flur",
+    "treppe",
+    "tuer",
+    "fenster",
+    "gehen"
+   ],
+   [
+    "schulhof",
+    "mensa",
+    "buecherei",
+    "sekretariat",
+    "garderobe",
+    "pause",
+    "sitzen",
+    "lernen"
+   ],
+   [
+    "lehrerin",
+    "hausmeister",
+    "schulleiterin",
+    "schuelerin",
+    "fragen",
+    "antworten",
+    "melden",
+    "aufpassen"
+   ],
+   [
+    "lehrer",
+    "schueler",
+    "deutsch",
+    "mathe",
+    "sport",
+    "musik",
+    "kunst",
+    "stundenplan",
+    "hausaufgabe",
+    "ausflug"
+   ]
+  ]
+ },
+ "klein": [],
+ "vorlagen": [
+  {
+   "id": "das_ist",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "subj",
+     "text": "das"
+    },
+    {
+     "rolle": "verb",
+     "text": "ist"
+    },
+    {
+     "rolle": "obj",
+     "slot": "n",
+     "kasus": "nom",
+     "art": "best"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "kiste": true,
+     "ohne": [
+      "deutsch",
+      "mathe",
+      "sport",
+      "musik",
+      "kunst",
+      "pause",
+      "ausflug"
+     ]
+    }
+   }
+  },
+  {
+   "id": "ich_gehe_in",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "subj",
+     "text": "ich"
+    },
+    {
+     "rolle": "verb",
+     "text": "gehe"
+    },
+    {
+     "rolle": "ort",
+     "slot": "o",
+     "praep": "in",
+     "kasus": "akk",
+     "art": "best"
+    }
+   ],
+   "slots": {
+    "o": {
+     "wortart": "nomen",
+     "nur": [
+      "klasse",
+      "turnhalle",
+      "mensa",
+      "buecherei",
+      "sekretariat"
+     ]
+    }
+   }
+  },
+  {
+   "id": "ich_gehe_auf",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "subj",
+     "text": "ich"
+    },
+    {
+     "rolle": "verb",
+     "text": "gehe"
+    },
+    {
+     "rolle": "ort",
+     "slot": "o",
+     "praep": "auf",
+     "kasus": "akk",
+     "art": "best"
+    }
+   ],
+   "slots": {
+    "o": {
+     "wortart": "nomen",
+     "nur": [
+      "toilette",
+      "schulhof"
+     ]
+    }
+   }
+  },
+  {
+   "id": "wir_haben",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "subj",
+     "text": "wir"
+    },
+    {
+     "rolle": "verb",
+     "text": "haben"
+    },
+    {
+     "rolle": "obj",
+     "slot": "n",
+     "kasus": "akk",
+     "art": "ohne"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "deutsch",
+      "mathe",
+      "sport",
+      "musik",
+      "kunst"
+     ]
+    }
+   }
+  },
+  {
+   "id": "ich_lerne",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "subj",
+     "text": "ich"
+    },
+    {
+     "rolle": "verb",
+     "text": "lerne"
+    },
+    {
+     "rolle": "obj",
+     "slot": "n",
+     "kasus": "akk",
+     "art": "ohne"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "deutsch",
+      "mathe"
+     ]
+    }
+   }
+  },
+  {
+   "id": "wo_ist",
+   "typ": "w",
+   "teile": [
+    {
+     "rolle": "frage",
+     "text": "wo"
+    },
+    {
+     "rolle": "verb",
+     "text": "ist"
+    },
+    {
+     "rolle": "subj",
+     "slot": "n",
+     "kasus": "nom",
+     "art": "best"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "klasse",
+      "turnhalle",
+      "mensa",
+      "buecherei",
+      "sekretariat",
+      "toilette",
+      "schulhof",
+      "schule"
+     ]
+    }
+   }
+  },
+  {
+   "id": "stunde_1",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "zeit",
+     "text": "in der ersten Stunde"
+    },
+    {
+     "rolle": "verb",
+     "text": "haben"
+    },
+    {
+     "rolle": "subj",
+     "text": "wir"
+    },
+    {
+     "rolle": "obj",
+     "slot": "n",
+     "kasus": "akk",
+     "art": "ohne"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "deutsch",
+      "mathe",
+      "sport",
+      "musik",
+      "kunst"
+     ]
+    }
+   }
+  },
+  {
+   "id": "stunde_2",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "zeit",
+     "text": "in der zweiten Stunde"
+    },
+    {
+     "rolle": "verb",
+     "text": "haben"
+    },
+    {
+     "rolle": "subj",
+     "text": "wir"
+    },
+    {
+     "rolle": "obj",
+     "slot": "n",
+     "kasus": "akk",
+     "art": "ohne"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "deutsch",
+      "mathe",
+      "sport",
+      "musik",
+      "kunst"
+     ]
+    }
+   }
+  },
+  {
+   "id": "person_geht_in",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "subj",
+     "slot": "n",
+     "kasus": "nom",
+     "art": "best"
+    },
+    {
+     "rolle": "verb",
+     "verb": "gehen",
+     "nach": "n"
+    },
+    {
+     "rolle": "ort",
+     "slot": "o",
+     "praep": "in",
+     "kasus": "akk",
+     "art": "best"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "lehrerin",
+      "lehrer",
+      "hausmeister",
+      "schulleiterin",
+      "schueler",
+      "schuelerin"
+     ]
+    },
+    "o": {
+     "wortart": "nomen",
+     "nur": [
+      "klasse",
+      "turnhalle",
+      "mensa"
+     ]
+    }
+   }
+  },
+  {
+   "id": "person_geht_auf",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "subj",
+     "slot": "n",
+     "kasus": "nom",
+     "art": "best"
+    },
+    {
+     "rolle": "verb",
+     "verb": "gehen",
+     "nach": "n"
+    },
+    {
+     "rolle": "ort",
+     "slot": "o",
+     "praep": "auf",
+     "kasus": "akk",
+     "art": "best"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "lehrerin",
+      "lehrer",
+      "hausmeister",
+      "schulleiterin",
+      "schueler",
+      "schuelerin"
+     ]
+    },
+    "o": {
+     "wortart": "nomen",
+     "nur": [
+      "schulhof"
+     ]
+    }
+   }
+  },
+  {
+   "id": "ich_melde",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "subj",
+     "text": "ich"
+    },
+    {
+     "rolle": "verb",
+     "slot": "n",
+     "form": "ich"
+    },
+    {
+     "rolle": "obj",
+     "text": "mich"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "verb",
+     "nur": [
+      "melden"
+     ]
+    }
+   }
+  },
+  {
+   "id": "heute_haben",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "zeit",
+     "text": "heute"
+    },
+    {
+     "rolle": "verb",
+     "text": "haben"
+    },
+    {
+     "rolle": "subj",
+     "text": "wir"
+    },
+    {
+     "rolle": "obj",
+     "slot": "n",
+     "kasus": "akk",
+     "art": "ohne"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "deutsch",
+      "mathe",
+      "sport",
+      "musik",
+      "kunst"
+     ]
+    }
+   }
+  },
+  {
+   "id": "pause_gehe",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "zeit",
+     "text": "in der Pause"
+    },
+    {
+     "rolle": "verb",
+     "text": "gehe"
+    },
+    {
+     "rolle": "subj",
+     "text": "ich"
+    },
+    {
+     "rolle": "ort",
+     "slot": "o",
+     "praep": "auf",
+     "kasus": "akk",
+     "art": "best"
+    }
+   ],
+   "slots": {
+    "o": {
+     "wortart": "nomen",
+     "nur": [
+      "toilette",
+      "schulhof"
+     ]
+    }
+   }
+  },
+  {
+   "id": "jetzt_geht",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "zeit",
+     "text": "jetzt"
+    },
+    {
+     "rolle": "verb",
+     "verb": "gehen",
+     "nach": "n"
+    },
+    {
+     "rolle": "subj",
+     "slot": "n",
+     "kasus": "nom",
+     "art": "best"
+    },
+    {
+     "rolle": "ort",
+     "slot": "o",
+     "praep": "in",
+     "kasus": "akk",
+     "art": "best"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "lehrerin",
+      "lehrer",
+      "hausmeister",
+      "schulleiterin",
+      "schueler",
+      "schuelerin"
+     ]
+    },
+    "o": {
+     "wortart": "nomen",
+     "nur": [
+      "klasse",
+      "turnhalle",
+      "mensa",
+      "buecherei",
+      "sekretariat"
+     ]
+    }
+   }
+  },
+  {
+   "id": "wo_ist_person",
+   "typ": "w",
+   "teile": [
+    {
+     "rolle": "frage",
+     "text": "wo"
+    },
+    {
+     "rolle": "verb",
+     "text": "ist"
+    },
+    {
+     "rolle": "subj",
+     "slot": "n",
+     "kasus": "nom",
+     "art": "best"
+    },
+    {
+     "rolle": "zeit",
+     "text": "jetzt"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "lehrerin",
+      "lehrer",
+      "hausmeister",
+      "schulleiterin",
+      "schueler",
+      "schuelerin"
+     ]
+    }
+   }
+  }
+ ],
+ "aussagen": {
+  "N1": [
+   "das_ist"
+  ],
+  "N2": [
+   "das_ist"
+  ]
+ },
+ "luecken": {
+  "N1": [
+   "das_ist",
+   "ich_gehe_in",
+   "ich_gehe_auf",
+   "wir_haben",
+   "ich_lerne"
+  ],
+  "N2": [
+   "ich_gehe_in",
+   "ich_gehe_auf",
+   "heute_haben",
+   "stunde_1",
+   "stunde_2",
+   "person_geht_in",
+   "pause_gehe",
+   "ich_melde"
+  ]
+ },
+ "satzbau": {
+  "N1": [
+   "ich_gehe_in",
+   "ich_gehe_auf",
+   "wir_haben",
+   "ich_lerne",
+   "wo_ist"
+  ],
+  "N2": [
+   "heute_haben",
+   "stunde_1",
+   "stunde_2",
+   "pause_gehe",
+   "jetzt_geht",
+   "wo_ist_person"
+  ]
+ },
+ "anweisungen": {
+  "N1": [],
+  "N2": [
+   "person_geht_in",
+   "person_geht_auf"
+  ]
+ },
+ "szene": {
+  "orte": [
+   {
+    "id": "klasse",
+    "x": 4,
+    "y": 6,
+    "w": 28,
+    "h": 40
+   },
+   {
+    "id": "turnhalle",
+    "x": 36,
+    "y": 6,
+    "w": 28,
+    "h": 40
+   },
+   {
+    "id": "mensa",
+    "x": 68,
+    "y": 6,
+    "w": 28,
+    "h": 40
+   },
+   {
+    "id": "schulhof",
+    "x": 4,
+    "y": 54,
+    "w": 56,
+    "h": 40
+   },
+   {
+    "id": "toilette",
+    "x": 68,
+    "y": 54,
+    "w": 28,
+    "h": 40
+   }
+  ],
+  "dinge": [
+   "lehrerin",
+   "lehrer",
+   "hausmeister",
+   "schulleiterin",
+   "schueler",
+   "schuelerin"
+  ]
+ },
+ "texte": {
+  "N1": [
+   {
+    "id": "turnhalle",
+    "titel": "Wo ist die Turnhalle?",
+    "saetze": [
+     "Amina ist neu in der Schule.",
+     "Amina fragt die Lehrerin: „Wo ist die Turnhalle?“",
+     "Die Lehrerin zeigt auf den Schulhof.",
+     "Die Turnhalle ist neben dem Schulhof.",
+     "Jetzt hat Amina Sport."
+    ],
+    "fragen": [
+     {
+      "frage": "Wen fragt Amina?",
+      "art": "bild",
+      "antworten": [
+       "lehrerin",
+       "hausmeister",
+       "schulleiterin"
+      ],
+      "richtig": "lehrerin",
+      "stelle": [
+       1
+      ],
+      "ebene": "lokal"
+     },
+     {
+      "frage": "Was sucht Amina?",
+      "art": "bild",
+      "antworten": [
+       "turnhalle",
+       "toilette",
+       "mensa"
+      ],
+      "richtig": "turnhalle",
+      "stelle": [
+       1
+      ],
+      "ebene": "lokal"
+     },
+     {
+      "frage": "Was hat Amina jetzt?",
+      "art": "bild",
+      "antworten": [
+       "sport",
+       "mathe",
+       "musik"
+      ],
+      "richtig": "sport",
+      "stelle": [
+       4
+      ],
+      "ebene": "lokal"
+     }
+    ],
+    "neu": {
+     "neu": "neu"
+    }
+   },
+   {
+    "id": "pause",
+    "titel": "Die Pause",
+    "saetze": [
+     "Es klingelt.",
+     "Jetzt ist Pause.",
+     "Die Kinder gehen auf den Schulhof.",
+     "Ben geht auf die Toilette.",
+     "Dann sitzen alle Kinder in der Klasse."
+    ],
+    "fragen": [
+     {
+      "frage": "Wohin gehen die Kinder?",
+      "art": "bild",
+      "antworten": [
+       "schulhof",
+       "turnhalle",
+       "mensa"
+      ],
+      "richtig": "schulhof",
+      "stelle": [
+       2
+      ],
+      "ebene": "lokal"
+     },
+     {
+      "frage": "Wohin geht Ben?",
+      "art": "bild",
+      "antworten": [
+       "toilette",
+       "klasse",
+       "buecherei"
+      ],
+      "richtig": "toilette",
+      "stelle": [
+       3
+      ],
+      "ebene": "lokal"
+     },
+     {
+      "frage": "Was machen die Kinder dann?",
+      "art": "bild",
+      "antworten": [
+       "sitzen",
+       "fragen",
+       "antworten"
+      ],
+      "richtig": "sitzen",
+      "stelle": [
+       4
+      ],
+      "ebene": "lokal"
+     }
+    ],
+    "neu": {}
+   }
+  ],
+  "N2": [
+   {
+    "id": "stundenplan",
+    "titel": "Leas Stundenplan",
+    "saetze": [
+     "Heute hat Lea fünf Stunden in der Schule.",
+     "In der ersten Stunde hat sie Deutsch bei der Lehrerin.",
+     "In der zweiten Stunde hat sie Mathe.",
+     "Dann klingelt es und die Kinder haben Pause.",
+     "Lea geht mit Mira auf den Schulhof.",
+     "In der dritten Stunde haben alle Kinder Sport in der Turnhalle.",
+     "In der vierten Stunde hat Lea Musik und in der fünften Stunde Kunst.",
+     "Dann geht sie in die Mensa.",
+     "Danach schreibt Lea die Hausaufgabe in der Bücherei."
+    ],
+    "fragen": [
+     {
+      "frage": "Wie viele Stunden hat Lea heute?",
+      "art": "auswahl",
+      "antworten": [
+       "fünf Stunden",
+       "drei Stunden",
+       "zwei Stunden"
+      ],
+      "richtig": 0,
+      "stelle": [
+       0
+      ],
+      "ebene": "lokal"
+     },
+     {
+      "frage": "Was hat Lea in der ersten Stunde?",
+      "art": "bild",
+      "antworten": [
+       "deutsch",
+       "mathe",
+       "sport"
+      ],
+      "richtig": "deutsch",
+      "stelle": [
+       1
+      ],
+      "ebene": "lokal"
+     },
+     {
+      "frage": "Wohin geht Lea in der Pause?",
+      "art": "bild",
+      "antworten": [
+       "schulhof",
+       "mensa",
+       "buecherei"
+      ],
+      "richtig": "schulhof",
+      "stelle": [
+       4
+      ],
+      "ebene": "lokal"
+     },
+     {
+      "frage": "Wo haben die Kinder Sport?",
+      "art": "bild",
+      "antworten": [
+       "turnhalle",
+       "schulhof",
+       "klasse"
+      ],
+      "richtig": "turnhalle",
+      "stelle": [
+       5
+      ],
+      "ebene": "lokal"
+     },
+     {
+      "frage": "Warum geht Lea auf den Schulhof?",
+      "art": "auswahl",
+      "antworten": [
+       "weil Pause ist",
+       "weil sie Sport hat",
+       "weil sie Mathe hat"
+      ],
+      "richtig": 0,
+      "stelle": [
+       3,
+       4
+      ],
+      "ebene": "schluss"
+     }
+    ],
+    "neu": {}
+   },
+   {
+    "id": "ausflug",
+    "titel": "Der Ausflug",
+    "saetze": [
+     "Heute hat die Klasse einen Ausflug.",
+     "Die Kinder gehen nicht in die Klasse, sie gehen auf den Schulhof.",
+     "Dort ist auch die Lehrerin.",
+     "Der Hausmeister fragt: „Wo ist die Schulleiterin?“",
+     "Die Lehrerin antwortet: „Sie ist im Sekretariat.“",
+     "Dann kommt die Schulleiterin auf den Schulhof.",
+     "Alle Kinder passen auf.",
+     "Elif fragt: „Haben wir heute Mathe?“",
+     "Die Lehrerin lacht: „Nein, heute nicht.“"
+    ],
+    "fragen": [
+     {
+      "frage": "Was hat die Klasse heute?",
+      "art": "bild",
+      "antworten": [
+       "ausflug",
+       "stundenplan",
+       "hausaufgabe"
+      ],
+      "richtig": "ausflug",
+      "stelle": [
+       0
+      ],
+      "ebene": "lokal"
+     },
+     {
+      "frage": "Wer fragt nach der Schulleiterin?",
+      "art": "bild",
+      "antworten": [
+       "hausmeister",
+       "schueler",
+       "schuelerin"
+      ],
+      "richtig": "hausmeister",
+      "stelle": [
+       3
+      ],
+      "ebene": "lokal"
+     },
+     {
+      "frage": "Wo ist die Schulleiterin?",
+      "art": "bild",
+      "antworten": [
+       "sekretariat",
+       "turnhalle",
+       "toilette"
+      ],
+      "richtig": "sekretariat",
+      "stelle": [
+       4
+      ],
+      "ebene": "lokal"
+     },
+     {
+      "frage": "Hat die Klasse heute Mathe?",
+      "art": "auswahl",
+      "antworten": [
+       "Nein, heute nicht.",
+       "Ja, in der ersten Stunde.",
+       "Ja, im Sekretariat."
+      ],
+      "richtig": 0,
+      "stelle": [
+       8
+      ],
+      "ebene": "lokal"
+     }
+    ],
+    "neu": {
+     "kommt": "kommen"
+    }
+   }
+  ]
+ },
+ "passtNicht": [
+  {
+   "woerter": [
+    "klasse",
+    "turnhalle",
+    "toilette",
+    "apfel"
+   ],
+   "aus": "apfel",
+   "grund": "fremd",
+   "niveau": [
+    1,
+    2
+   ]
+  },
+  {
+   "woerter": [
+    "deutsch",
+    "mathe",
+    "sport",
+    "hose"
+   ],
+   "aus": "hose",
+   "grund": "fremd",
+   "niveau": [
+    1,
+    2
+   ]
+  },
+  {
+   "woerter": [
+    "musik",
+    "kunst",
+    "mathe",
+    "banane"
+   ],
+   "aus": "banane",
+   "grund": "fremd",
+   "niveau": [
+    1,
+    2
+   ]
+  },
+  {
+   "woerter": [
+    "tuer",
+    "fenster",
+    "schule",
+    "nase"
+   ],
+   "aus": "nase",
+   "grund": "fremd",
+   "niveau": [
+    1,
+    2
+   ]
+  },
+  {
+   "woerter": [
+    "gehen",
+    "sitzen",
+    "lernen",
+    "stuhl"
+   ],
+   "aus": "stuhl",
+   "grund": "fremd",
+   "niveau": [
+    1,
+    2
+   ]
+  },
+  {
+   "woerter": [
+    "lehrerin",
+    "hausmeister",
+    "schueler",
+    "mama"
+   ],
+   "aus": "mama",
+   "grund": "fremd",
+   "niveau": [
+    2
+   ]
+  },
+  {
+   "woerter": [
+    "mensa",
+    "buecherei",
+    "sekretariat",
+    "banane"
+   ],
+   "aus": "banane",
+   "grund": "fremd",
+   "niveau": [
+    2
+   ]
+  }
+ ],
+ "gruppen": {}
+}
