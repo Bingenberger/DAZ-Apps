@@ -26,7 +26,15 @@ async function weiter(page) {
   catch (e) { await page.screenshot({ path: path.join(__dirname, 'screenshots', 'k0_haengt.png') }); console.log('  HÄNGT:', await page.evaluate(() => JSON.stringify({ t: LA.shell.round && LA.shell.round.task && LA.shell.round.task.key, b: document.querySelector('.bubble-text') && document.querySelector('.bubble-text').textContent }))); throw e; }
 }
 const sichtbarePicks = page => page.locator('.entry .pick:visible:not([disabled])');
-async function tippe(page, text) { for (let i = 0; i < 30; i++) await page.keyboard.press('Backspace'); await page.keyboard.type(text); await page.keyboard.press('Enter'); }
+async function tippe(page, text) {      // Umlaute über die Bildschirmtastatur (Playwright schickt „ä“ ohne keydown)
+  for (let i = 0; i < 30; i++) await page.keyboard.press('Backspace');
+  for (const c of text) {
+    const taste = page.locator('.kb-letter[data-k="' + c.toLowerCase() + '"]');
+    if (/[äöüß]/i.test(c) && await taste.count()) { if (c !== c.toLowerCase()) await page.locator('.kb-shift, .kb-key', { hasText: '⇧' }).first().click(); await taste.first().click(); await page.evaluate(() => document.activeElement && document.activeElement.blur()); }
+    else await page.keyboard.type(c);
+  }
+  await page.keyboard.press('Enter');
+}
 async function legeReihe(page, order) {
   for (const [p, i] of order.entries()) { await page.locator('.entry .ss-karte[data-i="' + i + '"]').click(); await page.locator('.entry .ss-platz').nth(p).click(); }
 }
