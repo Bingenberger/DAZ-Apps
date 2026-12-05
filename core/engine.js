@@ -71,8 +71,8 @@
       st.tries++;
       st.answers.push(this.mode.brief ? this.mode.brief(answer, task) : answer);     // brief: kurze, lesbare Form für das Protokoll
       if (answer && answer.gesture) task.gesture = answer.gesture;
-      if (check.obs) for (const o of check.obs) if (!st.obs.includes(o)) st.obs.push(o);
-      if (check.data) st.data = Object.assign(st.data || {}, check.data);                     // DaZ: Zusatzdaten fürs Protokoll (z. B. Richtung m>f)        // Beobachtungen auch bei richtiger Antwort (z. B. ZAEHLT)
+      if (check.obs) for (const o of check.obs) if (!st.obs.includes(o)) st.obs.push(o);        // Beobachtungen auch bei richtiger Antwort (z. B. ZAEHLT)
+      if (check.data) st.data = Object.assign(st.data || {}, check.data);                     // DaZ: Zusatzdaten fürs Protokoll (z. B. Richtung m>f)
       if (check.ok) { this._close(true); return { result: 'ok', check, task }; }
       st.fails++;
       st.err.push(check.errorCode || 'SONST');
