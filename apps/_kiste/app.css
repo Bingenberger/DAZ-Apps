@@ -1,0 +1,40 @@
+/* DaZ: neu – Gestaltung der Kisten-Logik (gemeinsam für alle Themenkisten) */
+.hoer-btn { width: 7.5rem; height: 7.5rem; border-radius: 50%; display: grid; place-items: center; padding: 0; margin: auto; }
+.hoer-btn svg { width: 3.6rem; height: 3.6rem; }
+.lese-wort { margin: auto; font-size: 2.6rem; font-weight: 700; display: flex; align-items: baseline; gap: .35em; }
+.lese-wort .art-m { color: var(--art-der); } .lese-wort .art-f { color: var(--art-die); } .lese-wort .art-n { color: var(--art-das); }
+
+.pick-grid { display: grid; grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr)); gap: .7rem; width: 100%; }
+.pick-grid.n6 { --cols: 3; }
+.pick-grid.n3, .pick-grid.n2 { --cols: 1; }
+.is-wide .pick-grid.n3 { --cols: 3; }
+.pick { display: grid; place-items: center; min-height: 6.5rem; padding: .4rem; border: 3px solid #d9dde0; border-radius: 16px; background: #fff; cursor: pointer; }
+.pick img { width: 100%; max-width: 6.5rem; height: auto; max-height: 6.5rem; object-fit: contain; pointer-events: none; }
+.pick[hidden] { display: none; }
+.pick.is-ok, .pick.is-solution { border-color: #2f8a4a; box-shadow: 0 0 0 4px #cfead7; }
+.pick:disabled { cursor: default; }
+
+.art-pool { display: flex; justify-content: center; min-height: 5.2rem; }
+.art-chip { display: inline-flex; align-items: center; gap: .5rem; padding: .4rem .9rem .4rem .5rem; background: #fff; border: 2px solid #c9cfd3; border-radius: 14px; font-size: 1.6rem; font-weight: 600; }
+.art-chip img { width: 3.6rem; height: 3.6rem; object-fit: contain; pointer-events: none; }
+.garagen { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .6rem; margin-top: .8rem; }
+.garage { position: relative; min-height: 9rem; padding: 2.1rem .4rem .5rem; border: 4px solid currentColor; border-top: 0; border-radius: 0 0 14px 14px; background: #fff;
+  display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: .3rem; cursor: pointer; }
+.garage[hidden] { display: none; }
+.garage-dach { position: absolute; left: -4px; right: -4px; top: 0; height: 1.6rem; background: currentColor; clip-path: polygon(0 100%, 50% 0, 100% 100%); }
+.garage-art { font-size: 1.7rem; font-weight: 700; }
+.garage-sym { font-size: 1.1rem; }
+.garage .art-chip { font-size: 1.25rem; padding: .2rem .5rem .2rem .3rem; } .garage .art-chip img { width: 2.4rem; height: 2.4rem; }
+.garage.art-m { color: var(--art-der); } .garage.art-f { color: var(--art-die); } .garage.art-n { color: var(--art-das); }
+.garage .art-chip { color: var(--ink, #2f3437); }
+.garage.is-ok, .garage.is-solution { box-shadow: 0 0 0 5px #cfead7; }
+/* breites Layout: Eingabe unter dem Material */
+.round.is-wide .entry > .pick-grid, .round.is-wide .entry > .art-pool, .round.is-wide .entry > .garagen, .round.is-wide .entry > .merk-box { flex: 1 1 100%; max-width: 46rem; }
+.round.is-wide .pick-grid.n3 { --cols: 3; } .round.is-wide .pick-grid.n6 { --cols: 6; } .round.is-wide .pick-grid.n2 { --cols: 2; }
+.round.is-wide .garagen { margin-top: .4rem; }
+.round.is-wide .garage { min-height: 7.2rem; }
+.round.is-wide .stage .wordcard { width: 12.5rem; min-height: 0; padding: .5rem; }
+.round.is-wide .stage .wordcard .wc-bild img { width: 96px; height: 96px; }
+.round.is-wide .stage .wordcard .wc-wort { font-size: 1.6rem; }
+.round.is-wide .kb-anlaut .kb-letter { min-height: 3.8rem; }
+@media (max-width: 800px) { .round.is-wide .pick-grid.n6 { --cols: 3; } }

@@ -1,5 +1,5 @@
 /* übernommen aus lernapps@d87fb1d */
-/* DaZ: Lernwege N1/N2, Vorlesetempo nach Lernweg, Nichtleser blendet Übungen mit nichtleser:false aus, Beispiel zeigt eigene Eingaben gelöst */
+/* DaZ: Lernwege N1/N2, Vorlesetempo nach Lernweg, Nichtleser blendet Übungen mit nichtleser:false aus, Beispiel zeigt eigene Eingaben gelöst, Modus darf die Runde verkleinern */
 /* shell.js – App-Rahmen: Kopfzeile, Profilwahl, Startbildschirm mit Modus-Kacheln, Rundenansicht, Ergebnisansicht.
    Eine App meldet sich mit LA.app = { modes: { <id>: { generate, check, render, applyHint?, praise?, label?, variant?, example? } }, tool? }
    und wird über LA.shell.start() gestartet (siehe build.py). */
@@ -362,7 +362,7 @@
       shell.modeMeta = meta;
       shell.mode = mode;
       shell.round = new LA.engine.Round({
-        appId: shell.manifest.id, modeId, mode, level, lp: shell.lp, size: p.runde || meta.size /* feste Rundenlänge einer Übungsform */ || LA.profiles.roundSize(shell.lp), rng: LA.rng.mulberry32(seed),
+        appId: shell.manifest.id, modeId, mode, level, lp: shell.lp, size: shell.roundSize(mode, level, p.runde || meta.size /* feste Rundenlänge einer Übungsform */ || LA.profiles.roundSize(shell.lp)), rng: LA.rng.mulberry32(seed),
         competence: ((shell.manifest.competences || []).find(c => (c.modes || []).includes(modeId)) || {}).id,
         onLog: entry => { LA.log.add(s.pdata, entry); shell.save(); LA.scorm.interaction(entry); }
       });
@@ -387,6 +387,9 @@
       if (shell.lp === 'F' && mode.example && !shell.exampleShown[key]) { shell.exampleShown[key] = true; shell.showExample(); }
       else shell.nextTask();
     },
+
+    /** DaZ: Modus darf die Runde verkleinern (Kiste: nie mehr Aufgaben als Wörter in der Stufe). */
+    roundSize(mode, level, size) { return mode.roundSize ? mode.roundSize(level, shell.lp, size) : size; },
 
     /** Freie Modi ohne Runde (Manifest: free=true): Werkzeug ohne Aufgabe, Partnerspiele. */
     showFree(modeId, level) {

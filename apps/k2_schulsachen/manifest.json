@@ -1,0 +1,10 @@
+{
+  "index": true,
+  "id": "k2",
+  "file": "k2_schulsachen.html",
+  "title": "Schulsachen",
+  "subtitle": "Themenkiste: Schulsachen und Klassenzimmer",
+  "logik": "_kiste",
+  "inhalt": "kisten/k2.json",
+  "regal": "themen"
+}
