@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # übernommen aus lernapps@d87fb1d
-# DaZ: WEB-Adresse (Platzhalter), Größengrenzen 700 KB / 1 MB
+# DaZ: WEB-Adresse (Platzhalter), Größengrenzen 700 KB / 1 MB, Themenkisten aus gemeinsamer Logik (logik/inhalt)
 """Baut die Lernapps: je App eine eigenständige HTML-Datei (dist/<datei>.html), optional ein SCORM-1.2-Paket.
 
     python3 build.py z0_demo            # eine App
@@ -76,6 +76,50 @@ def svg_inline(path: Path) -> str:
 def js_json(obj) -> str:
     """JSON, das gefahrlos in einem <script>-Block stehen kann."""
     return json.dumps(obj, ensure_ascii=False, indent=1).replace("</", "<\\/")
+
+
+def ids_im_inhalt(obj, alle: dict) -> list[str]:
+    """Alle Wort-IDs, die irgendwo in der Inhaltsdatei als Text stehen (Pakete, Wort-Hilfen der Texte, Szene, Was passt nicht …)."""
+    out = []
+    if isinstance(obj, dict):
+        for v in obj.values():
+            out += ids_im_inhalt(v, alle)
+    elif isinstance(obj, list):
+        for v in obj:
+            out += ids_im_inhalt(v, alle)
+    elif isinstance(obj, str) and obj in alle:
+        out.append(obj)
+    return out
+
+
+def paket_stufen(inhalt: dict) -> list[dict]:
+    """Stufen einer Kiste = Wortpakete; N1 und N2 können verschieden viele haben (Stufe nur für den Lernweg mit diesem Paket),
+    letzte Stufe „Alle Wörter“ für beide."""
+    n1, n2 = len(inhalt["pakete"].get("N1", [])), len(inhalt["pakete"].get("N2", []))
+    out = [{"id": i, "title": f"Wörter {i}", "profiles": [p for p, n in (("F", n1), ("S", n2)) if i <= n]} for i in range(1, max(n1, n2) + 1)]
+    return out + [{"id": max(n1, n2) + 1, "title": "Alle Wörter", "profiles": ["F", "S"]}]
+
+
+def load_manifest(app: str) -> tuple[dict, Path, dict | None]:
+    """Manifest einer App, ihr Code-Ordner und (bei Kisten) die Inhaltsdatei.
+    DaZ (T2): Kisten-Manifest {"logik": "_kiste", "inhalt": "kisten/k2.json", …} wird mit apps/<logik>/manifest.base.json verschmolzen;
+    Stufen kommen aus den Wortpaketen, Wörter aus der Kiste und allen Wort-IDs der Inhaltsdatei."""
+    adir = APPS / app
+    m = json.loads(read(adir / "manifest.json"))
+    if not m.get("logik"):
+        return m, adir, None
+    ldir = APPS / m["logik"]
+    base = json.loads(read(ldir / "manifest.base.json"))
+    ipath = ROOT / "daten" / m["inhalt"]
+    if not ipath.exists():
+        raise SystemExit(f"{app}: Inhalt fehlt: {m['inhalt']}")
+    inhalt = json.loads(read(ipath))
+    merged = {**base, **m}
+    merged["levels"] = paket_stufen(inhalt)
+    alle = json.loads(read(ROOT / "daten" / "woerter.json"))
+    ids = [i for i, e in alle.items() if m["id"] in e.get("kisten", [])]
+    merged["woerter"] = list(dict.fromkeys(ids + ids_im_inhalt(inhalt, alle)))
+    return merged, ldir, inhalt
 
 
 def check_manifest(app: str, m: dict) -> None:
@@ -167,8 +211,7 @@ def anlaute(app: str, manifest: dict, symbole: dict):
 
 
 def build_html(app: str, scorm: bool) -> tuple[dict, str]:
-    adir = APPS / app
-    manifest = json.loads(read(adir / "manifest.json"))
+    manifest, adir, inhalt = load_manifest(app)
     check_manifest(app, manifest)
     texts = json.loads(read(CORE / "texts.json"))
     app_texts = json.loads(read(adir / "texts.json"))
@@ -182,7 +225,7 @@ def build_html(app: str, scorm: bool) -> tuple[dict, str]:
     related = []
     rel_ids = list(dict.fromkeys(manifest.get("related", []) + [w for c in manifest["competences"] for w in c.get("weiter", [])]))   # DaZ: auch „Weiter üben in“
     for rid in rel_ids:                 # Q7: „Mehr dazu“ – Titel der Nachbar-Apps (Dateien im selben Ordner)
-        rm = next((json.loads(read(f)) for f in sorted(APPS.glob("*/manifest.json")) if json.loads(read(f))["id"] == rid), None)
+        rm = next((json.loads(read(f)) for f in sorted(APPS.glob("*/manifest.json")) if json.loads(read(f))["id"] == rid), None)   # Titel/Datei stehen auch im Kisten-Manifest
         if rm is None:
             if rid in manifest.get("related", []):
                 raise SystemExit(f"{app}/manifest.json: related nennt unbekannte App {rid}")
@@ -197,6 +240,7 @@ def build_html(app: str, scorm: bool) -> tuple[dict, str]:
         "symbole": symbole,
         "woerter": woerter,
         **({"anlaute": tabelle} if tabelle is not None else {}),
+        **({"kiste": inhalt} if inhalt is not None else {}),
         "texts": texts,
         "assets": {"mascots": mascots, "icons": icons},
         "build": {"version": VERSION, "date": date.today().isoformat(), "scorm": scorm, "web": WEB},
@@ -245,7 +289,8 @@ def write_texts(app: str) -> Path:
     out.parent.mkdir(parents=True, exist_ok=True)
     lines = [f"Kindertexte der App {app} – bitte gegenlesen (Rechtschreibung, kurze Sätze, Du-Form, Fachwörter wie in den Heften).",
              "Platzhalter in {Klammern} werden von der App ersetzt.", ""]
-    for title, path in (("App-Texte (apps/%s/texts.json)" % app, APPS / app / "texts.json"), ("Gemeinsame Texte aller Apps (core/texts.json)", CORE / "texts.json")):
+    manifest, adir, _ = load_manifest(app)
+    for title, path in (("App-Texte (apps/%s/texts.json)" % adir.name, adir / "texts.json"), ("Gemeinsame Texte aller Apps (core/texts.json)", CORE / "texts.json")):
         lines += [title, "-" * len(title)]
         for key, val in json.loads(read(path)).items():
             spoken = None
@@ -256,7 +301,6 @@ def write_texts(app: str) -> Path:
             for v in (spoken if isinstance(spoken, list) else [spoken] if spoken else []):
                 lines.append(f"[{key} · vorgelesen]  {v}")
         lines.append("")
-    manifest = json.loads(read(APPS / app / "manifest.json"))
     lines += ["Titel im Manifest", "-----------------", f"[title]  {manifest['title']}", f"[subtitle]  {manifest.get('subtitle', '')}"]
     lines += [f"[modus {m['id']}]  {m['title']}" for m in manifest["modes"]]
     lines += [f"[stufe {l['id']}]  {l['title']}" for l in manifest["levels"]]
@@ -342,7 +386,7 @@ def build_index() -> Path:
     import handbuch
     apps, htmls, zips = [], [], []
     for adir in sorted(p for p in APPS.iterdir() if (p / "manifest.json").exists()):
-        m = json.loads(read(adir / "manifest.json"))
+        m = load_manifest(adir.name)[0]
         out = DIST / m["file"]
         if m.get("index") is False:                           # Demo-Apps stehen nicht in der Übersicht
             continue
@@ -410,7 +454,7 @@ def build_baukasten() -> Path:
     Die Seite holt die fertige App-Datei per fetch von derselben Adresse und setzt die Vorgabe ein (core/baukasten/lib.js)."""
     apps = []
     for adir in sorted(p for p in APPS.iterdir() if (p / "manifest.json").exists()):
-        m = json.loads(read(adir / "manifest.json"))
+        m = load_manifest(adir.name)[0]
         if m.get("index") is False or not (DIST / m["file"]).exists():
             continue
         modes = link_data(m)

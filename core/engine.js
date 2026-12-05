@@ -1,5 +1,5 @@
 /* übernommen aus lernapps@d87fb1d */
-/* DaZ: Zusatzdaten der Prüfung (check.data) im Protokoll */
+/* DaZ: Zusatzdaten der Prüfung (check.data) im Protokoll, Stufen mit profiles je Lernweg */
 /* engine.js – Rundenablauf, Stufenlogik, Adaptivität (T6). Reine Logik ohne DOM (in Node testbar).
    Ablauf je Aufgabe: 1. Fehler → „nochmal schauen“ · 2. Fehler → Hilfestufe 1 · 3. Fehler → Hilfestufe 2 (Lösung mit Weg).
    Aufgaben mit Hilfe kommen am Rundenende in veränderter Form erneut. */
@@ -172,9 +172,9 @@
 
     /** Stufen eines Modus (Manifest: mode.levels = [IDs] schränkt ein, sonst alle). Reihenfolge der Anzeige: Feld „order“
         (neue Stufen können so vor alten stehen, ohne dass sich IDs ändern), sonst Reihenfolge im Manifest. */
-    levels(manifest, modeId) {
+    levels(manifest, modeId, lp) {
       const mode = (manifest.modes || []).find(m => m.id === modeId) || {};
-      const all = engine.orderedLevels(manifest);
+      const all = engine.orderedLevels(manifest).filter(l => !lp || !l.profiles || l.profiles.includes(lp));   // DaZ: Stufe nur für diese Lernwege (Kisten-Pakete)
       return mode.levels ? all.filter(l => mode.levels.includes(l.id)) : all;
     },
     orderedLevels(manifest) {
@@ -206,8 +206,8 @@
         Aufstieg: letzte 10 Aufgaben der Stufe, ≥ 8 ohne Hilfe richtig (F-Profil ≥ 9).
         Abstieg: < 50 % in der Runde. locked = von der Lehrkraft gesperrte Stufen. */
     levelAdvice({ pdata, manifest, modeId, level, lp, settings, locked, summary }) {
-      const ls = engine.levels(manifest, modeId).filter(l => !(locked || []).includes(l.id) || l.id === level);
-      const all = engine.levels(manifest, modeId);
+      const ls = engine.levels(manifest, modeId, lp).filter(l => !(locked || []).includes(l.id) || l.id === level);
+      const all = engine.levels(manifest, modeId, lp);
       const i = ls.findIndex(l => l.id === level), ia = all.findIndex(l => l.id === level);
       const last = LA.log.lastOf(pdata, modeId, level, 10);
       const good = last.filter(LA.log.noHelp).length;

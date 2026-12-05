@@ -377,4 +377,13 @@ test('DaZ: Zusatzdaten der Prüfung (check.data) stehen im Protokoll', () => {
   assert.deepStrictEqual(r.last.data, { richtung: 'f>m' });
   assert.deepStrictEqual(r.last.err, ['ART_GENUS']);
 });
+test('DaZ: Stufen mit profiles gelten nur für diesen Lernweg (Kisten: Pakete je Niveau)', () => {
+  const m = { modes: [{ id: 'h' }], levels: [{ id: 1, profiles: ['F', 'S'] }, { id: 2, profiles: ['S'] }, { id: 3, profiles: ['F', 'S'] }] };
+  assert.deepStrictEqual(LA.engine.levels(m, 'h', 'F').map(l => l.id), [1, 3]);
+  assert.deepStrictEqual(LA.engine.levels(m, 'h', 'S').map(l => l.id), [1, 2, 3]);
+  assert.deepStrictEqual(LA.engine.levels(m, 'h').map(l => l.id), [1, 2, 3]);
+  const pdata = { log: Array.from({ length: 10 }, () => ({ mode: 'h', level: 1, ok: true, hint: 0 })) };
+  const adv = LA.engine.levelAdvice({ pdata, manifest: m, modeId: 'h', level: 1, lp: 'F', settings: {}, locked: [] });
+  assert.strictEqual(adv.up, 3, 'N1 springt über die N2-Stufe');
+});
 console.log(n + ' Tests bestanden (Kern).');

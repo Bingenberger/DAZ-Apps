@@ -89,12 +89,12 @@
     levels(modeId) {
       const locked = shell.session.profile.locked || [], P = shell.params;
       if (P.stufeFest && LA.engine.levels(shell.manifest, modeId).some(l => l.id === P.stufe)) return LA.engine.levels(shell.manifest, modeId).filter(l => l.id === P.stufe);   // Kursbaukasten: Stufe festgehalten
-      return LA.engine.levels(shell.manifest, modeId).filter(l => !locked.includes(l.id) &&
+      return LA.engine.levels(shell.manifest, modeId, shell.lp).filter(l => !locked.includes(l.id) &&
         (LA.engine.released(shell.manifest, shell.session.pdata, modeId, l.id) || ((P.modus === modeId || P.preset) && P.stufe === l.id)));      // Modusfreigabe; ein Link der Lehrkraft (oder eine Vorgabe) gilt immer
     },
     levelFor(modeId) {
       const ls = shell.levels(modeId), s = shell.session;
-      if (!ls.length) return (LA.engine.levels(shell.manifest, modeId)[0] || { id: 1 }).id;
+      if (!ls.length) return (LA.engine.levels(shell.manifest, modeId, shell.lp)[0] || { id: 1 }).id;
       const P = shell.params, weiter = P.preset && !P.stufeFest && s.pdata.cur[modeId] != null;   // Kursbaukasten: Startstufe nur beim ersten Mal
       const want = P.stufe != null && !s.levelChosen && !weiter ? P.stufe : s.pdata.cur[modeId];
       return (ls.find(l => l.id === want) || LA.engine.levelsForKlasse(ls, s.klasse)[0] || ls[0]).id;     // Q5: ohne Stand die erste Stufe der eigenen Klasse
@@ -581,7 +581,7 @@
       shell.currentText = () => text + ' ' + count;
       const advice = h('div', { class: 'advice' });
       const locked = shell.params.lock;
-      const levelNo = id => LA.engine.levels(shell.manifest, r.modeId).findIndex(l => l.id === id) + 1;
+      const levelNo = id => LA.engine.levels(shell.manifest, r.modeId, shell.lp).findIndex(l => l.id === id) + 1;
       if (shell.params.stufeFest) { adv.up = null; adv.down = null; }      // Kursbaukasten: Stufe festgehalten, keine Empfehlung
       if (!locked && adv.up != null) {
         advice.append(h('p', { text: t('result.up', { n: levelNo(adv.up) }) }),
