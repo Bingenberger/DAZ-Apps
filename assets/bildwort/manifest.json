@@ -1,4 +1,20 @@
 {
+ "abendessen": {
+  "id": "abendessen",
+  "revision": "abendessen-grund-01",
+  "word": "Abendessen",
+  "label": "Abendessen",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/f6b97d246bf825846e78aca0cfb8e8747c3f0a19f4f308147fab8f5fe80fcc26.svg",
+  "file": "abendessen.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
  "ablauf": {
   "id": "ablauf",
   "revision": "ablauf-grund-01",
@@ -508,6 +524,22 @@
   ],
   "approved": true,
   "freigabe": "2026-12-05 (Kontaktbogen)"
+ },
+ "becher": {
+  "id": "becher",
+  "revision": "becher-01",
+  "word": "Becher",
+  "label": "Becher",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/bea92a5d614d93ac96164327c4c1752cd28e90be5a9b5d97f95a28fbb6beb426.svg",
+  "file": "becher.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
  },
  "bein": {
   "id": "bein",
@@ -1036,6 +1068,22 @@
   "approved": true,
   "freigabe": "2026-12-05 (Kontaktbogen)"
  },
+ "einschenken": {
+  "id": "einschenken",
+  "revision": "einschenken-01",
+  "word": "einschenken",
+  "label": "einschenken",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/98964a9a244a74d0f4f9560516516ec28697c0fa33cbbc11763a16270ab0376f.png",
+  "file": "einschenken.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
  "eis": {
   "id": "eis",
   "revision": "eis-grund-01",
@@ -1478,6 +1526,22 @@
   "approved": true,
   "freigabe": "2026-12-05 (Kontaktbogen)"
  },
+ "fruehstueck": {
+  "id": "fruehstueck",
+  "revision": "fruehstueck-grund-01",
+  "word": "Frühstück",
+  "label": "Frühstück",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/585fb6de1180444a19673b54c6541aa842ad372d374e93766cc5f8a6cc755b21.svg",
+  "file": "fruehstueck.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
  "fuehlen": {
   "id": "fuehlen",
   "revision": "fuehlen-grund-01",
@@ -1681,6 +1745,22 @@
   ],
   "approved": true,
   "freigabe": "2026-12-05 (Kontaktbogen)"
+ },
+ "glas": {
+  "id": "glas",
+  "revision": "glas-kueche-01",
+  "word": "Glas",
+  "label": "Trinkglas",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/dc8140438f965bfbcd4895c7e0abc610e6566dcd1204b23b282af75431ee1548.png",
+  "file": "glas.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
  },
  "gluecklich-badd34d0": {
   "id": "gluecklich-badd34d0",
@@ -2072,6 +2152,22 @@
   ],
   "approved": true,
   "freigabe": "2026-12-05 (Kontaktbogen)"
+ },
+ "herd": {
+  "id": "herd",
+  "revision": "herd-kueche-01",
+  "word": "Herd",
+  "label": "Herd",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/f17aeac1110ac7a6030abcca759fd6aaa406280165f362c74fc560ba101cdcb1.svg",
+  "file": "herd.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
  },
  "herz": {
   "id": "herz",
@@ -2736,6 +2832,38 @@
   "approved": true,
   "freigabe": "2026-12-05 (Kontaktbogen)"
  },
+ "kueche": {
+  "id": "kueche",
+  "revision": "kueche-kueche-01",
+  "word": "Küche",
+  "label": "Küche",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/0e3d81addafb60ff46326fd82c2d207d4bdd37f4ed5b5aa03d7f92ead8506010.png",
+  "file": "kueche.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "kuehlschrank": {
+  "id": "kuehlschrank",
+  "revision": "kuehlschrank-kueche-01",
+  "word": "Kühlschrank",
+  "label": "Kühlschrank",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/2fdcf346200d01a8bb86cc8e9109e4e53d5385d52fb50aca8f4d84715f36f56e.svg",
+  "file": "kuehlschrank.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
  "kunst": {
   "id": "kunst",
   "revision": "kunst-grund-01",
@@ -3076,6 +3204,22 @@
   "approved": true,
   "freigabe": "2026-12-05 (Kontaktbogen)"
  },
+ "loeffel": {
+  "id": "loeffel",
+  "revision": "loeffel-kueche-01",
+  "word": "Löffel",
+  "label": "Löffel",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/e77e4dc70d61091be6b675a1466b55b629585be88bf531051db0edd6171381fe.svg",
+  "file": "loeffel.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
  "luecke-reihe": {
   "id": "luecke-reihe",
   "revision": "luecke-reihe-grund-02",
@@ -3246,6 +3390,22 @@
   "approved": true,
   "freigabe": "2026-12-05 (Kontaktbogen)"
  },
+ "mehl": {
+  "id": "mehl",
+  "revision": "mehl-kueche-01",
+  "word": "Mehl",
+  "label": "Mehl",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/9d5734ba0ce56c3ff07057e328c1cc2ebed18ee66e36e74c6f1d9aef5c754c65.png",
+  "file": "mehl.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
  "melden": {
   "id": "melden",
   "revision": "melden-grund-01",
@@ -3280,6 +3440,22 @@
   "approved": true,
   "freigabe": "2026-12-05 (Kontaktbogen)"
  },
+ "messer": {
+  "id": "messer",
+  "revision": "messer-kueche-01",
+  "word": "Messer",
+  "label": "Messer",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/6b27558ae31736131b972dc0e42cd324c10cd9999d08e03033689a6858192f58.svg",
+  "file": "messer.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
  "milch": {
   "id": "milch",
   "revision": "milch-kueche-01",
@@ -3296,6 +3472,22 @@
   ],
   "approved": true,
   "freigabe": "2026-12-05 (Kontaktbogen)"
+ },
+ "mittagessen": {
+  "id": "mittagessen",
+  "revision": "mittagessen-grund-01",
+  "word": "Mittagessen",
+  "label": "Mittagessen",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/2ab8d4121da94e763ebcfea2f524d61e2d9e86f905593b478169f5c3b21f8eaf.svg",
+  "file": "mittagessen.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
  },
  "moechten": {
   "id": "moechten",
@@ -3790,6 +3982,38 @@
   "approved": true,
   "freigabe": "2026-12-05 (Kontaktbogen)"
  },
+ "pfanne": {
+  "id": "pfanne",
+  "revision": "pfanne-kueche-01",
+  "word": "Pfanne",
+  "label": "Pfanne",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/738ba7455ac5318d048ff26c74462e50a0c6b418975f39f4c480d1d0ef383a7d.png",
+  "file": "pfanne.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "pfannkuchen": {
+  "id": "pfannkuchen",
+  "revision": "pfannkuchen-kueche-01",
+  "word": "Pfannkuchen",
+  "label": "Pfannkuchen",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/c3b07648ac994be76395fc2f159ca6be526bd693cb6d333a76d42273489e33e4.png",
+  "file": "pfannkuchen.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
  "pinsel": {
   "id": "pinsel",
   "revision": "pinsel-grund-01",
@@ -4044,6 +4268,22 @@
   ],
   "approved": true,
   "freigabe": "2026-12-05 (Kontaktbogen)"
+ },
+ "ruehren": {
+  "id": "ruehren",
+  "revision": "ruehren-kueche-01",
+  "word": "rühren",
+  "label": "rühren",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/700a279fa7aef4fac8b08b2d3065361434d245319672206aa41c855c9feee6fe.svg",
+  "file": "ruehren.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
  },
  "saft": {
   "id": "saft",
@@ -4316,6 +4556,22 @@
   ],
   "approved": true,
   "freigabe": "2026-12-05 (Kontaktbogen)"
+ },
+ "schuessel": {
+  "id": "schuessel",
+  "revision": "schuessel-kueche-01",
+  "word": "Schüssel",
+  "label": "Schüssel",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/4ee20c1eaff4e68e0651b62292cedf999375558b6de443d237987a0e1ea7336c.svg",
+  "file": "schuessel.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
  },
  "schuh": {
   "id": "schuh",
@@ -5099,6 +5355,38 @@
   "approved": true,
   "freigabe": "2026-12-05 (Kontaktbogen)"
  },
+ "teetasse": {
+  "id": "teetasse",
+  "revision": "teetasse-grund-01",
+  "word": "Tasse",
+  "label": "Teetasse",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/4ae8097ff49a9623ca9676b31a7de8c02c823a1980d9e7468536968f8e5fce51.png",
+  "file": "teetasse.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "teller": {
+  "id": "teller",
+  "revision": "teller-kueche-01",
+  "word": "Teller",
+  "label": "Teller",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/0572d1b1b18d8f9e81d40cb198039223b4a9c1adad86a58485834ef1811274ea.png",
+  "file": "teller.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
  "text": {
   "id": "text",
   "revision": "text-grund-01",
@@ -5132,6 +5420,22 @@
   ],
   "approved": true,
   "freigabe": "2026-12-05 (Kontaktbogen)"
+ },
+ "tisch-decken": {
+  "id": "tisch-decken",
+  "revision": "tisch-decken-kueche-01",
+  "word": "decken",
+  "label": "Tisch decken",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/b40c9381a9d964758b8f329b15af2879c4b39345eb05e84875b2d145af8e5699.svg",
+  "file": "tisch-decken.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
  },
  "tochter": {
   "id": "tochter",
@@ -5183,6 +5487,22 @@
   ],
   "approved": true,
   "freigabe": "2026-12-05 (Kontaktbogen)"
+ },
+ "topf": {
+  "id": "topf",
+  "revision": "topf-kueche-01",
+  "word": "Topf",
+  "label": "Topf",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/87e1ba92cc6f4e27f52e22873deb7e28e0b4e033f5520432945ea100de424023.png",
+  "file": "topf.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
  },
  "tragen": {
   "id": "tragen",
@@ -5897,6 +6217,22 @@
   ],
   "approved": true,
   "freigabe": "2026-12-05 (Kontaktbogen)"
+ },
+ "zucker": {
+  "id": "zucker",
+  "revision": "zucker-kueche-01",
+  "word": "Zucker",
+  "label": "Zucker",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/c46c35288407f9ef2f427e3da34ca0ebbe4089a138021b33d5776d9703fe028d.png",
+  "file": "zucker.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
  },
  "zunge": {
   "id": "zunge",

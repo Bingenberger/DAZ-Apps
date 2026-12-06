@@ -106,7 +106,8 @@
    "den"
   ],
   "kisten": [
-   "k0"
+   "k0",
+   "k8"
   ],
   "niveau": 1,
   "haeufigkeit": 1,
@@ -1992,7 +1993,8 @@
    "sche"
   ],
   "kisten": [
-   "k2"
+   "k2",
+   "k8"
   ],
   "niveau": 1,
   "haeufigkeit": 2,
@@ -8137,7 +8139,8 @@
    "chen"
   ],
   "kisten": [
-   "w3"
+   "w3",
+   "k8"
   ],
   "niveau": 1,
   "haeufigkeit": 2,
@@ -9468,5 +9471,646 @@
   "niveau": 1,
   "haeufigkeit": 1,
   "bild": null
+ },
+ "teller": {
+  "wort": "Teller",
+  "wortart": "nomen",
+  "genus": "m",
+  "silben": [
+   "Tel",
+   "ler"
+  ],
+  "anlaut": "T",
+  "plural": "Teller",
+  "plMuster": "0",
+  "plSilben": [
+   "Tel",
+   "ler"
+  ],
+  "kisten": [
+   "k8"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 1,
+  "bild": "teller",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "tragbar"
+  ],
+  "verwechselbar": [
+   "schuessel"
+  ]
+ },
+ "tasse": {
+  "wort": "Tasse",
+  "wortart": "nomen",
+  "genus": "f",
+  "silben": [
+   "Tas",
+   "se"
+  ],
+  "anlaut": "T",
+  "plural": "Tassen",
+  "plMuster": "n",
+  "plSilben": [
+   "Tas",
+   "sen"
+  ],
+  "kisten": [
+   "k8"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 1,
+  "bild": "teetasse",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "tragbar"
+  ],
+  "verwechselbar": [
+   "becher",
+   "glas"
+  ]
+ },
+ "becher": {
+  "wort": "Becher",
+  "wortart": "nomen",
+  "genus": "m",
+  "silben": [
+   "Be",
+   "cher"
+  ],
+  "anlaut": "B",
+  "plural": "Becher",
+  "plMuster": "0",
+  "plSilben": [
+   "Be",
+   "cher"
+  ],
+  "kisten": [
+   "k8"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "becher",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "tragbar"
+  ],
+  "verwechselbar": [
+   "tasse",
+   "glas"
+  ]
+ },
+ "gabel": {
+  "wort": "Gabel",
+  "wortart": "nomen",
+  "genus": "f",
+  "silben": [
+   "Ga",
+   "bel"
+  ],
+  "anlaut": "G",
+  "plural": "Gabeln",
+  "plMuster": "n",
+  "plSilben": [
+   "Ga",
+   "beln"
+  ],
+  "kisten": [
+   "k8"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 1,
+  "bild": "gabel",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "tragbar"
+  ],
+  "verwechselbar": []
+ },
+ "messer": {
+  "wort": "Messer",
+  "wortart": "nomen",
+  "genus": "n",
+  "silben": [
+   "Mes",
+   "ser"
+  ],
+  "anlaut": "M",
+  "plural": "Messer",
+  "plMuster": "0",
+  "plSilben": [
+   "Mes",
+   "ser"
+  ],
+  "kisten": [
+   "k8"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 1,
+  "bild": "messer",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "tragbar"
+  ],
+  "verwechselbar": []
+ },
+ "loeffel": {
+  "wort": "Löffel",
+  "wortart": "nomen",
+  "genus": "m",
+  "silben": [
+   "Löf",
+   "fel"
+  ],
+  "anlaut": "L",
+  "plural": "Löffel",
+  "plMuster": "0",
+  "plSilben": [
+   "Löf",
+   "fel"
+  ],
+  "kisten": [
+   "k8"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 1,
+  "bild": "loeffel",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "tragbar"
+  ],
+  "verwechselbar": []
+ },
+ "schuessel": {
+  "wort": "Schüssel",
+  "wortart": "nomen",
+  "genus": "f",
+  "silben": [
+   "Schüs",
+   "sel"
+  ],
+  "anlaut": "S",
+  "plural": "Schüsseln",
+  "plMuster": "n",
+  "plSilben": [
+   "Schüs",
+   "seln"
+  ],
+  "kisten": [
+   "k8"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "schuessel",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "tragbar"
+  ],
+  "verwechselbar": [
+   "teller",
+   "topf"
+  ]
+ },
+ "topf": {
+  "wort": "Topf",
+  "wortart": "nomen",
+  "genus": "m",
+  "silben": [
+   "Topf"
+  ],
+  "anlaut": "T",
+  "plural": "Töpfe",
+  "plMuster": "¨e",
+  "plSilben": [
+   "Töp",
+   "fe"
+  ],
+  "kisten": [
+   "k8"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 1,
+  "bild": "topf",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "tragbar"
+  ],
+  "verwechselbar": [
+   "schuessel",
+   "pfanne"
+  ]
+ },
+ "glas": {
+  "wort": "Glas",
+  "wortart": "nomen",
+  "genus": "n",
+  "silben": [
+   "Glas"
+  ],
+  "anlaut": "G",
+  "plural": "Gläser",
+  "plMuster": "¨er",
+  "plSilben": [
+   "Glä",
+   "ser"
+  ],
+  "kisten": [
+   "k8"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 1,
+  "bild": "glas",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "tragbar"
+  ],
+  "verwechselbar": [
+   "tasse",
+   "becher"
+  ]
+ },
+ "pfanne": {
+  "wort": "Pfanne",
+  "wortart": "nomen",
+  "genus": "f",
+  "silben": [
+   "Pfan",
+   "ne"
+  ],
+  "anlaut": "P",
+  "plural": "Pfannen",
+  "plMuster": "n",
+  "plSilben": [
+   "Pfan",
+   "nen"
+  ],
+  "kisten": [
+   "k8"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 2,
+  "bild": "pfanne",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "tragbar"
+  ],
+  "verwechselbar": [
+   "topf"
+  ]
+ },
+ "herd": {
+  "wort": "Herd",
+  "wortart": "nomen",
+  "genus": "m",
+  "silben": [
+   "Herd"
+  ],
+  "anlaut": "H",
+  "plural": "Herde",
+  "plMuster": "e",
+  "plSilben": [
+   "Her",
+   "de"
+  ],
+  "kisten": [
+   "k8"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 2,
+  "bild": "herd",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "moebel"
+  ],
+  "verwechselbar": [
+   "kuehlschrank",
+   "kueche"
+  ]
+ },
+ "kuehlschrank": {
+  "wort": "Kühlschrank",
+  "wortart": "nomen",
+  "genus": "m",
+  "silben": [
+   "Kühl",
+   "schrank"
+  ],
+  "anlaut": "K",
+  "plural": "Kühlschränke",
+  "plMuster": "¨e",
+  "plSilben": [
+   "Kühl",
+   "schrän",
+   "ke"
+  ],
+  "kisten": [
+   "k8"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 2,
+  "bild": "kuehlschrank",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "moebel"
+  ],
+  "verwechselbar": [
+   "herd",
+   "kueche"
+  ]
+ },
+ "kueche": {
+  "wort": "Küche",
+  "wortart": "nomen",
+  "genus": "f",
+  "silben": [
+   "Kü",
+   "che"
+  ],
+  "anlaut": "K",
+  "plural": "Küchen",
+  "plMuster": "n",
+  "plSilben": [
+   "Kü",
+   "chen"
+  ],
+  "kisten": [
+   "k8"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 2,
+  "bild": "kueche",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "ort"
+  ],
+  "verwechselbar": [
+   "herd",
+   "kuehlschrank"
+  ]
+ },
+ "fruehstueck": {
+  "wort": "Frühstück",
+  "wortart": "nomen",
+  "genus": "n",
+  "silben": [
+   "Früh",
+   "stück"
+  ],
+  "anlaut": "F",
+  "plural": "Frühstücke",
+  "plMuster": "e",
+  "plSilben": [
+   "Früh",
+   "stü",
+   "cke"
+  ],
+  "kisten": [
+   "k8"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 2,
+  "bild": "fruehstueck",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [],
+  "verwechselbar": [
+   "mittagessen",
+   "abendessen"
+  ]
+ },
+ "mittagessen": {
+  "wort": "Mittagessen",
+  "wortart": "nomen",
+  "genus": "n",
+  "silben": [
+   "Mit",
+   "tag",
+   "es",
+   "sen"
+  ],
+  "anlaut": "M",
+  "plural": "Mittagessen",
+  "plMuster": "0",
+  "plSilben": [
+   "Mit",
+   "tag",
+   "es",
+   "sen"
+  ],
+  "kisten": [
+   "k8"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 2,
+  "bild": "mittagessen",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [],
+  "verwechselbar": [
+   "fruehstueck",
+   "abendessen"
+  ]
+ },
+ "abendessen": {
+  "wort": "Abendessen",
+  "wortart": "nomen",
+  "genus": "n",
+  "silben": [
+   "A",
+   "bend",
+   "es",
+   "sen"
+  ],
+  "anlaut": "A",
+  "plural": "Abendessen",
+  "plMuster": "0",
+  "plSilben": [
+   "A",
+   "bend",
+   "es",
+   "sen"
+  ],
+  "kisten": [
+   "k8"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 2,
+  "bild": "abendessen",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [],
+  "verwechselbar": [
+   "fruehstueck",
+   "mittagessen"
+  ]
+ },
+ "pfannkuchen": {
+  "wort": "Pfannkuchen",
+  "wortart": "nomen",
+  "genus": "m",
+  "silben": [
+   "Pfann",
+   "ku",
+   "chen"
+  ],
+  "anlaut": "P",
+  "plural": "Pfannkuchen",
+  "plMuster": "0",
+  "plSilben": [
+   "Pfann",
+   "ku",
+   "chen"
+  ],
+  "kisten": [
+   "k8"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 3,
+  "bild": "pfannkuchen",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "essbar"
+  ],
+  "verwechselbar": []
+ },
+ "mehl": {
+  "wort": "Mehl",
+  "wortart": "nomen",
+  "genus": "n",
+  "silben": [
+   "Mehl"
+  ],
+  "anlaut": "M",
+  "kisten": [
+   "k8"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 3,
+  "bild": "mehl",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "essbar"
+  ],
+  "verwechselbar": [
+   "zucker"
+  ],
+  "nurEinzahl": true
+ },
+ "zucker": {
+  "wort": "Zucker",
+  "wortart": "nomen",
+  "genus": "m",
+  "silben": [
+   "Zu",
+   "cker"
+  ],
+  "anlaut": "Z",
+  "kisten": [
+   "k8"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 3,
+  "bild": "zucker",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "essbar"
+  ],
+  "verwechselbar": [
+   "mehl"
+  ],
+  "nurEinzahl": true
+ },
+ "ruehren": {
+  "wort": "rühren",
+  "wortart": "verb",
+  "praesens": [
+   "rühre",
+   "rührst",
+   "rührt",
+   "rühren",
+   "rührt",
+   "rühren"
+  ],
+  "partizip": "gerührt",
+  "hilfsverb": "haben",
+  "trennbar": false,
+  "silben": [
+   "rüh",
+   "ren"
+  ],
+  "kisten": [
+   "k8"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 3,
+  "bild": "ruehren"
+ },
+ "einschenken": {
+  "wort": "einschenken",
+  "wortart": "verb",
+  "praesens": [
+   "schenke",
+   "schenkst",
+   "schenkt",
+   "schenken",
+   "schenkt",
+   "schenken"
+  ],
+  "partizip": "eingeschenkt",
+  "hilfsverb": "haben",
+  "trennbar": "ein",
+  "silben": [
+   "ein",
+   "schen",
+   "ken"
+  ],
+  "kisten": [
+   "k8"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 3,
+  "bild": "einschenken"
+ },
+ "decken": {
+  "wort": "decken",
+  "wortart": "verb",
+  "praesens": [
+   "decke",
+   "deckst",
+   "deckt",
+   "decken",
+   "deckt",
+   "decken"
+  ],
+  "partizip": "gedeckt",
+  "hilfsverb": "haben",
+  "trennbar": false,
+  "silben": [
+   "de",
+   "cken"
+  ],
+  "kisten": [
+   "k8"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 3,
+  "bild": "tisch-decken"
  }
 }
