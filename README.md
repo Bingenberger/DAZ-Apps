@@ -24,6 +24,12 @@ Wortliste `daten/woerter.json` (339 Einträge, Kisten K0–K7) mit Anlauttabelle
 Demo-App `z0_demo` (siehe `apps/z0_demo/README.md`). Alle Tests: `./test.sh z0_demo --shots --webkit`, dazu `tests/e2e_learningview.js`,
 `tests/e2e_baukasten.js`, `tests/e2e_komponenten.js`, `tests/e2e_regal.js` (jeweils mit `--webkit`).
 
+## Stand Auftrag 13 (2026-12-06)
+
+Themenkiste **K8 Küche und Mahlzeiten** (`dist/k8_kueche.html`, Inhalt `daten/kisten/k8.json`): *Ich brauche einen Löffel.* → *Ich schenke Milch ins Glas ein.*,
+Lesetexte „Den Tisch decken“ und „Ein Rezept: Pfannkuchen“. Erste Kiste der Stufe 2 (neue Bilder per Kontaktbogen freigegeben).
+Tests: `./test.sh k8_kueche --shots --webkit`.
+
 ## Stand Auftrag 12 (2026-12-06)
 
 Themenkiste **K4 Familie** (`dist/k4_familie.html`, Inhalt `daten/kisten/k4.json`): *Das ist meine Mama. Ich habe zwei Brüder.* → *Mein Bruder ist älter als ich.*,

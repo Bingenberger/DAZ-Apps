@@ -169,3 +169,11 @@ und werden in *Was ist das?* gewählt statt getippt (sonst wäre auch „die Tom
 - `./test.sh k4_familie --shots --webkit`: alle Übungen, Satzstreifen „Mein Bruder ist älter als ich.“, „Ich habe zwei …“ (N1), Lückensatz mit *mein/meine* und nach *bei*, Lesetext mit zwei Mamas, Nichtleser, Layout in vier Formaten.
 - Kisten-Logik: Artikelknöpfe brechen um, wenn vier Formen nicht in eine Zeile passen (*meinem, meiner, mein, meine*).
 - [ ] Gegenlesen der Kindertexte durch eine Lehrkraft.
+
+## Abnahme K8 Küche und Mahlzeiten (2026-12-06)
+
+- Erste Kiste der Stufe 2: 22 neue Wörter, 21 neue Bilder (Kontaktbogen, freigegeben 2026-12-06); *Tasse* nutzt das BildWort-Bild „Teetasse“ (das Bild „Becher“ wäre doppelt).
+- `node tests/kisten.test.js`: Satzmuster (*Ich brauche einen Löffel. Ich trinke aus dem Glas. Zuerst schneide ich die Äpfel mit dem Messer. Ich schenke Milch ins Glas ein. Zum Abendessen gibt es Pfannkuchen.*), sinnvolle Kombinationen (auf dem Herd nur Topf/Pfanne, einschenken in Tasse/Becher/Glas), Mehl/Zucker nie mit *ein* oder Mehrzahl, Mahlzeiten ohne Mehrzahlübung, ähnliche Bilder gegenseitig verwechselbar, jede Satz-/Lückenvorlage setzt Wörter der Kiste ein (Vorlagen nur mit fremden Wörtern erscheinen nie).
+- `node apps/_kiste/tasks.test.js k8_kueche`: alle Übungen N1/N2.
+- `./test.sh k8_kueche --shots --webkit`: alle Übungen, Satzklammer „Ich schenke Milch ins Glas ein.“ (Umstellung richtig), „Ich trinke aus …“ (N1, 3 Karten), Lückensatz mit *einen/eine/ein* und am Satzanfang, Lesetext Pfannkuchen, Nichtleser, Layout in vier Formaten.
+- [ ] Gegenlesen der Kindertexte durch eine Lehrkraft.

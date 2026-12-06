@@ -78,6 +78,7 @@ Diese Datei wird aus den Dateiköpfen erzeugt: `python3 tools/kern_abgleich.py`.
 | `tests/e2e_k5.js` | E2E-Test der Themenkiste K5 Mein Körper: node tests/e2e_k5.js [--shots] [--webkit] |
 | `tests/e2e_k6.js` | E2E-Test der Themenkiste K6 Kleidung: node tests/e2e_k6.js [--shots] [--webkit] |
 | `tests/e2e_k7.js` | E2E-Test der Themenkiste K7 Essen und Trinken: node tests/e2e_k7.js [--shots] [--webkit] |
+| `tests/e2e_k8.js` | E2E-Test der Themenkiste K8 Küche und Mahlzeiten: node tests/e2e_k8.js [--shots] [--webkit] |
 | `tests/e2e_komponenten.js` | E2E-Tests der DaZ-Komponenten auf der Testseite tests/lib/komponenten.html: node tests/e2e_komponenten.js [--shots] [--webkit] |
 | `tests/e2e_regal.js` | E2E-Test des DaZ-Regals (dist/index.html): Niveauwahl N1/N2, Bereiche Themen/Sprache, ausgegraute Apps, Lehrkraft-Tabelle ohne Heftspalte, |
 | `tests/e2e_w1.js` | E2E-Test der Artikel-Werkstatt W1: node tests/e2e_w1.js [--shots] [--webkit] |

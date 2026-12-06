@@ -20,7 +20,7 @@ const KISTEN = fs.readdirSync(path.join(ROOT, 'daten', 'kisten')).filter(f => f.
 const REF_ART = { nom: { best: { m: 'der', f: 'die', n: 'das', pl: 'die' }, unbest: { m: 'ein', f: 'eine', n: 'ein' }, mein: { m: 'mein', f: 'meine', n: 'mein', pl: 'meine' }, kein: { m: 'kein', f: 'keine', n: 'kein', pl: 'keine' } },
   akk: { best: { m: 'den', f: 'die', n: 'das', pl: 'die' }, unbest: { m: 'einen', f: 'eine', n: 'ein' }, mein: { m: 'meinen', f: 'meine', n: 'mein', pl: 'meine' }, kein: { m: 'keinen', f: 'keine', n: 'kein', pl: 'keine' } },
   dat: { best: { m: 'dem', f: 'der', n: 'dem', pl: 'den' }, unbest: { m: 'einem', f: 'einer', n: 'einem' }, mein: { m: 'meinem', f: 'meiner', n: 'meinem', pl: 'meinen' } } };
-const REF_PRAEP = { 'in dem': 'im', 'in das': 'ins' };
+const REF_PRAEP = { 'in dem': 'im', 'in das': 'ins', 'zu dem': 'zum' };
 function referenz(v, b) {
   const klammer = [];
   const teil = t => {
@@ -393,24 +393,29 @@ test('k8: sinnvolle Kombinationen, Stoffnamen ohne ein/Mehrzahl, ähnliche Bilde
   assert.strictEqual(ref('ich_brauche', 'loeffel'), 'Ich brauche einen Löffel.');
   assert.strictEqual(ref('ich_esse_mit', 'gabel'), 'Ich esse mit der Gabel.');
   assert.strictEqual(ref('ich_trinke_aus', 'glas'), 'Ich trinke aus dem Glas.');
-  assert.strictEqual(ref('zuerst_schneide', 'apfel'), 'Zuerst schneide ich die Äpfel.');
-  assert.strictEqual(ref('dann_koche', 'nudel'), 'Dann koche ich die Nudeln.');
-  assert.strictEqual(ref('schenke_ein', 'milch'), 'Ich schenke Milch ein.');
+  assert.strictEqual(ref('zuerst_schneide', 'messer'), 'Zuerst schneide ich die Äpfel mit dem Messer.');
+  assert.strictEqual(ref('zuerst_hole', 'schuessel'), 'Zuerst hole ich eine Schüssel.');
+  assert.strictEqual(ref('stelle_auf_herd', 'topf'), 'Dann stelle ich den Topf auf den Herd.');
+  assert.strictEqual(ref('schenke_ein', 'glas'), 'Ich schenke Milch ins Glas ein.');
   assert.strictEqual(ref('auf_dem_herd', 'topf'), 'Der Topf steht auf dem Herd.');
-  assert.strictEqual(ref('im_kuehlschrank', 'milch'), 'Die Milch ist im Kühlschrank.');
+  assert.strictEqual(ref('zum_essen', 'abendessen'), 'Zum Abendessen gibt es Pfannkuchen.');
   assert.strictEqual(ref('fuer_pfannkuchen', 'mehl'), 'Für Pfannkuchen brauche ich Mehl.');
+  for (const lv of ['N1', 'N2']) for (const id of new Set(k8.satzbau[lv].concat(k8.luecken[lv]))) {
+    const v = k8.vorlagen.find(x => x.id === id);
+    assert.ok(v.slots.n.kiste || v.slots.n.nur.some(x => woerter[x].kisten.includes('k8')), id + ': setzt nur Wörter anderer Kisten ein – erscheint nie');
+  }
   assert.deepStrictEqual(nur('ich_trinke_aus').slice().sort(), ['becher', 'glas', 'tasse']);
   assert.ok(nur('ich_esse_mit').every(id => ['gabel', 'loeffel'].includes(id)), 'essen mit Gabel/Löffel');
   assert.ok(nur('auf_dem_herd').every(id => ['topf', 'pfanne'].includes(id)), 'auf dem Herd nur Topf/Pfanne');
-  assert.ok(nur('schenke_ein').every(id => woerter[id].merkmale.includes('trinkbar')), 'einschenken nur Getränke');
-  assert.ok(nur('im_kuehlschrank').every(id => ['milch', 'butter', 'kaese', 'joghurt', 'saft', 'wasser', 'ei'].includes(id)), 'im Kühlschrank nur Kühlbares');
-  assert.ok(nur('zuerst_schneide').every(id => woerter[id].merkmale.includes('essbar') && woerter[id].plural), 'schneiden nur Essbares in der Mehrzahl');
+  assert.deepStrictEqual(nur('schenke_ein').slice().sort(), ['becher', 'glas', 'tasse'], 'einschenken in Tasse/Becher/Glas');
+  assert.deepStrictEqual(nur('zuerst_schneide'), ['messer'], 'schneiden mit dem Messer');
+  assert.deepStrictEqual(nur('zum_essen').slice().sort(), ['abendessen', 'fruehstueck', 'mittagessen']);
   const STOFF = ['mehl', 'zucker', 'milch', 'butter', 'wasser', 'saft'];
   for (const v of k8.vorlagen) for (const t of v.teile) if (t.slot) for (const id of (v.slots[t.slot].nur || []))
     if (STOFF.includes(id)) assert.ok(t.art === 'ohne' || t.art === 'best', v.id + ': ' + id + ' ohne ein/eine'), assert.ok(t.zahl !== 'pl', v.id + ': ' + id + ' ohne Mehrzahl');
   assert.ok(['fruehstueck', 'mittagessen', 'abendessen'].every(id => (k8.ohneMehrzahl || []).includes(id)), 'Mahlzeiten ohne Mehrzahlübung');
   assert.ok((k8.bildMehrere || []).includes('pfannkuchen'), 'Pfannkuchen-Bild zeigt mehrere');
-  assert.strictEqual(teil('schenke_ein').rolle, 'obj');
+  assert.strictEqual(k8.vorlagen.find(x => x.id === 'schenke_ein').teile.slice(-1)[0].rolle, 'verb2', 'Satzklammer: ein am Ende');
   assert.ok(k8.satzbau.N1.every(id => k8.vorlagen.find(x => x.id === id).teile.length === 3), 'Satzbau N1: 3 Karten');
   assert.ok(k8.satzbau.N2.every(id => { const n = k8.vorlagen.find(x => x.id === id).teile.length; return n >= 4 && n <= 6; }), 'Satzbau N2: 4–6 Karten');
   for (const [x, y] of [['tasse', 'becher'], ['tasse', 'glas'], ['becher', 'glas'], ['teller', 'schuessel'], ['topf', 'schuessel'], ['topf', 'pfanne'], ['herd', 'kuehlschrank'], ['herd', 'kueche'], ['kuehlschrank', 'kueche'],

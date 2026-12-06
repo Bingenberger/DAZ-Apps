@@ -228,113 +228,6 @@
    }
   },
   {
-   "id": "zuerst_schneide",
-   "typ": "aussage",
-   "teile": [
-    {
-     "rolle": "zeit",
-     "text": "zuerst"
-    },
-    {
-     "rolle": "verb",
-     "text": "schneide"
-    },
-    {
-     "rolle": "subj",
-     "text": "ich"
-    },
-    {
-     "rolle": "obj",
-     "slot": "n",
-     "kasus": "akk",
-     "art": "best",
-     "zahl": "pl"
-    }
-   ],
-   "slots": {
-    "n": {
-     "wortart": "nomen",
-     "nur": [
-      "apfel",
-      "tomate",
-      "gurke",
-      "kartoffel",
-      "moehre",
-      "banane"
-     ]
-    }
-   }
-  },
-  {
-   "id": "dann_koche",
-   "typ": "aussage",
-   "teile": [
-    {
-     "rolle": "zeit",
-     "text": "dann"
-    },
-    {
-     "rolle": "verb",
-     "text": "koche"
-    },
-    {
-     "rolle": "subj",
-     "text": "ich"
-    },
-    {
-     "rolle": "obj",
-     "slot": "n",
-     "kasus": "akk",
-     "art": "best",
-     "zahl": "pl"
-    }
-   ],
-   "slots": {
-    "n": {
-     "wortart": "nomen",
-     "nur": [
-      "nudel",
-      "kartoffel",
-      "ei"
-     ]
-    }
-   }
-  },
-  {
-   "id": "schenke_ein",
-   "typ": "aussage",
-   "teile": [
-    {
-     "rolle": "subj",
-     "text": "ich"
-    },
-    {
-     "rolle": "verb",
-     "text": "schenke"
-    },
-    {
-     "rolle": "obj",
-     "slot": "n",
-     "kasus": "akk",
-     "art": "ohne"
-    },
-    {
-     "rolle": "verb2",
-     "text": "ein"
-    }
-   ],
-   "slots": {
-    "n": {
-     "wortart": "nomen",
-     "nur": [
-      "milch",
-      "wasser",
-      "saft"
-     ]
-    }
-   }
-  },
-  {
    "id": "auf_dem_herd",
    "typ": "aussage",
    "teile": [
@@ -359,39 +252,6 @@
      "nur": [
       "topf",
       "pfanne"
-     ]
-    }
-   }
-  },
-  {
-   "id": "im_kuehlschrank",
-   "typ": "aussage",
-   "teile": [
-    {
-     "rolle": "subj",
-     "slot": "n",
-     "kasus": "nom",
-     "art": "best"
-    },
-    {
-     "rolle": "verb",
-     "text": "ist"
-    },
-    {
-     "rolle": "ort",
-     "text": "im Kühlschrank"
-    }
-   ],
-   "slots": {
-    "n": {
-     "wortart": "nomen",
-     "nur": [
-      "milch",
-      "butter",
-      "kaese",
-      "joghurt",
-      "saft",
-      "ei"
      ]
     }
    }
@@ -424,9 +284,196 @@
      "wortart": "nomen",
      "nur": [
       "mehl",
-      "zucker",
-      "milch",
-      "butter"
+      "zucker"
+     ]
+    }
+   }
+  },
+  {
+   "id": "zuerst_schneide",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "zeit",
+     "text": "zuerst"
+    },
+    {
+     "rolle": "verb",
+     "text": "schneide"
+    },
+    {
+     "rolle": "subj",
+     "text": "ich"
+    },
+    {
+     "rolle": "obj",
+     "text": "die Äpfel"
+    },
+    {
+     "rolle": "adv",
+     "slot": "n",
+     "kasus": "dat",
+     "art": "best",
+     "praep": "mit"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "messer"
+     ]
+    }
+   }
+  },
+  {
+   "id": "zuerst_hole",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "zeit",
+     "text": "zuerst"
+    },
+    {
+     "rolle": "verb",
+     "text": "hole"
+    },
+    {
+     "rolle": "subj",
+     "text": "ich"
+    },
+    {
+     "rolle": "obj",
+     "slot": "n",
+     "kasus": "akk",
+     "art": "unbest"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "teller",
+      "tasse",
+      "becher",
+      "gabel",
+      "messer",
+      "loeffel",
+      "schuessel",
+      "topf",
+      "glas",
+      "pfanne"
+     ]
+    }
+   }
+  },
+  {
+   "id": "stelle_auf_herd",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "zeit",
+     "text": "dann"
+    },
+    {
+     "rolle": "verb",
+     "text": "stelle"
+    },
+    {
+     "rolle": "subj",
+     "text": "ich"
+    },
+    {
+     "rolle": "obj",
+     "slot": "n",
+     "kasus": "akk",
+     "art": "best"
+    },
+    {
+     "rolle": "ort",
+     "text": "auf den Herd"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "topf",
+      "pfanne"
+     ]
+    }
+   }
+  },
+  {
+   "id": "schenke_ein",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "subj",
+     "text": "ich"
+    },
+    {
+     "rolle": "verb",
+     "text": "schenke"
+    },
+    {
+     "rolle": "obj",
+     "text": "Milch"
+    },
+    {
+     "rolle": "adv",
+     "slot": "n",
+     "kasus": "akk",
+     "art": "best",
+     "praep": "in"
+    },
+    {
+     "rolle": "verb2",
+     "text": "ein"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "tasse",
+      "becher",
+      "glas"
+     ]
+    }
+   }
+  },
+  {
+   "id": "zum_essen",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "zeit",
+     "slot": "n",
+     "kasus": "dat",
+     "art": "best",
+     "praep": "zu"
+    },
+    {
+     "rolle": "verb",
+     "text": "gibt"
+    },
+    {
+     "rolle": "subj",
+     "text": "es"
+    },
+    {
+     "rolle": "obj",
+     "text": "Pfannkuchen"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "fruehstueck",
+      "mittagessen",
+      "abendessen"
      ]
     }
    }
@@ -444,14 +491,12 @@
   "N1": [
    "das_ist",
    "ich_brauche",
-   "ich_esse_mit",
    "liegt_auf_tisch"
   ],
   "N2": [
    "auf_dem_herd",
-   "im_kuehlschrank",
-   "zuerst_schneide",
-   "dann_koche",
+   "zuerst_hole",
+   "stelle_auf_herd",
    "fuer_pfannkuchen",
    "ich_brauche"
   ]
@@ -465,8 +510,10 @@
   ],
   "N2": [
    "zuerst_schneide",
-   "dann_koche",
+   "zuerst_hole",
+   "stelle_auf_herd",
    "schenke_ein",
+   "zum_essen",
    "fuer_pfannkuchen"
   ]
  },
