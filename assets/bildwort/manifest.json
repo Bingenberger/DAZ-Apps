@@ -13,7 +13,8 @@
   "changes": [
    "in WebP 128 px umgewandelt"
   ],
-  "approved": false
+  "approved": true,
+  "freigabe": "2026-12-06 (Kontaktbogen)"
  },
  "abendessen": {
   "id": "abendessen",
@@ -1236,7 +1237,8 @@
   "changes": [
    "in WebP 128 px umgewandelt"
   ],
-  "approved": false
+  "approved": true,
+  "freigabe": "2026-12-06 (Kontaktbogen)"
  },
  "donnerstag": {
   "id": "donnerstag",
@@ -1252,7 +1254,8 @@
   "changes": [
    "in WebP 128 px umgewandelt"
   ],
-  "approved": false
+  "approved": true,
+  "freigabe": "2026-12-06 (Kontaktbogen)"
  },
  "dreieck": {
   "id": "dreieck",
@@ -1897,7 +1900,8 @@
   "changes": [
    "in WebP 128 px umgewandelt"
   ],
-  "approved": false
+  "approved": true,
+  "freigabe": "2026-12-06 (Kontaktbogen)"
  },
  "fressen": {
   "id": "fressen",
@@ -1981,7 +1985,8 @@
   "changes": [
    "in WebP 128 px umgewandelt"
   ],
-  "approved": false
+  "approved": true,
+  "freigabe": "2026-12-06 (Kontaktbogen)"
  },
  "fruehstueck": {
   "id": "fruehstueck",
@@ -3000,7 +3005,8 @@
   "changes": [
    "in WebP 128 px umgewandelt"
   ],
-  "approved": false
+  "approved": true,
+  "freigabe": "2026-12-06 (Kontaktbogen)"
  },
  "joghurt": {
   "id": "joghurt",
@@ -4360,7 +4366,8 @@
   "changes": [
    "in WebP 128 px umgewandelt"
   ],
-  "approved": false
+  "approved": true,
+  "freigabe": "2026-12-06 (Kontaktbogen)"
  },
  "mittag": {
   "id": "mittag",
@@ -4376,7 +4383,8 @@
   "changes": [
    "in WebP 128 px umgewandelt"
   ],
-  "approved": false
+  "approved": true,
+  "freigabe": "2026-12-06 (Kontaktbogen)"
  },
  "mittagessen": {
   "id": "mittagessen",
@@ -4409,7 +4417,8 @@
   "changes": [
    "in WebP 128 px umgewandelt"
   ],
-  "approved": false
+  "approved": true,
+  "freigabe": "2026-12-06 (Kontaktbogen)"
  },
  "moechten": {
   "id": "moechten",
@@ -4459,7 +4468,8 @@
   "changes": [
    "in WebP 128 px umgewandelt"
   ],
-  "approved": false
+  "approved": true,
+  "freigabe": "2026-12-06 (Kontaktbogen)"
  },
  "montag": {
   "id": "montag",
@@ -4475,7 +4485,8 @@
   "changes": [
    "in WebP 128 px umgewandelt"
   ],
-  "approved": false
+  "approved": true,
+  "freigabe": "2026-12-06 (Kontaktbogen)"
  },
  "morgen-tageszeit": {
   "id": "morgen-tageszeit",
@@ -4491,7 +4502,8 @@
   "changes": [
    "in WebP 128 px umgewandelt"
   ],
-  "approved": false
+  "approved": true,
+  "freigabe": "2026-12-06 (Kontaktbogen)"
  },
  "muede": {
   "id": "muede",
@@ -4660,7 +4672,8 @@
   "changes": [
    "in WebP 128 px umgewandelt"
   ],
-  "approved": false
+  "approved": true,
+  "freigabe": "2026-12-06 (Kontaktbogen)"
  },
  "name": {
   "id": "name",
@@ -5459,7 +5472,8 @@
   "changes": [
    "in WebP 128 px umgewandelt"
   ],
-  "approved": false
+  "approved": true,
+  "freigabe": "2026-12-06 (Kontaktbogen)"
  },
  "sandalen": {
   "id": "sandalen",
@@ -6257,7 +6271,8 @@
   "changes": [
    "in WebP 128 px umgewandelt"
   ],
-  "approved": false
+  "approved": true,
+  "freigabe": "2026-12-06 (Kontaktbogen)"
  },
  "spaet": {
   "id": "spaet",
@@ -6273,7 +6288,8 @@
   "changes": [
    "in WebP 128 px umgewandelt"
   ],
-  "approved": false
+  "approved": true,
+  "freigabe": "2026-12-06 (Kontaktbogen)"
  },
  "spiegel": {
   "id": "spiegel",
@@ -7428,7 +7444,8 @@
   "changes": [
    "in WebP 128 px umgewandelt"
   ],
-  "approved": false
+  "approved": true,
+  "freigabe": "2026-12-06 (Kontaktbogen)"
  },
  "wohnen": {
   "id": "wohnen",
@@ -7631,7 +7648,8 @@
   "changes": [
    "in WebP 128 px umgewandelt"
   ],
-  "approved": false
+  "approved": true,
+  "freigabe": "2026-12-06 (Kontaktbogen)"
  },
  "zahn": {
   "id": "zahn",
