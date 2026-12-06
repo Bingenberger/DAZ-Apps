@@ -459,7 +459,8 @@ test('k9: sinnvolle Kombinationen, Possessiv, ähnliche Bilder, Kartenzahl', () 
   assert.ok(k9.satzbau.N1.every(id => k9.vorlagen.find(x => x.id === id).teile.length === 3), 'Satzbau N1: 3 Karten');
   assert.ok(k9.satzbau.N2.every(id => { const n = k9.vorlagen.find(x => x.id === id).teile.length; return n >= 4 && n <= 6; }), 'Satzbau N2: 4–6 Karten');
   for (const [x, y] of [['bett', 'sofa'], ['bett', 'schlafzimmer'], ['bett', 'kinderzimmer'], ['sofa', 'wohnzimmer'], ['bad', 'badewanne'], ['schrank', 'regal'], ['schrank', 'tuer'],
-    ['kinderzimmer', 'wohnzimmer'], ['kinderzimmer', 'schlafzimmer'], ['wohnzimmer', 'schlafzimmer'], ['zimmer', 'kinderzimmer'], ['zimmer', 'wohnzimmer'], ['zimmer', 'schlafzimmer']])
+    ['kinderzimmer', 'wohnzimmer'], ['kinderzimmer', 'schlafzimmer'], ['wohnzimmer', 'schlafzimmer'], ['zimmer', 'kinderzimmer'], ['zimmer', 'wohnzimmer'], ['zimmer', 'schlafzimmer'],
+    ['zimmer', 'fenster'], ['zimmer', 'stuhl'], ['haus', 'tuer'], ['haus', 'fenster'], ['kissen', 'bett']])      // Final K9: Bild zeigt das andere Ding mit
     assert.ok((woerter[x].verwechselbar || []).includes(y) && (woerter[y].verwechselbar || []).includes(x), x + '/' + y);
 });
 

@@ -2034,7 +2034,9 @@
   "merkmale": [
    "moebel"
   ],
-  "verwechselbar": []
+  "verwechselbar": [
+   "zimmer"
+  ]
  },
  "schulranzen": {
   "wort": "Schulranzen",
@@ -3037,7 +3039,8 @@
   "gruppen": [],
   "merkmale": [],
   "verwechselbar": [
-   "schrank"
+   "schrank",
+   "haus"
   ]
  },
  "fenster": {
@@ -3065,7 +3068,10 @@
   "sprich": null,
   "gruppen": [],
   "merkmale": [],
-  "verwechselbar": []
+  "verwechselbar": [
+   "zimmer",
+   "haus"
+  ]
  },
  "deutsch": {
   "wort": "Deutsch",
@@ -4185,7 +4191,9 @@
   ],
   "verwechselbar": [
    "nachbarin",
-   "schlafzimmer"
+   "schlafzimmer",
+   "tuer",
+   "fenster"
   ]
  },
  "wohnung": {
@@ -4248,7 +4256,9 @@
   "verwechselbar": [
    "kinderzimmer",
    "wohnzimmer",
-   "schlafzimmer"
+   "schlafzimmer",
+   "fenster",
+   "stuhl"
   ]
  },
  "tochter": {
@@ -10177,7 +10187,8 @@
   "verwechselbar": [
    "schlafzimmer",
    "sofa",
-   "kinderzimmer"
+   "kinderzimmer",
+   "kissen"
   ]
  },
  "sofa": {
@@ -10420,7 +10431,9 @@
   "merkmale": [
    "tragbar"
   ],
-  "verwechselbar": []
+  "verwechselbar": [
+   "bett"
+  ]
  },
  "wohnzimmer": {
   "wort": "Wohnzimmer",
