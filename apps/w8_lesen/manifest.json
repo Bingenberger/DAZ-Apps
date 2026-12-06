@@ -1,0 +1,314 @@
+{
+  "index": true,
+  "id": "w8",
+  "file": "w8_lesen.html",
+  "title": "Lese-Werkstatt",
+  "subtitle": "Wörter · Sätze · Texte lesen und verstehen",
+  "klassen": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "regal": "sprache",
+  "bereich": "Lesen – mit Texten und Medien umgehen · Leseverstehen",
+  "components": [
+    "reader",
+    "scene",
+    "dropzones"
+  ],
+  "woerter": [
+    "buch",
+    "apfel",
+    "schuh",
+    "schule",
+    "zimmer",
+    "schulhof",
+    "brot",
+    "banane",
+    "saft",
+    "milch",
+    "wasser",
+    "jacke",
+    "hose",
+    "muetze",
+    "schal",
+    "pullover",
+    "hand",
+    "bein",
+    "kopf",
+    "bauch",
+    "zahn",
+    "oma",
+    "opa",
+    "mama",
+    "suppe",
+    "ei",
+    "froh",
+    "traurig",
+    "muede",
+    "kaese",
+    "pause",
+    "geburtstag",
+    "baby",
+    "papa",
+    "schlafen",
+    "laufen",
+    "malen",
+    "lesen",
+    "kochen",
+    "lehrerin",
+    "stift",
+    "spielen",
+    "lachen",
+    "schreiben",
+    "tafel",
+    "heft",
+    "tisch",
+    "schere",
+    "tanzen",
+    "singen",
+    "stuhl",
+    "regal",
+    "helfen",
+    "familie",
+    "kind",
+    "schulranzen",
+    "brille",
+    "federmaeppchen",
+    "aufstehen",
+    "waschen",
+    "anziehen",
+    "essen",
+    "klasse",
+    "suchen",
+    "finden",
+    "kalt",
+    "freund",
+    "rot",
+    "trinken",
+    "warm",
+    "lecker",
+    "klein",
+    "bruder",
+    "schnell",
+    "brauchen",
+    "freundin",
+    "gross",
+    "klingeln",
+    "blau",
+    "arbeit"
+  ],
+  "levels": [
+    {
+      "id": 1,
+      "title": "Wörter"
+    },
+    {
+      "id": 2,
+      "title": "Kurze Sätze"
+    },
+    {
+      "id": 3,
+      "title": "Längere Sätze"
+    },
+    {
+      "id": 4,
+      "title": "Kurze Texte"
+    },
+    {
+      "id": 5,
+      "title": "Texte (40–80 Wörter)",
+      "profiles": [
+        "S"
+      ]
+    },
+    {
+      "id": 6,
+      "title": "Lange Texte, Schlussfolgern",
+      "profiles": [
+        "S"
+      ]
+    }
+  ],
+  "modes": [
+    {
+      "id": "wort",
+      "title": "Wort und Bild",
+      "icon": "lesen",
+      "profiles": [
+        "F",
+        "S"
+      ],
+      "nichtleser": false,
+      "levels": [
+        1
+      ],
+      "rp": "R"
+    },
+    {
+      "id": "satzbild",
+      "title": "Satz und Bild",
+      "icon": "lesen",
+      "profiles": [
+        "F",
+        "S"
+      ],
+      "nichtleser": false,
+      "levels": [
+        2,
+        3
+      ],
+      "rp": "R"
+    },
+    {
+      "id": "stimmt",
+      "title": "Stimmt das?",
+      "icon": "lesen",
+      "profiles": [
+        "F",
+        "S"
+      ],
+      "nichtleser": false,
+      "levels": [
+        2,
+        3
+      ],
+      "rp": "R"
+    },
+    {
+      "id": "liesmach",
+      "title": "Lies und mach",
+      "icon": "ziehen",
+      "profiles": [
+        "F",
+        "S"
+      ],
+      "nichtleser": false,
+      "levels": [
+        3
+      ],
+      "rp": "R"
+    },
+    {
+      "id": "text",
+      "title": "Text und Fragen",
+      "icon": "lesen",
+      "profiles": [
+        "F",
+        "S"
+      ],
+      "nichtleser": false,
+      "levels": [
+        4,
+        5,
+        6
+      ],
+      "rp": "R"
+    },
+    {
+      "id": "wosteht",
+      "title": "Wo steht das?",
+      "icon": "lesen",
+      "profiles": [
+        "F",
+        "S"
+      ],
+      "nichtleser": false,
+      "levels": [
+        4,
+        5,
+        6
+      ],
+      "rp": "R"
+    },
+    {
+      "id": "geschichte",
+      "title": "Bildergeschichte ordnen",
+      "icon": "ziehen",
+      "profiles": [
+        "F",
+        "S"
+      ],
+      "nichtleser": false,
+      "levels": [
+        4,
+        5,
+        6
+      ],
+      "rp": "R"
+    },
+    {
+      "id": "theater",
+      "title": "Lesetheater für zwei",
+      "icon": "partner",
+      "profiles": [
+        "F",
+        "S"
+      ],
+      "nichtleser": false,
+      "levels": [
+        4
+      ],
+      "free": true,
+      "partner": true,
+      "rp": "R"
+    }
+  ],
+  "settings": {},
+  "settingsInfo": {},
+  "errorCodes": {
+    "LV_LOKAL": "Information im Text nicht gefunden",
+    "LV_GLOBAL": "Hauptaussage nicht erkannt",
+    "LV_SCHLUSS": "Schlussfolgerung nicht gezogen",
+    "LV_REIHE": "Reihenfolge nicht erkannt",
+    "LV_WORT": "Wortbedeutung nicht erkannt"
+  },
+  "competences": [
+    {
+      "id": "wort",
+      "title": "Wörter und Sätze sinnentnehmend lesen",
+      "modes": [
+        "wort",
+        "satzbild",
+        "stimmt",
+        "liesmach"
+      ],
+      "weiter": [
+        "w5"
+      ]
+    },
+    {
+      "id": "text",
+      "title": "Informationen im Text finden und Fragen beantworten",
+      "modes": [
+        "text",
+        "wosteht"
+      ],
+      "weiter": [
+        "w8"
+      ]
+    },
+    {
+      "id": "zusammenhang",
+      "title": "Zusammenhänge und Reihenfolge verstehen",
+      "modes": [
+        "geschichte",
+        "text"
+      ],
+      "weiter": [
+        "w8"
+      ]
+    },
+    {
+      "id": "vorlesen",
+      "title": "Texte zu zweit vorlesen",
+      "modes": [
+        "theater"
+      ],
+      "weiter": [
+        "w8"
+      ]
+    }
+  ]
+}
