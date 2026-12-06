@@ -572,6 +572,51 @@ test('k11: Farben nur bei Farb-Vorlagen, Gegensätze passend, festes Adjektiv nu
   for (const [x, y] of paare) assert.ok((woerter[x].verwechselbar || []).includes(y) && (woerter[y].verwechselbar || []).includes(x), x + '/' + y);
 });
 
+test('k12: sinnvolle Kombinationen, N1 nur N1-Wörter, Szene eine Präposition je Ort, ähnliche Bilder, Kartenzahl', () => {
+  const k12 = KISTEN.find(k => k.id === 'k12');
+  assert.ok(k12, 'daten/kisten/k12.json fehlt');
+  const V = id => k12.vorlagen.find(x => x.id === id);
+  const ref = (id, b) => referenz(V(id), b);
+  assert.strictEqual(ref('das_ist', { n: 'schaukel' }), 'Das ist eine Schaukel.');
+  assert.strictEqual(ref('spiele_mit', { n: 'ball' }), 'Ich spiele mit dem Ball.');
+  assert.strictEqual(ref('spiele_mit', { n: 'puppe' }), 'Ich spiele mit der Puppe.');
+  assert.strictEqual(ref('ich_habe', { n: 'teddy' }), 'Ich habe einen Teddy.');
+  assert.strictEqual(ref('ich_male', { n: 'auto' }), 'Ich male ein Auto.');
+  assert.strictEqual(ref('nachmittag_fahre', { n: 'fahrrad' }), 'Am Nachmittag fahre ich Fahrrad.');
+  assert.strictEqual(ref('nachmittag_fahre', { n: 'roller' }), 'Am Nachmittag fahre ich Roller.');
+  assert.strictEqual(ref('fussball', { n: 'fussball' }), 'Nach der Schule spielen wir Fußball.');
+  assert.strictEqual(ref('im_sandkasten', { n: 'sandkasten' }), 'Mira spielt gern im Sandkasten.');
+  assert.strictEqual(ref('klettert', { n: 'klettergeruest' }), 'Ben klettert schnell auf das Klettergerüst.');
+  assert.strictEqual(ref('verstecke', { n: 'rutsche' }), 'Ich verstecke mich hinter der Rutsche.');
+  assert.strictEqual(ref('habe_n2', { n: 'roller' }), 'Ich habe einen Roller.');
+  assert.strictEqual(ref('setz_auf', { n: 'teddy', o: 'schaukel' }), 'Setz den Teddy auf die Schaukel.');
+  assert.strictEqual(ref('leg_in', { n: 'auto', o: 'sandkasten' }), 'Leg das Auto in den Sandkasten.');
+  for (const id of ['nachmittag_fahre', 'fussball']) assert.ok(V(id).teile.some(t => t.slot && t.art === 'ohne'), id + ': ohne Artikel');
+  const n1 = id => woerter[id].niveau === 1;      // Slot-Listen kennen kein Niveau: N1-Vorlagen nur mit N1-Wörtern
+  for (const feld of ['aussagen', 'luecken', 'satzbau', 'anweisungen']) for (const id of k12[feld].N1)
+    for (const d of Object.values(V(id).slots)) if (Array.isArray(d.nur)) assert.ok(d.nur.every(n1), feld + ' N1 ' + id + ': N2-Wort in ' + d.nur);
+  const SPIELZEUG = ['ball', 'puppe', 'auto', 'teddy', 'wuerfel'];
+  assert.deepStrictEqual(k12.szene.dinge.slice().sort(), SPIELZEUG.slice().sort());
+  assert.deepStrictEqual(k12.szene.orte.map(o => o.id).sort(), ['rutsche', 'sandkasten', 'schaukel']);
+  const praepVon = {};
+  for (const lv of ['N1', 'N2']) for (const id of k12.anweisungen[lv]) {
+    const v = V(id), o = v.teile.find(t => t.slot === 'o');
+    if (v.slots.n.nur !== 'szene') assert.ok(v.slots.n.nur.every(x => SPIELZEUG.includes(x)), id + ': nur Spielzeug');
+    if (!o) continue;
+    for (const ort of v.slots.o.nur) { praepVon[ort] = praepVon[ort] || o.praep; assert.strictEqual(praepVon[ort], o.praep, ort + ': zwei Präpositionen (Szene prüft nur den Ort)'); }
+  }
+  assert.deepStrictEqual(praepVon, { schaukel: 'auf', rutsche: 'auf', sandkasten: 'in' });
+  for (const lv of ['N1', 'N2']) for (const id of k12.aussagen[lv]) {      // Stimmt das? muss auch „nein“ können
+    const d = V(id).slots.n;
+    if (Array.isArray(d.nur)) assert.ok(d.nur.some(a => d.nur.some(b => a !== b && !(woerter[a].verwechselbar || []).includes(b))), id + ': immer „ja“');
+  }
+  assert.ok(k12.pakete.N1.flat().some(id => woerter[id].wortart === 'verb'), 'N1 mit Verb');
+  assert.ok(k12.satzbau.N1.every(id => V(id).teile.length === 3), 'Satzbau N1: 3 Karten');
+  assert.ok(k12.satzbau.N2.every(id => { const n = V(id).teile.length; return n >= 4 && n <= 6; }), 'Satzbau N2: 4–6 Karten');
+  for (const [x, y] of [['schaukel', 'klettergeruest'], ['spielplatz', 'schaukel'], ['spielplatz', 'rutsche'], ['spielplatz', 'sandkasten'], ['ball', 'fussball'], ['spielen', 'ball'], ['spielen', 'fussball'], ['fahrrad', 'roller']])
+    assert.ok((woerter[x].verwechselbar || []).includes(y) && (woerter[y].verwechselbar || []).includes(x), x + '/' + y);
+});
+
 test('Final K4: Wort-Hilfe zeigt nie das Bild von alt/jung (alter Schuh, Pflanze)', () => {
   const k = KISTEN.find(x => x.id === 'k4');
   for (const niv of ['N1', 'N2']) for (const tx of k.texte[niv]) for (const [w, id] of Object.entries(tx.neu)) assert.ok(!['alt', 'jung'].includes(id), tx.id + ': ' + w + ' → ' + id);
