@@ -202,7 +202,7 @@ und werden in *Was ist das?* gewählt statt getippt (sonst wäre auch „die Tom
 
 - 4 neue Nomen, 12 neue Adjektive, 14 neue Bilder (Kontaktbogen, freigegeben 2026-12-06; Lila und Rosa als umgefärbte Kleckse, abgeleitet vom Bild „rot“).
 - `wortarten: ["nomen", "adjektiv"]`; lang/kurz stehen schon in N1 (Niveau 1 der Wortliste).
-- `node tests/kisten.test.js`: Satzmuster (*Der Ball ist rot. Der Kreis ist groß. Ich male einen Kreis.* → *Der Stift ist sehr lang. Ich male jetzt einen großen Kreis. Der große Ball ist rot, der kleine ist blau. Mal den Kreis rot.*), Farben nur in Farb-Vorlagen, Gegensätze passend zum Ding, festes Adjektiv nur im Satzbau, Bilder mit überwiegend Blau gegenseitig verwechselbar mit „blau“.
+- `node tests/kisten.test.js`: Satzmuster (*Der Ball ist rot. Der Kreis ist groß. Ich male einen Kreis.* → *Der Stift ist sehr lang. Ich male jetzt einen großen Kreis. Der große Ball ist rot, der kleine ist blau. Mal den Kreis rot.*), Farben nur in Farb-Vorlagen, Gegensätze passend zum Ding, festes Adjektiv nur im Satzbau, Bilder mit überwiegend Blau gegenseitig verwechselbar mit „blau“ (ebenso graue Stifte/grau, Feder/weiß, Kreis-Bilder/rund); keine immer wahren Sätze („Der Kreis ist rund.“) und kein „Stimmt das?“, das nur „ja“ sein kann.
 - `node apps/_kiste/tasks.test.js k11_farben`: alle Übungen N1/N2.
 - `./test.sh k11_farben --shots --webkit`: alle Übungen, Lückensatz mit Farbkarten, Sätze bauen mit Adjektivendung und festem Hauptsatz, Lies und mach als Lesemalblatt (ohne leere Fläche), Lesetexte, Nichtleser, Layout in vier Formaten.
 - [ ] Gegenlesen der Kindertexte durch eine Lehrkraft.

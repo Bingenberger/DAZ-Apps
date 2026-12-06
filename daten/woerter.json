@@ -8827,7 +8827,10 @@
   ],
   "niveau": 1,
   "haeufigkeit": 1,
-  "bild": "weiss-farbe"
+  "bild": "weiss-farbe",
+  "verwechselbar": [
+   "leicht"
+  ]
  },
  "gross": {
   "wort": "groß",
@@ -8847,7 +8850,8 @@
   "verwechselbar": [
    "klein",
    "kreis",
-   "blau"
+   "blau",
+   "rund"
   ]
  },
  "klein": {
@@ -8868,7 +8872,8 @@
   "verwechselbar": [
    "gross",
    "kreis",
-   "blau"
+   "blau",
+   "rund"
   ]
  },
  "neu": {
@@ -8904,7 +8909,8 @@
   "verwechselbar": [
    "kurz",
    "stift",
-   "blau"
+   "blau",
+   "grau"
   ]
  },
  "kurz": {
@@ -8925,7 +8931,8 @@
   "verwechselbar": [
    "lang",
    "stift",
-   "blau"
+   "blau",
+   "grau"
   ]
  },
  "kalt": {
@@ -11474,7 +11481,9 @@
   "haeufigkeit": 3,
   "bild": "grau",
   "verwechselbar": [
-   "schwer"
+   "schwer",
+   "kurz",
+   "lang"
   ]
  },
  "dick": {
@@ -11552,7 +11561,8 @@
   "komparativ": "leichter",
   "verwechselbar": [
    "feder",
-   "blau"
+   "blau",
+   "weiss"
   ]
  },
  "rund": {
@@ -11571,7 +11581,9 @@
   "verwechselbar": [
    "kreis",
    "gelb",
-   "ball"
+   "ball",
+   "gross",
+   "klein"
   ]
  },
  "eckig": {

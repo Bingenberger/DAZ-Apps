@@ -532,7 +532,6 @@ test('k11: Farben nur bei Farb-Vorlagen, Gegensätze passend, festes Adjektiv nu
   assert.strictEqual(ref('ball_ist', 'rot'), 'Der Ball ist rot.');
   assert.strictEqual(ref('kreis_ist', 'gross'), 'Der Kreis ist groß.');
   assert.strictEqual(ref('ich_male', 'kreis'), 'Ich male einen Kreis.');
-  assert.strictEqual(ref('viereck_ist', 'eckig'), 'Das Viereck ist eckig.');
   assert.strictEqual(ref('stift_ist', 'lang'), 'Der Stift ist sehr lang.');
   assert.strictEqual(ref('buch_ist', 'dick'), 'Das Buch ist sehr dick.');
   assert.strictEqual(ref('tasche_ist', 'schwer'), 'Die Tasche ist sehr schwer.');
@@ -544,8 +543,10 @@ test('k11: Farben nur bei Farb-Vorlagen, Gegensätze passend, festes Adjektiv nu
   const FARBEN = ['rot', 'blau', 'gelb', 'gruen', 'schwarz', 'weiss', 'braun', 'lila', 'rosa', 'grau'];
   assert.deepStrictEqual(nur('ball_ist').slice().sort(), FARBEN.slice().sort());
   assert.deepStrictEqual(nur('ball_klein').slice().sort(), FARBEN.filter(x => x !== 'rot').sort(), 'nie „rot, der kleine ist rot“');
-  for (const [id, erlaubt] of [['kreis_ist', ['gross', 'klein', 'rund']], ['viereck_ist', ['eckig', 'gross', 'klein']], ['stift_ist', ['lang', 'kurz']], ['buch_ist', ['dick', 'duenn']], ['tasche_ist', ['schwer', 'leicht']]])
+  for (const [id, erlaubt] of [['kreis_ist', ['gross', 'klein']], ['stift_ist', ['lang', 'kurz']], ['buch_ist', ['dick', 'duenn']], ['tasche_ist', ['schwer', 'leicht']]])
     assert.ok(nur(id).every(x => erlaubt.includes(x)), id + ': passt zum Ding');
+  const ok11 = !V('viereck_ist') && !k11.vorlagen.some(v => /^(der Kreis|das Viereck|das Dreieck|das Rechteck)$/.test((v.teile[0] || {}).text || '') && (v.slots.n.nur || []).some(x => ['rund', 'eckig'].includes(x)));
+  assert.ok(ok11, 'Final K11: nie „Der Kreis ist ___“ mit rund/eckig – immer wahr, falsche Karte wäre richtig; nie „Das Viereck ist groß“ zum Kreis-Bild');
   for (const id of ['das_ist', 'ich_male', 'male_gross', 'male_klein', 'mal_form']) assert.ok(nur(id).every(x => ['kreis', 'viereck', 'dreieck', 'rechteck'].includes(x)), id + ': nur Formen');
   assert.ok(V('mal_form').slots.f.werte.every(f => ['blau', 'rot', 'gelb', 'grün'].includes(f)), 'Lies und mach kennt vier Farben');
   assert.deepStrictEqual(k11.szene.orte, []);
@@ -557,11 +558,16 @@ test('k11: Farben nur bei Farb-Vorlagen, Gegensätze passend, festes Adjektiv nu
     }
     assert.ok(k11.anweisungen[lv].includes('mal_form'), 'Lesemalblatt: Lies und mach ' + lv);
   }
+  for (const lv of ['N1', 'N2']) for (const id of k11.aussagen[lv]) {      // Final K11: Stimmt das? muss auch „nein“ können (groß/klein verwechselbar → immer „ja“)
+    const ids = V(id).slots.n.nur;
+    assert.ok(ids.some(a => ids.some(b => a !== b && !(woerter[a].verwechselbar || []).includes(b))), id + ': Stimmt das? wäre immer „ja“');
+  }
   assert.ok(k11.pakete.N1.flat().some(id => woerter[id].wortart === 'adjektiv'), 'N1 mit Adjektiv');
   assert.ok(k11.satzbau.N1.every(id => V(id).teile.length === 3), 'Satzbau N1: 3 Karten');
   assert.ok(k11.satzbau.N2.every(id => { const n = V(id).teile.length; return V(id).vor ? n === 3 : n >= 4 && n <= 6; }), 'Satzbau N2: 4–6 Karten (mit festem Hauptsatz 3)');
   const paare = [['gross', 'klein'], ['lang', 'kurz'], ['dick', 'duenn'], ['lang', 'stift'], ['kurz', 'stift'], ['dick', 'buch'], ['duenn', 'buch'], ['leicht', 'feder'], ['kreis', 'rund'],
-    ['viereck', 'rechteck'], ['eckig', 'viereck'], ['rund', 'ball'], ['gelb', 'rund'], ['schwer', 'grau'], ['schwer', 'schwarz'], ['kreis', 'gross'], ['kreis', 'klein']]
+    ['viereck', 'rechteck'], ['eckig', 'viereck'], ['rund', 'ball'], ['gelb', 'rund'], ['schwer', 'grau'], ['schwer', 'schwarz'], ['kreis', 'gross'], ['kreis', 'klein'],
+    ['rund', 'gross'], ['rund', 'klein'], ['grau', 'kurz'], ['grau', 'lang'], ['weiss', 'leicht']]      // Final K11: Kreis-Bilder sind rund, graue Stifte, fast weiße Feder
     .concat(['kreis', 'viereck', 'eckig', 'gross', 'klein', 'lang', 'kurz', 'dick', 'duenn', 'leicht'].map(x => ['blau', x]));      // Bild entscheidet: blaue Formen, Stifte, Bücher, Feder
   for (const [x, y] of paare) assert.ok((woerter[x].verwechselbar || []).includes(y) && (woerter[y].verwechselbar || []).includes(x), x + '/' + y);
 });

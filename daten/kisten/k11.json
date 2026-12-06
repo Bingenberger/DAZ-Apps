@@ -150,8 +150,7 @@
      "wortart": "adjektiv",
      "nur": [
       "gross",
-      "klein",
-      "rund"
+      "klein"
      ]
     }
    }
@@ -182,34 +181,6 @@
       "viereck",
       "dreieck",
       "rechteck"
-     ]
-    }
-   }
-  },
-  {
-   "id": "viereck_ist",
-   "typ": "aussage",
-   "teile": [
-    {
-     "rolle": "subj",
-     "text": "das Viereck"
-    },
-    {
-     "rolle": "verb",
-     "text": "ist"
-    },
-    {
-     "rolle": "obj",
-     "slot": "n"
-    }
-   ],
-   "slots": {
-    "n": {
-     "wortart": "adjektiv",
-     "nur": [
-      "eckig",
-      "gross",
-      "klein"
      ]
     }
    }
@@ -454,16 +425,11 @@
  "aussagen": {
   "N1": [
    "das_ist",
-   "ball_ist",
-   "kreis_ist"
+   "ball_ist"
   ],
   "N2": [
    "das_ist",
    "ball_ist",
-   "kreis_ist",
-   "viereck_ist",
-   "stift_ist",
-   "buch_ist",
    "tasche_ist"
   ]
  },
@@ -476,7 +442,6 @@
   "N2": [
    "ball_ist",
    "kreis_ist",
-   "viereck_ist",
    "stift_ist",
    "buch_ist",
    "tasche_ist",
