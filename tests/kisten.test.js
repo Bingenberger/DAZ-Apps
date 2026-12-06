@@ -687,7 +687,11 @@ test('k14: Wochentage ohne Artikel, trennbares Verb, jede Vorlage erscheint, äh
   assert.strictEqual(ref('jahr_monate', 'jahr'), 'Ein Jahr hat immer zwölf Monate.');
   assert.strictEqual(ref('frueh_auf', 'spaet'), 'Heute stehe ich spät auf.');
   assert.strictEqual(ref('sehe_uhr', 'uhr'), 'Ich sehe schnell auf die Uhr.');
-  assert.strictEqual(ref('minute_kurz', 'minute'), 'Eine Minute ist sehr kurz.');
+  assert.strictEqual(ref('minute_brauche', 'minute'), 'Für die Hausaufgabe brauche ich zehn Minuten.');
+  assert.strictEqual(ref('das_ist', 'montag'), 'Das ist der Montag.');
+  assert.strictEqual(ref('das_ist', 'nacht'), 'Das ist die Nacht.');
+  for (const lv of ['N1', 'N2']) assert.deepStrictEqual(k14.aussagen[lv], ['das_ist'], 'Final K14: Stimmt das? nur mit Satz über das Bild (nicht „Heute ist …“ – echter Wochentag; nicht „Ich mag …“)');
+  for (const lv of ['N1', 'N2']) for (const id of k14.satzbau[lv]) assert.ok(!V(id).teile.some(t => t.text === 'sehr'), 'Final K14: „sehr“ als eigene Karte – „Eine Minute ist kurz sehr.“ würde gelobt');
   const karten = id => { const v = KI.vorlage(V(id), k14, woerter); return G.satz(v, G.belegungen(v, Object.keys(woerter), woerter)[0], woerter).karten.length; };
   assert.ok(k14.satzbau.N1.every(id => karten(id) === 3), 'Satzbau N1: 3 Karten');
   assert.ok(k14.satzbau.N2.every(id => karten(id) >= 4 && karten(id) <= 6), 'Satzbau N2: 4–6 Karten');

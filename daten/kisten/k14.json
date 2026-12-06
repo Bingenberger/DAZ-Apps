@@ -63,6 +63,44 @@
  "bildMehrere": [],
  "vorlagen": [
   {
+   "id": "das_ist",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "subj",
+     "text": "das"
+    },
+    {
+     "rolle": "verb",
+     "text": "ist"
+    },
+    {
+     "rolle": "obj",
+     "slot": "n",
+     "kasus": "nom",
+     "art": "best"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "montag",
+      "dienstag",
+      "mittwoch",
+      "donnerstag",
+      "freitag",
+      "samstag",
+      "sonntag",
+      "morgen",
+      "mittag",
+      "abend",
+      "nacht"
+     ]
+    }
+   }
+  },
+  {
    "id": "heute_ist",
    "typ": "aussage",
    "teile": [
@@ -422,26 +460,28 @@
    }
   },
   {
-   "id": "minute_kurz",
+   "id": "minute_brauche",
    "typ": "aussage",
    "teile": [
     {
-     "rolle": "subj",
-     "slot": "n",
-     "kasus": "nom",
-     "art": "unbest"
+     "rolle": "zeit",
+     "text": "für die Hausaufgabe"
     },
     {
      "rolle": "verb",
-     "text": "ist"
+     "text": "brauche"
     },
     {
-     "rolle": "adv",
-     "text": "sehr"
+     "rolle": "subj",
+     "text": "ich"
     },
     {
-     "rolle": "adj",
-     "text": "kurz"
+     "rolle": "obj",
+     "slot": "n",
+     "kasus": "akk",
+     "art": "ohne",
+     "zahl": "pl",
+     "zahlwort": "zehn"
     }
    ],
    "slots": {
@@ -456,12 +496,10 @@
  ],
  "aussagen": {
   "N1": [
-   "heute_ist",
-   "ich_mag"
+   "das_ist"
   ],
   "N2": [
-   "heute_ist",
-   "ich_mag"
+   "das_ist"
   ]
  },
  "luecken": {
@@ -489,7 +527,7 @@
    "jahr_monate",
    "frueh_auf",
    "sehe_uhr",
-   "minute_kurz"
+   "minute_brauche"
   ]
  },
  "anweisungen": {
