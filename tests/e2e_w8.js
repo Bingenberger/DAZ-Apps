@@ -135,7 +135,7 @@ async function run(browser, name) {
 
   if (full) {
     // DaZ: jeder Text, jede Frage, mit Hilfe 1 und 2 – nicht nur ein zufällig gezogener (Layoutfehler kamen nur bei manchen Texten)
-    section('Alle Lesetexte: kein Scrollen bei 1024×768 (Aufgabe, Hilfe 1, Hilfe 2)');
+    section('Alle Lesetexte: kein Scrollen bei 1024×768 und 768×1024 (Aufgabe, Hilfe 1, Hilfe 2)');
     const alle = await page.evaluate(() => ['N1', 'N2'].flatMap(n => LA.w8.texte[n].map(x => ({ id: x.id, n, level: n === 'N1' ? 4 : x.stufe, fragen: x.fragen.length }))));
     const fehler = [];
     for (const tx of alle) {
@@ -145,16 +145,21 @@ async function run(browser, name) {
           const T = LA.w8.texte.N1.concat(LA.w8.texte.N2).find(x => x.id === id);
           const rng = { next: () => 0.5, pick: a => (a.includes(T) ? T : a[0]), shuffle: a => a.slice() };
           let tk; for (let k = 0; k <= i; k++) tk = LA.app.modes.text.generate(level, lp, rng);
-          LA.shell.round.next = () => tk; LA.shell.nextTask();
+          const r = LA.shell.round; r._generate = () => tk; r.done = 0; r.size = 99; r.repeats = []; LA.shell.nextTask();
         }, [tx.id, tx.level, tx.n === 'N1' ? 'F' : 'S', i]);
         for (const zustand of ['Aufgabe', 'Hilfe 1', 'Hilfe 2']) {
           if (zustand !== 'Aufgabe') {
             const n = zustand === 'Hilfe 1' ? 2 : 1;
-            for (let k = 0; k < n; k++) { await page.evaluate(() => { const t = LA.shell.task, d = t.data, s = t.solution; LA.shell.onAnswer(d.sub === 'rf' ? (s === 'ja' ? 'nein' : 'ja') : d.sub === 'reihe' ? s.slice().reverse() : d.choices.find(x => String(x) !== String(s))); }); await page.waitForTimeout(k + 1 < n ? 900 : 0); }
+            for (let k = 0; k < n; k++) { await page.waitForFunction(() => !LA.shell.busy); await page.evaluate(() => { const t = LA.shell.task, d = t.data, s = t.solution; LA.shell.onAnswer(d.sub === 'rf' ? (s === 'ja' ? 'nein' : 'ja') : d.sub === 'reihe' ? s.slice().reverse() : d.choices.find(x => String(x) !== String(s))); }); }
+            await page.waitForSelector(zustand === 'Hilfe 1' ? '.stage.has-hint' : '.stage.has-solution');
           }
           await page.waitForTimeout(300);
-          const iss = await layoutIssues(page);
-          if (iss.length) fehler.push(tx.id + ' Frage ' + (i + 1) + ' ' + zustand + ': ' + iss.join('; '));
+          for (const [w, hh] of [[1024, 768], [768, 1024]]) {
+            await page.setViewportSize({ width: w, height: hh }); await page.waitForTimeout(80);
+            const iss = await layoutIssues(page);
+            if (iss.length) fehler.push(tx.id + ' Frage ' + (i + 1) + ' ' + zustand + ' ' + w + '×' + hh + ': ' + iss.join('; '));
+          }
+          await page.setViewportSize({ width: 1024, height: 768 });
         }
       }
     }

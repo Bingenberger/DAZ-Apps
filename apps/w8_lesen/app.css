@@ -51,6 +51,7 @@
 .w8-frage { font-size: 1.5rem; font-weight: 700; text-align: center; margin: auto; }
 .w8-antwort { font-size: 1.25rem; font-weight: 600; line-height: 1.3; text-align: center; }
 .ss-reihe-text .ss-karte { font-size: 1.1rem; max-width: 18rem; white-space: normal; }
+.ss-reihe-text.is-locked .ss-pool:not(:has(.ss-karte)) { display: none; }   /* DaZ: nach Hilfe 2 liegen alle Karten in den Plätzen – die leere Ablage nahm im Hochformat dem Text 80 px */
 .round.is-wide .entry > .ss { flex: 1 1 100%; }
 
 /* Bildergeschichte */

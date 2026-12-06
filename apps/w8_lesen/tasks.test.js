@@ -259,5 +259,14 @@ test('Final W8: „Jetzt ist ihm warm“ statt „Jetzt ist Ben warm“', () => 
   for (const t of alleTexte()) for (const s of t.saetze) assert.ok(!NAME.test(s), t.id + ': „' + s + '“');
   for (const g of W8.geschichten) for (const s of g.schritte) assert.ok(!NAME.test(s.satz), g.id + ': „' + s.satz + '“');
 });
+test('W8 Layout: Ordne-Frage – Hilfe 2 schreibt die Reihenfolge nicht in die Sprechblase (die Karten zeigen sie), liest sie aber vor', () => {
+  const t = alleTexte().find(x => x.fragen.some(f => f.art === 'reihe')), i = t.fragen.findIndex(f => f.art === 'reihe');
+  const level = W8.texte.N1.includes(t) ? 4 : t.stufe, lp = level === 4 ? 'F' : 'S';
+  const rng = { next: () => 0.5, pick: a => (a.includes(t) ? t : a[0]), shuffle: a => a.slice() };
+  let tk; for (let k = 0; k <= i; k++) tk = M.text.generate(level, lp, rng);
+  assert.strictEqual(tk.data.sub, 'reihe');
+  assert.ok(!tk.hints[1].text.includes(t.fragen[i].antworten[0]), 'Sprechblase ohne Reihenfolge: ' + tk.hints[1].text);
+  assert.strictEqual(tk.hints[1].spoken, t.fragen[i].antworten.join(' – '));
+});
 
 console.log(n + ' Tests bestanden (Lese-Werkstatt W8).');
