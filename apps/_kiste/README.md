@@ -230,9 +230,18 @@ und werden in *Was ist das?* gewählt statt getippt (sonst wäre auch „die Tom
 
 ## Abnahme K14 Zeit und Tageslauf (2026-12-06)
 
-- 16 neue Nomen, 2 Verben, 2 Adjektive, 19 neue Bilder (Kontaktbogen, freigegeben 2026-12-06; Wochentage als Wochenleiste mit markiertem Tag). frühstücken nutzt das Bild „Frühstück“ (K8). heute/morgen/gestern ohne Bild nur in Sätzen und Texten.
+- 16 neue Nomen, 2 Verben, 2 Adjektive, 18 neue Bilder (uhr gab es schon; Kontaktbogen, freigegeben 2026-12-06; Wochentage als Wochenleiste mit markiertem Tag). frühstücken nutzt das Bild „Frühstück“ (K8). heute/morgen/gestern ohne Bild nur in Sätzen und Texten.
 - `wortarten: ["nomen", "verb", "adjektiv"]` (früh/spät sind sich gegenseitig Ablenker); aufstehen bleibt Niveau 2 (W3) und steht erst in N2; keine Szene.
 - `node tests/kisten.test.js`: Satzmuster (*Heute ist Montag. In der Nacht schlafe ich. Ich mag den Sonntag. Der Abend ist schön.* → *Um sieben Uhr stehe ich auf. Am Morgen frühstücke ich in der Küche. Am Abend putze ich meine Zähne. Eine Woche hat immer sieben Tage. Heute stehe ich spät auf. Für die Hausaufgabe brauche ich zehn Minuten.*; Stimmt das? nur „Das ist der Montag.“ – „Heute ist …“ hinge vom echten Wochentag ab), Kartenzahl aus den Karten des Satzes (Präfix eigene Karte), jede Vorlage erscheint, ähnliche Bilder gegenseitig verwechselbar.
 - `node apps/_kiste/tasks.test.js k14_zeit`: alle Übungen N1/N2.
 - `./test.sh k14_zeit --shots --webkit`: alle Übungen, Lückensatz „Ich mag ___.“, „Um sieben Uhr stehe ich auf.“ (Präfix am Ende), „Heute ist …“ ohne Artikel, kein Lies und mach, Lesetexte, Nichtleser, Layout in vier Formaten.
+- [ ] Gegenlesen der Kindertexte durch eine Lehrkraft.
+
+## Abnahme K15 Wetter und Jahreszeiten (2026-12-06)
+
+- 13 neue Nomen mit Bild, 2 Adjektive, 2 Verben, 15 neue Bilder (Kontaktbogen, freigegeben 2026-12-06); Regen hat jetzt ein Bild und Niveau 1, warm/kalt aus K6/W7. Ohne Bild für die Wort-Hilfe: Himmel, wehen, scheinen. Die Sandale (Paar-Bild, seit Final K6 hier) steht in `bildMehrere`: keine Mehrzahl-Aufgabe, im Satz „Ich trage Sandalen.“
+- `wortarten: ["nomen", "adjektiv"]`: regnen/schneien teilen das Bild mit Regen/Schnee und stehen nur als fester Text in Sätzen und Texten; unpersönliches *es* als feste Karte; keine Szene.
+- `node tests/kisten.test.js`: Satzmuster (*Heute scheint die Sonne. Heute weht der Wind. Es ist kalt. Ich sehe die Wolke. Ich mag den Sommer. Ich trage Sandalen. Der Frühling ist schön.* → *Im Winter schneit es in den Bergen. Im Herbst fallen die Blätter von den Bäumen. Bei Gewitter bleiben wir im Haus. Im Winter wird das Wasser zu Eis. Bei Regen nehme ich einen Regenschirm.* …; Stimmt das? nur „Das ist die Sonne.“), keine Adverb-Karte, jede Vorlage erscheint, ähnliche Bilder gegenseitig verwechselbar, Wort-Hilfe nie „Blatt“ (Papier) für die Blätter am Baum.
+- `node apps/_kiste/tasks.test.js k15_wetter`: alle Übungen N1/N2.
+- `./test.sh k15_wetter --shots --webkit`: alle Übungen, nur Nomen- und Adjektiv-Bildkarten, Lückensatz „Ich mag ___.“, „Im Winter schneit es in den Bergen.“ (Umstellung), kein Lies und mach, Lesetexte, Nichtleser, Layout in vier Formaten.
 - [ ] Gegenlesen der Kindertexte durch eine Lehrkraft.

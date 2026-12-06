@@ -37,6 +37,9 @@ Lesetexte „Beim Arzt“ und „Gesund bleiben“. Tests: `./test.sh k13_gesund
 Themenkiste **K14 Zeit und Tageslauf** (`dist/k14_zeit.html`, Inhalt `daten/kisten/k14.json`): *Heute ist Montag.* → *Um sieben Uhr stehe ich auf.*,
 Lesetexte „Mein Tag“ und „Ein Tag am Wochenende“. Tests: `./test.sh k14_zeit --shots --webkit`.
 
+Themenkiste **K15 Wetter und Jahreszeiten** (`dist/k15_wetter.html`, Inhalt `daten/kisten/k15.json`): *Heute scheint die Sonne.* → *Im Herbst fallen die Blätter von den Bäumen.*,
+Lesetexte „Das Wetter heute“ und „Im Winter“. Tests: `./test.sh k15_wetter --shots --webkit`.
+
 ## Stand Auftrag 14 (2026-12-06)
 
 Themenkiste **K9 Wohnen** (`dist/k9_wohnen.html`, Inhalt `daten/kisten/k9.json`): *Das ist mein Bett.* → *Heute räume ich mein Zimmer auf.*,
@@ -129,7 +132,7 @@ Wörter abwählen. Text- und Vorlese-Liste: `dist/texte/k2_textliste.txt`, `dist
 Tests: `./test.sh k2_schulsachen --shots --webkit`.
 
 Offen:
-- Kisten K0, K1, K3–K19 und Werkstätten W2–W10 (Aufträge 3 ff.); die Wortliste deckt bisher K0–K14 ab, K15–K19 folgen mit den Kisten.
+- Kisten K0, K1, K3–K19 und Werkstätten W2–W10 (Aufträge 3 ff.); die Wortliste deckt bisher K0–K15 ab, K16–K19 folgen mit den Kisten.
 - „Weiter üben in“ nennt noch nicht gebaute Apps mit ihrem Kürzel (z. B. W1, W9) – der Build meldet das als HINWEIS.
 - Veröffentlichung: Repository und Web-Adresse (`WEB` in `build.py` ist ein Platzhalter).
 - Vorschaubilder für das Regal (`tests/vorschau.js` aus lernapps noch nicht übernommen) und `handbuch/grundlagen.md`.
