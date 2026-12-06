@@ -47,10 +47,10 @@
     const ix = index();
     return [...new Set(saetze.flatMap(tokens).filter(w => !istName(w) && !GWS.has(w.toLowerCase()) && !ix[w.toLowerCase()]))];
   }
-  /** Wort-Hilfe: jedes Textwort, das zu einem App-Wort mit Bild gehört (nicht Grundwortschatz). */
+  /** Wort-Hilfe: Nomen mit Bild (Ding, Person, Ort) – Verben und Adjektive sind häufig und stünden sonst in jeder Zeile. */
   function neuFuer(saetze) {
     const ix = index(), neu = {};
-    for (const w of saetze.flatMap(tokens)) { const id = ix[w.toLowerCase()]; if (id && W(id).bild && !GWS.has(w.toLowerCase())) neu[w] = id; }
+    for (const w of saetze.flatMap(tokens)) { const id = ix[w.toLowerCase()]; if (id && W(id).bild && W(id).wortart === 'nomen' && !GWS.has(w.toLowerCase())) neu[w] = id; }
     return neu;
   }
 

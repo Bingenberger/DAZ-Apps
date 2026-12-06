@@ -15,7 +15,9 @@
   "components": [
     "reader",
     "scene",
-    "dropzones"
+    "dropzones",
+    "syllables",
+    "sentencestrip"
   ],
   "woerter": [
     "buch",
@@ -246,7 +248,7 @@
         "F",
         "S"
       ],
-      "nichtleser": false,
+      "nichtleser": "stimme",
       "levels": [
         4
       ],

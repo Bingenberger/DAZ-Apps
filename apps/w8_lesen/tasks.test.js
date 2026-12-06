@@ -85,7 +85,7 @@ test('Wortschatz: jedes Wort Grundwortschatz, Name oder Manifest-Wort; höchsten
   const mitBild = manifest.woerter.filter(id => alle[id].bild);
   assert.ok(mitBild.length <= 80, 'höchstens 80 Bildwörter (' + mitBild.length + ')');
   const t = W8.texte.N1[0], neu = W8.neuFuer(t.saetze);
-  assert.ok(Object.keys(neu).length >= 1 && Object.values(neu).every(id => woerter[id].bild), 'Wort-Hilfe nur mit Bild');
+  assert.ok(Object.keys(neu).length >= 1 && Object.values(neu).every(id => woerter[id].bild && woerter[id].wortart === 'nomen'), 'Wort-Hilfe nur für Nomen mit Bild');
 });
 
 test('Satz-Bild: 3 verschiedene Bilder, genau eines passt (Menge, Ding, Ort); Stufe 2 kurz, Stufe 3 mit Ort oder zwei Dingen', () => {
@@ -130,5 +130,94 @@ test('Lesetheater: mindestens 6 Texte, zwei Rollen, mindestens 6 Zeilen abwechse
 });
 
 /* ÜBUNGEN */
+require('./app.js');
+const M = LA.app.modes, MF = manifest.modes.filter(m => !m.free);
+const levelsFor = (m, lp) => m.levels.filter(l => { const lv = manifest.levels.find(x => x.id === l); return m.profiles.includes(lp) && (!lv.profiles || lv.profiles.includes(lp)); });
+/** Falsche Antwort je Übung. */
+function falsch(tk) {
+  const d = tk.data;
+  switch (tk.kind) {
+    case 'wort': case 'satzbild': return d.choices.find(x => String(x) !== String(tk.solution));
+    case 'stimmt': return tk.solution === 'ja' ? 'nein' : 'ja';
+    case 'liesmach': return { ding: tk.solution.ding, ort: W8.SZENE.orte.map(o => o.id).find(o => o !== tk.solution.ort) };
+    case 'text': return d.sub === 'rf' ? (tk.solution === 'ja' ? 'nein' : 'ja') : d.sub === 'reihe' ? tk.solution.slice().reverse() : d.choices.find(x => String(x) !== String(tk.solution));
+    case 'wosteht': return (tk.solution + 1) % d.saetze;
+    case 'geschichte': return tk.solution.slice().reverse();
+  }
+}
+const ERWARTET = { wort: ['LV_WORT'], satzbild: ['LV_LOKAL'], stimmt: ['LV_LOKAL'], liesmach: ['LV_LOKAL'], text: ['LV_LOKAL', 'LV_GLOBAL', 'LV_SCHLUSS', 'LV_REIHE', 'LV_WORT'], wosteht: ['LV_LOKAL', 'LV_WORT'], geschichte: ['LV_REIHE'] };
+test('Übungen: je Übung × Stufe × Lernweg 200 Aufgaben – Lösung richtig, falsche Antwort mit LV-Code, zwei Hilfen, Wort-Hilfen im Protokoll', () => {
+  assert.deepStrictEqual(MF.map(m => m.id).sort(), Object.keys(ERWARTET).sort());
+  for (const m of MF) for (const lp of ['F', 'S']) for (const level of levelsFor(m, lp)) {
+    const rng = LA.rng.mulberry32(level * 7 + (lp === 'F' ? 1 : 2));
+    for (let i = 0; i < 200; i++) {
+      const tk = M[m.id].generate(level, lp, rng), tag = m.id + ' ' + lp + ' S' + level + ' ' + tk.key;
+      assert.ok(/^w8\|/.test(tk.key), tag);
+      const ok = M[m.id].check(tk, tk.solution);
+      assert.ok(ok.ok, tag + ': Lösung richtig');
+      const r = M[m.id].check(tk, falsch(tk));
+      assert.ok(!r.ok && ERWARTET[m.id].includes(r.errorCode) && manifest.errorCodes[r.errorCode], tag + ': Fehler → ' + r.errorCode);
+      assert.ok(tk.hints.length === 2 && tk.hints[1].stage === 2, tag + ': zwei Hilfen');
+      assert.ok(tk.prompt && tk.say, tag + ': Anweisung');
+      if (m.id === 'text' || m.id === 'wosteht') { tk.wortHilfen = 2; assert.strictEqual(M[m.id].check(tk, tk.solution).data.wortHilfen, 2, tag + ': Wort-Hilfen'); }
+    }
+  }
+});
+test('Stufen: Texte S4 aus N1, S5/S6 aus N2 mit passender Länge; N1 hat nur Stufen 1–4', () => {
+  for (const [lp, level, pool] of [['F', 4, W8.texte.N1], ['S', 4, W8.texte.N1], ['S', 5, W8.texte.N2.filter(t => t.stufe === 5)], ['S', 6, W8.texte.N2.filter(t => t.stufe === 6)]]) {
+    const rng = LA.rng.mulberry32(level), seen = new Set();
+    for (let i = 0; i < 300; i++) { const tk = M.text.generate(level, lp, LA.rng.mulberry32(i * 13 + level)); assert.ok(pool.some(t => t.id === tk.data.text), lp + level + ' ' + tk.data.text); seen.add(tk.data.text); }
+    assert.ok(seen.size >= pool.length / 2, lp + level + ': viele Texte (' + seen.size + ')');
+    void rng;
+  }
+  for (const m of manifest.modes) assert.ok(levelsFor(m, 'F').every(l => l <= 4), m.id);
+});
+test('Text und Fragen: eine Runde = alle Fragen eines Texts nacheinander', () => {
+  const rng = LA.rng.mulberry32(77), n = M.text.roundSize(5, 'S');
+  const tks = Array.from({ length: n }, () => M.text.generate(5, 'S', rng));
+  assert.strictEqual(new Set(tks.map(x => x.data.text)).size, 1);
+  assert.deepStrictEqual(tks.map(x => x.data.frage), Array.from({ length: n }, (_, i) => i));
+  const tx = W8.texte.N2.find(t => t.id === tks[0].data.text);
+  assert.strictEqual(n, tx.fragen.length);
+});
+test('Wo steht das?: Lösung ist die Satz-Kennung der Stelle; nur dieser Satz ist richtig', () => {
+  const rng = LA.rng.mulberry32(5);
+  for (let i = 0; i < 300; i++) {
+    const tk = M.wosteht.generate(i % 2 ? 6 : 4, i % 2 ? 'S' : 'F', rng);
+    const tx = W8.texte.N1.concat(W8.texte.N2).find(t => t.id === tk.data.text), f = tx.fragen[tk.data.frage];
+    assert.strictEqual(tk.solution, f.stelle[0]);
+    for (let k = 0; k < tx.saetze.length; k++) assert.strictEqual(M.wosteht.check(tk, k).ok, k === f.stelle[0], tk.key + ' Satz ' + k);
+  }
+});
+test('Wort und Bild: N1 drei Bilder mit Silben, N2 vier Bilder und Blitzlesen; Satz und Bild: drei Bilder, genau eines passt', () => {
+  const rng = LA.rng.mulberry32(8);
+  for (let i = 0; i < 200; i++) {
+    const a = M.wort.generate(1, 'F', rng), b = M.wort.generate(1, 'S', rng);
+    assert.strictEqual(a.data.choices.length, 3); assert.ok(a.data.silben && !a.data.blitz);
+    assert.strictEqual(b.data.choices.length, 4); assert.ok(b.data.blitz);
+    for (const tk of [a, b]) { assert.strictEqual(new Set(tk.data.choices.map(id => alle[id].bild)).size, tk.data.choices.length, tk.key + ': Bilder verschieden'); assert.ok(tk.data.choices.includes(tk.solution)); }
+    const s = M.satzbild.generate(3, 'S', rng);
+    assert.strictEqual(s.data.bilder.length, 3);
+    assert.strictEqual(s.data.bilder.filter(x => W8.passt(s.data.satz, x)).length, 1);
+    const st = M.stimmt.generate(2, 'F', rng);
+    assert.strictEqual(st.solution, W8.passt(st.data.satz, st.data.bild) ? 'ja' : 'nein');
+  }
+});
+test('Bildergeschichte: Stufe 4 höchstens 4 Bilder, Stufe 5 höchstens 5; Lösung = Reihenfolge der Geschichte', () => {
+  const rng = LA.rng.mulberry32(9);
+  for (let i = 0; i < 200; i++) {
+    const a = M.geschichte.generate(4, 'F', rng), b = M.geschichte.generate(5, 'S', rng);
+    assert.ok(a.data.karten.length <= 4 && b.data.karten.length <= 5);
+    for (const tk of [a, b]) {
+      const g = W8.geschichten.find(x => x.id === tk.data.geschichte);
+      assert.deepStrictEqual(tk.solution.map(k => tk.data.karten[k].satz), g.schritte.map(x => x.satz));
+      assert.notDeepStrictEqual(tk.data.karten.map(k => k.satz), g.schritte.map(x => x.satz), tk.key + ': gemischt');
+    }
+  }
+});
+test('Lesetheater: freie Übung zu zweit', () => {
+  const m = manifest.modes.find(x => x.id === 'theater');
+  assert.ok(m.free && m.partner && typeof M.theater.free === 'function');
+});
 
 console.log(n + ' Tests bestanden (Lese-Werkstatt W8).');

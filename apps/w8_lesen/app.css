@@ -1,0 +1,88 @@
+/* DaZ: neu – Lese-Werkstatt W8 */
+.pick { display: grid; place-items: center; min-height: 6rem; padding: .4rem; border: 3px solid #d9dde0; border-radius: 16px; background: #fff; cursor: pointer; }
+.pick[hidden] { display: none; }
+.pick.is-ok, .pick.is-solution { border-color: #2f8a4a; box-shadow: 0 0 0 4px #cfead7; }
+.pick:disabled { cursor: default; }
+.pick img { pointer-events: none; }
+.w8-wahl { display: grid; grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr)); gap: .7rem; width: 100%; max-width: 46rem; margin: 0 auto; }
+.w8-wahl.n2 { --cols: 2; } .w8-wahl.n4 { --cols: 4; }
+.w8-pick img { width: 100%; max-width: 7rem; max-height: min(7rem, 15vh); object-fit: contain; }
+.jn-knopf { display: inline-flex; align-items: center; gap: .5rem; font-size: 1.6rem; font-weight: 700; }
+.jn-sym { font-size: 2rem; } .jn-ja .jn-sym { color: #2f8a4a; } .jn-nein .jn-sym { color: #c7362f; }
+
+/* Wort und Bild */
+.w8-wort { font-size: 3rem; font-weight: 700; margin: auto; padding: .3rem 1.2rem; border: 3px solid #c9cfd6; border-radius: 16px; background: #fff; transition: opacity .2s; }
+.w8-wort.is-weg { opacity: 0; }
+
+/* Sätze und Satz-Bild */
+.w8-satz { font-size: 2rem; font-weight: 600; line-height: 1.4; text-align: center; margin: auto; max-width: 40rem; }
+.w8-stimmt { display: flex; flex-direction: column; align-items: center; gap: .6rem; margin: auto; }
+@media (orientation: landscape) { .w8-stimmt { flex-direction: row; gap: 1.2rem; } .w8-stimmt .w8-satz { max-width: 22rem; } .w8-stimmt .w8-ortbild { max-height: 20vh; } }
+.w8-bild { padding: .4rem; border: 3px solid #d9dde0; border-radius: 16px; background: #fff; width: min(20rem, 70vw); }
+.w8-mengen { display: flex; flex-direction: column; gap: .3rem; width: 100%; align-items: center; }
+.w8-menge { display: flex; justify-content: center; gap: .2rem; width: 100%; }
+.w8-stueck img { width: min(4.2rem, 9vh); height: min(4.2rem, 9vh); object-fit: contain; display: block; }
+.w8-mengen:has(.w8-menge + .w8-menge) .w8-stueck img { width: min(3.4rem, 7vh); height: min(3.4rem, 7vh); }
+/* Ort: Möbel groß, Ding klein auf / unter / neben; Boden als Linie */
+.w8-ortbild { position: relative; width: 100%; aspect-ratio: 4 / 3; max-height: 24vh; }
+.w8-boden { position: absolute; left: 2%; right: 2%; bottom: 4%; border-bottom: 3px solid #b9a27a; }
+.w8-ort { position: absolute; left: 8%; bottom: 4%; width: 58%; height: 66%; }
+.w8-ort img { width: 100%; height: 100%; object-fit: contain; object-position: bottom; display: block; }
+.w8-ding { position: absolute; width: 26%; height: 30%; }
+.w8-ding img { width: 100%; height: 100%; object-fit: contain; object-position: bottom; display: block; }
+.lage-auf .w8-ding { left: 24%; bottom: 66%; }
+.lage-unter .w8-ding { left: 25%; bottom: 5%; width: 24%; height: 26%; }
+.lage-neben .w8-ding { left: 70%; bottom: 5%; }
+.w8-pick .w8-ortbild { max-height: 20vh; }
+
+/* Texte */
+.w8-titel { font-size: 1.5rem; margin: 0 0 .3rem; text-align: left; width: 100%; }
+.rd-leiste .w8-titel { width: auto; margin: 0 auto 0 0; align-self: center; }
+.round[data-kind="text"] .stage, .round[data-kind="wosteht"] .stage { flex-direction: column; align-items: flex-start; justify-content: flex-start; overflow: auto; }
+.w8-reader .rd-text { font-size: 20px; line-height: 40px; }
+.w8-reader { max-width: none; }
+.w8-reader.is-n1 .rd-text { font-size: 26px; line-height: 48px; }
+.w8-reader .rd-neu { display: inline-block; line-height: 48px; min-width: 48px; min-height: 48px; text-align: center; vertical-align: middle; }   /* Tippfläche 48 px */
+.w8-reader.is-antippen .rd-satz { outline: 2px dashed #c9cfd6; outline-offset: 1px; }
+.w8-frage { font-size: 1.5rem; font-weight: 700; text-align: center; margin: auto; }
+.w8-antwort { font-size: 1.25rem; font-weight: 600; line-height: 1.3; text-align: center; }
+.ss-reihe-text .ss-karte { font-size: 1.1rem; max-width: 18rem; white-space: normal; }
+.round.is-wide .entry > .ss { flex: 1 1 100%; }
+
+/* Bildergeschichte */
+.w8-karten { display: grid; grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr)); gap: .6rem; width: 100%; max-width: 52rem; margin: 0 auto; }
+.w8-karten.n4 { --cols: 4; } .w8-karten.n5, .w8-karten.n6 { --cols: 3; }
+@media (orientation: landscape) { .w8-karten.n5 { --cols: 5; } .w8-karten.n6 { --cols: 6; } .w8-karten.n5 .w8-karte img, .w8-karten.n6 .w8-karte img { max-height: 11vh; } }
+.w8-karte { position: relative; display: flex; flex-direction: column; align-items: center; gap: .2rem; padding: .4rem; }
+.w8-karte img { width: 100%; max-width: 6rem; max-height: min(6rem, 13vh); object-fit: contain; }
+.w8-ksatz { font-size: 1.15rem; font-weight: 600; line-height: 1.25; text-align: center; }
+.w8-nr { position: absolute; top: .3rem; left: .3rem; min-width: 2rem; height: 2rem; border-radius: 50%; display: grid; place-items: center; font-size: 1.3rem; font-weight: 700; }
+.w8-karte.is-gewaehlt { background: #fff3c4; border-color: #d9ad2e; }
+.w8-karte.is-gewaehlt .w8-nr { background: #6b4ca0; color: #fff; }
+
+/* Lesetheater */
+.w8-theater { display: flex; flex-direction: column; align-items: center; gap: .6rem; }
+.w8-buehne { width: 100%; max-width: 46rem; }
+.w8-rollen { display: flex; gap: .6rem; justify-content: center; margin-bottom: .4rem; }
+.w8-rolle { font-size: 1.2rem; font-weight: 700; padding: .2rem .8rem; border-radius: 999px; }
+.rolle-0 .w8-wer, .w8-rolle.rolle-0 { color: #1f5fa8; } .w8-rolle.rolle-0 { background: #e3eefb; }
+.rolle-1 .w8-wer, .w8-rolle.rolle-1 { color: #a04a1f; } .w8-rolle.rolle-1 { background: #fbe9e0; }
+.w8-zeilen { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: .3rem; }
+.w8-zeile { font-size: 1.45rem; line-height: 1.5; padding: .2rem .6rem; border-radius: 12px; display: flex; align-items: center; gap: .4rem; flex-wrap: wrap; }
+.w8-zeile.rolle-0 { background: #f3f8fe; } .w8-zeile.rolle-1 { background: #fef6f2; margin-left: 2rem; }
+.w8-wer { font-weight: 700; }
+.w8-zvor { margin-left: auto; }
+
+@media (orientation: landscape) {
+  .round.is-wide[data-kind="text"], .round.is-wide[data-kind="wosteht"], .round.is-wide[data-kind="liesmach"] { grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); grid-template-areas: "p p" "w e"; }
+  .round.is-wide[data-kind="text"] .entry, .round.is-wide[data-kind="wosteht"] .entry, .round.is-wide[data-kind="liesmach"] .entry { align-content: center; }
+  .round.is-wide[data-kind="text"] .w8-wahl.n3 { --cols: 1; }
+  .round.is-wide[data-kind="wosteht"] { grid-template-columns: minmax(0, 3fr) minmax(0, 1fr); }
+  .round.is-wide[data-kind="text"] .w8-pick img { max-height: 11vh; }
+  .round.is-wide[data-kind="liesmach"] { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); }
+  .round[data-kind="liesmach"] .sz { width: min(100%, calc((100vh - 13rem) * 4 / 3)); }
+}
+@media (orientation: portrait) {
+  .round[data-kind="liesmach"] .sz { width: min(100%, calc((100vh - 30rem) * 4 / 3)); }
+  .w8-karten.n4 { --cols: 2; }
+}
