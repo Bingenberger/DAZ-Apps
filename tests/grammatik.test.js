@@ -231,4 +231,19 @@ test('K5: Artikel mein in Nominativ, Akkusativ, Dativ und Mehrzahl; weh (verb2) 
   assert.deepStrictEqual(G.pruefeStellung(h, [0, 1, 2, 3], 'aussage'), { ok: true });
   assert.strictEqual(G.pruefeStellung(h, [0, 1, 3, 2], 'aussage').errorCode, 'KLAMMER_OFFEN', 'Heute tut weh mein Knie.');
 });
+test('grammatik: festes Adjektiv in der Nominalgruppe (K11)', () => {
+  const W = { kreis: { wort: 'Kreis', wortart: 'nomen', genus: 'm', plural: 'Kreise' }, dreieck: { wort: 'Dreieck', wortart: 'nomen', genus: 'n', plural: 'Dreiecke' },
+    ball: BALL, klein: { wort: 'klein', wortart: 'adjektiv' }, gross: { wort: 'groß', wortart: 'adjektiv' }, rot: { wort: 'rot', wortart: 'adjektiv' } };
+  const das = { id: 'd', typ: 'aussage', teile: [{ rolle: 'subj', text: 'das' }, { rolle: 'verb', text: 'ist' }, { rolle: 'obj', slot: 'n', kasus: 'nom', art: 'unbest', adj: 'klein' }], slots: { n: { wortart: 'nomen' } } };
+  assert.strictEqual(G.satz(das, { n: 'kreis' }, W).text, 'Das ist ein kleiner Kreis.');
+  assert.strictEqual(G.satz(das, { n: 'dreieck' }, W).text, 'Das ist ein kleines Dreieck.');
+  const male = { id: 'm', typ: 'aussage', teile: [{ rolle: 'subj', text: 'ich' }, { rolle: 'verb', text: 'male' }, { rolle: 'obj', slot: 'n', kasus: 'akk', art: 'unbest', adj: 'gross' }], slots: { n: { wortart: 'nomen' } } };
+  const m = G.satz(male, { n: 'kreis' }, W);
+  assert.strictEqual(m.text, 'Ich male einen großen Kreis.');
+  assert.deepStrictEqual(m.karten.map(k => k.text), ['ich', 'male', 'einen großen Kreis']);
+  const der = { id: 'r', typ: 'aussage', teile: [{ rolle: 'subj', slot: 'n', kasus: 'nom', art: 'best', adj: 'gross' }, { rolle: 'verb', text: 'ist' }, { rolle: 'obj', slot: 'f' }], slots: { n: { wortart: 'nomen' }, f: { wortart: 'adjektiv', nur: ['rot'] } } };
+  assert.strictEqual(G.satz(der, { n: 'ball', f: 'rot' }, W).text, 'Der große Ball ist rot.');
+  const pl = { id: 'p', typ: 'aussage', teile: [{ rolle: 'subj', text: 'hier' }, { rolle: 'verb', text: 'liegen' }, { rolle: 'obj', slot: 'n', art: 'ohne', zahl: 'pl', adj: 'rot' }], slots: { n: { wortart: 'nomen' } } };
+  assert.strictEqual(G.satz(pl, { n: 'ball' }, W).text, 'Hier liegen rote Bälle.');
+});
 console.log(n + ' Tests bestanden (Grammatik).');

@@ -69,12 +69,16 @@ function pruefeKiste(kiste, woerter) {
   for (const v of kiste.vorlagen) {
     if (vids.has(v.id)) f.push('Vorlage ' + v.id + ' doppelt');
     vids.add(v.id);
-    for (const t of v.teile) if (t.verb) bekannt(t.verb, 'Vorlage ' + v.id);
+    for (const t of v.teile) { if (t.verb) bekannt(t.verb, 'Vorlage ' + v.id); if (t.adj) bekannt(t.adj, 'Vorlage ' + v.id); }      // DaZ K11: festes Adjektiv
     try { for (const d of Object.values(KI.vorlage(v, kiste, woerter).slots)) (Array.isArray(d.nur) ? d.nur : []).forEach(id => bekannt(id, 'Vorlage ' + v.id)); }
     catch (e) { f.push(e.message); }
   }
   for (const feld of ['aussagen', 'luecken', 'satzbau', 'anweisungen', 'blatt'])
     for (const niv of ['N1', 'N2']) for (const id of (kiste[feld] || {})[niv] || []) if (!vids.has(id)) f.push(feld + ' ' + niv + ': unbekannte Vorlage ' + id);
+  for (const niv of ['N1', 'N2']) for (const id of (kiste.luecken || {})[niv] || []) {      // DaZ K11: die Lücke kennt nur Artikel + Nomen
+    const v = kiste.vorlagen.find(x => x.id === id);
+    if (v && v.teile.some(t => t.adj)) f.push('luecken ' + niv + ': ' + id + ' mit Adjektiv in der Nominalgruppe');
+  }
   for (const niv of ['N1', 'N2']) for (const t of kiste.texte[niv] || []) {
     for (const id of Object.values(t.neu || {})) bekannt(id, 'Text ' + t.id);
     t.fragen.forEach((q, i) => {

@@ -21,6 +21,11 @@ const REF_ART = { nom: { best: { m: 'der', f: 'die', n: 'das', pl: 'die' }, unbe
   akk: { best: { m: 'den', f: 'die', n: 'das', pl: 'die' }, unbest: { m: 'einen', f: 'eine', n: 'ein' }, mein: { m: 'meinen', f: 'meine', n: 'mein', pl: 'meine' }, kein: { m: 'keinen', f: 'keine', n: 'kein', pl: 'keine' } },
   dat: { best: { m: 'dem', f: 'der', n: 'dem', pl: 'den' }, unbest: { m: 'einem', f: 'einer', n: 'einem' }, mein: { m: 'meinem', f: 'meiner', n: 'meinem', pl: 'meinen' } } };
 const REF_PRAEP = { 'in dem': 'im', 'in das': 'ins', 'zu dem': 'zum' };
+const REF_ADJ = {      // K11: Adjektivendungen – best schwach, ohne stark, sonst gemischt (Mehrzahl nach mein/kein schwach)
+  best: { nom: { m: 'e', f: 'e', n: 'e', pl: 'en' }, akk: { m: 'en', f: 'e', n: 'e', pl: 'en' }, dat: { m: 'en', f: 'en', n: 'en', pl: 'en' } },
+  ohne: { nom: { m: 'er', f: 'e', n: 'es', pl: 'e' }, akk: { m: 'en', f: 'e', n: 'es', pl: 'e' }, dat: { m: 'em', f: 'er', n: 'em', pl: 'en' } },
+  sonst: { nom: { m: 'er', f: 'e', n: 'es', pl: 'en' }, akk: { m: 'en', f: 'e', n: 'es', pl: 'en' }, dat: { m: 'en', f: 'en', n: 'en', pl: 'en' } } };
+const refAdj = (t, g) => (t.adj ? woerter[t.adj].wort + REF_ADJ[t.art === 'best' || t.art === 'ohne' ? t.art : 'sonst'][t.kasus || 'nom'][g] + ' ' : '');
 function referenz(v, b) {
   const klammer = [];
   const teil = t => {
@@ -36,7 +41,8 @@ function referenz(v, b) {
     if (e.wortart !== 'nomen') return e.wort + (t.zeichen || '');
     let nomen = pl ? e.plural : e.wort;
     if (pl && t.kasus === 'dat' && !/[ns]$/.test(nomen)) nomen += 'n';
-    let s = t.art === 'ohne' ? (t.zahlwort ? t.zahlwort + ' ' : '') + nomen : REF_ART[t.kasus][t.art][pl ? 'pl' : e.genus] + ' ' + nomen;
+    const g = pl ? 'pl' : e.genus;
+    let s = t.art === 'ohne' ? (t.zahlwort ? t.zahlwort + ' ' : '') + refAdj(t, g) + nomen : REF_ART[t.kasus || 'nom'][t.art || 'best'][g] + ' ' + refAdj(t, g) + nomen;
     if (t.praep) { const [a, ...r] = s.split(' '); s = REF_PRAEP[t.praep + ' ' + a] ? [REF_PRAEP[t.praep + ' ' + a], ...r].join(' ') : t.praep + ' ' + s; }
     return s + (t.zeichen || '');
   };
@@ -134,6 +140,17 @@ test('pruefeKiste meldet Fehler: Paket unvollständig, unbekanntes Wort, Frage o
   assert.ok(/N1: stift fehlt in den Paketen/.test(f), f);
   assert.ok(/unbekanntes Wort gibtsnicht/.test(f), f);
   assert.ok(/ohne Antwortstelle/.test(f), f);
+});
+
+test('pruefeKiste: Vorlage mit festem Adjektiv nie im Lückensatz (K11)', () => {
+  const k = JSON.parse(JSON.stringify(KISTEN.find(x => x.id === 'k2')));
+  const v = JSON.parse(JSON.stringify(k.vorlagen.find(x => x.id === k.luecken.N2[0])));
+  v.teile.find(x => x.slot === 'n').adj = 'gross';
+  k.vorlagen[k.vorlagen.findIndex(x => x.id === v.id)] = v;
+  const f = pruefeKiste(k, woerter).join(' | ');
+  assert.ok(new RegExp('luecken N2: ' + v.id + ' mit Adjektiv in der Nominalgruppe').test(f), f);
+  k.luecken = { N1: k.luecken.N1.filter(x => x !== v.id), N2: k.luecken.N2.filter(x => x !== v.id) };
+  assert.deepStrictEqual(pruefeKiste(k, woerter), []);
 });
 
 test('pruefeKiste: Verben in den Paketen nur mit wortarten [nomen, verb]; Verb-Slots über kiste: "verben"', () => {
