@@ -5,22 +5,20 @@
  "grundFremd": "Das hat nichts mit Gesundheit zu tun.",
  "wortarten": [
   "nomen",
-  "verb",
-  "adjektiv"
+  "verb"
  ],
  "pakete": {
   "N1": [
    [
     "zahnbuerste",
-    "seife",
     "handtuch",
-    "aerztin"
+    "pflaster",
+    "waschen"
    ],
    [
     "arzt",
-    "pflaster",
-    "krank",
-    "waschen"
+    "aerztin",
+    "seife"
    ]
   ],
   "N2": [
@@ -28,8 +26,8 @@
     "zahnbuerste",
     "seife",
     "handtuch",
-    "husten",
-    "fieber"
+    "waschen",
+    "kaemmen"
    ],
    [
     "arzt",
@@ -40,11 +38,10 @@
     "bauchschmerzen"
    ],
    [
-    "krank",
-    "waschen",
     "duschen",
-    "kaemmen",
-    "medikament"
+    "medikament",
+    "husten",
+    "fieber"
    ]
   ]
  },
@@ -85,7 +82,7 @@
    }
   },
   {
-   "id": "ich_bin_krank",
+   "id": "bin_beim_arzt",
    "typ": "aussage",
    "teile": [
     {
@@ -97,17 +94,19 @@
      "text": "bin"
     },
     {
-     "rolle": "adj",
+     "rolle": "ort",
      "slot": "n",
-     "kasus": "nom",
-     "art": "best"
+     "kasus": "dat",
+     "art": "best",
+     "praep": "bei"
     }
    ],
    "slots": {
     "n": {
-     "wortart": "adjektiv",
+     "wortart": "nomen",
      "nur": [
-      "krank"
+      "arzt",
+      "aerztin"
      ]
     }
    }
@@ -455,7 +454,7 @@
  },
  "satzbau": {
   "N1": [
-   "ich_bin_krank",
+   "bin_beim_arzt",
    "ich_brauche",
    "arzt_hilft",
    "ich_wasche"

@@ -75,6 +75,7 @@ Diese Datei wird aus den Dateiköpfen erzeugt: `python3 tools/kern_abgleich.py`.
 | `tests/e2e_k10.js` | E2E-Test der Themenkiste K10 Tiere: node tests/e2e_k10.js [--shots] [--webkit] |
 | `tests/e2e_k11.js` | E2E-Test der Themenkiste K11 Farben und Formen: node tests/e2e_k11.js [--shots] [--webkit] |
 | `tests/e2e_k12.js` | E2E-Test der Themenkiste K12 Spielen und Freizeit: node tests/e2e_k12.js [--shots] [--webkit] |
+| `tests/e2e_k13.js` | E2E-Test der Themenkiste K13 Gesundheit und Körperpflege: node tests/e2e_k13.js [--shots] [--webkit] |
 | `tests/e2e_k2.js` | E2E-Test der Themenkiste K2 Schulsachen: node tests/e2e_k2.js [--shots] [--webkit] |
 | `tests/e2e_k3.js` | E2E-Test der Themenkiste K3 Schulhaus und Schultag: node tests/e2e_k3.js [--shots] [--webkit] |
 | `tests/e2e_k4.js` | E2E-Test der Themenkiste K4 Familie: node tests/e2e_k4.js [--shots] [--webkit] |

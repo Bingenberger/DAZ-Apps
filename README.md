@@ -32,6 +32,8 @@ Themenkiste **K11 Farben, Formen und Eigenschaften** (`dist/k11_farben.html`, In
 Lesetexte „Lies und male“ (mit Lesemalblatt in „Lies und mach“) und „Das Rätselbild“. Tests: `./test.sh k11_farben --shots --webkit`.
 Themenkiste **K12 Spielen und Freizeit** (`dist/k12_spielen.html`, Inhalt `daten/kisten/k12.json`): *Ich spiele mit dem Ball.* → *Am Nachmittag fahre ich Fahrrad.*,
 Lesetexte „Auf dem Spielplatz“ und „Das Ballspiel“, Lies und mach auf einer Spielplatz-Szene. Tests: `./test.sh k12_spielen --shots --webkit`.
+Themenkiste **K13 Gesundheit und Körperpflege** (`dist/k13_gesundheit.html`, Inhalt `daten/kisten/k13.json`): *Ich wasche meine Hände.* → *Mit Bauchschmerzen bleibe ich zu Hause.*,
+Lesetexte „Beim Arzt“ und „Gesund bleiben“. Tests: `./test.sh k13_gesundheit --shots --webkit`.
 
 ## Stand Auftrag 14 (2026-12-06)
 
@@ -125,7 +127,7 @@ Wörter abwählen. Text- und Vorlese-Liste: `dist/texte/k2_textliste.txt`, `dist
 Tests: `./test.sh k2_schulsachen --shots --webkit`.
 
 Offen:
-- Kisten K0, K1, K3–K19 und Werkstätten W2–W10 (Aufträge 3 ff.); die Wortliste deckt bisher K0–K12 ab, K13–K19 folgen mit den Kisten.
+- Kisten K0, K1, K3–K19 und Werkstätten W2–W10 (Aufträge 3 ff.); die Wortliste deckt bisher K0–K13 ab, K14–K19 folgen mit den Kisten.
 - „Weiter üben in“ nennt noch nicht gebaute Apps mit ihrem Kürzel (z. B. W1, W9) – der Build meldet das als HINWEIS.
 - Veröffentlichung: Repository und Web-Adresse (`WEB` in `build.py` ist ein Platzhalter).
 - Vorschaubilder für das Regal (`tests/vorschau.js` aus lernapps noch nicht übernommen) und `handbuch/grundlagen.md`.

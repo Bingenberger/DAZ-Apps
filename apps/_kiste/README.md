@@ -217,3 +217,13 @@ und werden in *Was ist das?* gewählt statt getippt (sonst wäre auch „die Tom
 - `node apps/_kiste/tasks.test.js k12_spielen`: alle Übungen N1/N2.
 - `./test.sh k12_spielen --shots --webkit`: alle Übungen, Lückensatz „Ich spiele mit ___.“ (Dativ), „Am Nachmittag fahre ich Fahrrad.“ (ohne Artikel), Lies und mach (Legen, falscher Ort, Malen), Lesetexte, Nichtleser, Layout in vier Formaten.
 - [ ] Gegenlesen der Kindertexte durch eine Lehrkraft.
+
+## Abnahme K13 Gesundheit und Körperpflege (2026-12-06)
+
+- 15 neue Nomen, Verben und Adjektive, 16 neue Bilder (Kontaktbogen, freigegeben 2026-12-06); waschen hat jetzt das Bild „Hände waschen“ (vorher Karotte unter dem Wasserhahn, auch K5). Ohne Bild für die Texte: gesund, bleiben.
+- `wortarten: ["nomen", "verb"]`: krank ist das einzige Adjektiv mit Bild – Hör genau nimmt Ablenker nur derselben Wortart und hätte nur ein Bild. krank steht in den Texten.
+- Fieber, Husten, Schnupfen ohne Artikel und nur in der Einzahl („Mit Fieber bleibe ich zu Hause.“, „Ich habe Husten.“), Bauchschmerzen nur in der Mehrzahl (eigene Vorlage mit `zahl: "pl"`); keine Szene.
+- `node tests/kisten.test.js`: Satzmuster (*Ich brauche ein Pflaster. Die Ärztin hilft mir. Ich bin beim Arzt. Ich wasche meine Hände.* → *Mit Bauchschmerzen bleibe ich zu Hause. Heute gehe ich zur Ärztin. Die Ärztin arbeitet heute im Krankenhaus. Jeden Abend dusche ich mit Seife. Jeden Morgen kämme ich meine Haare.*), jede Vorlage erscheint (Wort im Paket), kein Pronomen neben weiterem Satzglied im Satzbau, ähnliche Bilder gegenseitig verwechselbar.
+- `node apps/_kiste/tasks.test.js k13_gesundheit`: alle Übungen N1/N2.
+- `./test.sh k13_gesundheit --shots --webkit`: alle Übungen, Lückensatz „Ich brauche ___.“, „Mit … bleibe ich zu Hause.“ (Umstellung), kein Lies und mach, Lesetexte, Nichtleser, Layout in vier Formaten.
+- [ ] Gegenlesen der Kindertexte durch eine Lehrkraft.

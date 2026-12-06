@@ -20,7 +20,7 @@ const KISTEN = fs.readdirSync(path.join(ROOT, 'daten', 'kisten')).filter(f => f.
 const REF_ART = { nom: { best: { m: 'der', f: 'die', n: 'das', pl: 'die' }, unbest: { m: 'ein', f: 'eine', n: 'ein' }, mein: { m: 'mein', f: 'meine', n: 'mein', pl: 'meine' }, kein: { m: 'kein', f: 'keine', n: 'kein', pl: 'keine' } },
   akk: { best: { m: 'den', f: 'die', n: 'das', pl: 'die' }, unbest: { m: 'einen', f: 'eine', n: 'ein' }, mein: { m: 'meinen', f: 'meine', n: 'mein', pl: 'meine' }, kein: { m: 'keinen', f: 'keine', n: 'kein', pl: 'keine' } },
   dat: { best: { m: 'dem', f: 'der', n: 'dem', pl: 'den' }, unbest: { m: 'einem', f: 'einer', n: 'einem' }, mein: { m: 'meinem', f: 'meiner', n: 'meinem', pl: 'meinen' } } };
-const REF_PRAEP = { 'in dem': 'im', 'in das': 'ins', 'zu dem': 'zum', 'zu der': 'zur' };
+const REF_PRAEP = { 'in dem': 'im', 'in das': 'ins', 'zu dem': 'zum', 'zu der': 'zur', 'bei dem': 'beim' };
 const REF_ADJ = {      // K11: Adjektivendungen – best schwach, ohne stark, sonst gemischt (Mehrzahl nach mein/kein schwach)
   best: { nom: { m: 'e', f: 'e', n: 'e', pl: 'en' }, akk: { m: 'en', f: 'e', n: 'e', pl: 'en' }, dat: { m: 'en', f: 'en', n: 'en', pl: 'en' } },
   ohne: { nom: { m: 'er', f: 'e', n: 'es', pl: 'e' }, akk: { m: 'en', f: 'e', n: 'es', pl: 'e' }, dat: { m: 'em', f: 'er', n: 'em', pl: 'en' } },
@@ -631,7 +631,8 @@ test('k13: Krankheiten ohne Artikel, Bauchschmerzen nur Mehrzahl, zur Ärztin, �
   const V = id => k13.vorlagen.find(x => x.id === id);
   const ref = (id, n) => referenz(V(id), { n });
   assert.strictEqual(ref('das_ist', 'seife'), 'Das ist eine Seife.');
-  assert.strictEqual(ref('ich_bin_krank', 'krank'), 'Ich bin krank.');
+  assert.strictEqual(ref('bin_beim_arzt', 'arzt'), 'Ich bin beim Arzt.');
+  assert.strictEqual(ref('bin_beim_arzt', 'aerztin'), 'Ich bin bei der Ärztin.');
   assert.strictEqual(ref('ich_brauche', 'pflaster'), 'Ich brauche ein Pflaster.');
   assert.strictEqual(ref('arzt_hilft', 'aerztin'), 'Die Ärztin hilft mir.');
   assert.strictEqual(ref('ich_wasche', 'waschen'), 'Ich wasche meine Hände.');
@@ -649,12 +650,16 @@ test('k13: Krankheiten ohne Artikel, Bauchschmerzen nur Mehrzahl, zur Ärztin, �
   assert.ok((V('das_ist').slots.n.ohne || []).filter(x => KRANKHEIT.includes(x)).length >= 3, 'nie „Das ist ein Fieber.“');
   assert.strictEqual(V('bauch_bleibe').teile.find(t => t.slot).zahl, 'pl', 'Bauchschmerzen nur in der Mehrzahl');
   for (const lv of ['N1', 'N2']) {
-    assert.ok(!k13.aussagen[lv].includes('ich_bin_krank'), 'Stimmt das? „Ich bin krank.“ wäre immer wahr');
     assert.ok(!k13.luecken[lv].includes('zum_arzt'), 'zum/zur nie als Lücke');
     for (const id of k13.aussagen[lv]) { const d = V(id).slots.n; if (Array.isArray(d.nur)) assert.ok(d.nur.some(a => d.nur.some(b => a !== b && !(woerter[a].verwechselbar || []).includes(b))), id + ': immer „ja“'); }
     for (const id of k13.satzbau[lv]) { const v = V(id); if (v.teile.some(t => /^(mich|dich|sich|mir|dir|ihm)$/.test(t.text || ''))) assert.ok(v.teile.length <= 3, id + ': Pronomen mit weiterem Satzglied im Mittelfeld'); }
   }
-  assert.ok(['nomen', 'verb', 'adjektiv'].every(wa => k13.pakete.N1.flat().some(id => woerter[id].wortart === wa)), 'N1 mit Nomen, Verb, Adjektiv');
+  for (const lv of ['N1', 'N2']) assert.ok(['nomen', 'verb'].every(wa => k13.pakete[lv][0].some(id => woerter[id].wortart === wa)), lv + ': erstes Paket mit Nomen und Verb (Stufe 1 Bildkarten)');
+  for (const feld of ['aussagen', 'luecken', 'satzbau']) for (const lv of ['N1', 'N2']) for (const id of k13[feld][lv]) {      // Sätze erscheinen nur, wenn ihr Wort im Paket der Stufe steht
+    const v = V(id), d = v.slots.n, pool = k13.pakete[lv].flat();
+    assert.ok(d.kiste || d.nur.some(x => pool.includes(x)), feld + ' ' + lv + ': ' + id + ' erscheint nie (Wort nicht in den Paketen)');
+  }
+  assert.deepStrictEqual(k13.wortarten, ['nomen', 'verb'], 'krank ist das einzige Adjektiv mit Bild – Hör genau hätte nur ein Bild');
   assert.ok(k13.satzbau.N1.every(id => V(id).teile.length === 3), 'Satzbau N1: 3 Karten');
   assert.ok(k13.satzbau.N2.every(id => { const n = V(id).teile.length; return n >= 4 && n <= 6; }), 'Satzbau N2: 4–6 Karten');
   for (const [x, y] of [['krank', 'fieber'], ['krank', 'husten'], ['krank', 'schnupfen'], ['krank', 'bauchschmerzen'], ['arzt', 'aerztin'], ['waschen', 'hand'], ['waschen', 'seife'], ['waschen', 'duschen']])
