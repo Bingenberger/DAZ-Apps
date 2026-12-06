@@ -11,6 +11,7 @@
 .sz-ding img { width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
 .sz-ding.is-selected { outline: 4px solid var(--accent-d, #5b3f8c); outline-offset: 2px; }
 .sz-ding.is-highlight { box-shadow: 0 0 0 5px #cfead7; }
+.sz-flaeche:empty { display: none; }      /* DaZ K11: Szene ohne Orte (Lesemalblatt, nur Malen) – keine leere Bildfläche */
 .sz-ding[data-farbe] { border-width: 5px; }
 .sz-ding[data-farbe="blau"] { border-color: #2f6fd0; background: #dce8fa; } .sz-ding[data-farbe="rot"] { border-color: #c7362f; background: #f8dcda; }
 .sz-ding[data-farbe="gelb"] { border-color: #d8a800; background: #fbf0c4; } .sz-ding[data-farbe="grün"] { border-color: #2f8a4a; background: #d6eedd; }

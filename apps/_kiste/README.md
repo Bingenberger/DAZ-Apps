@@ -57,7 +57,10 @@ Abgewählte Wörter erscheinen in keiner Übung, auch nicht als Ablenker oder in
 - **Satzvorlagen:** Slot mit Adjektiv/Funktionswort = das Wort selbst; `"kiste": true` nimmt die Wörter der Kiste mit der Wortart des Slots.
   Verb-Slot `form`: `ich`, `du`, `3`, `3pl`, `imp`. Teil `zeichen` hängt ein Satzzeichen an die Karte („Hallo, Lea!“; im Lückensatz bleibt es nach der Lücke stehen).
   Vorlage `vor`: fester Hauptsatz vor einem Nebensatz (`typ: "ns"`, `{n}` = Wort im Slot n) – der Satzstreifen legt nur den weil-Satz, Verb am Ende (`NS_VERB`).
-- **Lückensatz mit Adjektiv/Funktionswort:** N1 drei Karten derselben Wortart, N2 tippen; anderes Wort → `WORT_VERWECHSELT`.
+- **Lückensatz mit Adjektiv/Funktionswort:** N1 drei Karten derselben Wortart (seit K11 zuerst aus der Wortliste des Slots: „Der Ball ist ___.“ nur mit Farben), N2 tippen; anderes Wort → `WORT_VERWECHSELT`.
+- **Festes Adjektiv in der Nominalgruppe (seit K11):** Teil `adj: "<wortId>"` an einem Nomen-Slot → Adjektivendung nach Artikel, Genus, Kasus und Zahl („Ich male jetzt einen großen Kreis.“, „ein großes Dreieck“, auch `art: "ohne"`: „rote Bälle“).
+  Solche Vorlagen stehen nie im Lückensatz (die Lücke kennt nur Artikel + Nomen; `kiste_pruefen` meldet es). Ein fester Hauptsatz `vor` geht auch mit `typ: "aussage"` („Der große Ball ist rot, der kleine ist ___.“).
+- **Lies und mach nur mit Malen (seit K11, Lesemalblatt):** `szene.orte` leer → keine Bildfläche, nur die Dinge und die vier Farbknöpfe.
 - **`ohneMehrzahl`** (Kistenfeld): Abstrakta ohne „Eins oder viele?“ und ohne Mehrzahl in „Hör genau“ (K1: das Gefühl, die Angst, die Sprache).
 - **Gleiches Bild:** zwei Wörter mit demselben BildWort-Bild (ängstlich / die Angst) dürfen nicht im selben Paket stehen (`kiste_pruefen`);
   das Hör-Memory nimmt je Bild nur ein Wort.
@@ -194,3 +197,12 @@ und werden in *Was ist das?* gewählt statt getippt (sonst wäre auch „die Tom
 - `node apps/_kiste/tasks.test.js k10_tiere`: alle Übungen N1/N2.
 - `./test.sh k10_tiere --shots --webkit`: alle Übungen, Modalverb-Klammer „… kann gut schwimmen.“ (Umstellung richtig), „Ich habe …“ (N1, 3 Karten), Lückensatz mit *einen/eine* ohne schwache Nomen, Nominativ am Satzanfang, Lesetexte, Nichtleser, Layout in vier Formaten.
 - [ ] Gegenlesen der Kindertexte durch eine Lehrkraft (Sachtext Igel: fachlich).
+
+## Abnahme K11 Farben, Formen und Eigenschaften (2026-12-06)
+
+- 4 neue Nomen, 12 neue Adjektive, 14 neue Bilder (Kontaktbogen, freigegeben 2026-12-06; Lila und Rosa als umgefärbte Kleckse, abgeleitet vom Bild „rot“).
+- `wortarten: ["nomen", "adjektiv"]`; lang/kurz stehen schon in N1 (Niveau 1 der Wortliste).
+- `node tests/kisten.test.js`: Satzmuster (*Der Ball ist rot. Der Kreis ist groß. Ich male einen Kreis.* → *Der Stift ist sehr lang. Ich male jetzt einen großen Kreis. Der große Ball ist rot, der kleine ist blau. Mal den Kreis rot.*), Farben nur in Farb-Vorlagen, Gegensätze passend zum Ding, festes Adjektiv nur im Satzbau, Bilder mit überwiegend Blau gegenseitig verwechselbar mit „blau“.
+- `node apps/_kiste/tasks.test.js k11_farben`: alle Übungen N1/N2.
+- `./test.sh k11_farben --shots --webkit`: alle Übungen, Lückensatz mit Farbkarten, Sätze bauen mit Adjektivendung und festem Hauptsatz, Lies und mach als Lesemalblatt (ohne leere Fläche), Lesetexte, Nichtleser, Layout in vier Formaten.
+- [ ] Gegenlesen der Kindertexte durch eine Lehrkraft.
