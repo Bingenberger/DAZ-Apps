@@ -13531,5 +13531,81 @@
    "winter",
    "kalt"
   ]
+ },
+ "wehen": {
+  "wort": "wehen",
+  "wortart": "verb",
+  "praesens": [
+   "wehe",
+   "wehst",
+   "weht",
+   "wehen",
+   "weht",
+   "wehen"
+  ],
+  "partizip": "geweht",
+  "hilfsverb": "haben",
+  "trennbar": false,
+  "silben": [
+   "we",
+   "hen"
+  ],
+  "kisten": [
+   "k15"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": null
+ },
+ "scheinen": {
+  "wort": "scheinen",
+  "wortart": "verb",
+  "praesens": [
+   "scheine",
+   "scheinst",
+   "scheint",
+   "scheinen",
+   "scheint",
+   "scheinen"
+  ],
+  "partizip": "geschienen",
+  "hilfsverb": "haben",
+  "trennbar": false,
+  "silben": [
+   "schei",
+   "nen"
+  ],
+  "kisten": [
+   "k15"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": null
+ },
+ "himmel": {
+  "wort": "Himmel",
+  "wortart": "nomen",
+  "genus": "m",
+  "silben": [
+   "Him",
+   "mel"
+  ],
+  "anlaut": "H",
+  "plural": "Himmel",
+  "plMuster": "0",
+  "plSilben": [
+   "Him",
+   "mel"
+  ],
+  "kisten": [
+   "k15"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": null,
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [],
+  "verwechselbar": []
  }
 }

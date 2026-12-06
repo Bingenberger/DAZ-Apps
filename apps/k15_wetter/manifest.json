@@ -1,0 +1,13 @@
+{
+  "index": true,
+  "id": "k15",
+  "file": "k15_wetter.html",
+  "title": "Wetter und Jahreszeiten",
+  "subtitle": "Themenkiste: Wetter, Jahreszeiten",
+  "logik": "_kiste",
+  "inhalt": "kisten/k15.json",
+  "regal": "themen",
+  "ohneModes": [
+    "liesmach"
+  ]
+}

@@ -1,0 +1,1024 @@
+{
+ "id": "k15",
+ "titel": "Wetter und Jahreszeiten",
+ "gruppe": "Wetter",
+ "grundFremd": "Das hat nichts mit dem Wetter zu tun.",
+ "wortarten": [
+  "nomen",
+  "adjektiv"
+ ],
+ "pakete": {
+  "N1": [
+   [
+    "sonne",
+    "wolke",
+    "regen",
+    "wind",
+    "warm"
+   ],
+   [
+    "schnee",
+    "kalt",
+    "sandale",
+    "fruehling",
+    "sommer",
+    "herbst",
+    "winter"
+   ]
+  ],
+  "N2": [
+   [
+    "sonne",
+    "wolke",
+    "regen",
+    "wind",
+    "warm",
+    "schnee",
+    "kalt"
+   ],
+   [
+    "fruehling",
+    "sommer",
+    "herbst",
+    "winter",
+    "nass",
+    "windig",
+    "sandale"
+   ],
+   [
+    "gewitter",
+    "blitz",
+    "nebel",
+    "eis",
+    "regenschirm"
+   ]
+  ]
+ },
+ "klein": [],
+ "ohneMehrzahl": [
+  "sonne"
+ ],
+ "bildMehrere": [
+  "sandale"
+ ],
+ "vorlagen": [
+  {
+   "id": "das_ist",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "subj",
+     "text": "das"
+    },
+    {
+     "rolle": "verb",
+     "text": "ist"
+    },
+    {
+     "rolle": "obj",
+     "slot": "n",
+     "kasus": "nom",
+     "art": "best"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "sonne",
+      "regen",
+      "schnee",
+      "wind",
+      "wolke",
+      "fruehling",
+      "sommer",
+      "herbst",
+      "winter",
+      "gewitter",
+      "blitz",
+      "nebel",
+      "eis",
+      "regenschirm"
+     ]
+    }
+   }
+  },
+  {
+   "id": "heute_scheint",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "zeit",
+     "text": "heute"
+    },
+    {
+     "rolle": "verb",
+     "text": "scheint"
+    },
+    {
+     "rolle": "subj",
+     "slot": "n",
+     "kasus": "nom",
+     "art": "best"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "sonne"
+     ]
+    }
+   }
+  },
+  {
+   "id": "heute_weht",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "zeit",
+     "text": "heute"
+    },
+    {
+     "rolle": "verb",
+     "text": "weht"
+    },
+    {
+     "rolle": "subj",
+     "slot": "n",
+     "kasus": "nom",
+     "art": "best"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "wind"
+     ]
+    }
+   }
+  },
+  {
+   "id": "es_ist",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "subj",
+     "text": "es"
+    },
+    {
+     "rolle": "verb",
+     "text": "ist"
+    },
+    {
+     "rolle": "obj",
+     "slot": "n"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "adjektiv",
+     "nur": [
+      "warm",
+      "kalt"
+     ]
+    }
+   }
+  },
+  {
+   "id": "ich_sehe",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "subj",
+     "text": "ich"
+    },
+    {
+     "rolle": "verb",
+     "text": "sehe"
+    },
+    {
+     "rolle": "obj",
+     "slot": "n",
+     "kasus": "akk",
+     "art": "best"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "sonne",
+      "wolke",
+      "schnee",
+      "regen"
+     ]
+    }
+   }
+  },
+  {
+   "id": "ich_mag",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "subj",
+     "text": "ich"
+    },
+    {
+     "rolle": "verb",
+     "text": "mag"
+    },
+    {
+     "rolle": "obj",
+     "slot": "n",
+     "kasus": "akk",
+     "art": "best"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "fruehling",
+      "sommer",
+      "herbst",
+      "winter",
+      "sonne",
+      "schnee",
+      "regen"
+     ]
+    }
+   }
+  },
+  {
+   "id": "trage",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "subj",
+     "text": "ich"
+    },
+    {
+     "rolle": "verb",
+     "text": "trage"
+    },
+    {
+     "rolle": "obj",
+     "slot": "n",
+     "kasus": "akk",
+     "art": "ohne",
+     "zahl": "pl"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "sandale"
+     ]
+    }
+   }
+  },
+  {
+   "id": "ist_schoen",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "subj",
+     "slot": "n",
+     "kasus": "nom",
+     "art": "best"
+    },
+    {
+     "rolle": "verb",
+     "text": "ist"
+    },
+    {
+     "rolle": "adj",
+     "text": "schön"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "fruehling",
+      "sommer",
+      "herbst",
+      "winter"
+     ]
+    }
+   }
+  },
+  {
+   "id": "sommer_trage",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "zeit",
+     "text": "im Sommer"
+    },
+    {
+     "rolle": "verb",
+     "text": "trage"
+    },
+    {
+     "rolle": "subj",
+     "text": "ich"
+    },
+    {
+     "rolle": "obj",
+     "slot": "n",
+     "kasus": "akk",
+     "art": "ohne",
+     "zahl": "pl"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "sandale"
+     ]
+    }
+   }
+  },
+  {
+   "id": "fruehling_regnet",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "zeit",
+     "slot": "n",
+     "kasus": "dat",
+     "art": "best",
+     "praep": "in"
+    },
+    {
+     "rolle": "verb",
+     "text": "regnet"
+    },
+    {
+     "rolle": "subj",
+     "text": "es"
+    },
+    {
+     "rolle": "adv",
+     "text": "viel"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "fruehling"
+     ]
+    }
+   }
+  },
+  {
+   "id": "winter_schneit",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "zeit",
+     "slot": "n",
+     "kasus": "dat",
+     "art": "best",
+     "praep": "in"
+    },
+    {
+     "rolle": "verb",
+     "text": "schneit"
+    },
+    {
+     "rolle": "subj",
+     "text": "es"
+    },
+    {
+     "rolle": "ort",
+     "text": "in den Bergen"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "winter"
+     ]
+    }
+   }
+  },
+  {
+   "id": "herbst_fallen",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "zeit",
+     "slot": "n",
+     "kasus": "dat",
+     "art": "best",
+     "praep": "in"
+    },
+    {
+     "rolle": "verb",
+     "text": "fallen"
+    },
+    {
+     "rolle": "subj",
+     "text": "die Blätter"
+    },
+    {
+     "rolle": "ort",
+     "text": "von den Bäumen"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "herbst"
+     ]
+    }
+   }
+  },
+  {
+   "id": "sommer_warm",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "zeit",
+     "slot": "n",
+     "kasus": "dat",
+     "art": "best",
+     "praep": "in"
+    },
+    {
+     "rolle": "verb",
+     "text": "ist"
+    },
+    {
+     "rolle": "subj",
+     "text": "es"
+    },
+    {
+     "rolle": "adj",
+     "text": "warm"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "sommer"
+     ]
+    }
+   }
+  },
+  {
+   "id": "herbst_windig",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "zeit",
+     "text": "im Herbst"
+    },
+    {
+     "rolle": "verb",
+     "text": "ist"
+    },
+    {
+     "rolle": "subj",
+     "text": "es"
+    },
+    {
+     "rolle": "obj",
+     "slot": "n"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "adjektiv",
+     "nur": [
+      "windig"
+     ]
+    }
+   }
+  },
+  {
+   "id": "regen_nass",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "zeit",
+     "text": "nach dem Regen"
+    },
+    {
+     "rolle": "verb",
+     "text": "ist"
+    },
+    {
+     "rolle": "subj",
+     "text": "die Straße"
+    },
+    {
+     "rolle": "obj",
+     "slot": "n"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "adjektiv",
+     "nur": [
+      "nass"
+     ]
+    }
+   }
+  },
+  {
+   "id": "gewitter_bleiben",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "zeit",
+     "slot": "n",
+     "kasus": "dat",
+     "art": "ohne",
+     "praep": "bei"
+    },
+    {
+     "rolle": "verb",
+     "text": "bleiben"
+    },
+    {
+     "rolle": "subj",
+     "text": "wir"
+    },
+    {
+     "rolle": "ort",
+     "text": "im Haus"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "gewitter"
+     ]
+    }
+   }
+  },
+  {
+   "id": "blitz_sehe",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "zeit",
+     "text": "bei Gewitter"
+    },
+    {
+     "rolle": "verb",
+     "text": "sehe"
+    },
+    {
+     "rolle": "subj",
+     "text": "ich"
+    },
+    {
+     "rolle": "obj",
+     "slot": "n",
+     "kasus": "akk",
+     "art": "unbest"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "blitz"
+     ]
+    }
+   }
+  },
+  {
+   "id": "nebel_sehe",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "ort",
+     "slot": "n",
+     "kasus": "dat",
+     "art": "best",
+     "praep": "in"
+    },
+    {
+     "rolle": "verb",
+     "text": "sehe"
+    },
+    {
+     "rolle": "subj",
+     "text": "ich"
+    },
+    {
+     "rolle": "obj",
+     "text": "nicht viel"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "nebel"
+     ]
+    }
+   }
+  },
+  {
+   "id": "eis_wird",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "zeit",
+     "text": "im Winter"
+    },
+    {
+     "rolle": "verb",
+     "text": "wird"
+    },
+    {
+     "rolle": "subj",
+     "text": "das Wasser"
+    },
+    {
+     "rolle": "obj",
+     "slot": "n",
+     "kasus": "dat",
+     "art": "ohne",
+     "praep": "zu"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "eis"
+     ]
+    }
+   }
+  },
+  {
+   "id": "schirm_nehme",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "zeit",
+     "text": "bei Regen"
+    },
+    {
+     "rolle": "verb",
+     "text": "nehme"
+    },
+    {
+     "rolle": "subj",
+     "text": "ich"
+    },
+    {
+     "rolle": "obj",
+     "slot": "n",
+     "kasus": "akk",
+     "art": "unbest"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "regenschirm"
+     ]
+    }
+   }
+  }
+ ],
+ "aussagen": {
+  "N1": [
+   "das_ist"
+  ],
+  "N2": [
+   "das_ist"
+  ]
+ },
+ "luecken": {
+  "N1": [
+   "ich_mag",
+   "ich_sehe"
+  ],
+  "N2": [
+   "ich_mag",
+   "ich_sehe",
+   "schirm_nehme",
+   "blitz_sehe"
+  ]
+ },
+ "satzbau": {
+  "N1": [
+   "heute_scheint",
+   "heute_weht",
+   "es_ist",
+   "ich_sehe",
+   "ich_mag",
+   "trage",
+   "ist_schoen"
+  ],
+  "N2": [
+   "sommer_trage",
+   "fruehling_regnet",
+   "winter_schneit",
+   "herbst_fallen",
+   "sommer_warm",
+   "herbst_windig",
+   "regen_nass",
+   "gewitter_bleiben",
+   "blitz_sehe",
+   "nebel_sehe",
+   "eis_wird",
+   "schirm_nehme"
+  ]
+ },
+ "anweisungen": {
+  "N1": [],
+  "N2": []
+ },
+ "szene": {
+  "orte": [],
+  "dinge": []
+ },
+ "passtNicht": [
+  {
+   "woerter": [
+    "sonne",
+    "wolke",
+    "wind",
+    "apfel"
+   ],
+   "aus": "apfel",
+   "grund": "fremd",
+   "niveau": [
+    1,
+    2
+   ]
+  },
+  {
+   "woerter": [
+    "fruehling",
+    "sommer",
+    "herbst",
+    "tisch"
+   ],
+   "aus": "tisch",
+   "grund": "fremd",
+   "niveau": [
+    1,
+    2
+   ]
+  },
+  {
+   "woerter": [
+    "regen",
+    "schnee",
+    "sonne",
+    "hose"
+   ],
+   "aus": "hose",
+   "grund": "fremd",
+   "niveau": [
+    1,
+    2
+   ]
+  },
+  {
+   "woerter": [
+    "winter",
+    "sommer",
+    "wind",
+    "ball"
+   ],
+   "aus": "ball",
+   "grund": "fremd",
+   "niveau": [
+    1,
+    2
+   ]
+  },
+  {
+   "woerter": [
+    "wolke",
+    "herbst",
+    "fruehling",
+    "auto"
+   ],
+   "aus": "auto",
+   "grund": "fremd",
+   "niveau": [
+    1,
+    2
+   ]
+  },
+  {
+   "woerter": [
+    "gewitter",
+    "nebel",
+    "regenschirm",
+    "seife"
+   ],
+   "aus": "seife",
+   "grund": "fremd",
+   "niveau": [
+    2
+   ]
+  },
+  {
+   "woerter": [
+    "eis",
+    "blitz",
+    "nebel",
+    "teddy"
+   ],
+   "aus": "teddy",
+   "grund": "fremd",
+   "niveau": [
+    2
+   ]
+  }
+ ],
+ "gruppen": {},
+ "texte": {
+  "N1": [
+   {
+    "id": "wetterheute",
+    "titel": "Das Wetter heute",
+    "saetze": [
+     "Heute ist es kalt.",
+     "Der Wind weht.",
+     "Am Himmel ist eine Wolke.",
+     "Es regnet.",
+     "Dann scheint die Sonne.",
+     "Jetzt ist es warm."
+    ],
+    "fragen": [
+     {
+      "frage": "Was weht?",
+      "art": "bild",
+      "antworten": [
+       "wind",
+       "sonne",
+       "schnee"
+      ],
+      "richtig": "wind",
+      "stelle": [
+       1
+      ],
+      "ebene": "lokal"
+     },
+     {
+      "frage": "Was scheint dann?",
+      "art": "bild",
+      "antworten": [
+       "sonne",
+       "wind",
+       "schnee"
+      ],
+      "richtig": "sonne",
+      "stelle": [
+       4
+      ],
+      "ebene": "lokal"
+     },
+     {
+      "frage": "Wie ist es jetzt?",
+      "art": "bild",
+      "antworten": [
+       "warm",
+       "kalt",
+       "schnee"
+      ],
+      "richtig": "warm",
+      "stelle": [
+       5
+      ],
+      "ebene": "lokal"
+     }
+    ],
+    "neu": {
+     "regnet": "regnen",
+     "weht": "wehen",
+     "Himmel": "himmel",
+     "scheint": "scheinen"
+    }
+   }
+  ],
+  "N2": [
+   {
+    "id": "imwinter",
+    "titel": "Im Winter",
+    "saetze": [
+     "Im Winter ist es kalt.",
+     "Es schneit.",
+     "Dann ist der Schulhof weiß.",
+     "Auf dem Wasser ist Eis.",
+     "Am Morgen ist Nebel.",
+     "Dann sieht Mira den Schulhof nicht.",
+     "Mira zieht eine Jacke an.",
+     "Sie hat auch eine Mütze und einen Schal.",
+     "Sie spielt mit den Kindern im Schnee.",
+     "Danach sind ihre Handschuhe nass.",
+     "Im Frühling ist es warm."
+    ],
+    "fragen": [
+     {
+      "frage": "Worum geht es?",
+      "art": "auswahl",
+      "antworten": [
+       "Der Text erzählt vom Winter.",
+       "Die Kinder gehen schwimmen.",
+       "Mira hat Geburtstag."
+      ],
+      "richtig": 0,
+      "stelle": [
+       0
+      ],
+      "ebene": "global"
+     },
+     {
+      "frage": "Was ist auf dem Wasser?",
+      "art": "bild",
+      "antworten": [
+       "eis",
+       "nebel",
+       "blitz"
+      ],
+      "richtig": "eis",
+      "stelle": [
+       3
+      ],
+      "ebene": "lokal"
+     },
+     {
+      "frage": "Was ist am Morgen?",
+      "art": "bild",
+      "antworten": [
+       "nebel",
+       "gewitter",
+       "regenschirm"
+      ],
+      "richtig": "nebel",
+      "stelle": [
+       4
+      ],
+      "ebene": "lokal"
+     },
+     {
+      "frage": "Im Winter ist es warm.",
+      "art": "rf",
+      "antworten": [],
+      "richtig": false,
+      "stelle": [
+       0
+      ],
+      "ebene": "lokal"
+     },
+     {
+      "frage": "Warum sind Miras Handschuhe nass?",
+      "art": "auswahl",
+      "antworten": [
+       "Sie hat im Schnee gespielt.",
+       "Es ist sehr heiß.",
+       "Sie hat Suppe gegessen."
+      ],
+      "richtig": 0,
+      "stelle": [
+       8,
+       9
+      ],
+      "ebene": "schluss"
+     }
+    ],
+    "neu": {
+     "schneit": "schneien",
+     "Schulhof": "schulhof",
+     "weiß": "weiss",
+     "Wasser": "wasser",
+     "Morgen": "morgen",
+     "sieht": "sehen",
+     "zieht": "anziehen",
+     "Jacke": "jacke",
+     "Mütze": "muetze",
+     "Schal": "schal",
+     "spielt": "spielen",
+     "Kindern": "kind",
+     "Handschuhe": "handschuh"
+    }
+   }
+  ]
+ }
+}
