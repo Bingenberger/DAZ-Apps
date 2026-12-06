@@ -12452,5 +12452,46 @@
   "verwechselbar": [
    "waschen"
   ]
+ },
+ "gesund": {
+  "wort": "gesund",
+  "wortart": "adjektiv",
+  "steigerbar": true,
+  "silben": [
+   "ge",
+   "sund"
+  ],
+  "kisten": [
+   "k13"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 2,
+  "bild": null,
+  "komparativ": "gesünder"
+ },
+ "bleiben": {
+  "wort": "bleiben",
+  "wortart": "verb",
+  "praesens": [
+   "bleibe",
+   "bleibst",
+   "bleibt",
+   "bleiben",
+   "bleibt",
+   "bleiben"
+  ],
+  "partizip": "geblieben",
+  "hilfsverb": "sein",
+  "trennbar": false,
+  "silben": [
+   "blei",
+   "ben"
+  ],
+  "kisten": [
+   "k13"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 2,
+  "bild": null
  }
 }

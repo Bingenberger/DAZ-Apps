@@ -1,0 +1,13 @@
+{
+  "index": true,
+  "id": "k13",
+  "file": "k13_gesundheit.html",
+  "title": "Gesundheit und Körperpflege",
+  "subtitle": "Themenkiste: krank sein, beim Arzt, Hygiene",
+  "logik": "_kiste",
+  "inhalt": "kisten/k13.json",
+  "regal": "themen",
+  "ohneModes": [
+    "liesmach"
+  ]
+}

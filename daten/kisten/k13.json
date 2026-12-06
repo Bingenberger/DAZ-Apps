@@ -1,0 +1,748 @@
+{
+ "id": "k13",
+ "titel": "Gesundheit und Körperpflege",
+ "gruppe": "Gesundheit",
+ "grundFremd": "Das hat nichts mit Gesundheit zu tun.",
+ "wortarten": [
+  "nomen",
+  "verb",
+  "adjektiv"
+ ],
+ "pakete": {
+  "N1": [
+   [
+    "zahnbuerste",
+    "seife",
+    "handtuch",
+    "aerztin"
+   ],
+   [
+    "arzt",
+    "pflaster",
+    "krank",
+    "waschen"
+   ]
+  ],
+  "N2": [
+   [
+    "zahnbuerste",
+    "seife",
+    "handtuch",
+    "husten",
+    "fieber"
+   ],
+   [
+    "arzt",
+    "aerztin",
+    "pflaster",
+    "krankenhaus",
+    "schnupfen",
+    "bauchschmerzen"
+   ],
+   [
+    "krank",
+    "waschen",
+    "duschen",
+    "kaemmen",
+    "medikament"
+   ]
+  ]
+ },
+ "klein": [],
+ "ohneMehrzahl": [],
+ "bildMehrere": [],
+ "vorlagen": [
+  {
+   "id": "das_ist",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "subj",
+     "text": "das"
+    },
+    {
+     "rolle": "verb",
+     "text": "ist"
+    },
+    {
+     "rolle": "obj",
+     "slot": "n",
+     "kasus": "nom",
+     "art": "unbest"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "kiste": true,
+     "ohne": [
+      "fieber",
+      "husten",
+      "schnupfen",
+      "bauchschmerzen"
+     ]
+    }
+   }
+  },
+  {
+   "id": "ich_bin_krank",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "subj",
+     "text": "ich"
+    },
+    {
+     "rolle": "verb",
+     "text": "bin"
+    },
+    {
+     "rolle": "adj",
+     "slot": "n",
+     "kasus": "nom",
+     "art": "best"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "adjektiv",
+     "nur": [
+      "krank"
+     ]
+    }
+   }
+  },
+  {
+   "id": "ich_brauche",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "subj",
+     "text": "ich"
+    },
+    {
+     "rolle": "verb",
+     "text": "brauche"
+    },
+    {
+     "rolle": "obj",
+     "slot": "n",
+     "kasus": "akk",
+     "art": "unbest"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "pflaster",
+      "handtuch",
+      "zahnbuerste",
+      "seife",
+      "medikament"
+     ]
+    }
+   }
+  },
+  {
+   "id": "arzt_hilft",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "subj",
+     "slot": "n",
+     "kasus": "nom",
+     "art": "best"
+    },
+    {
+     "rolle": "verb",
+     "text": "hilft"
+    },
+    {
+     "rolle": "obj",
+     "text": "mir"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "arzt",
+      "aerztin"
+     ]
+    }
+   }
+  },
+  {
+   "id": "ich_wasche",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "subj",
+     "text": "ich"
+    },
+    {
+     "rolle": "verb",
+     "slot": "n",
+     "form": "ich"
+    },
+    {
+     "rolle": "obj",
+     "text": "meine Hände"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "verb",
+     "nur": [
+      "waschen"
+     ]
+    }
+   }
+  },
+  {
+   "id": "mit_krank",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "adv",
+     "slot": "n",
+     "kasus": "dat",
+     "art": "ohne",
+     "praep": "mit"
+    },
+    {
+     "rolle": "verb",
+     "text": "bleibe"
+    },
+    {
+     "rolle": "subj",
+     "text": "ich"
+    },
+    {
+     "rolle": "ort",
+     "text": "zu Hause"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "fieber",
+      "husten",
+      "schnupfen"
+     ]
+    }
+   }
+  },
+  {
+   "id": "bauch_bleibe",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "adv",
+     "slot": "n",
+     "kasus": "dat",
+     "art": "ohne",
+     "praep": "mit",
+     "zahl": "pl"
+    },
+    {
+     "rolle": "verb",
+     "text": "bleibe"
+    },
+    {
+     "rolle": "subj",
+     "text": "ich"
+    },
+    {
+     "rolle": "ort",
+     "text": "zu Hause"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "bauchschmerzen"
+     ]
+    }
+   }
+  },
+  {
+   "id": "ich_habe_krank",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "subj",
+     "text": "ich"
+    },
+    {
+     "rolle": "verb",
+     "text": "habe"
+    },
+    {
+     "rolle": "obj",
+     "slot": "n",
+     "kasus": "akk",
+     "art": "ohne"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "fieber",
+      "husten",
+      "schnupfen"
+     ]
+    }
+   }
+  },
+  {
+   "id": "zum_arzt",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "zeit",
+     "text": "heute"
+    },
+    {
+     "rolle": "verb",
+     "text": "gehe"
+    },
+    {
+     "rolle": "subj",
+     "text": "ich"
+    },
+    {
+     "rolle": "ort",
+     "slot": "n",
+     "kasus": "dat",
+     "art": "best",
+     "praep": "zu"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "arzt",
+      "aerztin"
+     ]
+    }
+   }
+  },
+  {
+   "id": "arbeitet",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "subj",
+     "slot": "n",
+     "kasus": "nom",
+     "art": "best"
+    },
+    {
+     "rolle": "verb",
+     "text": "arbeitet"
+    },
+    {
+     "rolle": "zeit",
+     "text": "heute"
+    },
+    {
+     "rolle": "ort",
+     "text": "im Krankenhaus"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "arzt",
+      "aerztin"
+     ]
+    }
+   }
+  },
+  {
+   "id": "dusche",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "zeit",
+     "text": "jeden Abend"
+    },
+    {
+     "rolle": "verb",
+     "slot": "n",
+     "form": "ich"
+    },
+    {
+     "rolle": "subj",
+     "text": "ich"
+    },
+    {
+     "rolle": "adv",
+     "text": "mit Seife"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "verb",
+     "nur": [
+      "duschen"
+     ]
+    }
+   }
+  },
+  {
+   "id": "kaemme",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "zeit",
+     "text": "jeden Morgen"
+    },
+    {
+     "rolle": "verb",
+     "slot": "n",
+     "form": "ich"
+    },
+    {
+     "rolle": "subj",
+     "text": "ich"
+    },
+    {
+     "rolle": "obj",
+     "text": "meine Haare"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "verb",
+     "nur": [
+      "kaemmen"
+     ]
+    }
+   }
+  }
+ ],
+ "aussagen": {
+  "N1": [
+   "das_ist",
+   "ich_brauche"
+  ],
+  "N2": [
+   "das_ist",
+   "ich_brauche",
+   "ich_habe_krank"
+  ]
+ },
+ "luecken": {
+  "N1": [
+   "das_ist",
+   "ich_brauche",
+   "arzt_hilft"
+  ],
+  "N2": [
+   "das_ist",
+   "ich_brauche",
+   "arzt_hilft",
+   "arbeitet"
+  ]
+ },
+ "satzbau": {
+  "N1": [
+   "ich_bin_krank",
+   "ich_brauche",
+   "arzt_hilft",
+   "ich_wasche"
+  ],
+  "N2": [
+   "mit_krank",
+   "bauch_bleibe",
+   "zum_arzt",
+   "arbeitet",
+   "dusche",
+   "kaemme"
+  ]
+ },
+ "anweisungen": {
+  "N1": [],
+  "N2": []
+ },
+ "szene": {
+  "orte": [],
+  "dinge": []
+ },
+ "texte": {
+  "N1": [
+   {
+    "id": "arzt",
+    "titel": "Beim Arzt",
+    "saetze": [
+     "Elif ist krank.",
+     "Sie hat Fieber.",
+     "Elif und Mama gehen zum Arzt.",
+     "Der Arzt gibt Elif ein Medikament.",
+     "Dann schläft Elif im Bett."
+    ],
+    "fragen": [
+     {
+      "frage": "Was hat Elif?",
+      "art": "bild",
+      "antworten": [
+       "fieber",
+       "pflaster",
+       "zahnbuerste"
+      ],
+      "richtig": "fieber",
+      "stelle": [
+       1
+      ],
+      "ebene": "lokal"
+     },
+     {
+      "frage": "Zu wem gehen Elif und Mama?",
+      "art": "bild",
+      "antworten": [
+       "arzt",
+       "krankenhaus",
+       "handtuch"
+      ],
+      "richtig": "arzt",
+      "stelle": [
+       2
+      ],
+      "ebene": "lokal"
+     },
+     {
+      "frage": "Was gibt der Arzt Elif?",
+      "art": "bild",
+      "antworten": [
+       "medikament",
+       "pflaster",
+       "seife"
+      ],
+      "richtig": "medikament",
+      "stelle": [
+       3
+      ],
+      "ebene": "lokal"
+     }
+    ],
+    "neu": {
+     "Mama": "mama",
+     "gehen": "gehen",
+     "gibt": "geben",
+     "schläft": "schlafen",
+     "Bett": "bett"
+    }
+   }
+  ],
+  "N2": [
+   {
+    "id": "gesund",
+    "titel": "Gesund bleiben",
+    "saetze": [
+     "Ben ist krank.",
+     "Er hat Husten und Schnupfen.",
+     "Ben hat auch Bauchschmerzen und bleibt im Bett.",
+     "Er geht nicht in die Schule.",
+     "Mama gibt ihm Wasser.",
+     "Dann gehen Ben und Mama zur Ärztin.",
+     "Die Ärztin sagt: „Du bleibst im Bett und schläfst.“",
+     "Jetzt ist Ben gesund.",
+     "Er wäscht seine Hände mit Seife.",
+     "Dann bleibt er gesund."
+    ],
+    "fragen": [
+     {
+      "frage": "Worum geht es?",
+      "art": "auswahl",
+      "antworten": [
+       "Ben ist krank und wird wieder gesund.",
+       "Ben spielt Fußball.",
+       "Ben hat einen Hund."
+      ],
+      "richtig": 0,
+      "stelle": [
+       0,
+       7
+      ],
+      "ebene": "global"
+     },
+     {
+      "frage": "Was hat Ben auch?",
+      "art": "bild",
+      "antworten": [
+       "bauchschmerzen",
+       "fieber",
+       "pflaster"
+      ],
+      "richtig": "bauchschmerzen",
+      "stelle": [
+       2
+      ],
+      "ebene": "lokal"
+     },
+     {
+      "frage": "Zu wem gehen Ben und Mama?",
+      "art": "bild",
+      "antworten": [
+       "aerztin",
+       "krankenhaus",
+       "zahnbuerste"
+      ],
+      "richtig": "aerztin",
+      "stelle": [
+       5
+      ],
+      "ebene": "lokal"
+     },
+     {
+      "frage": "Ben geht in die Schule.",
+      "art": "rf",
+      "antworten": [],
+      "richtig": false,
+      "stelle": [
+       3
+      ],
+      "ebene": "lokal"
+     },
+     {
+      "frage": "Warum wäscht Ben seine Hände mit Seife?",
+      "art": "auswahl",
+      "antworten": [
+       "Er will gesund bleiben.",
+       "Seine Hände sind blau.",
+       "Er geht ins Krankenhaus."
+      ],
+      "richtig": 0,
+      "stelle": [
+       8,
+       9
+      ],
+      "ebene": "schluss"
+     }
+    ],
+    "neu": {
+     "bleibt": "bleiben",
+     "bleibst": "bleiben",
+     "geht": "gehen",
+     "gehen": "gehen",
+     "Schule": "schule",
+     "Mama": "mama",
+     "gibt": "geben",
+     "Wasser": "wasser",
+     "Bett": "bett",
+     "sagt": "sagen",
+     "schläfst": "schlafen",
+     "gesund": "gesund",
+     "Hände": "hand"
+    }
+   }
+  ]
+ },
+ "passtNicht": [
+  {
+   "woerter": [
+    "zahnbuerste",
+    "seife",
+    "handtuch",
+    "gabel"
+   ],
+   "aus": "gabel",
+   "grund": "fremd",
+   "niveau": [
+    1,
+    2
+   ]
+  },
+  {
+   "woerter": [
+    "seife",
+    "handtuch",
+    "pflaster",
+    "ball"
+   ],
+   "aus": "ball",
+   "grund": "fremd",
+   "niveau": [
+    1,
+    2
+   ]
+  },
+  {
+   "woerter": [
+    "zahnbuerste",
+    "seife",
+    "pflaster",
+    "hose"
+   ],
+   "aus": "hose",
+   "grund": "fremd",
+   "niveau": [
+    1,
+    2
+   ]
+  },
+  {
+   "woerter": [
+    "handtuch",
+    "pflaster",
+    "zahnbuerste",
+    "apfel"
+   ],
+   "aus": "apfel",
+   "grund": "fremd",
+   "niveau": [
+    1,
+    2
+   ]
+  },
+  {
+   "woerter": [
+    "seife",
+    "zahnbuerste",
+    "handtuch",
+    "auto"
+   ],
+   "aus": "auto",
+   "grund": "fremd",
+   "niveau": [
+    1,
+    2
+   ]
+  },
+  {
+   "woerter": [
+    "fieber",
+    "husten",
+    "schnupfen",
+    "tisch"
+   ],
+   "aus": "tisch",
+   "grund": "fremd",
+   "niveau": [
+    2
+   ]
+  },
+  {
+   "woerter": [
+    "medikament",
+    "pflaster",
+    "krankenhaus",
+    "schaukel"
+   ],
+   "aus": "schaukel",
+   "grund": "fremd",
+   "niveau": [
+    2
+   ]
+  }
+ ],
+ "gruppen": {}
+}
