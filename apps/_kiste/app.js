@@ -270,7 +270,7 @@
   FORMEN.artikel = {
     passt: nomenEinzahl,
     make(id, lp, rng, level, opt) {
-      const e = W(id), sub = (opt && opt.sub) || (lp === 'S' && !(KISTE.ohneMehrzahl || []).includes(id) && rng.next() < 0.3 ? 'unbest' : 'best');      // DaZ K7: nie „ein Wasser“
+      const e = W(id), sub = (opt && opt.sub) || (lp === 'S' && !e.nurEinzahl && !(KISTE.ohneMehrzahl || []).includes(id) && rng.next() < 0.3 ? 'unbest' : 'best');      // DaZ K7: nie „ein Wasser“; Final K15: nurEinzahl nie „ein Eis/ein Fieber/ein Mathe“
       const solution = sub === 'unbest' ? (e.genus === 'f' ? 'eine' : 'ein') : e.genus;
       return aufgabe('artikel', id, { prompt: t('p.artikel' + (sub === 'unbest' ? '.unbest' : '')), say: e.wort, spoken: t('p.artikel') + ' ' + e.wort, solution,
         key: 'artikel:' + id + ':' + sub, data: { id, sub, ablenker: [] }, hints: hinweise('artikel', id, t('h1.artikel')),

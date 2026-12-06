@@ -711,6 +711,54 @@ test('k14: Wochentage ohne Artikel, trennbares Verb, jede Vorlage erscheint, äh
     assert.ok((woerter[x].verwechselbar || []).includes(y) && (woerter[y].verwechselbar || []).includes(x), x + '/' + y);
 });
 
+test('k15: unpersönliches es, ohne Artikel, jede Vorlage erscheint, ähnliche Bilder, Kartenzahl', () => {
+  const k15 = KISTEN.find(k => k.id === 'k15');
+  assert.ok(k15, 'daten/kisten/k15.json fehlt');
+  const V = id => k15.vorlagen.find(x => x.id === id);
+  const ref = (id, n) => referenz(V(id), { n });
+  assert.strictEqual(ref('das_ist', 'sonne'), 'Das ist die Sonne.');
+  assert.strictEqual(ref('das_ist', 'gewitter'), 'Das ist das Gewitter.');
+  assert.strictEqual(ref('heute_scheint', 'sonne'), 'Heute scheint die Sonne.');
+  assert.strictEqual(ref('heute_weht', 'wind'), 'Heute weht der Wind.');
+  assert.strictEqual(ref('es_ist', 'kalt'), 'Es ist kalt.');
+  assert.strictEqual(ref('ich_sehe', 'wolke'), 'Ich sehe die Wolke.');
+  assert.strictEqual(ref('ich_mag', 'sommer'), 'Ich mag den Sommer.');
+  assert.strictEqual(ref('ich_mag', 'sonne'), 'Ich mag die Sonne.');
+  assert.strictEqual(ref('ist_schoen', 'fruehling'), 'Der Frühling ist schön.');
+  assert.strictEqual(ref('trage', 'sandale'), 'Ich trage Sandalen.');
+  assert.strictEqual(ref('sommer_trage', 'sandale'), 'Im Sommer trage ich Sandalen.');
+  assert.ok(k15.bildMehrere.includes('sandale'), 'Sandalen-Bild zeigt ein Paar (Final K6) – keine Mehrzahl-Aufgabe');
+  assert.strictEqual(ref('fruehling_regnet', 'fruehling'), 'Im Frühling regnet es viel.');
+  assert.strictEqual(ref('winter_schneit', 'winter'), 'Im Winter schneit es in den Bergen.');
+  assert.strictEqual(ref('herbst_fallen', 'herbst'), 'Im Herbst fallen die Blätter von den Bäumen.');
+  assert.strictEqual(ref('sommer_warm', 'sommer'), 'Im Sommer ist es warm.');
+  assert.strictEqual(ref('herbst_windig', 'windig'), 'Im Herbst ist es windig.');
+  assert.strictEqual(ref('regen_nass', 'nass'), 'Nach dem Regen ist die Straße nass.');
+  assert.strictEqual(ref('gewitter_bleiben', 'gewitter'), 'Bei Gewitter bleiben wir im Haus.');
+  assert.strictEqual(ref('blitz_sehe', 'blitz'), 'Bei Gewitter sehe ich einen Blitz.');
+  assert.strictEqual(ref('nebel_sehe', 'nebel'), 'Im Nebel sehe ich nicht viel.');
+  assert.strictEqual(ref('eis_wird', 'eis'), 'Im Winter wird das Wasser zu Eis.');
+  assert.strictEqual(ref('schirm_nehme', 'regenschirm'), 'Bei Regen nehme ich einen Regenschirm.');
+  for (const lv of ['N1', 'N2']) assert.deepStrictEqual(k15.aussagen[lv], ['das_ist'], 'Stimmt das? nur über das Bild (Final K14)');
+  for (const lv of ['N1', 'N2']) for (const id of k15.satzbau[lv]) assert.ok(!V(id).teile.some(t => ['sehr', 'immer', 'oft', 'schnell'].includes(t.text)), id + ': Adverb-Karte (Final K14)');
+  assert.deepStrictEqual(k15.wortarten, ['nomen', 'adjektiv'], 'regnen/schneien teilen das Bild mit Regen/Schnee – keine Verb-Bildkarte');
+  const karten = id => { const v = KI.vorlage(V(id), k15, woerter); return G.satz(v, G.belegungen(v, Object.keys(woerter), woerter)[0], woerter).karten.length; };
+  assert.ok(k15.satzbau.N1.every(id => karten(id) === 3), 'Satzbau N1: 3 Karten');
+  assert.ok(k15.satzbau.N2.every(id => karten(id) >= 4 && karten(id) <= 6), 'Satzbau N2: 4–6 Karten');
+  for (const feld of ['aussagen', 'luecken', 'satzbau']) for (const lv of ['N1', 'N2']) for (const id of k15[feld][lv]) {
+    const d = V(id).slots.n, pool = k15.pakete[lv].flat();
+    assert.ok(d.nur.some(x => pool.includes(x)), feld + ' ' + lv + ': ' + id + ' erscheint nie');
+  }
+  for (const lv of ['N1', 'N2']) {
+    for (const id of k15.aussagen[lv]) { const d = V(id).slots.n; assert.ok(d.nur.some(a => d.nur.some(b => a !== b && !(woerter[a].verwechselbar || []).includes(b))), id + ': immer „ja“'); }
+    for (const id of k15.luecken[lv]) assert.ok(V(id).teile.every(t => !t.slot || (t.art !== 'ohne' && !t.praep)), id + ': Lücke ohne Artikel oder mit Verschmelzung');
+    assert.ok(['nomen', 'adjektiv'].every(wa => k15.pakete[lv][0].some(id => woerter[id].wortart === wa)), lv + ': erstes Paket mit Nomen und Adjektiv');
+  }
+  for (const tx of k15.texte.N1.concat(k15.texte.N2)) assert.ok(!Object.values(tx.neu).includes('blatt'), tx.id + ': Blätter (Baum) ≠ Blatt Papier');
+  for (const [x, y] of [['regen', 'wolke'], ['schnee', 'wolke'], ['gewitter', 'wolke'], ['regen', 'schnee'], ['gewitter', 'blitz'], ['sonne', 'sommer'], ['regenschirm', 'sommer'], ['regenschirm', 'regen'], ['schnee', 'winter'], ['schnee', 'eis'], ['winter', 'kalt'], ['eis', 'kalt'], ['wind', 'herbst'], ['windig', 'herbst'], ['nass', 'regen']])
+    assert.ok((woerter[x].verwechselbar || []).includes(y) && (woerter[y].verwechselbar || []).includes(x), x + '/' + y);
+});
+
 test('Final K4: Wort-Hilfe zeigt nie das Bild von alt/jung (alter Schuh, Pflanze)', () => {
   const k = KISTEN.find(x => x.id === 'k4');
   for (const niv of ['N1', 'N2']) for (const tx of k.texte[niv]) for (const [w, id] of Object.entries(tx.neu)) assert.ok(!['alt', 'jung'].includes(id), tx.id + ': ' + w + ' → ' + id);

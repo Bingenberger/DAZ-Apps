@@ -900,6 +900,23 @@
   "approved": true,
   "freigabe": "2026-12-05 (Kontaktbogen)"
  },
+ "blitz": {
+  "id": "blitz",
+  "revision": "blitz-grund-01",
+  "word": "Blitz",
+  "label": "Blitz",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/29f139a448be6cce73f9a73afdddf5db6b5215ad08288c59b85b3ee8753b357a.png",
+  "file": "blitz.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": true,
+  "freigabe": "2026-12-06 (Kontaktbogen)"
+ },
  "brauchen": {
   "id": "brauchen",
   "revision": "brauchen-grund-01",
@@ -1409,6 +1426,23 @@
   ],
   "approved": true,
   "freigabe": "2026-12-05 (Kontaktbogen)"
+ },
+ "eis-gefroren": {
+  "id": "eis-gefroren",
+  "revision": "eis-gefroren-grund-01",
+  "word": "Eis",
+  "label": "Eis (gefrorenes Wasser)",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/7ee94863713efe6aa6aefea8c9bd381b770d3bc484549a3b06313bfb491568f9.png",
+  "file": "eis-gefroren.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": true,
+  "freigabe": "2026-12-06 (Kontaktbogen)"
  },
  "elefant": {
   "id": "elefant",
@@ -1988,6 +2022,23 @@
   "approved": true,
   "freigabe": "2026-12-06 (Kontaktbogen)"
  },
+ "fruehling": {
+  "id": "fruehling",
+  "revision": "fruehling-grund-01",
+  "word": "Frühling",
+  "label": "Frühling",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/2f0fe9447d8c83496b7ec565366346a0b0b5f26427ecfdc1c8b37874af3f53a3.png",
+  "file": "fruehling.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": true,
+  "freigabe": "2026-12-06 (Kontaktbogen)"
+ },
  "fruehstueck": {
   "id": "fruehstueck",
   "revision": "fruehstueck-grund-01",
@@ -2254,6 +2305,23 @@
   "source": "https://symbole.urff.app",
   "imageUrl": "https://bilder.bildwort.app/images/e1e1439166995d653c0d73af57456a3bc268ab5801caf28a98ea68fe7fe167b2.png",
   "file": "gewinnen.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": true,
+  "freigabe": "2026-12-06 (Kontaktbogen)"
+ },
+ "gewitter": {
+  "id": "gewitter",
+  "revision": "gewitter-grund-01",
+  "word": "Gewitter",
+  "label": "Gewitter",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/3badd5e7e9ad349ef6fce3a5de592b72d45845f05c3ae4de35bf27362eb54507.png",
+  "file": "gewitter.webp",
   "changes": [
    "in WebP 128 px umgewandelt"
   ],
@@ -2735,6 +2803,23 @@
   ],
   "approved": true,
   "freigabe": "2026-12-05 (Kontaktbogen)"
+ },
+ "herbst": {
+  "id": "herbst",
+  "revision": "herbst-grund-01",
+  "word": "Herbst",
+  "label": "Herbst",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/ee797f6a37f4a364dfc756251de4c1ac0237bc084686e2d7e3f92d69a8f3afe9.png",
+  "file": "herbst.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": true,
+  "freigabe": "2026-12-06 (Kontaktbogen)"
  },
  "herd": {
   "id": "herd",
@@ -4709,6 +4794,40 @@
   "approved": true,
   "freigabe": "2026-12-05 (Kontaktbogen)"
  },
+ "nass": {
+  "id": "nass",
+  "revision": "nass-grund-01",
+  "word": "nass",
+  "label": "nass",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/cd26bb5be09044991617f9bf38f0f18eaecc5ff675f8f3b02d8571f8c9ada4d1.png",
+  "file": "nass.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": true,
+  "freigabe": "2026-12-06 (Kontaktbogen)"
+ },
+ "nebel": {
+  "id": "nebel",
+  "revision": "nebel-grund-01",
+  "word": "Nebel",
+  "label": "Nebel",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/0cfbbc8de1f4d50a483b96479c0fd7bae518b9e1a77b53e858a20094e9964781.png",
+  "file": "nebel.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": true,
+  "freigabe": "2026-12-06 (Kontaktbogen)"
+ },
  "neben": {
   "id": "neben",
   "revision": "neben-01",
@@ -5202,6 +5321,23 @@
   "approved": true,
   "freigabe": "2026-12-05 (Kontaktbogen)"
  },
+ "regen": {
+  "id": "regen",
+  "revision": "regen-grund-01",
+  "word": "Regen",
+  "label": "Regen",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/2ae590b7d1227de795b6e17c0c6df0650ff6c88792fbd64036c611b92d79480f.png",
+  "file": "regen.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": true,
+  "freigabe": "2026-12-06 (Kontaktbogen)"
+ },
  "regenjacke": {
   "id": "regenjacke",
   "revision": "regenjacke-grund-01",
@@ -5628,6 +5764,23 @@
   "approved": true,
   "freigabe": "2026-12-05 (Kontaktbogen)"
  },
+ "schirm": {
+  "id": "schirm",
+  "revision": "schirm-grund-01",
+  "word": "Regenschirm",
+  "label": "Schirm",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/9d81c1f65c3657358f382a4ce59ea25806cf5994ef1c469b5c2bcd8b98ba5f7a.png",
+  "file": "schirm.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": true,
+  "freigabe": "2026-12-06 (Kontaktbogen)"
+ },
  "schlafen": {
   "id": "schlafen",
   "revision": "schlafen-grund-01",
@@ -5690,6 +5843,23 @@
   "source": "https://symbole.urff.app",
   "imageUrl": "https://symbole.urff.app/images/fe3803aacdb7aa08fcc837e7e4d277f2a0629f61d252b53da5bc2154d986122c.png",
   "file": "schnecke.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": true,
+  "freigabe": "2026-12-06 (Kontaktbogen)"
+ },
+ "schnee": {
+  "id": "schnee",
+  "revision": "schnee-grund-01",
+  "word": "Schnee",
+  "label": "Schnee",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/60ca6ef20805f237016e9719e799bd20ade5a994b1d7ea587a2d33004f12c6c0.png",
+  "file": "schnee.webp",
   "changes": [
    "in WebP 128 px umgewandelt"
   ],
@@ -6239,6 +6409,23 @@
   ],
   "approved": true,
   "freigabe": "2026-12-05 (Kontaktbogen)"
+ },
+ "sommer": {
+  "id": "sommer",
+  "revision": "sommer-grund-01",
+  "word": "Sommer",
+  "label": "Sommer",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/c44ba6974a7d99de2bdafcc46a303ada6dce614105c638a0c9ca914a578ba17e.png",
+  "file": "sommer.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": true,
+  "freigabe": "2026-12-06 (Kontaktbogen)"
  },
  "sonne": {
   "id": "sonne",
@@ -7429,6 +7616,40 @@
   ],
   "approved": true,
   "freigabe": "2026-12-05 (Kontaktbogen)"
+ },
+ "wind": {
+  "id": "wind",
+  "revision": "wind-grund-01",
+  "word": "Wind",
+  "label": "Wind",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/5bf2b16eb823f3d8bfc0e2a53c6d5f29a1794b22cf66fb119f314cdf978866a5.png",
+  "file": "wind.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": true,
+  "freigabe": "2026-12-06 (Kontaktbogen)"
+ },
+ "winter": {
+  "id": "winter",
+  "revision": "winter-grund-01",
+  "word": "Winter",
+  "label": "Winter",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/750c89523d425093edc5fd6915d2999062b58a6715632714192c640611e08352.png",
+  "file": "winter.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": true,
+  "freigabe": "2026-12-06 (Kontaktbogen)"
  },
  "woche": {
   "id": "woche",
