@@ -1,0 +1,803 @@
+{
+ "id": "k14",
+ "titel": "Zeit und Tageslauf",
+ "gruppe": "Zeit",
+ "grundFremd": "Das hat nichts mit Zeit zu tun.",
+ "wortarten": [
+  "nomen",
+  "verb",
+  "adjektiv"
+ ],
+ "pakete": {
+  "N1": [
+   [
+    "morgen",
+    "schlafen",
+    "montag",
+    "dienstag",
+    "mittwoch",
+    "donnerstag"
+   ],
+   [
+    "mittag",
+    "abend",
+    "nacht",
+    "freitag",
+    "samstag",
+    "sonntag"
+   ]
+  ],
+  "N2": [
+   [
+    "morgen",
+    "schlafen",
+    "spaet",
+    "montag",
+    "dienstag",
+    "mittwoch",
+    "donnerstag"
+   ],
+   [
+    "mittag",
+    "abend",
+    "nacht",
+    "freitag",
+    "samstag",
+    "sonntag",
+    "aufstehen"
+   ],
+   [
+    "uhr",
+    "minute",
+    "woche",
+    "monat",
+    "jahr",
+    "frueh",
+    "fruehstuecken",
+    "putzen"
+   ]
+  ]
+ },
+ "klein": [],
+ "ohneMehrzahl": [],
+ "bildMehrere": [],
+ "vorlagen": [
+  {
+   "id": "das_ist",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "subj",
+     "text": "das"
+    },
+    {
+     "rolle": "verb",
+     "text": "ist"
+    },
+    {
+     "rolle": "obj",
+     "slot": "n",
+     "kasus": "nom",
+     "art": "best"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "montag",
+      "dienstag",
+      "mittwoch",
+      "donnerstag",
+      "freitag",
+      "samstag",
+      "sonntag",
+      "morgen",
+      "mittag",
+      "abend",
+      "nacht"
+     ]
+    }
+   }
+  },
+  {
+   "id": "heute_ist",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "zeit",
+     "text": "heute"
+    },
+    {
+     "rolle": "verb",
+     "text": "ist"
+    },
+    {
+     "rolle": "subj",
+     "slot": "n",
+     "kasus": "nom",
+     "art": "ohne"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "montag",
+      "dienstag",
+      "mittwoch",
+      "donnerstag",
+      "freitag",
+      "samstag",
+      "sonntag"
+     ]
+    }
+   }
+  },
+  {
+   "id": "nacht_schlafe",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "zeit",
+     "slot": "n",
+     "kasus": "dat",
+     "art": "best",
+     "praep": "in"
+    },
+    {
+     "rolle": "verb",
+     "text": "schlafe"
+    },
+    {
+     "rolle": "subj",
+     "text": "ich"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "nacht"
+     ]
+    }
+   }
+  },
+  {
+   "id": "ich_mag",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "subj",
+     "text": "ich"
+    },
+    {
+     "rolle": "verb",
+     "text": "mag"
+    },
+    {
+     "rolle": "obj",
+     "slot": "n",
+     "kasus": "akk",
+     "art": "best"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "montag",
+      "dienstag",
+      "mittwoch",
+      "donnerstag",
+      "freitag",
+      "samstag",
+      "sonntag",
+      "morgen",
+      "abend",
+      "nacht"
+     ]
+    }
+   }
+  },
+  {
+   "id": "ist_schoen",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "subj",
+     "slot": "n",
+     "kasus": "nom",
+     "art": "best"
+    },
+    {
+     "rolle": "verb",
+     "text": "ist"
+    },
+    {
+     "rolle": "adj",
+     "text": "schön"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "montag",
+      "dienstag",
+      "mittwoch",
+      "donnerstag",
+      "freitag",
+      "samstag",
+      "sonntag",
+      "morgen",
+      "abend"
+     ]
+    }
+   }
+  },
+  {
+   "id": "um_sieben",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "zeit",
+     "text": "um sieben Uhr"
+    },
+    {
+     "rolle": "verb",
+     "slot": "n",
+     "form": "ich"
+    },
+    {
+     "rolle": "subj",
+     "text": "ich"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "verb",
+     "nur": [
+      "aufstehen"
+     ]
+    }
+   }
+  },
+  {
+   "id": "fruehstuecke",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "zeit",
+     "text": "am Morgen"
+    },
+    {
+     "rolle": "verb",
+     "slot": "n",
+     "form": "ich"
+    },
+    {
+     "rolle": "subj",
+     "text": "ich"
+    },
+    {
+     "rolle": "ort",
+     "text": "in der Küche"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "verb",
+     "nur": [
+      "fruehstuecken"
+     ]
+    }
+   }
+  },
+  {
+   "id": "putze",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "zeit",
+     "text": "am Abend"
+    },
+    {
+     "rolle": "verb",
+     "slot": "n",
+     "form": "ich"
+    },
+    {
+     "rolle": "subj",
+     "text": "ich"
+    },
+    {
+     "rolle": "obj",
+     "text": "meine Zähne"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "verb",
+     "nur": [
+      "putzen"
+     ]
+    }
+   }
+  },
+  {
+   "id": "woche_tage",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "subj",
+     "slot": "n",
+     "kasus": "nom",
+     "art": "unbest"
+    },
+    {
+     "rolle": "verb",
+     "text": "hat"
+    },
+    {
+     "rolle": "adv",
+     "text": "immer"
+    },
+    {
+     "rolle": "obj",
+     "text": "sieben Tage"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "woche"
+     ]
+    }
+   }
+  },
+  {
+   "id": "jahr_monate",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "subj",
+     "slot": "n",
+     "kasus": "nom",
+     "art": "unbest"
+    },
+    {
+     "rolle": "verb",
+     "text": "hat"
+    },
+    {
+     "rolle": "adv",
+     "text": "immer"
+    },
+    {
+     "rolle": "obj",
+     "text": "zwölf Monate"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "jahr"
+     ]
+    }
+   }
+  },
+  {
+   "id": "frueh_auf",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "zeit",
+     "text": "heute"
+    },
+    {
+     "rolle": "verb",
+     "text": "stehe"
+    },
+    {
+     "rolle": "subj",
+     "text": "ich"
+    },
+    {
+     "rolle": "adv",
+     "slot": "n",
+     "kasus": "nom",
+     "art": "best"
+    },
+    {
+     "rolle": "verb2",
+     "text": "auf"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "adjektiv",
+     "nur": [
+      "frueh",
+      "spaet"
+     ]
+    }
+   }
+  },
+  {
+   "id": "sehe_uhr",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "subj",
+     "text": "ich"
+    },
+    {
+     "rolle": "verb",
+     "text": "sehe"
+    },
+    {
+     "rolle": "adv",
+     "text": "schnell"
+    },
+    {
+     "rolle": "ort",
+     "slot": "n",
+     "kasus": "akk",
+     "art": "best",
+     "praep": "auf"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "uhr"
+     ]
+    }
+   }
+  },
+  {
+   "id": "minute_brauche",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "zeit",
+     "text": "für die Hausaufgabe"
+    },
+    {
+     "rolle": "verb",
+     "text": "brauche"
+    },
+    {
+     "rolle": "subj",
+     "text": "ich"
+    },
+    {
+     "rolle": "obj",
+     "slot": "n",
+     "kasus": "akk",
+     "art": "ohne",
+     "zahl": "pl",
+     "zahlwort": "zehn"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "minute"
+     ]
+    }
+   }
+  }
+ ],
+ "aussagen": {
+  "N1": [
+   "das_ist"
+  ],
+  "N2": [
+   "das_ist"
+  ]
+ },
+ "luecken": {
+  "N1": [
+   "ich_mag",
+   "ist_schoen"
+  ],
+  "N2": [
+   "ich_mag",
+   "ist_schoen"
+  ]
+ },
+ "satzbau": {
+  "N1": [
+   "heute_ist",
+   "nacht_schlafe",
+   "ich_mag",
+   "ist_schoen"
+  ],
+  "N2": [
+   "um_sieben",
+   "fruehstuecke",
+   "putze",
+   "woche_tage",
+   "jahr_monate",
+   "frueh_auf",
+   "sehe_uhr",
+   "minute_brauche"
+  ]
+ },
+ "anweisungen": {
+  "N1": [],
+  "N2": []
+ },
+ "szene": {
+  "orte": [],
+  "dinge": []
+ },
+ "texte": {
+  "N1": [
+   {
+    "id": "meintag",
+    "titel": "Mein Tag",
+    "saetze": [
+     "Am Morgen stehe ich auf.",
+     "Dann gehe ich in die Schule.",
+     "Am Mittag esse ich.",
+     "Am Abend spiele ich.",
+     "In der Nacht schlafe ich."
+    ],
+    "fragen": [
+     {
+      "frage": "Wann schläft das Kind?",
+      "art": "bild",
+      "antworten": [
+       "nacht",
+       "mittag",
+       "montag"
+      ],
+      "richtig": "nacht",
+      "stelle": [
+       4
+      ],
+      "ebene": "lokal"
+     },
+     {
+      "frage": "Wann isst das Kind?",
+      "art": "bild",
+      "antworten": [
+       "mittag",
+       "nacht",
+       "sonntag"
+      ],
+      "richtig": "mittag",
+      "stelle": [
+       2
+      ],
+      "ebene": "lokal"
+     },
+     {
+      "frage": "Wann spielt das Kind?",
+      "art": "bild",
+      "antworten": [
+       "abend",
+       "nacht",
+       "montag"
+      ],
+      "richtig": "abend",
+      "stelle": [
+       3
+      ],
+      "ebene": "lokal"
+     }
+    ],
+    "neu": {
+     "gehe": "gehen",
+     "Schule": "schule",
+     "esse": "essen",
+     "spiele": "spielen"
+    }
+   }
+  ],
+  "N2": [
+   {
+    "id": "wochenende",
+    "titel": "Ein Tag am Wochenende",
+    "saetze": [
+     "Heute ist Samstag.",
+     "Mira steht spät auf.",
+     "Es ist schon zehn Uhr.",
+     "Mira frühstückt mit Papa.",
+     "Dann putzt sie ihre Zähne.",
+     "Am Mittag gehen sie zu Oma.",
+     "Sie essen bei Oma.",
+     "Am Abend sind sie müde.",
+     "Mira geht früh ins Bett.",
+     "Morgen ist Sonntag."
+    ],
+    "fragen": [
+     {
+      "frage": "Worum geht es?",
+      "art": "auswahl",
+      "antworten": [
+       "Der Text erzählt von Miras Samstag.",
+       "Mira geht in die Schule.",
+       "Mira ist krank."
+      ],
+      "richtig": 0,
+      "stelle": [
+       0
+      ],
+      "ebene": "global"
+     },
+     {
+      "frage": "Was macht Mira mit Papa?",
+      "art": "bild",
+      "antworten": [
+       "fruehstuecken",
+       "putzen",
+       "schlafen"
+      ],
+      "richtig": "fruehstuecken",
+      "stelle": [
+       3
+      ],
+      "ebene": "lokal"
+     },
+     {
+      "frage": "Mira steht früh auf.",
+      "art": "rf",
+      "antworten": [],
+      "richtig": false,
+      "stelle": [
+       1,
+       2
+      ],
+      "ebene": "lokal"
+     },
+     {
+      "frage": "Welcher Tag ist morgen?",
+      "art": "bild",
+      "antworten": [
+       "sonntag",
+       "montag",
+       "freitag"
+      ],
+      "richtig": "sonntag",
+      "stelle": [
+       9
+      ],
+      "ebene": "lokal"
+     },
+     {
+      "frage": "Warum geht Mira früh ins Bett?",
+      "art": "auswahl",
+      "antworten": [
+       "Sie ist müde.",
+       "Sie ist krank.",
+       "Morgen ist Schule."
+      ],
+      "richtig": 0,
+      "stelle": [
+       7,
+       8
+      ],
+      "ebene": "schluss"
+     }
+    ],
+    "neu": {
+     "Papa": "papa",
+     "Zähne": "zahn",
+     "gehen": "gehen",
+     "geht": "gehen",
+     "Oma": "oma",
+     "essen": "essen",
+     "müde": "muede",
+     "Bett": "bett"
+    }
+   }
+  ]
+ },
+ "passtNicht": [
+  {
+   "woerter": [
+    "montag",
+    "dienstag",
+    "mittwoch",
+    "apfel"
+   ],
+   "aus": "apfel",
+   "grund": "fremd",
+   "niveau": [
+    1,
+    2
+   ]
+  },
+  {
+   "woerter": [
+    "freitag",
+    "samstag",
+    "sonntag",
+    "ball"
+   ],
+   "aus": "ball",
+   "grund": "fremd",
+   "niveau": [
+    1,
+    2
+   ]
+  },
+  {
+   "woerter": [
+    "morgen",
+    "mittag",
+    "abend",
+    "tisch"
+   ],
+   "aus": "tisch",
+   "grund": "fremd",
+   "niveau": [
+    1,
+    2
+   ]
+  },
+  {
+   "woerter": [
+    "nacht",
+    "morgen",
+    "montag",
+    "hose"
+   ],
+   "aus": "hose",
+   "grund": "fremd",
+   "niveau": [
+    1,
+    2
+   ]
+  },
+  {
+   "woerter": [
+    "donnerstag",
+    "freitag",
+    "abend",
+    "auto"
+   ],
+   "aus": "auto",
+   "grund": "fremd",
+   "niveau": [
+    1,
+    2
+   ]
+  },
+  {
+   "woerter": [
+    "uhr",
+    "minute",
+    "woche",
+    "schaukel"
+   ],
+   "aus": "schaukel",
+   "grund": "fremd",
+   "niveau": [
+    2
+   ]
+  },
+  {
+   "woerter": [
+    "monat",
+    "jahr",
+    "woche",
+    "seife"
+   ],
+   "aus": "seife",
+   "grund": "fremd",
+   "niveau": [
+    2
+   ]
+  }
+ ],
+ "gruppen": {}
+}

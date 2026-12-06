@@ -7074,7 +7074,9 @@
   "merkmale": [
    "essbar"
   ],
-  "verwechselbar": []
+  "verwechselbar": [
+   "fruehstuecken"
+  ]
  },
  "kaese": {
   "wort": "Käse",
@@ -8090,11 +8092,15 @@
   ],
   "kisten": [
    "w3",
-   "k9"
+   "k9",
+   "k14"
   ],
   "niveau": 1,
   "haeufigkeit": 1,
-  "bild": "schlafen"
+  "bild": "schlafen",
+  "verwechselbar": [
+   "nacht"
+  ]
  },
  "fahren": {
   "wort": "fahren",
@@ -8574,7 +8580,8 @@
    "hen"
   ],
   "kisten": [
-   "w3"
+   "w3",
+   "k14"
   ],
   "niveau": 2,
   "haeufigkeit": 3,
@@ -9343,7 +9350,8 @@
   "anlaut": "S",
   "kisten": [
    "w1",
-   "k3"
+   "k3",
+   "k14"
   ],
   "niveau": 2,
   "haeufigkeit": 3,
@@ -9652,7 +9660,8 @@
   "verwechselbar": [
    "becher",
    "glas",
-   "fruehstueck"
+   "fruehstueck",
+   "fruehstuecken"
   ]
  },
  "becher": {
@@ -10016,7 +10025,8 @@
    "abendessen",
    "teller",
    "becher",
-   "tasse"
+   "tasse",
+   "fruehstuecken"
   ]
  },
  "mittagessen": {
@@ -12495,5 +12505,566 @@
   "niveau": 2,
   "haeufigkeit": 2,
   "bild": null
+ },
+ "morgen": {
+  "wort": "Morgen",
+  "wortart": "nomen",
+  "genus": "m",
+  "silben": [
+   "Mor",
+   "gen"
+  ],
+  "anlaut": "M",
+  "plural": "Morgen",
+  "plMuster": "0",
+  "plSilben": [
+   "Mor",
+   "gen"
+  ],
+  "kisten": [
+   "k14"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "morgen-tageszeit",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [],
+  "verwechselbar": [
+   "abend",
+   "frueh",
+   "mittag"
+  ]
+ },
+ "mittag": {
+  "wort": "Mittag",
+  "wortart": "nomen",
+  "genus": "m",
+  "silben": [
+   "Mit",
+   "tag"
+  ],
+  "anlaut": "M",
+  "plural": "Mittage",
+  "plMuster": "e",
+  "plSilben": [
+   "Mit",
+   "ta",
+   "ge"
+  ],
+  "kisten": [
+   "k14"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "mittag",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [],
+  "verwechselbar": [
+   "morgen"
+  ]
+ },
+ "abend": {
+  "wort": "Abend",
+  "wortart": "nomen",
+  "genus": "m",
+  "silben": [
+   "A",
+   "bend"
+  ],
+  "anlaut": "A",
+  "plural": "Abende",
+  "plMuster": "e",
+  "plSilben": [
+   "A",
+   "ben",
+   "de"
+  ],
+  "kisten": [
+   "k14"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "abend",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [],
+  "verwechselbar": [
+   "morgen",
+   "frueh"
+  ]
+ },
+ "nacht": {
+  "wort": "Nacht",
+  "wortart": "nomen",
+  "genus": "f",
+  "silben": [
+   "Nacht"
+  ],
+  "anlaut": "N",
+  "plural": "Nächte",
+  "plMuster": "¨e",
+  "plSilben": [
+   "Näch",
+   "te"
+  ],
+  "kisten": [
+   "k14"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "nacht",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [],
+  "verwechselbar": [
+   "schlafen"
+  ]
+ },
+ "montag": {
+  "wort": "Montag",
+  "wortart": "nomen",
+  "genus": "m",
+  "silben": [
+   "Mon",
+   "tag"
+  ],
+  "anlaut": "M",
+  "plural": "Montage",
+  "plMuster": "e",
+  "plSilben": [
+   "Mon",
+   "ta",
+   "ge"
+  ],
+  "kisten": [
+   "k14"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "montag",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [],
+  "verwechselbar": [
+   "woche"
+  ]
+ },
+ "dienstag": {
+  "wort": "Dienstag",
+  "wortart": "nomen",
+  "genus": "m",
+  "silben": [
+   "Diens",
+   "tag"
+  ],
+  "anlaut": "D",
+  "plural": "Dienstage",
+  "plMuster": "e",
+  "plSilben": [
+   "Diens",
+   "ta",
+   "ge"
+  ],
+  "kisten": [
+   "k14"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "dienstag",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [],
+  "verwechselbar": [
+   "woche"
+  ]
+ },
+ "mittwoch": {
+  "wort": "Mittwoch",
+  "wortart": "nomen",
+  "genus": "m",
+  "silben": [
+   "Mitt",
+   "woch"
+  ],
+  "anlaut": "M",
+  "plural": "Mittwoche",
+  "plMuster": "e",
+  "plSilben": [
+   "Mitt",
+   "wo",
+   "che"
+  ],
+  "kisten": [
+   "k14"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "mittwoch",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [],
+  "verwechselbar": [
+   "woche"
+  ]
+ },
+ "donnerstag": {
+  "wort": "Donnerstag",
+  "wortart": "nomen",
+  "genus": "m",
+  "silben": [
+   "Don",
+   "ners",
+   "tag"
+  ],
+  "anlaut": "D",
+  "plural": "Donnerstage",
+  "plMuster": "e",
+  "plSilben": [
+   "Don",
+   "ners",
+   "ta",
+   "ge"
+  ],
+  "kisten": [
+   "k14"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "donnerstag",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [],
+  "verwechselbar": [
+   "woche"
+  ]
+ },
+ "freitag": {
+  "wort": "Freitag",
+  "wortart": "nomen",
+  "genus": "m",
+  "silben": [
+   "Frei",
+   "tag"
+  ],
+  "anlaut": "F",
+  "plural": "Freitage",
+  "plMuster": "e",
+  "plSilben": [
+   "Frei",
+   "ta",
+   "ge"
+  ],
+  "kisten": [
+   "k14"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "freitag",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [],
+  "verwechselbar": [
+   "woche"
+  ]
+ },
+ "samstag": {
+  "wort": "Samstag",
+  "wortart": "nomen",
+  "genus": "m",
+  "silben": [
+   "Sams",
+   "tag"
+  ],
+  "anlaut": "S",
+  "plural": "Samstage",
+  "plMuster": "e",
+  "plSilben": [
+   "Sams",
+   "ta",
+   "ge"
+  ],
+  "kisten": [
+   "k14"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "samstag",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [],
+  "verwechselbar": [
+   "woche"
+  ]
+ },
+ "sonntag": {
+  "wort": "Sonntag",
+  "wortart": "nomen",
+  "genus": "m",
+  "silben": [
+   "Sonn",
+   "tag"
+  ],
+  "anlaut": "S",
+  "plural": "Sonntage",
+  "plMuster": "e",
+  "plSilben": [
+   "Sonn",
+   "ta",
+   "ge"
+  ],
+  "kisten": [
+   "k14"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "sonntag",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [],
+  "verwechselbar": [
+   "woche"
+  ]
+ },
+ "uhr": {
+  "wort": "Uhr",
+  "wortart": "nomen",
+  "genus": "f",
+  "silben": [
+   "Uhr"
+  ],
+  "anlaut": "U",
+  "plural": "Uhren",
+  "plMuster": "en",
+  "plSilben": [
+   "Uh",
+   "ren"
+  ],
+  "kisten": [
+   "k14"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 2,
+  "bild": "uhr",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [],
+  "verwechselbar": [
+   "minute",
+   "spaet"
+  ]
+ },
+ "minute": {
+  "wort": "Minute",
+  "wortart": "nomen",
+  "genus": "f",
+  "silben": [
+   "Mi",
+   "nu",
+   "te"
+  ],
+  "anlaut": "M",
+  "plural": "Minuten",
+  "plMuster": "n",
+  "plSilben": [
+   "Mi",
+   "nu",
+   "ten"
+  ],
+  "kisten": [
+   "k14"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 2,
+  "bild": "minute",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [],
+  "verwechselbar": [
+   "uhr",
+   "spaet"
+  ]
+ },
+ "woche": {
+  "wort": "Woche",
+  "wortart": "nomen",
+  "genus": "f",
+  "silben": [
+   "Wo",
+   "che"
+  ],
+  "anlaut": "W",
+  "plural": "Wochen",
+  "plMuster": "n",
+  "plSilben": [
+   "Wo",
+   "chen"
+  ],
+  "kisten": [
+   "k14"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 2,
+  "bild": "woche",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [],
+  "verwechselbar": [
+   "montag",
+   "dienstag",
+   "mittwoch",
+   "donnerstag",
+   "freitag",
+   "samstag",
+   "sonntag"
+  ]
+ },
+ "monat": {
+  "wort": "Monat",
+  "wortart": "nomen",
+  "genus": "m",
+  "silben": [
+   "Mo",
+   "nat"
+  ],
+  "anlaut": "M",
+  "plural": "Monate",
+  "plMuster": "e",
+  "plSilben": [
+   "Mo",
+   "na",
+   "te"
+  ],
+  "kisten": [
+   "k14"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 2,
+  "bild": "monat",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [],
+  "verwechselbar": []
+ },
+ "jahr": {
+  "wort": "Jahr",
+  "wortart": "nomen",
+  "genus": "n",
+  "silben": [
+   "Jahr"
+  ],
+  "anlaut": "J",
+  "plural": "Jahre",
+  "plMuster": "e",
+  "plSilben": [
+   "Jah",
+   "re"
+  ],
+  "kisten": [
+   "k14"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 2,
+  "bild": "jahr",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [],
+  "verwechselbar": []
+ },
+ "frueh": {
+  "wort": "früh",
+  "wortart": "adjektiv",
+  "steigerbar": true,
+  "silben": [
+   "früh"
+  ],
+  "kisten": [
+   "k14"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 2,
+  "bild": "frueh",
+  "komparativ": "früher",
+  "verwechselbar": [
+   "morgen",
+   "abend"
+  ]
+ },
+ "spaet": {
+  "wort": "spät",
+  "wortart": "adjektiv",
+  "steigerbar": true,
+  "silben": [
+   "spät"
+  ],
+  "kisten": [
+   "k14"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 2,
+  "bild": "spaet",
+  "komparativ": "später",
+  "verwechselbar": [
+   "uhr",
+   "minute"
+  ]
+ },
+ "fruehstuecken": {
+  "wort": "frühstücken",
+  "wortart": "verb",
+  "praesens": [
+   "frühstücke",
+   "frühstückst",
+   "frühstückt",
+   "frühstücken",
+   "frühstückt",
+   "frühstücken"
+  ],
+  "partizip": "gefrühstückt",
+  "hilfsverb": "haben",
+  "trennbar": false,
+  "silben": [
+   "früh",
+   "stü",
+   "cken"
+  ],
+  "kisten": [
+   "k14"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 3,
+  "bild": "fruehstueck",
+  "verwechselbar": [
+   "fruehstueck",
+   "brot",
+   "tasse"
+  ]
+ },
+ "putzen": {
+  "wort": "putzen",
+  "wortart": "verb",
+  "praesens": [
+   "putze",
+   "putzt",
+   "putzt",
+   "putzen",
+   "putzt",
+   "putzen"
+  ],
+  "partizip": "geputzt",
+  "hilfsverb": "haben",
+  "trennbar": false,
+  "silben": [
+   "put",
+   "zen"
+  ],
+  "kisten": [
+   "k14"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 2,
+  "bild": "zaehne-putzen",
+  "verwechselbar": []
  }
 }
