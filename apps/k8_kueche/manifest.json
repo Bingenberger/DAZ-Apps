@@ -1,0 +1,13 @@
+{
+  "index": true,
+  "id": "k8",
+  "file": "k8_kueche.html",
+  "title": "Küche",
+  "subtitle": "Themenkiste: Küche, Geschirr und Mahlzeiten",
+  "logik": "_kiste",
+  "inhalt": "kisten/k8.json",
+  "regal": "themen",
+  "ohneModes": [
+    "liesmach"
+  ]
+}

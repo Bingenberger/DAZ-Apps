@@ -1,0 +1,740 @@
+{
+ "id": "k8",
+ "titel": "Küche und Mahlzeiten",
+ "gruppe": "Küche",
+ "grundFremd": "Das passt nicht zu „Küche“.",
+ "wortarten": [
+  "nomen",
+  "verb"
+ ],
+ "pakete": {
+  "N1": [
+   [
+    "teller",
+    "tasse",
+    "gabel",
+    "messer",
+    "loeffel",
+    "schneiden"
+   ],
+   [
+    "becher",
+    "schuessel",
+    "topf",
+    "glas",
+    "tisch",
+    "kochen"
+   ]
+  ],
+  "N2": [
+   [
+    "teller",
+    "tasse",
+    "becher",
+    "glas",
+    "gabel",
+    "messer",
+    "loeffel",
+    "schneiden"
+   ],
+   [
+    "schuessel",
+    "topf",
+    "pfanne",
+    "herd",
+    "kuehlschrank",
+    "kueche",
+    "tisch",
+    "kochen"
+   ],
+   [
+    "fruehstueck",
+    "mittagessen",
+    "abendessen",
+    "pfannkuchen",
+    "mehl",
+    "zucker",
+    "ruehren",
+    "einschenken",
+    "decken"
+   ]
+  ]
+ },
+ "klein": [],
+ "ohneMehrzahl": [
+  "fruehstueck",
+  "mittagessen",
+  "abendessen"
+ ],
+ "bildMehrere": [
+  "pfannkuchen"
+ ],
+ "vorlagen": [
+  {
+   "id": "das_ist",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "subj",
+     "text": "das"
+    },
+    {
+     "rolle": "verb",
+     "text": "ist"
+    },
+    {
+     "rolle": "obj",
+     "slot": "n",
+     "kasus": "nom",
+     "art": "best"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "kiste": true,
+     "ohne": [
+      "pfannkuchen"
+     ]
+    }
+   }
+  },
+  {
+   "id": "ich_brauche",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "subj",
+     "text": "ich"
+    },
+    {
+     "rolle": "verb",
+     "text": "brauche"
+    },
+    {
+     "rolle": "obj",
+     "slot": "n",
+     "kasus": "akk",
+     "art": "unbest"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "teller",
+      "tasse",
+      "becher",
+      "gabel",
+      "messer",
+      "loeffel",
+      "schuessel",
+      "topf",
+      "glas",
+      "pfanne"
+     ]
+    }
+   }
+  },
+  {
+   "id": "ich_esse_mit",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "subj",
+     "text": "ich"
+    },
+    {
+     "rolle": "verb",
+     "text": "esse"
+    },
+    {
+     "rolle": "adv",
+     "slot": "n",
+     "kasus": "dat",
+     "art": "best",
+     "praep": "mit"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "gabel",
+      "loeffel"
+     ]
+    }
+   }
+  },
+  {
+   "id": "ich_trinke_aus",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "subj",
+     "text": "ich"
+    },
+    {
+     "rolle": "verb",
+     "text": "trinke"
+    },
+    {
+     "rolle": "adv",
+     "slot": "n",
+     "kasus": "dat",
+     "art": "best",
+     "praep": "aus"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "tasse",
+      "becher",
+      "glas"
+     ]
+    }
+   }
+  },
+  {
+   "id": "liegt_auf_tisch",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "subj",
+     "slot": "n",
+     "kasus": "nom",
+     "art": "best"
+    },
+    {
+     "rolle": "verb",
+     "text": "liegt"
+    },
+    {
+     "rolle": "ort",
+     "text": "auf dem Tisch"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "gabel",
+      "messer",
+      "loeffel"
+     ]
+    }
+   }
+  },
+  {
+   "id": "zuerst_schneide",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "zeit",
+     "text": "zuerst"
+    },
+    {
+     "rolle": "verb",
+     "text": "schneide"
+    },
+    {
+     "rolle": "subj",
+     "text": "ich"
+    },
+    {
+     "rolle": "obj",
+     "slot": "n",
+     "kasus": "akk",
+     "art": "best",
+     "zahl": "pl"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "apfel",
+      "tomate",
+      "gurke",
+      "kartoffel",
+      "moehre",
+      "banane"
+     ]
+    }
+   }
+  },
+  {
+   "id": "dann_koche",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "zeit",
+     "text": "dann"
+    },
+    {
+     "rolle": "verb",
+     "text": "koche"
+    },
+    {
+     "rolle": "subj",
+     "text": "ich"
+    },
+    {
+     "rolle": "obj",
+     "slot": "n",
+     "kasus": "akk",
+     "art": "best",
+     "zahl": "pl"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "nudel",
+      "kartoffel",
+      "ei"
+     ]
+    }
+   }
+  },
+  {
+   "id": "schenke_ein",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "subj",
+     "text": "ich"
+    },
+    {
+     "rolle": "verb",
+     "text": "schenke"
+    },
+    {
+     "rolle": "obj",
+     "slot": "n",
+     "kasus": "akk",
+     "art": "ohne"
+    },
+    {
+     "rolle": "verb2",
+     "text": "ein"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "milch",
+      "wasser",
+      "saft"
+     ]
+    }
+   }
+  },
+  {
+   "id": "auf_dem_herd",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "subj",
+     "slot": "n",
+     "kasus": "nom",
+     "art": "best"
+    },
+    {
+     "rolle": "verb",
+     "text": "steht"
+    },
+    {
+     "rolle": "ort",
+     "text": "auf dem Herd"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "topf",
+      "pfanne"
+     ]
+    }
+   }
+  },
+  {
+   "id": "im_kuehlschrank",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "subj",
+     "slot": "n",
+     "kasus": "nom",
+     "art": "best"
+    },
+    {
+     "rolle": "verb",
+     "text": "ist"
+    },
+    {
+     "rolle": "ort",
+     "text": "im Kühlschrank"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "milch",
+      "butter",
+      "kaese",
+      "joghurt",
+      "saft",
+      "ei"
+     ]
+    }
+   }
+  },
+  {
+   "id": "fuer_pfannkuchen",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "adv",
+     "text": "für Pfannkuchen"
+    },
+    {
+     "rolle": "verb",
+     "text": "brauche"
+    },
+    {
+     "rolle": "subj",
+     "text": "ich"
+    },
+    {
+     "rolle": "obj",
+     "slot": "n",
+     "kasus": "akk",
+     "art": "ohne"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "mehl",
+      "zucker",
+      "milch",
+      "butter"
+     ]
+    }
+   }
+  }
+ ],
+ "aussagen": {
+  "N1": [
+   "das_ist"
+  ],
+  "N2": [
+   "das_ist"
+  ]
+ },
+ "luecken": {
+  "N1": [
+   "das_ist",
+   "ich_brauche",
+   "ich_esse_mit",
+   "liegt_auf_tisch"
+  ],
+  "N2": [
+   "auf_dem_herd",
+   "im_kuehlschrank",
+   "zuerst_schneide",
+   "dann_koche",
+   "fuer_pfannkuchen",
+   "ich_brauche"
+  ]
+ },
+ "satzbau": {
+  "N1": [
+   "ich_brauche",
+   "ich_esse_mit",
+   "ich_trinke_aus",
+   "liegt_auf_tisch"
+  ],
+  "N2": [
+   "zuerst_schneide",
+   "dann_koche",
+   "schenke_ein",
+   "fuer_pfannkuchen"
+  ]
+ },
+ "anweisungen": {
+  "N1": [],
+  "N2": []
+ },
+ "szene": {
+  "orte": [],
+  "dinge": []
+ },
+ "texte": {
+  "N1": [
+   {
+    "id": "tisch",
+    "titel": "Den Tisch decken",
+    "saetze": [
+     "Heute deckt Lea den Tisch.",
+     "Sie bringt die Teller.",
+     "Dann holt sie die Gabeln und die Messer.",
+     "Ben bringt die Gläser.",
+     "Jetzt essen alle."
+    ],
+    "fragen": [
+     {
+      "frage": "Was macht Lea heute?",
+      "art": "bild",
+      "antworten": [
+       "decken",
+       "kochen",
+       "schneiden"
+      ],
+      "richtig": "decken",
+      "stelle": [
+       0
+      ],
+      "ebene": "lokal"
+     },
+     {
+      "frage": "Was bringt Lea?",
+      "art": "bild",
+      "antworten": [
+       "teller",
+       "topf",
+       "pfanne"
+      ],
+      "richtig": "teller",
+      "stelle": [
+       1
+      ],
+      "ebene": "lokal"
+     },
+     {
+      "frage": "Was bringt Ben?",
+      "art": "bild",
+      "antworten": [
+       "glas",
+       "loeffel",
+       "topf"
+      ],
+      "richtig": "glas",
+      "stelle": [
+       3
+      ],
+      "ebene": "lokal"
+     }
+    ],
+    "neu": {
+     "bringt": "bringen",
+     "holt": "holen",
+     "essen": "essen"
+    }
+   }
+  ],
+  "N2": [
+   {
+    "id": "pfannkuchen",
+    "titel": "Ein Rezept: Pfannkuchen",
+    "saetze": [
+     "Heute machen Mira und Opa Pfannkuchen.",
+     "Zuerst holt Mira das Mehl, den Zucker und die Milch.",
+     "Die Milch ist im Kühlschrank.",
+     "Mira gibt das Mehl, den Zucker und die Milch in eine Schüssel.",
+     "Dann rührt sie mit einem Löffel.",
+     "Opa macht den Herd an.",
+     "Er macht die Pfannkuchen in der Pfanne.",
+     "Mira deckt den Tisch.",
+     "Sie bringt Teller, Gabeln und Messer.",
+     "Dann essen sie die Pfannkuchen mit Zucker."
+    ],
+    "fragen": [
+     {
+      "frage": "Worum geht es?",
+      "art": "auswahl",
+      "antworten": [
+       "Mira und Opa machen Pfannkuchen.",
+       "Mira und Opa kaufen Milch.",
+       "Opa deckt den Tisch."
+      ],
+      "richtig": 0,
+      "stelle": [
+       0
+      ],
+      "ebene": "global"
+     },
+     {
+      "frage": "Wo ist die Milch?",
+      "art": "bild",
+      "antworten": [
+       "kuehlschrank",
+       "topf",
+       "teller"
+      ],
+      "richtig": "kuehlschrank",
+      "stelle": [
+       2
+      ],
+      "ebene": "lokal"
+     },
+     {
+      "frage": "Womit rührt Mira?",
+      "art": "bild",
+      "antworten": [
+       "loeffel",
+       "gabel",
+       "messer"
+      ],
+      "richtig": "loeffel",
+      "stelle": [
+       4
+      ],
+      "ebene": "lokal"
+     },
+     {
+      "frage": "Opa deckt den Tisch.",
+      "art": "rf",
+      "antworten": [],
+      "richtig": false,
+      "stelle": [
+       7
+      ],
+      "ebene": "lokal"
+     },
+     {
+      "frage": "Was macht Opa an?",
+      "art": "bild",
+      "antworten": [
+       "herd",
+       "tasse",
+       "schuessel"
+      ],
+      "richtig": "herd",
+      "stelle": [
+       5
+      ],
+      "ebene": "lokal"
+     }
+    ],
+    "neu": {
+     "machen": "machen",
+     "macht": "machen",
+     "holt": "holen",
+     "Milch": "milch",
+     "Opa": "opa",
+     "gibt": "geben",
+     "bringt": "bringen",
+     "essen": "essen"
+    }
+   }
+  ]
+ },
+ "passtNicht": [
+  {
+   "woerter": [
+    "teller",
+    "tasse",
+    "glas",
+    "schuh"
+   ],
+   "aus": "schuh",
+   "grund": "fremd",
+   "niveau": [
+    1,
+    2
+   ]
+  },
+  {
+   "woerter": [
+    "gabel",
+    "messer",
+    "loeffel",
+    "stift"
+   ],
+   "aus": "stift",
+   "grund": "fremd",
+   "niveau": [
+    1,
+    2
+   ]
+  },
+  {
+   "woerter": [
+    "topf",
+    "schuessel",
+    "teller",
+    "hose"
+   ],
+   "aus": "hose",
+   "grund": "fremd",
+   "niveau": [
+    1,
+    2
+   ]
+  },
+  {
+   "woerter": [
+    "becher",
+    "glas",
+    "gabel",
+    "buch"
+   ],
+   "aus": "buch",
+   "grund": "fremd",
+   "niveau": [
+    1,
+    2
+   ]
+  },
+  {
+   "woerter": [
+    "tasse",
+    "loeffel",
+    "topf",
+    "jacke"
+   ],
+   "aus": "jacke",
+   "grund": "fremd",
+   "niveau": [
+    1,
+    2
+   ]
+  },
+  {
+   "woerter": [
+    "pfanne",
+    "herd",
+    "kuehlschrank",
+    "fenster"
+   ],
+   "aus": "fenster",
+   "grund": "fremd",
+   "niveau": [
+    2
+   ]
+  },
+  {
+   "woerter": [
+    "mehl",
+    "zucker",
+    "pfanne",
+    "muetze"
+   ],
+   "aus": "muetze",
+   "grund": "fremd",
+   "niveau": [
+    2
+   ]
+  }
+ ],
+ "gruppen": {}
+}
