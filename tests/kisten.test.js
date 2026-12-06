@@ -670,6 +670,43 @@ test('k13: Krankheiten ohne Artikel, Bauchschmerzen nur Mehrzahl, zur Ärztin, �
     assert.ok((woerter[x].verwechselbar || []).includes(y) && (woerter[y].verwechselbar || []).includes(x), x + '/' + y);
 });
 
+test('k14: Wochentage ohne Artikel, trennbares Verb, jede Vorlage erscheint, ähnliche Bilder, Kartenzahl', () => {
+  const k14 = KISTEN.find(k => k.id === 'k14');
+  assert.ok(k14, 'daten/kisten/k14.json fehlt');
+  const V = id => k14.vorlagen.find(x => x.id === id);
+  const ref = (id, n) => referenz(V(id), { n });
+  assert.strictEqual(ref('heute_ist', 'montag'), 'Heute ist Montag.');
+  assert.strictEqual(ref('nacht_schlafe', 'nacht'), 'In der Nacht schlafe ich.');
+  assert.strictEqual(ref('ich_mag', 'sonntag'), 'Ich mag den Sonntag.');
+  assert.strictEqual(ref('ich_mag', 'nacht'), 'Ich mag die Nacht.');
+  assert.strictEqual(ref('ist_schoen', 'abend'), 'Der Abend ist schön.');
+  assert.strictEqual(ref('um_sieben', 'aufstehen'), 'Um sieben Uhr stehe ich auf.');
+  assert.strictEqual(ref('fruehstuecke', 'fruehstuecken'), 'Am Morgen frühstücke ich in der Küche.');
+  assert.strictEqual(ref('putze', 'putzen'), 'Am Abend putze ich meine Zähne.');
+  assert.strictEqual(ref('woche_tage', 'woche'), 'Eine Woche hat immer sieben Tage.');
+  assert.strictEqual(ref('jahr_monate', 'jahr'), 'Ein Jahr hat immer zwölf Monate.');
+  assert.strictEqual(ref('frueh_auf', 'spaet'), 'Heute stehe ich spät auf.');
+  assert.strictEqual(ref('sehe_uhr', 'uhr'), 'Ich sehe schnell auf die Uhr.');
+  assert.strictEqual(ref('minute_kurz', 'minute'), 'Eine Minute ist sehr kurz.');
+  const karten = id => { const v = KI.vorlage(V(id), k14, woerter); return G.satz(v, G.belegungen(v, Object.keys(woerter), woerter)[0], woerter).karten.length; };
+  assert.ok(k14.satzbau.N1.every(id => karten(id) === 3), 'Satzbau N1: 3 Karten');
+  assert.ok(k14.satzbau.N2.every(id => karten(id) >= 4 && karten(id) <= 6), 'Satzbau N2: 4–6 Karten');
+  for (const feld of ['aussagen', 'luecken', 'satzbau']) for (const lv of ['N1', 'N2']) for (const id of k14[feld][lv]) {
+    const d = V(id).slots.n, pool = k14.pakete[lv].flat();
+    assert.ok(d.kiste || d.nur.some(x => pool.includes(x)), feld + ' ' + lv + ': ' + id + ' erscheint nie');
+  }
+  for (const lv of ['N1', 'N2']) {
+    for (const id of k14.aussagen[lv]) { const d = V(id).slots.n; assert.ok(d.nur.some(a => d.nur.some(b => a !== b && !(woerter[a].verwechselbar || []).includes(b))), id + ': immer „ja“'); }
+    for (const id of k14.luecken[lv]) assert.ok(V(id).teile.every(t => !t.slot || t.art !== 'ohne'), id + ': Lücke ohne Artikel');
+    assert.ok(['nomen', 'verb'].every(wa => k14.pakete[lv][0].some(id => woerter[id].wortart === wa)), lv + ': erstes Paket mit Nomen und Verb');
+  }
+  const TAGE = ['montag', 'dienstag', 'mittwoch', 'donnerstag', 'freitag', 'samstag', 'sonntag'];
+  assert.strictEqual(V('heute_ist').teile.find(t => t.slot).art, 'ohne', 'Heute ist Montag. – ohne Artikel');
+  assert.ok(V('heute_ist').slots.n.nur.every(x => TAGE.includes(x)), 'Heute ist … nur Wochentage');
+  for (const [x, y] of [['morgen', 'abend'], ['morgen', 'frueh'], ['abend', 'frueh'], ['mittag', 'morgen'], ['nacht', 'schlafen'], ['uhr', 'minute'], ['uhr', 'spaet'], ['minute', 'spaet'], ['fruehstuecken', 'fruehstueck']].concat(TAGE.map(t => ['woche', t])))
+    assert.ok((woerter[x].verwechselbar || []).includes(y) && (woerter[y].verwechselbar || []).includes(x), x + '/' + y);
+});
+
 test('Final K4: Wort-Hilfe zeigt nie das Bild von alt/jung (alter Schuh, Pflanze)', () => {
   const k = KISTEN.find(x => x.id === 'k4');
   for (const niv of ['N1', 'N2']) for (const tx of k.texte[niv]) for (const [w, id] of Object.entries(tx.neu)) assert.ok(!['alt', 'jung'].includes(id), tx.id + ': ' + w + ' → ' + id);

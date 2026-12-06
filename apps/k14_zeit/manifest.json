@@ -1,0 +1,13 @@
+{
+  "index": true,
+  "id": "k14",
+  "file": "k14_zeit.html",
+  "title": "Zeit und Tageslauf",
+  "subtitle": "Themenkiste: Tageszeiten, Wochentage, Uhr",
+  "logik": "_kiste",
+  "inhalt": "kisten/k14.json",
+  "regal": "themen",
+  "ohneModes": [
+    "liesmach"
+  ]
+}
