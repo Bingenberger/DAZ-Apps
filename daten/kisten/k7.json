@@ -124,7 +124,8 @@
      "kiste": true,
      "ohne": [
       "hunger",
-      "durst"
+      "durst",
+      "nudel"
      ]
     }
    }
@@ -496,7 +497,6 @@
       "kaese",
       "butter",
       "schinken",
-      "tomate",
       "gurke",
       "ei"
      ]
@@ -911,5 +911,15 @@
  ],
  "gruppen": {
   "schwein": "Schweinefleisch (Schinken)"
- }
+ },
+ "bildMehrere": [
+  "tomate",
+  "moehre",
+  "ei",
+  "erdbeere",
+  "kartoffel",
+  "banane",
+  "nudel",
+  "traube"
+ ]
 }

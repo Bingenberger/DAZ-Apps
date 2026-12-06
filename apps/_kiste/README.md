@@ -148,6 +148,12 @@ zeigen dann Karten, *Mehrzahl* lässt wählen statt tippen, das *Merkwort* läss
 - `./test.sh k6_kleidung --shots --webkit`: alle Übungen, Satzstreifen „Heute ziehe ich eine Mütze an.“, „Ich trage Schuhe.“ (N1), Lückensatz mit Akkusativ und Mehrzahl, Nichtleser, Layout in vier Formaten.
 - [ ] Gegenlesen von `dist/texte/k6_textliste.txt` durch eine Lehrkraft (Satzmuster *heute* statt *im Winter*: *Winter* kommt erst mit K15).
 
+## Stoffnamen und Bilder mit mehreren Dingen (seit K7)
+
+`ohneMehrzahl` gilt jetzt auch für „Der, die oder das?“: Stoffnamen kommen nie mit *ein/eine* („ein Wasser“). Neu ist `bildMehrere`: Wörter, deren Bild
+schon mehrere Dinge zeigt (zwei Tomaten, ein Haufen Nudeln). Sie kommen nicht in *Eins oder viele?*, nicht als Mehrzahl in *Hör genau*/*Stimmt das?*
+und werden in *Was ist das?* gewählt statt getippt (sonst wäre auch „die Tomaten“ richtig).
+
 ## Abnahme K7 Essen und Trinken (2026-12-06)
 
 - `node tests/kisten.test.js`: *kein* richtig dekliniert (eigene Referenztabelle), Stoffnamen (Milch, Wasser, Saft, Butter, Reis, Käse, Müsli, Fleisch, Schinken, Hunger, Durst) nie in der Mehrzahl oder mit *ein*, *trinke* nur Getränke, *esse* nie Getränke, *sauer* nur Zitrone, *süß* nur Süßes, Schinken nie in Lesetexten oder festen Karten, ähnliche Bilder gegenseitig verwechselbar (Hunger = hungrig in getrennten Paketen).

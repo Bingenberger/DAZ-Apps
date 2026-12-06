@@ -115,10 +115,10 @@ test('Wortübungen: je Modus × Stufe × Lernweg ' + N + ' Aufgaben – Lösung 
 test('Anteile: N2 Hör genau ≈ 30 % Mehrzahl, N2 Der/die/das ≈ 30 % ein/eine, Silben wechselt die Unterformen', () => {
   setApp();
   const anteil = (mode, lp, f, nur) => { const rng = LA.rng.mulberry32(5); let c = 0, z = 0; for (let i = 0; i < 4000; i++) { const t = LA.app.modes[mode].generate(1, lp, rng); if (nur && !nur(t)) continue; z++; if (f(t)) c++; } return c / z; };
-  const mitPl = t => W[t.data.id].wortart === 'nomen' && W[t.data.id].plural && !W[t.data.id].nurMehrzahl && !W[t.data.id].nurEinzahl && !(KISTE.ohneMehrzahl || []).includes(t.data.id);     // K0: Verben haben keine Mehrzahl; K1: ohneMehrzahl
+  const mitPl = t => W[t.data.id].wortart === 'nomen' && W[t.data.id].plural && !W[t.data.id].nurMehrzahl && !W[t.data.id].nurEinzahl && !(KISTE.ohneMehrzahl || []).includes(t.data.id) && !(KISTE.bildMehrere || []).includes(t.data.id);     // K0: Verben haben keine Mehrzahl; K1: ohneMehrzahl; K7: bildMehrere
   assert.ok(Math.abs(anteil('hoeren', 'S', t => t.data.zahl === 'pl', mitPl) - 0.3) < 0.05);
   assert.strictEqual(anteil('hoeren', 'F', t => t.data.zahl === 'pl'), 0);
-  assert.ok(Math.abs(anteil('artikel', 'S', t => t.data.sub === 'unbest') - 0.3) < 0.04);
+  assert.ok(Math.abs(anteil('artikel', 'S', t => t.data.sub === 'unbest', t => !(KISTE.ohneMehrzahl || []).includes(t.data.id)) - 0.3) < 0.04);      // K7: Stoffnamen nie mit ein/eine
   assert.strictEqual(anteil('artikel', 'F', t => t.data.sub === 'unbest'), 0);
   const subs = new Set(); const rng = LA.rng.mulberry32(2);
   for (let i = 0; i < 60; i++) subs.add(LA.app.modes.silben.generate(1, 'F', rng).data.sub);
@@ -475,6 +475,24 @@ test('K6: Tippen nur mit Wörtern, die die Tastatur schreiben kann (nie „T-Shi
     for (let i = 0; i < 150; i++) {
       const t = LA.app.modes[mode].generate(l.id, lp, rng);
       if (t.data.sub === 'tippen') assert.ok(/^[A-Za-zÄÖÜäöüß ]+$/.test(t.solution), mode + ' ' + lp + ' ' + l.id + ': „' + t.solution + '“ ist mit der Tastatur nicht schreibbar');
+    }
+  }
+});
+
+test('Final K7: Stoffnamen nie mit ein/eine; Wörter mit Mehrfach-Bild (bildMehrere) nie in Eins oder viele?, Mehrzahl-Hören oder Tippen', () => {
+  setApp();
+  const stoff = KISTE.ohneMehrzahl || [], mehrere = KISTE.bildMehrere || [];
+  if (KISTE.id === 'k7') assert.ok(['tomate', 'moehre', 'ei', 'erdbeere', 'kartoffel', 'banane', 'nudel', 'traube'].every(id => mehrere.includes(id)), 'k7: bildMehrere');
+  for (const lp of ['F', 'S']) {
+    for (const mode of ['artikel', 'einsviele', 'hoeren', 'wasistdas']) for (const l of LA.engine.levels(M, mode, lp)) {
+      const rng = LA.rng.mulberry32(l.id * 13 + lp.length);
+      for (let i = 0; i < 200; i++) {
+        const t = LA.app.modes[mode].generate(l.id, lp, rng);
+        if (mode === 'artikel' && t.data.sub === 'unbest') assert.ok(!stoff.includes(t.data.id), 'ein/eine ' + t.data.id);
+        if (mode === 'einsviele') assert.ok(!mehrere.includes(t.data.id), 'Eins oder viele? mit ' + t.data.id);
+        if (mode === 'hoeren' && t.data.zahl === 'pl') assert.ok(!mehrere.includes(t.data.id), 'Hör genau Mehrzahl mit ' + t.data.id);
+        if (mode === 'wasistdas' && t.data.sub === 'tippen') assert.ok(!mehrere.includes(t.data.id), 'Was ist das? tippen mit ' + t.data.id);
+      }
     }
   }
 });

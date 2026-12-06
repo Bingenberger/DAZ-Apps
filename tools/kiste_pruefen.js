@@ -52,6 +52,7 @@ function pruefeKiste(kiste, woerter) {
   }
   (kiste.klein || []).forEach(id => bekannt(id, 'klein'));
   (kiste.ohneMehrzahl || []).forEach(id => bekannt(id, 'ohneMehrzahl'));
+  (kiste.bildMehrere || []).forEach(id => bekannt(id, 'bildMehrere'));
   (kiste.szene.dinge || []).forEach(id => bekannt(id, 'szene'));
   if (kiste.blatt) {                                                       // Mini-Aufgaben (K0): Dinge mit Bild, Aktionen aus der festen Liste
     (kiste.blatt.dinge || []).forEach(id => { if (bekannt(id, 'blatt') && !wort(id).bild) f.push('blatt: ' + id + ' ohne Bild'); });

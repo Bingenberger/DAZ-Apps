@@ -116,6 +116,7 @@
   const FORMEN = {};
   const nichtleser = () => !!(LA.shell && LA.shell.noread);
   const mitMehrzahl = id => { const e = W(id); return !!e && e.wortart === 'nomen' && !!e.plural && !e.nurMehrzahl && !!e.bild && !(KISTE.ohneMehrzahl || []).includes(id); };      // ohneMehrzahl: Abstrakta (K1: die Angst)
+  const mehrzahlBild = id => mitMehrzahl(id) && !(KISTE.bildMehrere || []).includes(id);      // DaZ K7: Bild zeigt schon mehrere (zwei Tomaten) → nicht für Eins oder viele?/Mehrzahl hören
   const nomenEinzahl = id => W(id).wortart === 'nomen' && !W(id).nurMehrzahl;
   const istLetzteStufe = (level, lp) => level > K.pakete(lp).length;
   /** Bild einmal oder dreimal (Mehrzahl). */
@@ -158,9 +159,9 @@
   FORMEN.hoeren = {
     make(id, lp, rng, level, opt) {
       const n = lp === 'F' ? 3 : 6;
-      const zahl = (opt && opt.zahl) || (lp === 'S' && mitMehrzahl(id) && rng.next() < 0.3 ? 'pl' : 'sg');
+      const zahl = (opt && opt.zahl) || (lp === 'S' && mehrzahlBild(id) && rng.next() < 0.3 ? 'pl' : 'sg');
       if (zahl === 'pl') {
-        const abl = nimmAblenker(id, n - 2, rng, mitMehrzahl);
+        const abl = nimmAblenker(id, n - 2, rng, mehrzahlBild);
         const choices = rng.shuffle([id + '*3', id + '*1'].concat(abl.map(a => a + (rng.next() < 0.5 ? '*3' : '*1'))));
         return aufgabe('hoeren', id, { prompt: t('p.hoeren'), say: LA.woerter.label(id, 'pl'), spoken: t('p.hoeren') + ' ' + LA.woerter.label(id, 'pl'), solution: id + '*3',
           key: 'hoeren:' + id + ':pl', data: { id, zahl, choices, ablenker: abl }, hints: hinweise('hoeren', id), praise: t('ok.pl', { label: LA.woerter.label(id, 'pl') }) });
@@ -198,7 +199,7 @@
     make(id, lp, rng) {
       const e = W(id);
       if (nichtleser()) return aufgabe('wasistdas', id, { key: 'wasistdas:' + id + ':selbst', prompt: t('p.wasistdas.sag'), solution: 'gut', data: { id, sub: 'selbst', ablenker: [] }, hints: hinweise('wasistdas', id, t('h1.wasistdas.sag')) });
-      if (lp === 'F' || !NUR_BUCHSTABEN.test(e.wort)) {      // DaZ K6: Wörter mit Bindestrich („T-Shirt“) kann die Tastatur nicht schreiben → Karten
+      if (lp === 'F' || !NUR_BUCHSTABEN.test(e.wort) || (KISTE.bildMehrere || []).includes(id)) {      // DaZ K7: Bild mit zwei Tomaten – „die Tomaten“ wäre auch richtig      // DaZ K6: Wörter mit Bindestrich („T-Shirt“) kann die Tastatur nicht schreiben → Karten
         const abl = nimmAblenker(id, 2, rng, nomenEinzahl);
         const falsch = rng.pick(GENUS.filter(gn => gn !== e.genus));
         const zweite = rng.next() < 0.5 || abl.length < 2 ? id + '|' + falsch : abl[1] + '|' + W(abl[1]).genus;
@@ -269,7 +270,7 @@
   FORMEN.artikel = {
     passt: nomenEinzahl,
     make(id, lp, rng, level, opt) {
-      const e = W(id), sub = (opt && opt.sub) || (lp === 'S' && rng.next() < 0.3 ? 'unbest' : 'best');
+      const e = W(id), sub = (opt && opt.sub) || (lp === 'S' && !(KISTE.ohneMehrzahl || []).includes(id) && rng.next() < 0.3 ? 'unbest' : 'best');      // DaZ K7: nie „ein Wasser“
       const solution = sub === 'unbest' ? (e.genus === 'f' ? 'eine' : 'ein') : e.genus;
       return aufgabe('artikel', id, { prompt: t('p.artikel' + (sub === 'unbest' ? '.unbest' : '')), say: e.wort, spoken: t('p.artikel') + ' ' + e.wort, solution,
         key: 'artikel:' + id + ':' + sub, data: { id, sub, ablenker: [] }, hints: hinweise('artikel', id, t('h1.artikel')),
@@ -334,12 +335,12 @@
     return out.slice(0, 2);
   }
   FORMEN.einsviele = {
-    passt: mitMehrzahl,
+    passt: mehrzahlBild,
     make(id, lp, rng, level, opt) {
       const e = W(id);
       if (lp === 'F') {
         const zahl = (opt && opt.zahl) || (rng.next() < 0.5 ? 'pl' : 'sg');
-        const anderes = nimmAblenker(id, 1, rng, mitMehrzahl);
+        const anderes = nimmAblenker(id, 1, rng, mehrzahlBild);
         const choices = rng.shuffle([id + '*1', id + '*3'].concat(anderes.flatMap(a => [a + '*1', a + '*3'])));
         const say = LA.woerter.label(id, zahl === 'pl' ? 'pl' : undefined);
         return aufgabe('einsviele', id, { prompt: t('p.einsviele'), say, spoken: t('p.einsviele') + ' ' + say, solution: id + (zahl === 'pl' ? '*3' : '*1'),
@@ -566,7 +567,7 @@
       let stimmt = opt && 'stimmt' in opt ? opt.stimmt : rng.next() < 0.5;
       const inVorlage = G.belegungen(e.v, Object.keys(WD()).filter(K.erlaubt), WD()).filter(b => b.n !== n && Object.keys(e.b).every(k => k === 'n' || b[k] === e.b[k])).map(b => b.n);
       const imLp = inVorlage.filter(x => K.pool(lp).includes(x)), passend = imLp.length ? imLp : inVorlage.filter(x => K.pool('S').includes(x));      // falsches Bild ergibt in der Vorlage einen gültigen Satz (Tipp nennt ihn)
-      const andere = stimmt ? [] : K.ablenker(n, 1, rng, passend).filter(x => zahl !== 'pl' || mitMehrzahl(x));
+      const andere = stimmt ? [] : K.ablenker(n, 1, rng, passend).filter(x => zahl !== 'pl' || mehrzahlBild(x));
       if (!andere.length) stimmt = true;
       const bild = stimmt ? n : andere[0];
       const richtig = G.satz(e.v, Object.assign({}, e.b, { n: bild }), WD()).text;
