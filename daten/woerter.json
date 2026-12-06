@@ -2790,7 +2790,8 @@
    "len"
   ],
   "kisten": [
-   "k3"
+   "k3",
+   "k16"
   ],
   "niveau": 1,
   "haeufigkeit": 1,
@@ -2801,7 +2802,9 @@
    "ort"
   ],
   "verwechselbar": [
-   "schulhof"
+   "schulhof",
+   "baeckerei",
+   "haus"
   ]
  },
  "klasse": {
@@ -4185,7 +4188,8 @@
   ],
   "kisten": [
    "k4",
-   "k9"
+   "k9",
+   "k16"
   ],
   "niveau": 1,
   "haeufigkeit": 2,
@@ -4199,7 +4203,9 @@
    "nachbarin",
    "schlafzimmer",
    "tuer",
-   "fenster"
+   "fenster",
+   "baeckerei",
+   "schule"
   ]
  },
  "wohnung": {
@@ -11692,7 +11698,8 @@
    "tos"
   ],
   "kisten": [
-   "k12"
+   "k12",
+   "k16"
   ],
   "niveau": 1,
   "haeufigkeit": 1,
@@ -11829,7 +11836,8 @@
    "der"
   ],
   "kisten": [
-   "k12"
+   "k12",
+   "k16"
   ],
   "niveau": 2,
   "haeufigkeit": 1,
@@ -11981,7 +11989,8 @@
    "ze"
   ],
   "kisten": [
-   "k12"
+   "k12",
+   "k16"
   ],
   "niveau": 2,
   "haeufigkeit": 2,
@@ -13607,5 +13616,336 @@
   "gruppen": [],
   "merkmale": [],
   "verwechselbar": []
+ },
+ "bus": {
+  "wort": "Bus",
+  "wortart": "nomen",
+  "genus": "m",
+  "silben": [
+   "Bus"
+  ],
+  "anlaut": "B",
+  "plural": "Busse",
+  "plMuster": "x",
+  "plSilben": [
+   "Bus",
+   "se"
+  ],
+  "kisten": [
+   "k16"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "bus",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [],
+  "verwechselbar": [
+   "haltestelle"
+  ]
+ },
+ "strasse": {
+  "wort": "Straße",
+  "wortart": "nomen",
+  "genus": "f",
+  "silben": [
+   "Stra",
+   "ße"
+  ],
+  "anlaut": "S",
+  "plural": "Straßen",
+  "plMuster": "n",
+  "plSilben": [
+   "Stra",
+   "ßen"
+  ],
+  "kisten": [
+   "k16"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "strasse",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [],
+  "verwechselbar": [
+   "geradeaus",
+   "zebrastreifen"
+  ]
+ },
+ "ampel": {
+  "wort": "Ampel",
+  "wortart": "nomen",
+  "genus": "f",
+  "silben": [
+   "Am",
+   "pel"
+  ],
+  "anlaut": "A",
+  "plural": "Ampeln",
+  "plMuster": "n",
+  "plSilben": [
+   "Am",
+   "peln"
+  ],
+  "kisten": [
+   "k16"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "ampel",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [],
+  "verwechselbar": []
+ },
+ "zug": {
+  "wort": "Zug",
+  "wortart": "nomen",
+  "genus": "m",
+  "silben": [
+   "Zug"
+  ],
+  "anlaut": "Z",
+  "plural": "Züge",
+  "plMuster": "¨e",
+  "plSilben": [
+   "Zü",
+   "ge"
+  ],
+  "kisten": [
+   "k16"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "zug",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [],
+  "verwechselbar": []
+ },
+ "polizei": {
+  "wort": "Polizei",
+  "wortart": "nomen",
+  "genus": "f",
+  "silben": [
+   "Po",
+   "li",
+   "zei"
+  ],
+  "anlaut": "P",
+  "nurEinzahl": true,
+  "kisten": [
+   "k16"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 2,
+  "bild": "polizei",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [],
+  "verwechselbar": []
+ },
+ "feuerwehr": {
+  "wort": "Feuerwehr",
+  "wortart": "nomen",
+  "genus": "f",
+  "silben": [
+   "Feu",
+   "er",
+   "wehr"
+  ],
+  "anlaut": "F",
+  "plural": "Feuerwehren",
+  "plMuster": "en",
+  "plSilben": [
+   "Feu",
+   "er",
+   "weh",
+   "ren"
+  ],
+  "kisten": [
+   "k16"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 2,
+  "bild": "feuerwehr",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [],
+  "verwechselbar": []
+ },
+ "baeckerei": {
+  "wort": "Bäckerei",
+  "wortart": "nomen",
+  "genus": "f",
+  "silben": [
+   "Bä",
+   "cke",
+   "rei"
+  ],
+  "anlaut": "B",
+  "plural": "Bäckereien",
+  "plMuster": "en",
+  "plSilben": [
+   "Bä",
+   "cke",
+   "rei",
+   "en"
+  ],
+  "kisten": [
+   "k16"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 2,
+  "bild": "baeckerei",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [],
+  "verwechselbar": [
+   "haus",
+   "schule",
+   "supermarkt"
+  ]
+ },
+ "supermarkt": {
+  "wort": "Supermarkt",
+  "wortart": "nomen",
+  "genus": "m",
+  "silben": [
+   "Su",
+   "per",
+   "markt"
+  ],
+  "anlaut": "S",
+  "plural": "Supermärkte",
+  "plMuster": "¨e",
+  "plSilben": [
+   "Su",
+   "per",
+   "märk",
+   "te"
+  ],
+  "kisten": [
+   "k16"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 2,
+  "bild": "supermarkt",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [],
+  "verwechselbar": [
+   "baeckerei"
+  ]
+ },
+ "haltestelle": {
+  "wort": "Haltestelle",
+  "wortart": "nomen",
+  "genus": "f",
+  "silben": [
+   "Hal",
+   "te",
+   "stel",
+   "le"
+  ],
+  "anlaut": "H",
+  "plural": "Haltestellen",
+  "plMuster": "n",
+  "plSilben": [
+   "Hal",
+   "te",
+   "stel",
+   "len"
+  ],
+  "kisten": [
+   "k16"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 2,
+  "bild": "haltestelle",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [],
+  "verwechselbar": [
+   "bus"
+  ]
+ },
+ "zebrastreifen": {
+  "wort": "Zebrastreifen",
+  "wortart": "nomen",
+  "genus": "m",
+  "silben": [
+   "Ze",
+   "bra",
+   "strei",
+   "fen"
+  ],
+  "anlaut": "Z",
+  "plural": "Zebrastreifen",
+  "plMuster": "0",
+  "plSilben": [
+   "Ze",
+   "bra",
+   "strei",
+   "fen"
+  ],
+  "kisten": [
+   "k16"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 2,
+  "bild": "zebrastreifen",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [],
+  "verwechselbar": [
+   "strasse"
+  ]
+ },
+ "links": {
+  "wort": "links",
+  "wortart": "funktion",
+  "silben": [
+   "links"
+  ],
+  "kisten": [
+   "k16"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 2,
+  "bild": "links"
+ },
+ "rechts": {
+  "wort": "rechts",
+  "wortart": "funktion",
+  "silben": [
+   "rechts"
+  ],
+  "kisten": [
+   "k16"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 2,
+  "bild": "rechts"
+ },
+ "geradeaus": {
+  "wort": "geradeaus",
+  "wortart": "funktion",
+  "silben": [
+   "ge",
+   "ra",
+   "de",
+   "aus"
+  ],
+  "kisten": [
+   "k16"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 2,
+  "bild": "geradeaus",
+  "verwechselbar": [
+   "strasse"
+  ]
  }
 }

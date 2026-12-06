@@ -135,6 +135,22 @@
   "approved": true,
   "freigabe": "2026-12-05 (Kontaktbogen)"
  },
+ "ampel": {
+  "id": "ampel",
+  "revision": "ampel-grund-01",
+  "word": "Ampel",
+  "label": "Ampel",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/e87c894a3747511c4eec7edf908a2a8cce9129a3edcbd7adf82de5d890568470.png",
+  "file": "ampel.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
  "an": {
   "id": "an",
   "revision": "an-grund-01",
@@ -559,6 +575,22 @@
   ],
   "approved": true,
   "freigabe": "2026-12-06 (Kontaktbogen)"
+ },
+ "baeckerei": {
+  "id": "baeckerei",
+  "revision": "baeckerei-grund-01",
+  "word": "Bäckerei",
+  "label": "Bäckerei",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/7183f0956422172dc5e7818624031bd63f0e0102520f0767042c7cd2ff904833.png",
+  "file": "baeckerei.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
  },
  "ball": {
   "id": "ball",
@@ -1052,6 +1084,22 @@
   ],
   "approved": true,
   "freigabe": "2026-12-05 (Kontaktbogen)"
+ },
+ "bus": {
+  "id": "bus",
+  "revision": "bus-grund-01",
+  "word": "Bus",
+  "label": "Bus",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/023f1fd4f5fe43c6142ce4c0efcc5b776e5a59f8457d92d33ad4faf3a681e81d.png",
+  "file": "bus.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
  },
  "butter": {
   "id": "butter",
@@ -1750,6 +1798,22 @@
   "approved": true,
   "freigabe": "2026-12-05 (Kontaktbogen)"
  },
+ "feuerwehr": {
+  "id": "feuerwehr",
+  "revision": "feuerwehr-grund-01",
+  "word": "Feuerwehr",
+  "label": "Feuerwehr",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/4d64556efe4517e6e79eec18f1a771911237f3631363dee5fc3700bf1663a8dd.png",
+  "file": "feuerwehr.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
  "fieber": {
   "id": "fieber",
   "revision": "fieber-grund-01",
@@ -2260,6 +2324,22 @@
   "approved": true,
   "freigabe": "2026-12-05 (Kontaktbogen)"
  },
+ "geradeaus": {
+  "id": "geradeaus",
+  "revision": "geradeaus-grund-01",
+  "word": "geradeaus",
+  "label": "geradeaus",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/d59585f43fd1d2ad28dbbeee650d2719beb34b9423c325cb3124b92cf9da141b.png",
+  "file": "geradeaus.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
  "geschwister": {
   "id": "geschwister",
   "revision": "geschwister-grund-01",
@@ -2565,6 +2645,22 @@
   ],
   "approved": true,
   "freigabe": "2026-12-05 (Kontaktbogen)"
+ },
+ "haltestelle": {
+  "id": "haltestelle",
+  "revision": "haltestelle-grund-01",
+  "word": "Haltestelle",
+  "label": "Haltestelle",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/a9a05f94b256a7b9145dca4db3f956b73d17bdab805d94c2a85db8dc07b158a5.png",
+  "file": "haltestelle.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
  },
  "hand-einzeln-hell": {
   "id": "hand-einzeln-hell",
@@ -4097,6 +4193,22 @@
   "approved": true,
   "freigabe": "2026-12-05 (Kontaktbogen)"
  },
+ "links": {
+  "id": "links",
+  "revision": "links-grund-01",
+  "word": "links",
+  "label": "links",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/3f3148aa82422650e1776de8788338cdb38d38fcf9df8f2d5a53cb146353dc59.png",
+  "file": "links.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
  "lippe": {
   "id": "lippe",
   "revision": "lippe-grund-01",
@@ -5185,6 +5297,22 @@
   "approved": true,
   "freigabe": "2026-12-05 (Kontaktbogen)"
  },
+ "polizei": {
+  "id": "polizei",
+  "revision": "polizei-grund-01",
+  "word": "Polizei",
+  "label": "Polizei",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/270f07ed20c835a2248ba158b0ce075a46b0136830661163c548d364073253eb.png",
+  "file": "polizei.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
  "pullover": {
   "id": "pullover",
   "revision": "pullover-grund-01",
@@ -5303,6 +5431,22 @@
   ],
   "approved": true,
   "freigabe": "2026-12-06 (Kontaktbogen)"
+ },
+ "rechts": {
+  "id": "rechts",
+  "revision": "rechts-grund-01",
+  "word": "rechts",
+  "label": "rechts",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/22d2cabcf845eec9627887c92bba6ae26812ee804afa19b385c0f9b69dcd7364.png",
+  "file": "rechts.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
  },
  "regal": {
   "id": "regal",
@@ -6699,6 +6843,22 @@
   "approved": true,
   "freigabe": "2026-12-05 (Kontaktbogen)"
  },
+ "strasse": {
+  "id": "strasse",
+  "revision": "strasse-grund-01",
+  "word": "Straße",
+  "label": "Straße",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/0ab24c1750ff5b15950752afc523171599dc4433a7c2fca44af6a59148bdeb98.png",
+  "file": "strasse.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
  "streiten": {
   "id": "streiten",
   "revision": "streiten-grund-01",
@@ -6800,6 +6960,22 @@
   ],
   "approved": true,
   "freigabe": "2026-12-05 (Kontaktbogen)"
+ },
+ "supermarkt": {
+  "id": "supermarkt",
+  "revision": "supermarkt-grund-01",
+  "word": "Supermarkt",
+  "label": "Supermarkt",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/f595bb51f811d653a6144b618d8d223ad573c75d03c55f7982e1d2faa8b46fc4.png",
+  "file": "supermarkt.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
  },
  "suppe": {
   "id": "suppe",
@@ -7923,6 +8099,22 @@
   "approved": true,
   "freigabe": "2026-12-05 (Kontaktbogen)"
  },
+ "zebrastreifen": {
+  "id": "zebrastreifen",
+  "revision": "zebrastreifen-grund-01",
+  "word": "Zebrastreifen",
+  "label": "Zebrastreifen",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/747fdf269d174e64c695b9a21d64939314dbd31c14ad0ab6563509d3edfe421d.png",
+  "file": "zebrastreifen.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
  "zeh": {
   "id": "zeh",
   "revision": "zeh-grund-01",
@@ -8007,6 +8199,22 @@
   ],
   "approved": true,
   "freigabe": "2026-12-06 (Kontaktbogen)"
+ },
+ "zug": {
+  "id": "zug",
+  "revision": "zug-grund-01",
+  "word": "Zug",
+  "label": "Zug",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/b05405691143bed00c95c8148f435a5fd43bc2522e20c80c197f17d790389206.png",
+  "file": "zug.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
  },
  "zunge": {
   "id": "zunge",
