@@ -45,6 +45,7 @@
     if (!textQueue[level] || !textQueue[level].length) textQueue[level] = liste.map(x => x.id).sort(() => Math.random() - 0.5);
     return textVon(textQueue[level].shift());
   }
+  // DaZ: Ordne-Frage – Hilfe 2 legt die Karten richtig; die Sprechblase wiederholt die Reihenfolge nicht (sonst bleibt dem Text zu wenig Höhe), vorgelesen wird sie
   function textFrage(tx, i, level, rng) {
     const f = tx.fragen[i], data = { text: tx.id, frage: i, sub: f.art };
     let solution;
@@ -54,7 +55,7 @@
     else { solution = f.antworten.map((a, k) => k); data.seed = Math.floor(rng.next() * 1e6); }
     const loesung = f.art === 'bild' ? W(f.richtig).wort : f.art === 'auswahl' ? f.antworten[f.richtig] : f.art === 'rf' ? t(f.richtig ? 'btn.richtig' : 'btn.falsch') : f.antworten.join(' – ');
     return aufgabe('text', level, { key: 'w8|text|' + tx.id + '|' + i, prompt: f.frage, say: f.frage, solution, data,
-      hints: [{ stage: 1, text: t('h1.text'), action: 'h1' }, { stage: 2, text: t('h2.text', { loesung }), spoken: loesung, action: 'h2' }], praise: t('ok.text') });
+      hints: [{ stage: 1, text: t('h1.text'), action: 'h1' }, { stage: 2, text: f.art === 'reihe' ? t('h2.reihe') : t('h2.text', { loesung }), spoken: loesung, action: 'h2' }], praise: t('ok.text') });
   }
   function wostehtAufgabe(tx, i, level) {
     const f = tx.fragen[i], satz = tx.saetze[f.stelle[0]], wort = W(f.richtig).wort;

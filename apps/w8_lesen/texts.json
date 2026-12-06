@@ -18,6 +18,7 @@
   "ok.liesmach": "Richtig gemacht!",
   "h1.text": "Lies den markierten Satz noch einmal.",
   "h2.text": "Die Antwort ist: {loesung}",
+  "h2.reihe": "So ist die Reihenfolge richtig.",
   "ok.text": "Richtig!",
   "p.wosteht": "{frage} Tipp auf den Satz mit der Antwort.",
   "h1.wosteht": "Such im Text das Wort: {wort}",
