@@ -6117,7 +6117,7 @@
    "len"
   ],
   "kisten": [
-   "k6"
+   "k15"
   ],
   "niveau": 1,
   "haeufigkeit": 2,
@@ -6241,7 +6241,7 @@
    "he"
   ],
   "kisten": [
-   "k6"
+   "k12"
   ],
   "niveau": 1,
   "haeufigkeit": 2,
@@ -8932,7 +8932,8 @@
   "wortart": "nomen",
   "genus": "n",
   "silben": [
-   "T-Shirt"
+   "T-",
+   "Shirt"
   ],
   "anlaut": "T",
   "plural": "T-Shirts",

@@ -22,8 +22,6 @@
     "muetze",
     "kleid",
     "hemd",
-    "turnschuh",
-    "sandale",
     "ausziehen"
    ],
    [
@@ -60,8 +58,6 @@
    [
     "kleid",
     "hemd",
-    "turnschuh",
-    "sandale",
     "stiefel",
     "ausziehen",
     "tragen",
@@ -185,9 +181,7 @@
       "schuh",
       "socke",
       "stiefel",
-      "handschuh",
-      "sandale",
-      "turnschuh"
+      "handschuh"
      ]
     }
    }
@@ -302,9 +296,7 @@
       "schuh",
       "socke",
       "stiefel",
-      "handschuh",
-      "sandale",
-      "turnschuh"
+      "handschuh"
      ]
     }
    }
@@ -425,9 +417,7 @@
       "schuh",
       "socke",
       "stiefel",
-      "handschuh",
-      "sandale",
-      "turnschuh"
+      "handschuh"
      ]
     }
    }
@@ -684,7 +674,7 @@
    "woerter": [
     "schuh",
     "socke",
-    "sandale",
+    "muetze",
     "banane"
    ],
    "aus": "banane",
@@ -710,9 +700,9 @@
   },
   {
    "woerter": [
-    "anziehen",
-    "ausziehen",
-    "tragen",
+    "hemd",
+    "schlafanzug",
+    "strumpfhose",
     "fenster"
    ],
    "aus": "fenster",

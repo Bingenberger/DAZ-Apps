@@ -299,4 +299,11 @@ test('k6: an/aus am Satzende, Mehrzahl-Kleidung nur in der Mehrzahl, anziehen nu
   }
 });
 
+test('Final K6: Bilder eindeutig (kein Paar-Bild „Sandale“, kein Fast-Doppel „Turnschuh/Schuh“), T-Shirt zwei Silben, „Was passt nicht?“ mit Kleidungs-Nomen', () => {
+  const k6 = KISTEN.find(k => k.id === 'k6');
+  for (const id of ['sandale', 'turnschuh']) assert.ok(!(woerter[id].kisten || []).includes('k6') && !JSON.stringify(k6).includes('"' + id + '"'), id + ' noch in K6');
+  assert.deepStrictEqual(woerter['t-shirt'].silben, ['T-', 'Shirt']);
+  for (const p of k6.passtNicht) for (const id of p.woerter) if (id !== p.aus) assert.strictEqual(woerter[id].wortart, 'nomen', 'Was passt nicht: ' + id + ' ist keine Kleidung');
+});
+
 console.log(n + ' Tests bestanden (Kisten).');
