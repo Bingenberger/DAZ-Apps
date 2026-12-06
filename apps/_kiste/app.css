@@ -118,7 +118,7 @@
 
 /* Lies und mach: Satz links, Szene rechts (Querformat); Szene nie höher als der Platz */
 .round[data-kind="liesmach"] .satz-zeile { font-size: 1.8rem; }
-.round[data-kind="liesmach"] .entry { flex-direction: column; align-items: center; }
+.round[data-kind="liesmach"] .entry { flex-direction: column; flex-wrap: nowrap; align-items: center; }      /* DaZ K12: nie zweite Spalte (Weiter neben der Szene, Szene über der Satzkarte) */
 .round[data-kind="liesmach"] .sz { width: min(100%, calc((100vh - 15rem) * 4 / 3)); }
 .farb-knoepfe { display: flex; gap: .5rem; justify-content: center; flex-wrap: wrap; }
 .farb-knopf { min-width: 5rem; font-weight: 700; color: #fff; border: 0; }
@@ -144,7 +144,7 @@
 @media (orientation: landscape) {
   .round.is-wide[data-kind="liesmach"], .round.is-wide[data-kind="text"] { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); grid-template-rows: auto minmax(0, 1fr); grid-template-areas: "p p" "w e"; }
   .round.is-wide[data-kind="liesmach"] .entry, .round.is-wide[data-kind="text"] .entry { align-content: center; }
-  .round[data-kind="liesmach"] .sz { width: min(100%, calc((100vh - 13rem) * 4 / 3)); }
+  .round[data-kind="liesmach"] .sz { width: min(100%, calc((100vh - 15rem) * 4 / 3)); }      /* DaZ K12: Platz für Vorrat und Weiter (1366×768) */
   .round[data-kind="liesmach"][data-sub="malen"] .sz { width: min(100%, calc((100vh - 17rem) * 4 / 3)); }   /* Platz für die Farbknöpfe */
   .round.is-wide[data-kind="text"] .pick-grid.n3 { --cols: 1; }
   .round.is-wide[data-kind="text"] { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); }
