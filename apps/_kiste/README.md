@@ -227,3 +227,12 @@ und werden in *Was ist das?* gewählt statt getippt (sonst wäre auch „die Tom
 - `node apps/_kiste/tasks.test.js k13_gesundheit`: alle Übungen N1/N2.
 - `./test.sh k13_gesundheit --shots --webkit`: alle Übungen, Lückensatz „Ich brauche ___.“, „Mit … bleibe ich zu Hause.“ (Umstellung), kein Lies und mach, Lesetexte, Nichtleser, Layout in vier Formaten.
 - [ ] Gegenlesen der Kindertexte durch eine Lehrkraft.
+
+## Abnahme K14 Zeit und Tageslauf (2026-12-06)
+
+- 16 neue Nomen, 2 Verben, 2 Adjektive, 19 neue Bilder (Kontaktbogen, freigegeben 2026-12-06; Wochentage als Wochenleiste mit markiertem Tag). frühstücken nutzt das Bild „Frühstück“ (K8). heute/morgen/gestern ohne Bild nur in Sätzen und Texten.
+- `wortarten: ["nomen", "verb", "adjektiv"]` (früh/spät sind sich gegenseitig Ablenker); aufstehen bleibt Niveau 2 (W3) und steht erst in N2; keine Szene.
+- `node tests/kisten.test.js`: Satzmuster (*Heute ist Montag. In der Nacht schlafe ich. Ich mag den Sonntag. Der Abend ist schön.* → *Um sieben Uhr stehe ich auf. Am Morgen frühstücke ich in der Küche. Am Abend putze ich meine Zähne. Eine Woche hat immer sieben Tage. Heute stehe ich spät auf. Ich sehe schnell auf die Uhr.*), Kartenzahl aus den Karten des Satzes (Präfix eigene Karte), jede Vorlage erscheint, ähnliche Bilder gegenseitig verwechselbar.
+- `node apps/_kiste/tasks.test.js k14_zeit`: alle Übungen N1/N2.
+- `./test.sh k14_zeit --shots --webkit`: alle Übungen, Lückensatz „Ich mag ___.“, „Um sieben Uhr stehe ich auf.“ (Präfix am Ende), „Heute ist …“ ohne Artikel, kein Lies und mach, Lesetexte, Nichtleser, Layout in vier Formaten.
+- [ ] Gegenlesen der Kindertexte durch eine Lehrkraft.
