@@ -227,9 +227,7 @@
     "n": {
      "wortart": "nomen",
      "nur": [
-      "fieber",
-      "husten",
-      "schnupfen"
+      "fieber"
      ]
     }
    }
@@ -578,7 +576,7 @@
       "art": "bild",
       "antworten": [
        "bauchschmerzen",
-       "fieber",
+       "handtuch",
        "pflaster"
       ],
       "richtig": "bauchschmerzen",

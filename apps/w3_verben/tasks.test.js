@@ -220,4 +220,9 @@ test('Final W3: Perfekt-Hinweis nennt alle Verben mit ist aus der Übung (auch a
   for (const id of W3.perfektVerben().filter(x => V(x).hilfsverb === 'sein')) assert.ok(tk.hints[0].text.includes(V(id).wort), 'Hinweis ohne ' + id + ': ' + tk.hints[0].text);
 });
 
+test('Final K13: Ergänzung passt zum Bild – waschen zeigt Hände (Bild haende-waschen), nicht die Möhre', () => {
+  assert.strictEqual(V('waschen').bild, 'haende-waschen');
+  assert.strictEqual(W3.OBJEKT.waschen, 'die Hände');
+});
+
 console.log(n + ' Tests bestanden (Verben-Werkstatt W3).');

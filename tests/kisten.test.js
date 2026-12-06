@@ -662,6 +662,10 @@ test('k13: Krankheiten ohne Artikel, Bauchschmerzen nur Mehrzahl, zur Ärztin, �
   assert.deepStrictEqual(k13.wortarten, ['nomen', 'verb'], 'krank ist das einzige Adjektiv mit Bild – Hör genau hätte nur ein Bild');
   assert.ok(k13.satzbau.N1.every(id => V(id).teile.length === 3), 'Satzbau N1: 3 Karten');
   assert.ok(k13.satzbau.N2.every(id => { const n = V(id).teile.length; return n >= 4 && n <= 6; }), 'Satzbau N2: 4–6 Karten');
+  const KRANK = ['krank', 'fieber', 'husten', 'schnupfen', 'bauchschmerzen'];      // Final K13: kranke Kinder sehen sich ähnlich – nie zwei davon in einer Bildfrage
+  for (const lv of ['N1', 'N2']) for (const tx of k13.texte[lv]) for (const f of tx.fragen) if (f.art === 'bild') assert.ok(f.antworten.filter(a => KRANK.includes(a)).length <= 1, tx.id + ' „' + f.frage + '“');
+  assert.deepStrictEqual(V('mit_krank').slots.n.nur, ['fieber'], 'Final K13: zu Hause bleiben nur mit Fieber (nicht mit Schnupfen/Husten)');
+  assert.ok((woerter.fuehlen.verwechselbar || []).includes('waschen') && (woerter.waschen.verwechselbar || []).includes('fuehlen'), 'Final K13: fühlen (Hand auf Wasser) / Hände waschen');
   for (const [x, y] of [['krank', 'fieber'], ['krank', 'husten'], ['krank', 'schnupfen'], ['krank', 'bauchschmerzen'], ['arzt', 'aerztin'], ['waschen', 'hand'], ['waschen', 'seife'], ['waschen', 'duschen']])
     assert.ok((woerter[x].verwechselbar || []).includes(y) && (woerter[y].verwechselbar || []).includes(x), x + '/' + y);
 });
