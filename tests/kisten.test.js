@@ -611,9 +611,17 @@ test('k12: sinnvolle Kombinationen, N1 nur N1-Wörter, Szene eine Präposition j
     if (Array.isArray(d.nur)) assert.ok(d.nur.some(a => d.nur.some(b => a !== b && !(woerter[a].verwechselbar || []).includes(b))), id + ': immer „ja“');
   }
   assert.ok(k12.pakete.N1.flat().some(id => woerter[id].wortart === 'verb'), 'N1 mit Verb');
+  for (const lv of ['N1', 'N2']) for (const id of k12.satzbau[lv]) {      // Final K12: freies Mittelfeld nähme „Ich verstecke hinter der Rutsche mich.“ an
+    const v = V(id);
+    if (v.teile.some(t => /^(mich|dich|sich)$/.test(t.text || ''))) assert.ok(v.teile.length <= 3, id + ': Reflexivpronomen mit weiterem Satzglied im Mittelfeld');
+  }
+  assert.ok(V('setz_auf').slots.n.nur.every(x => ['puppe', 'teddy'].includes(x)), 'Final K12: setzen nur Puppe/Teddy');
+  assert.ok(V('leg_auf') && V('leg_auf').slots.n.nur.every(x => ['ball', 'wuerfel', 'auto'].includes(x)), 'Final K12: legen für Ball, Würfel, Auto');
+  assert.ok(k12.anweisungen.N1.includes('leg_auf'), 'leg_auf in N1');
+  assert.strictEqual(ref('leg_auf', { n: 'ball', o: 'rutsche' }), 'Leg den Ball auf die Rutsche.');
   assert.ok(k12.satzbau.N1.every(id => V(id).teile.length === 3), 'Satzbau N1: 3 Karten');
   assert.ok(k12.satzbau.N2.every(id => { const n = V(id).teile.length; return n >= 4 && n <= 6; }), 'Satzbau N2: 4–6 Karten');
-  for (const [x, y] of [['schaukel', 'klettergeruest'], ['spielplatz', 'schaukel'], ['spielplatz', 'rutsche'], ['spielplatz', 'sandkasten'], ['ball', 'fussball'], ['spielen', 'ball'], ['spielen', 'fussball'], ['fahrrad', 'roller']])
+  for (const [x, y] of [['schaukel', 'klettergeruest'], ['spielplatz', 'schaukel'], ['spielplatz', 'rutsche'], ['spielplatz', 'sandkasten'], ['ball', 'fussball'], ['spielen', 'ball'], ['spielen', 'fussball'], ['fahrrad', 'roller'], ['spielplatz', 'klettergeruest'], ['rutsche', 'klettergeruest']])      // Final K12: Klettergerüst ist Spielplatzgerät, Rutsche mit gleicher Leiter
     assert.ok((woerter[x].verwechselbar || []).includes(y) && (woerter[y].verwechselbar || []).includes(x), x + '/' + y);
 });
 

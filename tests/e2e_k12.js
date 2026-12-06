@@ -1,7 +1,7 @@
 /* DaZ: neu – E2E-Test der Themenkiste K12 Spielen und Freizeit: node tests/e2e_k12.js [--shots] [--webkit]
    Geprüft: file://, keine Netzzugriffe, nachgebildete Sprachausgabe; Bildkarten von Nomen und Verben; je Rundenübung eine Runde N2 und N1
    (richtig / falsch / Hilfe 1 / Hilfe 2, Rest richtig); Lückensatz „Ich spiele mit ___.“ (Dativ); Sätze bauen „Am Nachmittag fahre ich Fahrrad.“ (ohne Artikel, Umstellung);
-   Lies und mach auf der Spielplatz-Szene (Setz … auf die Schaukel/Rutsche, Leg … in den Sandkasten, Malen); Lesetexte Auf dem Spielplatz / Das Ballspiel; Nichtleser; Info-Seite;
+   Lies und mach auf der Spielplatz-Szene (Setz die Puppe/den Teddy, Leg den Ball … auf die Schaukel/Rutsche, Leg … in den Sandkasten, Malen); Lesetexte Auf dem Spielplatz / Das Ballspiel; Nichtleser; Info-Seite;
    Layout in vier Formaten (mit --shots); Dateigröße < 1 MB. */
 'use strict';
 const fs = require('fs');
@@ -229,7 +229,7 @@ async function run(browser, name, tmp) {
   const SPIELZEUG = ['ball', 'puppe', 'auto', 'teddy', 'wuerfel'];
   await amStart(page, '?profil=n1&modus=liesmach');
   t = await task(page);
-  ok(/^Setz (den Ball|die Puppe|das Auto|den Teddy|den Würfel) auf die (Schaukel|Rutsche)\.$/.test(t.data.satz), 'N1-Anweisung: ' + t.data.satz);
+  ok(/^(Setz (die Puppe|den Teddy)|Leg (den Ball|das Auto|den Würfel)) auf die (Schaukel|Rutsche)\.$/.test(t.data.satz), 'N1-Anweisung (setzen nur Puppe/Teddy): ' + t.data.satz);
   eq(t.data.sub, 'legen', 'N1: legen');
   eq((await page.locator('.sz-ort').count()), 3, 'drei Orte: Schaukel, Rutsche, Sandkasten');
   ok(t.data.dinge.every(d => SPIELZEUG.includes(d)), 'nur Spielzeug: ' + t.data.dinge.join(','));

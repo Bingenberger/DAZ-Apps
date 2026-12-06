@@ -402,7 +402,50 @@
    "slots": {
     "n": {
      "wortart": "nomen",
-     "nur": "szene"
+     "nur": [
+      "puppe",
+      "teddy"
+     ]
+    },
+    "o": {
+     "wortart": "nomen",
+     "nur": [
+      "schaukel",
+      "rutsche"
+     ]
+    }
+   }
+  },
+  {
+   "id": "leg_auf",
+   "typ": "imp",
+   "teile": [
+    {
+     "rolle": "verb",
+     "text": "leg"
+    },
+    {
+     "rolle": "obj",
+     "slot": "n",
+     "kasus": "akk",
+     "art": "best"
+    },
+    {
+     "rolle": "ort",
+     "slot": "o",
+     "kasus": "akk",
+     "art": "best",
+     "praep": "auf"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "ball",
+      "wuerfel",
+      "auto"
+     ]
     },
     "o": {
      "wortart": "nomen",
@@ -518,16 +561,17 @@
    "nachmittag_fahre",
    "fussball",
    "im_sandkasten",
-   "klettert",
-   "verstecke"
+   "klettert"
   ]
  },
  "anweisungen": {
   "N1": [
-   "setz_auf"
+   "setz_auf",
+   "leg_auf"
   ],
   "N2": [
    "setz_auf",
+   "leg_auf",
    "leg_in",
    "mal_farbe"
   ]
