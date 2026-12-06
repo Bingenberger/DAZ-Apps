@@ -1,0 +1,876 @@
+{
+ "id": "k12",
+ "titel": "Spielen und Freizeit",
+ "gruppe": "Spielen",
+ "grundFremd": "Das gehört nicht zum Spielen.",
+ "wortarten": [
+  "nomen",
+  "verb"
+ ],
+ "pakete": {
+  "N1": [
+   [
+    "ball",
+    "puppe",
+    "auto",
+    "teddy",
+    "wuerfel",
+    "spielen"
+   ],
+   [
+    "schaukel",
+    "rutsche",
+    "turnschuh",
+    "malen",
+    "schwimmen"
+   ]
+  ],
+  "N2": [
+   [
+    "ball",
+    "puppe",
+    "auto",
+    "teddy",
+    "wuerfel",
+    "spielen",
+    "verstecken"
+   ],
+   [
+    "schaukel",
+    "rutsche",
+    "sandkasten",
+    "klettergeruest",
+    "malen",
+    "gewinnen",
+    "schwimmen"
+   ],
+   [
+    "fahrrad",
+    "roller",
+    "fussball",
+    "turnschuh",
+    "spielplatz",
+    "verlieren"
+   ]
+  ]
+ },
+ "klein": [],
+ "ohneMehrzahl": [],
+ "bildMehrere": [],
+ "vorlagen": [
+  {
+   "id": "das_ist",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "subj",
+     "text": "das"
+    },
+    {
+     "rolle": "verb",
+     "text": "ist"
+    },
+    {
+     "rolle": "obj",
+     "slot": "n",
+     "kasus": "nom",
+     "art": "unbest"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "kiste": true
+    }
+   }
+  },
+  {
+   "id": "spiele_mit",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "subj",
+     "text": "ich"
+    },
+    {
+     "rolle": "verb",
+     "text": "spiele"
+    },
+    {
+     "rolle": "obj",
+     "slot": "n",
+     "kasus": "dat",
+     "art": "best",
+     "praep": "mit"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "ball",
+      "puppe",
+      "auto",
+      "teddy",
+      "wuerfel"
+     ]
+    }
+   }
+  },
+  {
+   "id": "ich_habe",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "subj",
+     "text": "ich"
+    },
+    {
+     "rolle": "verb",
+     "text": "habe"
+    },
+    {
+     "rolle": "obj",
+     "slot": "n",
+     "kasus": "akk",
+     "art": "unbest"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "ball",
+      "puppe",
+      "auto",
+      "teddy",
+      "wuerfel"
+     ]
+    }
+   }
+  },
+  {
+   "id": "ich_male",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "subj",
+     "text": "ich"
+    },
+    {
+     "rolle": "verb",
+     "text": "male"
+    },
+    {
+     "rolle": "obj",
+     "slot": "n",
+     "kasus": "akk",
+     "art": "unbest"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "ball",
+      "auto",
+      "teddy",
+      "puppe",
+      "schaukel",
+      "rutsche"
+     ]
+    }
+   }
+  },
+  {
+   "id": "nachmittag_fahre",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "zeit",
+     "text": "am Nachmittag"
+    },
+    {
+     "rolle": "verb",
+     "text": "fahre"
+    },
+    {
+     "rolle": "subj",
+     "text": "ich"
+    },
+    {
+     "rolle": "obj",
+     "slot": "n",
+     "kasus": "akk",
+     "art": "ohne"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "fahrrad",
+      "roller"
+     ]
+    }
+   }
+  },
+  {
+   "id": "fussball",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "zeit",
+     "text": "nach der Schule"
+    },
+    {
+     "rolle": "verb",
+     "text": "spielen"
+    },
+    {
+     "rolle": "subj",
+     "text": "wir"
+    },
+    {
+     "rolle": "obj",
+     "slot": "n",
+     "kasus": "akk",
+     "art": "ohne"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "fussball"
+     ]
+    }
+   }
+  },
+  {
+   "id": "im_sandkasten",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "subj",
+     "text": "Mira"
+    },
+    {
+     "rolle": "verb",
+     "text": "spielt"
+    },
+    {
+     "rolle": "adv",
+     "text": "gern"
+    },
+    {
+     "rolle": "ort",
+     "slot": "n",
+     "kasus": "dat",
+     "art": "best",
+     "praep": "in"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "sandkasten"
+     ]
+    }
+   }
+  },
+  {
+   "id": "klettert",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "subj",
+     "text": "Ben"
+    },
+    {
+     "rolle": "verb",
+     "text": "klettert"
+    },
+    {
+     "rolle": "adv",
+     "text": "schnell"
+    },
+    {
+     "rolle": "ort",
+     "slot": "n",
+     "kasus": "akk",
+     "art": "best",
+     "praep": "auf"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "klettergeruest"
+     ]
+    }
+   }
+  },
+  {
+   "id": "verstecke",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "subj",
+     "text": "ich"
+    },
+    {
+     "rolle": "verb",
+     "text": "verstecke"
+    },
+    {
+     "rolle": "obj",
+     "text": "mich"
+    },
+    {
+     "rolle": "ort",
+     "slot": "n",
+     "kasus": "dat",
+     "art": "best",
+     "praep": "hinter"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "rutsche",
+      "schaukel"
+     ]
+    }
+   }
+  },
+  {
+   "id": "habe_n2",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "subj",
+     "text": "ich"
+    },
+    {
+     "rolle": "verb",
+     "text": "habe"
+    },
+    {
+     "rolle": "obj",
+     "slot": "n",
+     "kasus": "akk",
+     "art": "unbest"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "fahrrad",
+      "roller",
+      "fussball"
+     ]
+    }
+   }
+  },
+  {
+   "id": "setz_auf",
+   "typ": "imp",
+   "teile": [
+    {
+     "rolle": "verb",
+     "text": "setz"
+    },
+    {
+     "rolle": "obj",
+     "slot": "n",
+     "kasus": "akk",
+     "art": "best"
+    },
+    {
+     "rolle": "ort",
+     "slot": "o",
+     "kasus": "akk",
+     "art": "best",
+     "praep": "auf"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "puppe",
+      "teddy"
+     ]
+    },
+    "o": {
+     "wortart": "nomen",
+     "nur": [
+      "schaukel",
+      "rutsche"
+     ]
+    }
+   }
+  },
+  {
+   "id": "leg_auf",
+   "typ": "imp",
+   "teile": [
+    {
+     "rolle": "verb",
+     "text": "leg"
+    },
+    {
+     "rolle": "obj",
+     "slot": "n",
+     "kasus": "akk",
+     "art": "best"
+    },
+    {
+     "rolle": "ort",
+     "slot": "o",
+     "kasus": "akk",
+     "art": "best",
+     "praep": "auf"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "ball",
+      "wuerfel",
+      "auto"
+     ]
+    },
+    "o": {
+     "wortart": "nomen",
+     "nur": [
+      "schaukel",
+      "rutsche"
+     ]
+    }
+   }
+  },
+  {
+   "id": "leg_in",
+   "typ": "imp",
+   "teile": [
+    {
+     "rolle": "verb",
+     "text": "leg"
+    },
+    {
+     "rolle": "obj",
+     "slot": "n",
+     "kasus": "akk",
+     "art": "best"
+    },
+    {
+     "rolle": "ort",
+     "slot": "o",
+     "kasus": "akk",
+     "art": "best",
+     "praep": "in"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": "szene"
+    },
+    "o": {
+     "wortart": "nomen",
+     "nur": [
+      "sandkasten"
+     ]
+    }
+   }
+  },
+  {
+   "id": "mal_farbe",
+   "typ": "imp",
+   "teile": [
+    {
+     "rolle": "verb",
+     "text": "mal"
+    },
+    {
+     "rolle": "obj",
+     "slot": "n",
+     "kasus": "akk",
+     "art": "best"
+    },
+    {
+     "rolle": "adv",
+     "slot": "f"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": "szene"
+    },
+    "f": {
+     "werte": [
+      "blau",
+      "rot",
+      "gelb",
+      "grün"
+     ]
+    }
+   }
+  }
+ ],
+ "aussagen": {
+  "N1": [
+   "das_ist",
+   "spiele_mit"
+  ],
+  "N2": [
+   "das_ist",
+   "spiele_mit",
+   "habe_n2"
+  ]
+ },
+ "luecken": {
+  "N1": [
+   "das_ist",
+   "spiele_mit",
+   "ich_habe"
+  ],
+  "N2": [
+   "das_ist",
+   "spiele_mit",
+   "ich_habe",
+   "habe_n2",
+   "verstecke"
+  ]
+ },
+ "satzbau": {
+  "N1": [
+   "spiele_mit",
+   "ich_habe",
+   "ich_male"
+  ],
+  "N2": [
+   "nachmittag_fahre",
+   "fussball",
+   "im_sandkasten",
+   "klettert"
+  ]
+ },
+ "anweisungen": {
+  "N1": [
+   "setz_auf",
+   "leg_auf"
+  ],
+  "N2": [
+   "setz_auf",
+   "leg_auf",
+   "leg_in",
+   "mal_farbe"
+  ]
+ },
+ "szene": {
+  "orte": [
+   {
+    "id": "schaukel",
+    "x": 4,
+    "y": 8,
+    "w": 28,
+    "h": 56
+   },
+   {
+    "id": "rutsche",
+    "x": 36,
+    "y": 8,
+    "w": 28,
+    "h": 56
+   },
+   {
+    "id": "sandkasten",
+    "x": 68,
+    "y": 40,
+    "w": 30,
+    "h": 52
+   }
+  ],
+  "dinge": [
+   "ball",
+   "puppe",
+   "auto",
+   "teddy",
+   "wuerfel"
+  ]
+ },
+ "texte": {
+  "N1": [
+   {
+    "id": "spielplatz",
+    "titel": "Auf dem Spielplatz",
+    "saetze": [
+     "Lea und Ben sind auf dem Spielplatz.",
+     "Lea ist auf der Schaukel.",
+     "Ben ist auf der Rutsche.",
+     "Dann spielen sie mit dem Ball.",
+     "Lea hat auch eine Puppe."
+    ],
+    "fragen": [
+     {
+      "frage": "Wo ist Ben?",
+      "art": "bild",
+      "antworten": [
+       "rutsche",
+       "schaukel",
+       "sandkasten"
+      ],
+      "richtig": "rutsche",
+      "stelle": [
+       2
+      ],
+      "ebene": "lokal"
+     },
+     {
+      "frage": "Womit spielen Lea und Ben?",
+      "art": "bild",
+      "antworten": [
+       "ball",
+       "auto",
+       "wuerfel"
+      ],
+      "richtig": "ball",
+      "stelle": [
+       3
+      ],
+      "ebene": "lokal"
+     },
+     {
+      "frage": "Was hat Lea auch?",
+      "art": "bild",
+      "antworten": [
+       "puppe",
+       "teddy",
+       "auto"
+      ],
+      "richtig": "puppe",
+      "stelle": [
+       4
+      ],
+      "ebene": "lokal"
+     }
+    ],
+    "neu": {}
+   }
+  ],
+  "N2": [
+   {
+    "id": "ballspiel",
+    "titel": "Das Ballspiel",
+    "saetze": [
+     "Ali, Noah, Mira und Elif sind auf dem Spielplatz.",
+     "Ali hat einen Fußball.",
+     "Die Kinder spielen Fußball.",
+     "Ali spielt mit Mira.",
+     "Noah spielt mit Elif.",
+     "Ali und Mira gewinnen.",
+     "Noah und Elif verlieren.",
+     "Noah ist traurig.",
+     "Aber dann spielen alle Verstecken.",
+     "Elif ist hinter der Rutsche.",
+     "Mira ist hinter der Schaukel.",
+     "Noah sucht und findet alle.",
+     "Jetzt ist Noah froh."
+    ],
+    "fragen": [
+     {
+      "frage": "Worum geht es?",
+      "art": "auswahl",
+      "antworten": [
+       "Kinder spielen Fußball und Verstecken.",
+       "Ali fährt mit dem Fahrrad.",
+       "Die Kinder malen ein Bild."
+      ],
+      "richtig": 0,
+      "stelle": [
+       2,
+       8
+      ],
+      "ebene": "global"
+     },
+     {
+      "frage": "Was hat Ali?",
+      "art": "bild",
+      "antworten": [
+       "fussball",
+       "teddy",
+       "roller"
+      ],
+      "richtig": "fussball",
+      "stelle": [
+       1
+      ],
+      "ebene": "lokal"
+     },
+     {
+      "frage": "Wo ist Elif beim Verstecken?",
+      "art": "bild",
+      "antworten": [
+       "rutsche",
+       "schaukel",
+       "sandkasten"
+      ],
+      "richtig": "rutsche",
+      "stelle": [
+       9
+      ],
+      "ebene": "lokal"
+     },
+     {
+      "frage": "Noah und Elif gewinnen.",
+      "art": "rf",
+      "antworten": [],
+      "richtig": false,
+      "stelle": [
+       5,
+       6
+      ],
+      "ebene": "lokal"
+     },
+     {
+      "frage": "Warum ist Noah traurig?",
+      "art": "auswahl",
+      "antworten": [
+       "Er verliert beim Fußball.",
+       "Er hat keinen Ball.",
+       "Er findet Elif nicht."
+      ],
+      "richtig": 0,
+      "stelle": [
+       6,
+       7
+      ],
+      "ebene": "schluss"
+     },
+     {
+      "frage": "Am Ende ist Noah froh.",
+      "art": "rf",
+      "antworten": [],
+      "richtig": true,
+      "stelle": [
+       12
+      ],
+      "ebene": "lokal"
+     }
+    ],
+    "neu": {
+     "sucht": "suchen",
+     "findet": "finden"
+    }
+   }
+  ]
+ },
+ "passtNicht": [
+  {
+   "woerter": [
+    "ball",
+    "puppe",
+    "auto",
+    "apfel"
+   ],
+   "aus": "apfel",
+   "grund": "fremd",
+   "niveau": [
+    1,
+    2
+   ]
+  },
+  {
+   "woerter": [
+    "teddy",
+    "wuerfel",
+    "ball",
+    "gabel"
+   ],
+   "aus": "gabel",
+   "grund": "fremd",
+   "niveau": [
+    1,
+    2
+   ]
+  },
+  {
+   "woerter": [
+    "schaukel",
+    "rutsche",
+    "puppe",
+    "bett"
+   ],
+   "aus": "bett",
+   "grund": "fremd",
+   "niveau": [
+    1,
+    2
+   ]
+  },
+  {
+   "woerter": [
+    "auto",
+    "teddy",
+    "puppe",
+    "hose"
+   ],
+   "aus": "hose",
+   "grund": "fremd",
+   "niveau": [
+    1,
+    2
+   ]
+  },
+  {
+   "woerter": [
+    "rutsche",
+    "schaukel",
+    "ball",
+    "lampe"
+   ],
+   "aus": "lampe",
+   "grund": "fremd",
+   "niveau": [
+    1,
+    2
+   ]
+  },
+  {
+   "woerter": [
+    "fahrrad",
+    "roller",
+    "fussball",
+    "loeffel"
+   ],
+   "aus": "loeffel",
+   "grund": "fremd",
+   "niveau": [
+    2
+   ]
+  },
+  {
+   "woerter": [
+    "sandkasten",
+    "klettergeruest",
+    "schaukel",
+    "tisch"
+   ],
+   "aus": "tisch",
+   "grund": "fremd",
+   "niveau": [
+    2
+   ]
+  }
+ ],
+ "gruppen": {}
+}

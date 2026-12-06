@@ -77,7 +77,8 @@
    "len"
   ],
   "kisten": [
-   "k0"
+   "k0",
+   "k12"
   ],
   "niveau": 1,
   "haeufigkeit": 1,
@@ -7990,11 +7991,16 @@
    "len"
   ],
   "kisten": [
-   "w3"
+   "w3",
+   "k12"
   ],
   "niveau": 1,
   "haeufigkeit": 1,
-  "bild": "spielen"
+  "bild": "spielen",
+  "verwechselbar": [
+   "ball",
+   "fussball"
+  ]
  },
  "laufen": {
   "wort": "laufen",
@@ -8283,7 +8289,8 @@
   ],
   "kisten": [
    "w3",
-   "k10"
+   "k10",
+   "k12"
   ],
   "niveau": 1,
   "haeufigkeit": 2,
@@ -10350,7 +10357,9 @@
    "tragbar"
   ],
   "verwechselbar": [
-   "rund"
+   "rund",
+   "fussball",
+   "spielen"
   ]
  },
  "bad": {
@@ -11604,5 +11613,432 @@
    "viereck",
    "blau"
   ]
+ },
+ "puppe": {
+  "wort": "Puppe",
+  "wortart": "nomen",
+  "genus": "f",
+  "silben": [
+   "Pup",
+   "pe"
+  ],
+  "anlaut": "P",
+  "plural": "Puppen",
+  "plMuster": "n",
+  "plSilben": [
+   "Pup",
+   "pen"
+  ],
+  "kisten": [
+   "k12"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "puppe",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [],
+  "verwechselbar": []
+ },
+ "auto": {
+  "wort": "Auto",
+  "wortart": "nomen",
+  "genus": "n",
+  "silben": [
+   "Au",
+   "to"
+  ],
+  "anlaut": "A",
+  "plural": "Autos",
+  "plMuster": "s",
+  "plSilben": [
+   "Au",
+   "tos"
+  ],
+  "kisten": [
+   "k12"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 1,
+  "bild": "auto",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [],
+  "verwechselbar": []
+ },
+ "teddy": {
+  "wort": "Teddy",
+  "wortart": "nomen",
+  "genus": "m",
+  "silben": [
+   "Ted",
+   "dy"
+  ],
+  "anlaut": "T",
+  "plural": "Teddys",
+  "plMuster": "s",
+  "plSilben": [
+   "Ted",
+   "dys"
+  ],
+  "kisten": [
+   "k12"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "kuschelbaer",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [],
+  "verwechselbar": []
+ },
+ "wuerfel": {
+  "wort": "Würfel",
+  "wortart": "nomen",
+  "genus": "m",
+  "silben": [
+   "Wür",
+   "fel"
+  ],
+  "anlaut": "W",
+  "plural": "Würfel",
+  "plMuster": "0",
+  "plSilben": [
+   "Wür",
+   "fel"
+  ],
+  "kisten": [
+   "k12"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "wuerfeln",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [],
+  "verwechselbar": []
+ },
+ "schaukel": {
+  "wort": "Schaukel",
+  "wortart": "nomen",
+  "genus": "f",
+  "silben": [
+   "Schau",
+   "kel"
+  ],
+  "anlaut": "Sch",
+  "plural": "Schaukeln",
+  "plMuster": "n",
+  "plSilben": [
+   "Schau",
+   "keln"
+  ],
+  "kisten": [
+   "k12"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "schaukel",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [],
+  "verwechselbar": [
+   "klettergeruest",
+   "spielplatz"
+  ]
+ },
+ "rutsche": {
+  "wort": "Rutsche",
+  "wortart": "nomen",
+  "genus": "f",
+  "silben": [
+   "Rut",
+   "sche"
+  ],
+  "anlaut": "R",
+  "plural": "Rutschen",
+  "plMuster": "n",
+  "plSilben": [
+   "Rut",
+   "schen"
+  ],
+  "kisten": [
+   "k12"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "rutsche",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [],
+  "verwechselbar": [
+   "spielplatz",
+   "klettergeruest"
+  ]
+ },
+ "fahrrad": {
+  "wort": "Fahrrad",
+  "wortart": "nomen",
+  "genus": "n",
+  "silben": [
+   "Fahr",
+   "rad"
+  ],
+  "anlaut": "F",
+  "plural": "Fahrräder",
+  "plMuster": "¨er",
+  "plSilben": [
+   "Fahr",
+   "rä",
+   "der"
+  ],
+  "kisten": [
+   "k12"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 1,
+  "bild": "fahrrad",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [],
+  "verwechselbar": [
+   "roller"
+  ]
+ },
+ "roller": {
+  "wort": "Roller",
+  "wortart": "nomen",
+  "genus": "m",
+  "silben": [
+   "Rol",
+   "ler"
+  ],
+  "anlaut": "R",
+  "plural": "Roller",
+  "plMuster": "0",
+  "plSilben": [
+   "Rol",
+   "ler"
+  ],
+  "kisten": [
+   "k12"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 2,
+  "bild": "roller",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [],
+  "verwechselbar": [
+   "fahrrad"
+  ]
+ },
+ "sandkasten": {
+  "wort": "Sandkasten",
+  "wortart": "nomen",
+  "genus": "m",
+  "silben": [
+   "Sand",
+   "kas",
+   "ten"
+  ],
+  "anlaut": "S",
+  "plural": "Sandkästen",
+  "plMuster": "¨0",
+  "plSilben": [
+   "Sand",
+   "käs",
+   "ten"
+  ],
+  "kisten": [
+   "k12"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 3,
+  "bild": "sandkasten",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [],
+  "verwechselbar": [
+   "spielplatz"
+  ]
+ },
+ "klettergeruest": {
+  "wort": "Klettergerüst",
+  "wortart": "nomen",
+  "genus": "n",
+  "silben": [
+   "Klet",
+   "ter",
+   "ge",
+   "rüst"
+  ],
+  "anlaut": "K",
+  "plural": "Klettergerüste",
+  "plMuster": "e",
+  "plSilben": [
+   "Klet",
+   "ter",
+   "ge",
+   "rüs",
+   "te"
+  ],
+  "kisten": [
+   "k12"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 3,
+  "bild": "klettergeruest",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [],
+  "verwechselbar": [
+   "schaukel",
+   "spielplatz",
+   "rutsche"
+  ]
+ },
+ "fussball": {
+  "wort": "Fußball",
+  "wortart": "nomen",
+  "genus": "m",
+  "silben": [
+   "Fuß",
+   "ball"
+  ],
+  "anlaut": "F",
+  "plural": "Fußbälle",
+  "plMuster": "¨e",
+  "plSilben": [
+   "Fuß",
+   "bäl",
+   "le"
+  ],
+  "kisten": [
+   "k12"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 1,
+  "bild": "fussball",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [],
+  "verwechselbar": [
+   "ball",
+   "spielen"
+  ]
+ },
+ "spielplatz": {
+  "wort": "Spielplatz",
+  "wortart": "nomen",
+  "genus": "m",
+  "silben": [
+   "Spiel",
+   "platz"
+  ],
+  "anlaut": "S",
+  "plural": "Spielplätze",
+  "plMuster": "¨e",
+  "plSilben": [
+   "Spiel",
+   "plät",
+   "ze"
+  ],
+  "kisten": [
+   "k12"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 2,
+  "bild": "spielplatz",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [],
+  "verwechselbar": [
+   "schaukel",
+   "rutsche",
+   "sandkasten",
+   "klettergeruest"
+  ]
+ },
+ "verstecken": {
+  "wort": "verstecken",
+  "wortart": "verb",
+  "praesens": [
+   "verstecke",
+   "versteckst",
+   "versteckt",
+   "verstecken",
+   "versteckt",
+   "verstecken"
+  ],
+  "partizip": "versteckt",
+  "hilfsverb": "haben",
+  "trennbar": false,
+  "silben": [
+   "ver",
+   "ste",
+   "cken"
+  ],
+  "kisten": [
+   "k12"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 3,
+  "bild": "verstecken",
+  "verwechselbar": []
+ },
+ "gewinnen": {
+  "wort": "gewinnen",
+  "wortart": "verb",
+  "praesens": [
+   "gewinne",
+   "gewinnst",
+   "gewinnt",
+   "gewinnen",
+   "gewinnt",
+   "gewinnen"
+  ],
+  "partizip": "gewonnen",
+  "hilfsverb": "haben",
+  "trennbar": false,
+  "silben": [
+   "ge",
+   "win",
+   "nen"
+  ],
+  "kisten": [
+   "k12"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 3,
+  "bild": "gewinnen",
+  "verwechselbar": []
+ },
+ "verlieren": {
+  "wort": "verlieren",
+  "wortart": "verb",
+  "praesens": [
+   "verliere",
+   "verlierst",
+   "verliert",
+   "verlieren",
+   "verliert",
+   "verlieren"
+  ],
+  "partizip": "verloren",
+  "hilfsverb": "haben",
+  "trennbar": false,
+  "silben": [
+   "ver",
+   "lie",
+   "ren"
+  ],
+  "kisten": [
+   "k12"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 3,
+  "bild": "verlieren",
+  "verwechselbar": []
  }
 }

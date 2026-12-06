@@ -206,3 +206,14 @@ und werden in *Was ist das?* gewählt statt getippt (sonst wäre auch „die Tom
 - `node apps/_kiste/tasks.test.js k11_farben`: alle Übungen N1/N2.
 - `./test.sh k11_farben --shots --webkit`: alle Übungen, Lückensatz mit Farbkarten, Sätze bauen mit Adjektivendung und festem Hauptsatz, Lies und mach als Lesemalblatt (ohne leere Fläche), Lesetexte, Nichtleser, Layout in vier Formaten.
 - [ ] Gegenlesen der Kindertexte durch eine Lehrkraft.
+
+## Abnahme K12 Spielen und Freizeit (2026-12-06)
+
+- 12 neue Nomen, 3 neue Verben, 15 neue Bilder (Kontaktbogen, freigegeben 2026-12-06; der Teddy nutzt das Bild „Kuschelbär“).
+- `wortarten: ["nomen", "verb"]`; schwimmen und Turnschuh stehen in N1 (Niveau 1 der Wortliste).
+- Lies und mach auf einer Spielplatz-Szene: Orte Schaukel, Rutsche, Sandkasten; Dinge Ball, Puppe, Auto, Teddy, Würfel (*Setz den Teddy auf die Schaukel. Leg den Ball auf die Rutsche. Leg das Auto in den Sandkasten. Mal den Ball rot.*; setzen nur Puppe und Teddy). Die Szene prüft nur den Ort, darum hat jeder Ort genau eine Präposition.
+- Querformat: Die Szene lässt Platz für Vorrat und Weiter (vorher rutschte Weiter nach der Antwort in eine zweite Spalte, auch in K2).
+- `node tests/kisten.test.js`: Satzmuster (*Ich spiele mit dem Ball. Ich habe einen Teddy. Ich male ein Auto.* → *Am Nachmittag fahre ich Fahrrad. Nach der Schule spielen wir Fußball. Mira spielt gern im Sandkasten. Ben klettert schnell auf das Klettergerüst. Ich verstecke mich hinter der Rutsche.* nur als Lücke – das freie Mittelfeld nähme „… hinter der Rutsche mich“ an), N1-Vorlagen nur mit N1-Wörtern, Szene mit einer Präposition je Ort, ähnliche Bilder gegenseitig verwechselbar.
+- `node apps/_kiste/tasks.test.js k12_spielen`: alle Übungen N1/N2.
+- `./test.sh k12_spielen --shots --webkit`: alle Übungen, Lückensatz „Ich spiele mit ___.“ (Dativ), „Am Nachmittag fahre ich Fahrrad.“ (ohne Artikel), Lies und mach (Legen, falscher Ort, Malen), Lesetexte, Nichtleser, Layout in vier Formaten.
+- [ ] Gegenlesen der Kindertexte durch eine Lehrkraft.

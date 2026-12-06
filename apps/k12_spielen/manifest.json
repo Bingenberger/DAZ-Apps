@@ -1,0 +1,10 @@
+{
+  "index": true,
+  "id": "k12",
+  "file": "k12_spielen.html",
+  "title": "Spielen und Freizeit",
+  "subtitle": "Themenkiste: Spielzeug, Spielplatz und Sport",
+  "logik": "_kiste",
+  "inhalt": "kisten/k12.json",
+  "regal": "themen"
+}
