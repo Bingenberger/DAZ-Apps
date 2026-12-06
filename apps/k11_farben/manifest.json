@@ -1,0 +1,10 @@
+{
+  "index": true,
+  "id": "k11",
+  "file": "k11_farben.html",
+  "title": "Farben und Formen",
+  "subtitle": "Themenkiste: Farben, Formen und Eigenschaften",
+  "logik": "_kiste",
+  "inhalt": "kisten/k11.json",
+  "regal": "themen"
+}

@@ -8753,7 +8753,14 @@
   "verwechselbar": [
    "kreis",
    "viereck",
-   "eckig"
+   "eckig",
+   "gross",
+   "klein",
+   "lang",
+   "kurz",
+   "dick",
+   "duenn",
+   "leicht"
   ]
  },
  "gelb": {
@@ -8802,7 +8809,10 @@
   ],
   "niveau": 1,
   "haeufigkeit": 1,
-  "bild": "schwarz"
+  "bild": "schwarz",
+  "verwechselbar": [
+   "schwer"
+  ]
  },
  "weiss": {
   "wort": "weiß",
@@ -8835,7 +8845,9 @@
   "bild": "gross",
   "komparativ": "größer",
   "verwechselbar": [
-   "klein"
+   "klein",
+   "kreis",
+   "blau"
   ]
  },
  "klein": {
@@ -8854,7 +8866,9 @@
   "bild": "klein",
   "komparativ": "kleiner",
   "verwechselbar": [
-   "gross"
+   "gross",
+   "kreis",
+   "blau"
   ]
  },
  "neu": {
@@ -8889,7 +8903,8 @@
   "komparativ": "länger",
   "verwechselbar": [
    "kurz",
-   "stift"
+   "stift",
+   "blau"
   ]
  },
  "kurz": {
@@ -8909,7 +8924,8 @@
   "komparativ": "kürzer",
   "verwechselbar": [
    "lang",
-   "stift"
+   "stift",
+   "blau"
   ]
  },
  "kalt": {
@@ -11306,7 +11322,9 @@
   "merkmale": [],
   "verwechselbar": [
    "rund",
-   "blau"
+   "blau",
+   "gross",
+   "klein"
   ]
  },
  "viereck": {
@@ -11454,7 +11472,10 @@
   ],
   "niveau": 2,
   "haeufigkeit": 3,
-  "bild": "grau"
+  "bild": "grau",
+  "verwechselbar": [
+   "schwer"
+  ]
  },
  "dick": {
   "wort": "dick",
@@ -11472,7 +11493,8 @@
   "komparativ": "dicker",
   "verwechselbar": [
    "duenn",
-   "buch"
+   "buch",
+   "blau"
   ]
  },
  "duenn": {
@@ -11491,7 +11513,8 @@
   "komparativ": "dünner",
   "verwechselbar": [
    "dick",
-   "buch"
+   "buch",
+   "blau"
   ]
  },
  "schwer": {
@@ -11507,7 +11530,11 @@
   "niveau": 2,
   "haeufigkeit": 3,
   "bild": "schwer",
-  "komparativ": "schwerer"
+  "komparativ": "schwerer",
+  "verwechselbar": [
+   "grau",
+   "schwarz"
+  ]
  },
  "leicht": {
   "wort": "leicht",
@@ -11524,7 +11551,8 @@
   "bild": "leicht",
   "komparativ": "leichter",
   "verwechselbar": [
-   "feder"
+   "feder",
+   "blau"
   ]
  },
  "rund": {
