@@ -1,0 +1,13 @@
+{
+  "index": true,
+  "id": "k7",
+  "file": "k7_essen.html",
+  "title": "Essen und Trinken",
+  "subtitle": "Themenkiste: Obst, Gemüse, Essen und Getränke",
+  "logik": "_kiste",
+  "inhalt": "kisten/k7.json",
+  "regal": "themen",
+  "ohneModes": [
+    "liesmach"
+  ]
+}

@@ -246,9 +246,9 @@ test('Satzübungen: je Modus × Stufe × Lernweg ' + NS + ' Aufgaben – Satz au
         assert.strictEqual(new Set(t.data.dinge.map(d => W[d].bild)).size, t.data.dinge.length, 'Dinge mit verschiedenen Bildern: ' + t.data.dinge);      // K3: Lehrer/Lehrerin haben dasselbe Bild
       }
       if (!KISTE.wortarten && K.stufe(lv, lp).some(x => LA.app.FORMEN[mode].passt(x, lp))) assert.ok(K.stufe(lv, lp).includes(t.data.id), mode + ' ' + lp + ' ' + lv + ': ' + t.data.id + ' nicht im Paket (K2 füllt nicht auf)');
-      if (mode === 'luecke' && !t.data.verb && t.data.teil.art !== 'ohne') assert.ok(/^(der|die|das|den|dem|ein|eine|einen|einem|einer|mein|meine|meinen|meinem|meiner) /i.test(t.solution), 'Lücke beginnt mit dem Artikel (Präposition steht im Satz): ' + t.solution);      // K5: „Mein ___ tut weh.“
+      if (mode === 'luecke' && !t.data.verb && t.data.teil.art !== 'ohne') assert.ok(/^(der|die|das|den|dem|ein|eine|einen|einem|einer|mein|meine|meinen|meinem|meiner|kein|keine|keinen|keinem|keiner) /i.test(t.solution), 'Lücke beginnt mit dem Artikel (Präposition steht im Satz): ' + t.solution);      // K5: „Mein ___ tut weh.“
       if (mode === 'luecke' && t.data.teil && t.data.teil.praep) assert.ok(t.data.satz.toLowerCase().includes((t.data.teil.praep + ' ' + t.solution).toLowerCase()), 'Präposition vor der Lücke: ' + t.data.satz);      // K5: „Mit der Zunge …“ am Satzanfang
-      if (mode === 'luecke' && lp === 'F') { assert.strictEqual(new Set(t.data.choices).size, 3); for (const c of t.data.choices) if (c !== t.solution) assert.ok(!LA.app.modes.luecke.check(t, c).ok); }
+      if (mode === 'luecke' && lp === 'F') { assert.strictEqual(new Set(t.data.choices).size, 3, t.data.vorlage + ": " + t.data.choices); for (const c of t.data.choices) if (c !== t.solution) assert.ok(!LA.app.modes.luecke.check(t, c).ok); }
     }
   }
   setApp();

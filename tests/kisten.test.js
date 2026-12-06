@@ -17,8 +17,8 @@ const test = (name, fn) => { fn(); n++; console.log('  ✔ ' + name); };
 const KISTEN = fs.readdirSync(path.join(ROOT, 'daten', 'kisten')).filter(f => f.endsWith('.json')).map(f => JSON.parse(fs.readFileSync(path.join(ROOT, 'daten', 'kisten', f), 'utf8')));
 
 /* Unabhängige Referenz (eigene Tabellen, nicht aus grammatik.js) */
-const REF_ART = { nom: { best: { m: 'der', f: 'die', n: 'das', pl: 'die' }, unbest: { m: 'ein', f: 'eine', n: 'ein' }, mein: { m: 'mein', f: 'meine', n: 'mein', pl: 'meine' } },
-  akk: { best: { m: 'den', f: 'die', n: 'das', pl: 'die' }, unbest: { m: 'einen', f: 'eine', n: 'ein' }, mein: { m: 'meinen', f: 'meine', n: 'mein', pl: 'meine' } },
+const REF_ART = { nom: { best: { m: 'der', f: 'die', n: 'das', pl: 'die' }, unbest: { m: 'ein', f: 'eine', n: 'ein' }, mein: { m: 'mein', f: 'meine', n: 'mein', pl: 'meine' }, kein: { m: 'kein', f: 'keine', n: 'kein', pl: 'keine' } },
+  akk: { best: { m: 'den', f: 'die', n: 'das', pl: 'die' }, unbest: { m: 'einen', f: 'eine', n: 'ein' }, mein: { m: 'meinen', f: 'meine', n: 'mein', pl: 'meine' }, kein: { m: 'keinen', f: 'keine', n: 'kein', pl: 'keine' } },
   dat: { best: { m: 'dem', f: 'der', n: 'dem', pl: 'den' }, mein: { m: 'meinem', f: 'meiner', n: 'meinem', pl: 'meinen' } } };
 const REF_PRAEP = { 'in dem': 'im', 'in das': 'ins' };
 function referenz(v, b) {
@@ -304,6 +304,44 @@ test('Final K6: Bilder eindeutig (kein Paar-Bild „Sandale“, kein Fast-Doppel
   for (const id of ['sandale', 'turnschuh']) assert.ok(!(woerter[id].kisten || []).includes('k6') && !JSON.stringify(k6).includes('"' + id + '"'), id + ' noch in K6');
   assert.deepStrictEqual(woerter['t-shirt'].silben, ['T-', 'Shirt']);
   for (const p of k6.passtNicht) for (const id of p.woerter) if (id !== p.aus) assert.strictEqual(woerter[id].wortart, 'nomen', 'Was passt nicht: ' + id + ' ist keine Kleidung');
+});
+
+test('k7: kein, Stoffnamen ohne Mehrzahl/ein, trinke nur Getränke, sauer/süß passend, Schinken nur in der Gruppe, ähnliche Bilder', () => {
+  const k7 = KISTEN.find(k => k.id === 'k7');
+  assert.ok(k7, 'daten/kisten/k7.json fehlt');
+  const STOFF = ['milch', 'wasser', 'butter', 'reis', 'fleisch', 'kaese', 'muesli', 'hunger', 'durst', 'saft', 'schinken'], GETRAENK = ['milch', 'wasser', 'saft'];
+  const SUESS = ['apfel', 'banane', 'birne', 'erdbeere', 'traube', 'orange', 'joghurt', 'muesli'];
+  for (const id of STOFF) assert.ok(k7.ohneMehrzahl.includes(id), id + ' ohne Mehrzahl');
+  for (const v of k7.vorlagen) {
+    const verb = (v.teile.find(t => t.rolle === 'verb' && t.text) || {}).text, adj = (v.teile.find(t => t.rolle === 'adv' && ['süß', 'sauer'].includes(t.text)) || {}).text;
+    for (const t of v.teile) {
+      if (!t.slot || !(v.slots[t.slot] || {}).nur) continue;
+      for (const id of v.slots[t.slot].nur) {
+        if (STOFF.includes(id)) assert.ok(t.zahl !== 'pl' && t.art !== 'unbest', v.id + ': ' + id + ' ist ein Stoffname');
+        if (verb === 'trinke') assert.ok(GETRAENK.includes(id), v.id + ': trinke ' + id);
+        if (verb === 'esse') assert.ok(!GETRAENK.includes(id), v.id + ': esse ' + id);
+        if (adj === 'sauer') assert.strictEqual(id, 'zitrone', v.id);
+        if (adj === 'süß') assert.ok(SUESS.includes(id), v.id + ': süß ' + id);
+      }
+    }
+  }
+  assert.ok(k7.gruppen && k7.gruppen.schwein, 'Wortgruppe schwein');
+  const schwein = Object.keys(woerter).filter(id => (woerter[id].gruppen || []).includes('schwein'));
+  assert.ok(schwein.includes('schinken'));
+  for (const lv of ['N1', 'N2']) for (const tx of k7.texte[lv]) for (const id of schwein) assert.ok(!JSON.stringify(tx).toLowerCase().includes(woerter[id].wort.toLowerCase()), tx.id + ': ' + id + ' im Lesetext');
+  for (const v of k7.vorlagen) for (const t of v.teile) if (t.text) for (const id of schwein) assert.ok(!t.text.toLowerCase().includes(woerter[id].wort.toLowerCase()), v.id + ': feste Karte mit ' + id);
+  const ref = id => { const v = k7.vorlagen.find(x => x.id === id); return referenz(v, Object.fromEntries(Object.entries(v.slots).map(([k, d]) => [k, d.nur[0]]))); };
+  assert.strictEqual(ref('ich_mag_kein'), 'Ich mag keinen Käse.');
+  assert.strictEqual(ref('ich_mag_pl'), 'Ich mag Äpfel.');
+  assert.strictEqual(ref('ich_trinke'), 'Ich trinke Milch.');
+  assert.strictEqual(ref('brot_mit'), 'Ich esse ein Brot mit Käse.');
+  assert.strictEqual(ref('ich_esse_gern'), 'Ich esse gern Nudeln.');
+  assert.ok(k7.satzbau.N1.every(id => k7.vorlagen.find(x => x.id === id).teile.length === 3), 'Satzbau N1: 3 Karten');
+  assert.ok(k7.satzbau.N2.every(id => { const n = k7.vorlagen.find(x => x.id === id).teile.length; return n >= 4 && n <= 6; }), 'Satzbau N2: 4–6 Karten');
+  for (const [x, y] of [['hunger', 'hungrig'], ['saft', 'orange'], ['orange', 'zitrone'], ['saft', 'zitrone'], ['milch', 'joghurt'], ['wasser', 'durst'], ['trinken', 'durst'],
+    ['reis', 'muesli'], ['reis', 'suppe'], ['muesli', 'suppe'], ['apfel', 'tomate'], ['fleisch', 'schinken'], ['essen', 'lecker'], ['satt', 'hungrig'], ['kaese', 'butter'], ['sauer', 'zitrone'], ['kartoffel', 'ei']]) {
+    assert.ok((woerter[x].verwechselbar || []).includes(y) && (woerter[y].verwechselbar || []).includes(x), x + '/' + y);
+  }
 });
 
 console.log(n + ' Tests bestanden (Kisten).');

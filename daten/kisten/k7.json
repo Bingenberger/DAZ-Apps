@@ -1,0 +1,915 @@
+{
+ "id": "k7",
+ "titel": "Essen und Trinken",
+ "gruppe": "Essen und Trinken",
+ "grundFremd": "Das passt nicht zu „Essen und Trinken“.",
+ "wortarten": [
+  "nomen",
+  "verb",
+  "adjektiv"
+ ],
+ "pakete": {
+  "N1": [
+   [
+    "apfel",
+    "banane",
+    "brot",
+    "milch",
+    "kaese",
+    "essen",
+    "lecker"
+   ],
+   [
+    "tomate",
+    "moehre",
+    "ei",
+    "wasser",
+    "butter",
+    "birne",
+    "trinken"
+   ],
+   [
+    "orange",
+    "erdbeere",
+    "traube",
+    "saft",
+    "moegen",
+    "suess"
+   ]
+  ],
+  "N2": [
+   [
+    "apfel",
+    "banane",
+    "brot",
+    "milch",
+    "kaese",
+    "essen",
+    "lecker",
+    "joghurt",
+    "muesli"
+   ],
+   [
+    "tomate",
+    "moehre",
+    "ei",
+    "wasser",
+    "butter",
+    "gurke",
+    "kartoffel",
+    "salat",
+    "trinken",
+    "hunger"
+   ],
+   [
+    "orange",
+    "erdbeere",
+    "traube",
+    "birne",
+    "zitrone",
+    "saft",
+    "moegen",
+    "suess",
+    "sauer"
+   ],
+   [
+    "nudel",
+    "reis",
+    "suppe",
+    "fleisch",
+    "schinken",
+    "durst",
+    "satt",
+    "hungrig"
+   ]
+  ]
+ },
+ "klein": [],
+ "ohneMehrzahl": [
+  "milch",
+  "wasser",
+  "butter",
+  "reis",
+  "fleisch",
+  "kaese",
+  "muesli",
+  "hunger",
+  "durst",
+  "saft",
+  "schinken"
+ ],
+ "vorlagen": [
+  {
+   "id": "das_ist",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "subj",
+     "text": "das"
+    },
+    {
+     "rolle": "verb",
+     "text": "ist"
+    },
+    {
+     "rolle": "obj",
+     "slot": "n",
+     "kasus": "nom",
+     "art": "best"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "kiste": true,
+     "ohne": [
+      "hunger",
+      "durst"
+     ]
+    }
+   }
+  },
+  {
+   "id": "ich_mag_pl",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "subj",
+     "text": "ich"
+    },
+    {
+     "rolle": "verb",
+     "text": "mag"
+    },
+    {
+     "rolle": "obj",
+     "slot": "n",
+     "kasus": "akk",
+     "art": "ohne",
+     "zahl": "pl"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "apfel",
+      "banane",
+      "birne",
+      "orange",
+      "erdbeere",
+      "traube",
+      "tomate",
+      "moehre",
+      "ei",
+      "kartoffel",
+      "gurke",
+      "nudel"
+     ]
+    }
+   }
+  },
+  {
+   "id": "ich_trinke",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "subj",
+     "text": "ich"
+    },
+    {
+     "rolle": "verb",
+     "text": "trinke"
+    },
+    {
+     "rolle": "obj",
+     "slot": "n",
+     "kasus": "akk",
+     "art": "ohne"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "milch",
+      "wasser",
+      "saft"
+     ]
+    }
+   }
+  },
+  {
+   "id": "ich_mag_kein",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "subj",
+     "text": "ich"
+    },
+    {
+     "rolle": "verb",
+     "text": "mag"
+    },
+    {
+     "rolle": "obj",
+     "slot": "n",
+     "kasus": "akk",
+     "art": "kein"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "kaese",
+      "milch",
+      "butter",
+      "saft",
+      "brot",
+      "wasser",
+      "reis",
+      "fleisch",
+      "muesli",
+      "joghurt",
+      "suppe",
+      "salat",
+      "schinken"
+     ]
+    }
+   }
+  },
+  {
+   "id": "ist_suess",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "subj",
+     "slot": "n",
+     "kasus": "nom",
+     "art": "best"
+    },
+    {
+     "rolle": "verb",
+     "text": "ist"
+    },
+    {
+     "rolle": "adv",
+     "text": "süß"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "banane",
+      "erdbeere",
+      "traube",
+      "apfel",
+      "birne",
+      "orange"
+     ]
+    }
+   }
+  },
+  {
+   "id": "ist_lecker",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "subj",
+     "slot": "n",
+     "kasus": "nom",
+     "art": "best"
+    },
+    {
+     "rolle": "verb",
+     "text": "ist"
+    },
+    {
+     "rolle": "adv",
+     "text": "lecker"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "apfel",
+      "banane",
+      "brot",
+      "kaese",
+      "milch",
+      "saft",
+      "tomate",
+      "birne",
+      "erdbeere",
+      "suppe",
+      "salat",
+      "joghurt",
+      "muesli",
+      "reis"
+     ]
+    }
+   }
+  },
+  {
+   "id": "zitrone_sauer",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "subj",
+     "slot": "n",
+     "kasus": "nom",
+     "art": "best"
+    },
+    {
+     "rolle": "verb",
+     "text": "ist"
+    },
+    {
+     "rolle": "adv",
+     "text": "sauer"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "zitrone"
+     ]
+    }
+   }
+  },
+  {
+   "id": "ich_esse_gern",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "subj",
+     "text": "ich"
+    },
+    {
+     "rolle": "verb",
+     "text": "esse"
+    },
+    {
+     "rolle": "adv",
+     "text": "gern"
+    },
+    {
+     "rolle": "obj",
+     "slot": "n",
+     "kasus": "akk",
+     "art": "ohne",
+     "zahl": "pl"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "nudel",
+      "kartoffel",
+      "erdbeere",
+      "traube",
+      "apfel",
+      "banane",
+      "tomate",
+      "moehre",
+      "gurke"
+     ]
+    }
+   }
+  },
+  {
+   "id": "ich_esse_gern_stoff",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "subj",
+     "text": "ich"
+    },
+    {
+     "rolle": "verb",
+     "text": "esse"
+    },
+    {
+     "rolle": "adv",
+     "text": "gern"
+    },
+    {
+     "rolle": "obj",
+     "slot": "n",
+     "kasus": "akk",
+     "art": "ohne"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "reis",
+      "kaese",
+      "brot",
+      "muesli",
+      "fleisch",
+      "schinken",
+      "joghurt",
+      "salat",
+      "suppe"
+     ]
+    }
+   }
+  },
+  {
+   "id": "heute_esse",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "zeit",
+     "text": "heute"
+    },
+    {
+     "rolle": "verb",
+     "text": "esse"
+    },
+    {
+     "rolle": "subj",
+     "text": "ich"
+    },
+    {
+     "rolle": "obj",
+     "slot": "n",
+     "kasus": "akk",
+     "art": "unbest"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "banane",
+      "apfel",
+      "birne",
+      "orange",
+      "tomate",
+      "moehre",
+      "ei",
+      "gurke",
+      "joghurt",
+      "salat",
+      "suppe",
+      "kartoffel"
+     ]
+    }
+   }
+  },
+  {
+   "id": "brot_mit",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "subj",
+     "text": "ich"
+    },
+    {
+     "rolle": "verb",
+     "text": "esse"
+    },
+    {
+     "rolle": "obj",
+     "text": "ein Brot"
+    },
+    {
+     "rolle": "adv",
+     "slot": "n",
+     "kasus": "dat",
+     "art": "ohne",
+     "praep": "mit"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "kaese",
+      "butter",
+      "schinken",
+      "tomate",
+      "gurke",
+      "ei"
+     ]
+    }
+   }
+  },
+  {
+   "id": "jetzt_hunger",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "zeit",
+     "text": "jetzt"
+    },
+    {
+     "rolle": "verb",
+     "text": "habe"
+    },
+    {
+     "rolle": "subj",
+     "text": "ich"
+    },
+    {
+     "rolle": "obj",
+     "slot": "n",
+     "kasus": "akk",
+     "art": "ohne"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "hunger",
+      "durst"
+     ]
+    }
+   }
+  },
+  {
+   "id": "jetzt_satt",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "zeit",
+     "text": "jetzt"
+    },
+    {
+     "rolle": "verb",
+     "text": "bin"
+    },
+    {
+     "rolle": "subj",
+     "text": "ich"
+    },
+    {
+     "rolle": "obj",
+     "slot": "n"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "adjektiv",
+     "nur": [
+      "satt",
+      "hungrig"
+     ]
+    }
+   }
+  },
+  {
+   "id": "trinke_gern",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "subj",
+     "text": "ich"
+    },
+    {
+     "rolle": "verb",
+     "text": "trinke"
+    },
+    {
+     "rolle": "adv",
+     "text": "gern"
+    },
+    {
+     "rolle": "obj",
+     "slot": "n",
+     "kasus": "akk",
+     "art": "ohne"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "milch",
+      "wasser",
+      "saft"
+     ]
+    }
+   }
+  }
+ ],
+ "aussagen": {
+  "N1": [
+   "das_ist"
+  ],
+  "N2": [
+   "das_ist"
+  ]
+ },
+ "luecken": {
+  "N1": [
+   "das_ist",
+   "ich_mag_pl",
+   "ich_trinke",
+   "ich_mag_kein",
+   "ist_suess",
+   "ist_lecker"
+  ],
+  "N2": [
+   "ich_esse_gern",
+   "heute_esse",
+   "brot_mit",
+   "jetzt_hunger",
+   "zitrone_sauer",
+   "ich_mag_kein"
+  ]
+ },
+ "satzbau": {
+  "N1": [
+   "ich_mag_pl",
+   "ich_trinke",
+   "ich_mag_kein",
+   "ist_suess"
+  ],
+  "N2": [
+   "ich_esse_gern",
+   "ich_esse_gern_stoff",
+   "heute_esse",
+   "brot_mit",
+   "jetzt_hunger",
+   "jetzt_satt",
+   "trinke_gern"
+  ]
+ },
+ "anweisungen": {
+  "N1": [],
+  "N2": []
+ },
+ "szene": {
+  "orte": [],
+  "dinge": []
+ },
+ "texte": {
+  "N1": [
+   {
+    "id": "pausenbrot",
+    "titel": "Das Pausenbrot",
+    "saetze": [
+     "In der Pause essen die Kinder.",
+     "Ali hat ein Brot mit Käse.",
+     "Lea hat einen Apfel und eine Banane.",
+     "Ali mag keinen Käse.",
+     "Lea mag Käse.",
+     "Ali isst den Apfel und Lea isst das Brot."
+    ],
+    "fragen": [
+     {
+      "frage": "Was hat Ali in der Pause?",
+      "art": "bild",
+      "antworten": [
+       "brot",
+       "apfel",
+       "banane"
+      ],
+      "richtig": "brot",
+      "stelle": [
+       1
+      ],
+      "ebene": "lokal"
+     },
+     {
+      "frage": "Was mag Ali nicht?",
+      "art": "bild",
+      "antworten": [
+       "kaese",
+       "apfel",
+       "banane"
+      ],
+      "richtig": "kaese",
+      "stelle": [
+       3
+      ],
+      "ebene": "lokal"
+     },
+     {
+      "frage": "Was isst Ali?",
+      "art": "bild",
+      "antworten": [
+       "apfel",
+       "brot",
+       "milch"
+      ],
+      "richtig": "apfel",
+      "stelle": [
+       5
+      ],
+      "ebene": "lokal"
+     }
+    ],
+    "neu": {
+     "pause": "pause"
+    }
+   }
+  ],
+  "N2": [
+   {
+    "id": "obstsalat",
+    "titel": "Wir machen Obstsalat",
+    "saetze": [
+     "Heute machen die Kinder einen Salat.",
+     "Mira hat Äpfel und Birnen.",
+     "Noah hat Bananen und Trauben.",
+     "Elif hat eine Zitrone.",
+     "Die Kinder schneiden die Äpfel, die Birnen und die Bananen.",
+     "Elif gibt Saft von der Zitrone in den Salat.",
+     "Der Salat ist süß und sauer.",
+     "Noah sagt: „Lecker!“",
+     "Nach dem Salat sind alle Kinder satt."
+    ],
+    "fragen": [
+     {
+      "frage": "Was machen die Kinder heute?",
+      "art": "auswahl",
+      "antworten": [
+       "einen Salat",
+       "eine Suppe",
+       "ein Brot mit Käse"
+      ],
+      "richtig": 0,
+      "stelle": [
+       0
+      ],
+      "ebene": "lokal"
+     },
+     {
+      "frage": "Was hat Elif?",
+      "art": "bild",
+      "antworten": [
+       "zitrone",
+       "erdbeere",
+       "apfel"
+      ],
+      "richtig": "zitrone",
+      "stelle": [
+       3
+      ],
+      "ebene": "lokal"
+     },
+     {
+      "frage": "Wie schmeckt der Salat?",
+      "art": "auswahl",
+      "antworten": [
+       "süß und sauer",
+       "nur sauer",
+       "nur süß"
+      ],
+      "richtig": 0,
+      "stelle": [
+       6
+      ],
+      "ebene": "lokal"
+     },
+     {
+      "frage": "Warum ist der Salat sauer?",
+      "art": "auswahl",
+      "antworten": [
+       "Elif gibt Saft von der Zitrone in den Salat.",
+       "Noah hat Trauben.",
+       "Die Kinder sind satt."
+      ],
+      "richtig": 0,
+      "stelle": [
+       5,
+       6
+      ],
+      "ebene": "schluss"
+     },
+     {
+      "frage": "Wie sind die Kinder nach dem Salat?",
+      "art": "bild",
+      "antworten": [
+       "satt",
+       "durst",
+       "lecker"
+      ],
+      "richtig": "satt",
+      "stelle": [
+       8
+      ],
+      "ebene": "lokal"
+     }
+    ],
+    "neu": {
+     "machen": "machen",
+     "gibt": "geben",
+     "sagt": "sagen"
+    }
+   }
+  ]
+ },
+ "passtNicht": [
+  {
+   "woerter": [
+    "apfel",
+    "banane",
+    "birne",
+    "stift"
+   ],
+   "aus": "stift",
+   "grund": "fremd",
+   "niveau": [
+    1,
+    2
+   ]
+  },
+  {
+   "woerter": [
+    "milch",
+    "wasser",
+    "saft",
+    "heft"
+   ],
+   "aus": "heft",
+   "grund": "fremd",
+   "niveau": [
+    1,
+    2
+   ]
+  },
+  {
+   "woerter": [
+    "tomate",
+    "moehre",
+    "ei",
+    "hose"
+   ],
+   "aus": "hose",
+   "grund": "fremd",
+   "niveau": [
+    1,
+    2
+   ]
+  },
+  {
+   "woerter": [
+    "brot",
+    "kaese",
+    "butter",
+    "tisch"
+   ],
+   "aus": "tisch",
+   "grund": "fremd",
+   "niveau": [
+    1,
+    2
+   ]
+  },
+  {
+   "woerter": [
+    "orange",
+    "erdbeere",
+    "traube",
+    "nase"
+   ],
+   "aus": "nase",
+   "grund": "fremd",
+   "niveau": [
+    1,
+    2
+   ]
+  },
+  {
+   "woerter": [
+    "kartoffel",
+    "gurke",
+    "salat",
+    "fenster"
+   ],
+   "aus": "fenster",
+   "grund": "fremd",
+   "niveau": [
+    2
+   ]
+  },
+  {
+   "woerter": [
+    "nudel",
+    "reis",
+    "suppe",
+    "schuh"
+   ],
+   "aus": "schuh",
+   "grund": "fremd",
+   "niveau": [
+    2
+   ]
+  }
+ ],
+ "gruppen": {
+  "schwein": "Schweinefleisch (Schinken)"
+ }
+}
