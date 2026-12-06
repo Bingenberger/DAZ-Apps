@@ -1,4 +1,20 @@
 {
+ "abend": {
+  "id": "abend",
+  "revision": "abend-grund-01",
+  "word": "Abend",
+  "label": "Abend",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/8be101f3b0758715e26075215f32f69fc6022da44c995dbe45027d192345f155.png",
+  "file": "abend.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
  "abendessen": {
   "id": "abendessen",
   "revision": "abendessen-grund-01",
@@ -1206,6 +1222,38 @@
   "approved": true,
   "freigabe": "2026-12-06 (Kontaktbogen)"
  },
+ "dienstag": {
+  "id": "dienstag",
+  "revision": "dienstag-grund-01",
+  "word": "Dienstag",
+  "label": "Dienstag",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/7f22f234152dae2fb46d7b5cd6b57f2feece06250b58331b6a956a37a0c77d15.png",
+  "file": "dienstag.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "donnerstag": {
+  "id": "donnerstag",
+  "revision": "donnerstag-grund-01",
+  "word": "Donnerstag",
+  "label": "Donnerstag",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/eadde1b4cdb356e1bb10421082f285861f879e633cc989f874688ba0a7679d9a.svg",
+  "file": "donnerstag.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
  "dreieck": {
   "id": "dreieck",
   "revision": "dreieck-grund-01",
@@ -1835,6 +1883,22 @@
   "approved": true,
   "freigabe": "2026-12-05 (Kontaktbogen)"
  },
+ "freitag": {
+  "id": "freitag",
+  "revision": "freitag-grund-01",
+  "word": "Freitag",
+  "label": "Freitag",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/cd91ad490bb8e7f9b7befff6d4d4fc82b174239f75cf3736a2bc7a5d35cc27c3.svg",
+  "file": "freitag.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
  "fressen": {
   "id": "fressen",
   "revision": "fressen-grund-01",
@@ -1902,6 +1966,22 @@
   ],
   "approved": true,
   "freigabe": "2026-12-05 (Kontaktbogen)"
+ },
+ "frueh": {
+  "id": "frueh",
+  "revision": "frueh-grund-01",
+  "word": "früh",
+  "label": "früh",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/44f23c5a5291a3a182062e183c360c85f63b7d644524afc6e1bad7eb15382fd3.png",
+  "file": "frueh.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
  },
  "fruehstueck": {
   "id": "fruehstueck",
@@ -2905,6 +2985,22 @@
   ],
   "approved": true,
   "freigabe": "2026-12-05 (Kontaktbogen)"
+ },
+ "jahr": {
+  "id": "jahr",
+  "revision": "jahr-grund-01",
+  "word": "Jahr",
+  "label": "Jahr",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/6238211b69051b4c9fd40435fea9cc1e815219a45b368328fac650e4e8d71d54.png",
+  "file": "jahr.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
  },
  "joghurt": {
   "id": "joghurt",
@@ -4250,6 +4346,38 @@
   "approved": true,
   "freigabe": "2026-12-05 (Kontaktbogen)"
  },
+ "minute": {
+  "id": "minute",
+  "revision": "minute-grund-01",
+  "word": "Minute",
+  "label": "Minute",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/7123493c9d9a25f5e66703c7a15a5e7385a9797ae653b0e44b166bed02c0058d.png",
+  "file": "minute.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "mittag": {
+  "id": "mittag",
+  "revision": "mittag-grund-01",
+  "word": "Mittag",
+  "label": "Mittag",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/b0215a6b166bb74b55f578905edcb13b2f6c652bb335b834d95cf6270aa7481f.png",
+  "file": "mittag.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
  "mittagessen": {
   "id": "mittagessen",
   "revision": "mittagessen-grund-01",
@@ -4266,6 +4394,22 @@
   ],
   "approved": true,
   "freigabe": "2026-12-06 (Kontaktbogen)"
+ },
+ "mittwoch": {
+  "id": "mittwoch",
+  "revision": "mittwoch-grund-01",
+  "word": "Mittwoch",
+  "label": "Mittwoch",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/274ed46b752afe9bc50f873abee14185f6f95889530a89fe7688744450804f65.svg",
+  "file": "mittwoch.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
  },
  "moechten": {
   "id": "moechten",
@@ -4300,6 +4444,54 @@
   ],
   "approved": true,
   "freigabe": "2026-12-05 (Kontaktbogen)"
+ },
+ "monat": {
+  "id": "monat",
+  "revision": "monat-grund-01",
+  "word": "Monat",
+  "label": "Monat",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/845126482efd14ed6dd19a1e18d88acf641f0475b28a474f5f3fe7f177a93722.png",
+  "file": "monat.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "montag": {
+  "id": "montag",
+  "revision": "montag-grund-01",
+  "word": "Montag",
+  "label": "Montag",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/e82e532e96017ac788c840e91b8db95d0027ff82c98bf9b386f396e32617569c.png",
+  "file": "montag.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "morgen-tageszeit": {
+  "id": "morgen-tageszeit",
+  "revision": "morgen-tageszeit-grund-01",
+  "word": "Morgen",
+  "label": "Morgen (Tageszeit)",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/cd9b03819da8fcc8d1cb330342193fad9a5c32314fbc425d63680510b74c2c9c.png",
+  "file": "morgen-tageszeit.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
  },
  "muede": {
   "id": "muede",
@@ -4453,6 +4645,22 @@
   ],
   "approved": true,
   "freigabe": "2026-12-05 (Kontaktbogen)"
+ },
+ "nacht": {
+  "id": "nacht",
+  "revision": "nacht-grund-01",
+  "word": "Nacht",
+  "label": "Nacht",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/69359e8252b9fe2a6f4a76daf3024664b3a17110dc6dfa14de37e28e2e2943ab.png",
+  "file": "nacht.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
  },
  "name": {
   "id": "name",
@@ -5237,6 +5445,22 @@
   "approved": true,
   "freigabe": "2026-12-05 (Kontaktbogen)"
  },
+ "samstag": {
+  "id": "samstag",
+  "revision": "samstag-grund-01",
+  "word": "Samstag",
+  "label": "Samstag",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/d158d86c4635b0e94f5f6c1872fb7db5fa3ad3bc4a4c1bd67fdccde75cbb7ef7.svg",
+  "file": "samstag.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
  "sandalen": {
   "id": "sandalen",
   "revision": "sandalen-grund-01",
@@ -6018,6 +6242,38 @@
   ],
   "approved": true,
   "freigabe": "2026-12-05 (Kontaktbogen)"
+ },
+ "sonntag": {
+  "id": "sonntag",
+  "revision": "sonntag-grund-01",
+  "word": "Sonntag",
+  "label": "Sonntag",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/22a4f0220189ce9cb22f36be251f7cfb6fcb9fb594328864de899a2099d279ba.svg",
+  "file": "sonntag.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "spaet": {
+  "id": "spaet",
+  "revision": "spaet-grund-01",
+  "word": "spät",
+  "label": "spät",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/0e20b610fa851b4bd2c336f59711daaabe9446421e1e5b278bc8911dba331559.png",
+  "file": "spaet.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
  },
  "spiegel": {
   "id": "spiegel",
@@ -7158,6 +7414,22 @@
   "approved": true,
   "freigabe": "2026-12-05 (Kontaktbogen)"
  },
+ "woche": {
+  "id": "woche",
+  "revision": "woche-grund-01",
+  "word": "Woche",
+  "label": "Woche",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/1be663d1f4535e22d13975e32180e4d6a96821ea19b3d5d9af68b3099317b386.png",
+  "file": "woche.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
  "wohnen": {
   "id": "wohnen",
   "revision": "wohnen-grund-01",
@@ -7344,6 +7616,22 @@
   ],
   "approved": true,
   "freigabe": "2026-12-05 (Kontaktbogen)"
+ },
+ "zaehne-putzen": {
+  "id": "zaehne-putzen",
+  "revision": "zaehne-putzen-grund-01",
+  "word": "putzen",
+  "label": "Zähne putzen",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/0a1999bd8a92bb2f4750bbe9ce4edd48b64e88bd4dc720b15611593fb42ae5f1.png",
+  "file": "zaehne-putzen.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
  },
  "zahn": {
   "id": "zahn",
