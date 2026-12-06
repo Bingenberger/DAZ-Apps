@@ -112,13 +112,19 @@ test('Wortübungen: je Modus × Stufe × Lernweg ' + N + ' Aufgaben – Lösung 
   }
 });
 
+test('Final K15: Der/die/das? nie „ein/eine“ bei Wörtern nur in der Einzahl (ein Eis, ein Schnee, ein Fieber, ein Mathe)', () => {
+  const F = LA.app.FORMEN, rng = LA.rng.mulberry32(7);
+  const ids = KISTE.pakete.N2.flat().filter(id => W[id].wortart === 'nomen' && W[id].nurEinzahl);
+  for (const id of ids) for (let i = 0; i < 40; i++) assert.strictEqual(F.artikel.make(id, 'S', rng, 1).data.sub, 'best', id + ': „' + LA.grammatik.artikel(W[id].genus, 'nom', 'unbest') + ' ' + W[id].wort + '“');
+});
+
 test('Anteile: N2 Hör genau ≈ 30 % Mehrzahl, N2 Der/die/das ≈ 30 % ein/eine, Silben wechselt die Unterformen', () => {
   setApp();
   const anteil = (mode, lp, f, nur) => { const rng = LA.rng.mulberry32(5); let c = 0, z = 0; for (let i = 0; i < 4000; i++) { const t = LA.app.modes[mode].generate(1, lp, rng); if (nur && !nur(t)) continue; z++; if (f(t)) c++; } return c / z; };
   const mitPl = t => W[t.data.id].wortart === 'nomen' && W[t.data.id].plural && !W[t.data.id].nurMehrzahl && !W[t.data.id].nurEinzahl && !(KISTE.ohneMehrzahl || []).includes(t.data.id) && !(KISTE.bildMehrere || []).includes(t.data.id);     // K0: Verben haben keine Mehrzahl; K1: ohneMehrzahl; K7: bildMehrere
   assert.ok(Math.abs(anteil('hoeren', 'S', t => t.data.zahl === 'pl', mitPl) - 0.3) < 0.05);
   assert.strictEqual(anteil('hoeren', 'F', t => t.data.zahl === 'pl'), 0);
-  assert.ok(Math.abs(anteil('artikel', 'S', t => t.data.sub === 'unbest', t => !(KISTE.ohneMehrzahl || []).includes(t.data.id)) - 0.3) < 0.04);      // K7: Stoffnamen nie mit ein/eine
+  assert.ok(Math.abs(anteil('artikel', 'S', t => t.data.sub === 'unbest', t => !W[t.data.id].nurEinzahl && !(KISTE.ohneMehrzahl || []).includes(t.data.id)) - 0.3) < 0.04);      // K7: Stoffnamen nie mit ein/eine; Final K15: nurEinzahl
   assert.strictEqual(anteil('artikel', 'F', t => t.data.sub === 'unbest'), 0);
   const subs = new Set(); const rng = LA.rng.mulberry32(2);
   for (let i = 0; i < 60; i++) subs.add(LA.app.modes.silben.generate(1, 'F', rng).data.sub);

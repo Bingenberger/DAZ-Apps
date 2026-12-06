@@ -239,9 +239,9 @@ und werden in *Was ist das?* gewählt statt getippt (sonst wäre auch „die Tom
 
 ## Abnahme K15 Wetter und Jahreszeiten (2026-12-06)
 
-- 13 neue Nomen mit Bild, 2 Adjektive, 2 Verben, 15 neue Bilder (Kontaktbogen, freigegeben 2026-12-06); Regen hat jetzt ein Bild und Niveau 1, warm/kalt aus K6/W7. Ohne Bild für die Wort-Hilfe: Himmel, wehen, scheinen. Die Sandale (Paar-Bild, seit Final K6 hier) steht in `bildMehrere`: keine Mehrzahl-Aufgabe, im Satz „Ich trage Sandalen.“
+- 13 neue Nomen mit Bild, 2 Adjektive, 2 Verben, 13 neue Bilder (sonne/wolke gab es schon; Kontaktbogen, freigegeben 2026-12-06); Regen hat jetzt ein Bild und Niveau 1, warm/kalt aus K6/W7. Ohne Bild für die Wort-Hilfe: Himmel, wehen, scheinen. Die Sandale (Paar-Bild, seit Final K6 hier) steht in `bildMehrere`: keine Mehrzahl-Aufgabe, im Satz „Ich trage Sandalen.“
 - `wortarten: ["nomen", "adjektiv"]`: regnen/schneien teilen das Bild mit Regen/Schnee und stehen nur als fester Text in Sätzen und Texten; unpersönliches *es* als feste Karte; keine Szene.
 - `node tests/kisten.test.js`: Satzmuster (*Heute scheint die Sonne. Heute weht der Wind. Es ist kalt. Ich sehe die Wolke. Ich mag den Sommer. Ich trage Sandalen. Der Frühling ist schön.* → *Im Winter schneit es in den Bergen. Im Herbst fallen die Blätter von den Bäumen. Bei Gewitter bleiben wir im Haus. Im Winter wird das Wasser zu Eis. Bei Regen nehme ich einen Regenschirm.* …; Stimmt das? nur „Das ist die Sonne.“), keine Adverb-Karte, jede Vorlage erscheint, ähnliche Bilder gegenseitig verwechselbar, Wort-Hilfe nie „Blatt“ (Papier) für die Blätter am Baum.
-- `node apps/_kiste/tasks.test.js k15_wetter`: alle Übungen N1/N2.
+- `node apps/_kiste/tasks.test.js k15_wetter`: alle Übungen N1/N2; Der/die/das? fragt bei Wörtern nur in der Einzahl (Schnee, Eis, Jahreszeiten) nie nach ein/eine – gilt für alle Kisten (auch K3 Fächer, K13 Fieber).
 - `./test.sh k15_wetter --shots --webkit`: alle Übungen, nur Nomen- und Adjektiv-Bildkarten, Lückensatz „Ich mag ___.“, „Im Winter schneit es in den Bergen.“ (Umstellung), kein Lies und mach, Lesetexte, Nichtleser, Layout in vier Formaten.
 - [ ] Gegenlesen der Kindertexte durch eine Lehrkraft.
