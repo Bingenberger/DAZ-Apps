@@ -177,3 +177,11 @@ und werden in *Was ist das?* gewählt statt getippt (sonst wäre auch „die Tom
 - `node apps/_kiste/tasks.test.js k8_kueche`: alle Übungen N1/N2.
 - `./test.sh k8_kueche --shots --webkit`: alle Übungen, Satzklammer „Ich schenke Milch ins Glas ein.“ (Umstellung richtig), „Ich trinke aus …“ (N1, 3 Karten), Lückensatz mit *einen/eine/ein* und am Satzanfang, Lesetext Pfannkuchen, Nichtleser, Layout in vier Formaten.
 - [ ] Gegenlesen der Kindertexte durch eine Lehrkraft.
+
+## Abnahme K9 Wohnen (2026-12-06)
+
+- 13 neue Wörter, 11 neue Bilder (Kontaktbogen, freigegeben 2026-12-06); N1-Verben aus vorhandenen Wörtern (schlafen, sitzen, wohnen).
+- `node tests/kisten.test.js`: Satzmuster (*Das ist mein Bett. Mein Ball liegt unter dem Bett. Heute räume ich meinen Schrank auf. Im Bad hängt ein Spiegel an der Wand. Am Abend schlafe ich in meinem Bett.*), sinnvolle Kombinationen (sitzen auf Stuhl/Sofa, wohnen in Haus/Wohnung, Ball unter Möbeln), Zimmer/Bett/Sofa, Bad/Badewanne, Schrank/Regal/Tür gegenseitig verwechselbar, jede Satz-/Lückenvorlage setzt Wörter der Kiste ein.
+- `node apps/_kiste/tasks.test.js k9_wohnen`: alle Übungen N1/N2.
+- `./test.sh k9_wohnen --shots --webkit`: alle Übungen, Satzklammer „Heute räume ich mein Zimmer auf.“ (Umstellung richtig), „Mein Ball liegt unter …“ (N1, 3 Karten), Lückensatz mit *mein/meine/meinen*, Lesetexte, Nichtleser, Layout in vier Formaten.
+- [ ] Gegenlesen der Kindertexte durch eine Lehrkraft.
