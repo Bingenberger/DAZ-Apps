@@ -604,7 +604,8 @@
     const solution = form(e.s.karten[idx].text);
     const data = satzDaten(e, { idx, verb: true, zeichen: zeichen || null, inf: verb ? form(ohnePraefix(ew)) : null });
     if (lp === 'F') {
-      const andere = K.ablenker(n, 6, rng);
+      const nur = !verb && Array.isArray((e.v.slots.n || {}).nur) ? e.v.slots.n.nur : null;      // DaZ K11: zuerst Wörter der Slot-Liste („Der Ball ist ___.“: Farben, nicht „groß“)
+      const andere = nur ? [...new Set(K.ablenker(n, 6, rng, nur).concat(K.ablenker(n, 6, rng)))] : K.ablenker(n, 6, rng);
       if (verb) andere.sort((a, b) => (!!W(b).trennbar - !!W(a).trennbar) || (W(b).trennbar === ew.trennbar) - (W(a).trennbar === ew.trennbar));
       const choices = [solution];
       data.ablenker = [];

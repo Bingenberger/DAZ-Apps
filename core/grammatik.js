@@ -136,14 +136,14 @@
      · Slot mit Adjektiv/Funktionswort: das Wort selbst · Teil zeichen: Satzzeichen an der Karte („hallo,“)
      Vorlage typ imp (Aufforderung) · vor: fester Hauptsatz vor dem Satz, {n} = Wort im Slot n („Ich bin müde, weil …“). */
   const VERSCHMELZ = { 'in dem': 'im', 'in das': 'ins', 'an dem': 'am', 'an das': 'ans', 'zu dem': 'zum', 'zu der': 'zur', 'von dem': 'vom', 'bei dem': 'beim' };
-  function ngruppe(e, t) {
+  function ngruppe(e, t, adj) {                         // DaZ K11: adj = festes attributives Adjektiv („einen großen Kreis“)
     const pl = t.zahl === 'pl', kasus = t.kasus || 'nom';
     let text;
     if (t.art === 'ohne') {
       let nomen = pl ? e.plural : e.wort;
       if (pl && kasus === 'dat' && !/[ns]$/.test(nomen)) nomen += 'n';
-      text = [t.zahlwort, nomen].filter(Boolean).join(' ');
-    } else text = np(e, { kasus, art: t.art || 'best', zahl: t.zahl });
+      text = [t.zahlwort, adj ? adj + adjEndung(pl ? 'pl' : e.genus, kasus, 'ohne') : null, nomen].filter(Boolean).join(' ');
+    } else text = np(e, { kasus, art: t.art || 'best', zahl: t.zahl, adj });
     if (t.praep) {
       const [a1, ...rest] = text.split(' '), v = VERSCHMELZ[t.praep + ' ' + a1];
       text = v ? [v, ...rest].join(' ') : t.praep + ' ' + text;
@@ -164,7 +164,7 @@
       }
       if (!t.slot) return { text: t.text, rolle: t.rolle };
       const def = vorlage.slots[t.slot], wert = belegung[t.slot], e = woerter[wert];
-      const text = def.werte ? wert : e.wortart !== 'nomen' ? e.wort : ngruppe(e, t);      // Adjektiv, Funktionswort: das Wort selbst (K1)
+      const text = def.werte ? wert : e.wortart !== 'nomen' ? e.wort : ngruppe(e, t, t.adj ? woerter[t.adj].wort : null);      // Adjektiv, Funktionswort: das Wort selbst (K1)
       return { text: text + (t.zeichen || ''), rolle: t.rolle, slot: t.slot };
     });
     karten.push(...klammer);

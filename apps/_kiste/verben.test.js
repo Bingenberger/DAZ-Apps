@@ -19,6 +19,7 @@ const LA = require('./testdaten.js')('k2_schulsachen', { manifest: m => Object.a
       { id: 't_bin', typ: 'aussage', teile: [{ rolle: 'subj', text: 'ich' }, { rolle: 'verb', text: 'bin' }, { rolle: 'obj', slot: 'n' }], slots: { n: { wortart: 'adjektiv' } } },
       { id: 't_weil', typ: 'ns', vor: 'ich bin {n},', teile: [{ rolle: 'konj', text: 'weil' }, { rolle: 'subj', text: 'ich' }, { rolle: 'adv', text: 'viel' }, { rolle: 'verb', text: 'spiele' }], slots: { n: { wortart: 'adjektiv', nur: ['muede'] } } },
       { id: 't_gruss', typ: 'aussage', ende: '!', teile: [{ rolle: 'adv', slot: 'n', zeichen: ',' }, { rolle: 'subj', slot: 'x' }], slots: { n: { wortart: 'funktion', nur: ['hallo', 'tschuess', 'danke'] }, x: { werte: ['Lea'] } } },
+      { id: 't_fuehl', typ: 'aussage', teile: [{ rolle: 'subj', text: 'Lea' }, { rolle: 'verb', text: 'ist' }, { rolle: 'obj', slot: 'n' }], slots: { n: { wortart: 'adjektiv', nur: ['froh', 'traurig', 'wuetend'] } } },
       { id: 't_kind', typ: 'aussage', teile: [{ rolle: 'subj', text: 'das Kind' }, { rolle: 'verb', slot: 'n', form: '3' }], slots: { n: { wortart: 'verb', nur: ['lesen', 'schreiben'] } } }]),
     ohneMehrzahl: ['angst'],
     luecken: { N1: k.luecken.N1.concat(['t_kreuz', 't_bin']), N2: k.luecken.N2.concat(['t_bin', 't_gruss']) }, satzbau: { N1: k.satzbau.N1.concat(['t_kreuz']), N2: k.satzbau.N2.concat(['t_weil']) },
@@ -222,6 +223,13 @@ test('Lückensatz „___, Lea!“: Komma bleibt im Satz, Lösung ist nur das Wor
   assert.ok(LA.app.FORMEN.luecke.check(t, 'Hallo').ok);
   assert.strictEqual(LA.app.FORMEN.luecke.check(t, 'Tschüss').errorCode, 'WORT_VERWECHSELT');
   assert.strictEqual(t.data.zeichen, ',');
+});
+
+test('Lückensatz Adjektiv mit Wortliste: falsche Karten aus der Liste des Slots (K11: „Der Ball ist ___.“ nur mit Farben)', () => {
+  for (let s = 1; s <= 200; s++) {
+    const t = F.luecke.make('froh', 'F', LA.rng.mulberry32(s), 1, { vorlage: 't_fuehl' });
+    assert.deepStrictEqual(t.data.choices.slice().sort(), ['froh', 'traurig', 'wütend'], 'Seed ' + s);
+  }
 });
 
 console.log(n + ' Tests bestanden (Kisten-Logik mit Verben).');

@@ -1,0 +1,753 @@
+{
+ "id": "k11",
+ "titel": "Farben, Formen und Eigenschaften",
+ "gruppe": "Farben und Formen",
+ "grundFremd": "Das ist keine Farbe und keine Form.",
+ "wortarten": [
+  "nomen",
+  "adjektiv"
+ ],
+ "pakete": {
+  "N1": [
+   [
+    "kreis",
+    "viereck",
+    "dreieck",
+    "rot",
+    "blau",
+    "gelb"
+   ],
+   [
+    "gross",
+    "klein",
+    "lang",
+    "kurz",
+    "gruen",
+    "schwarz",
+    "weiss"
+   ]
+  ],
+  "N2": [
+   [
+    "kreis",
+    "viereck",
+    "dreieck",
+    "rechteck",
+    "rund",
+    "eckig",
+    "rot",
+    "blau",
+    "gelb"
+   ],
+   [
+    "gross",
+    "klein",
+    "lang",
+    "kurz",
+    "dick",
+    "duenn",
+    "gruen",
+    "schwarz",
+    "weiss"
+   ],
+   [
+    "braun",
+    "lila",
+    "rosa",
+    "grau",
+    "schwer",
+    "leicht"
+   ]
+  ]
+ },
+ "klein": [],
+ "ohneMehrzahl": [],
+ "vorlagen": [
+  {
+   "id": "das_ist",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "subj",
+     "text": "das"
+    },
+    {
+     "rolle": "verb",
+     "text": "ist"
+    },
+    {
+     "rolle": "obj",
+     "slot": "n",
+     "kasus": "nom",
+     "art": "unbest"
+    }
+   ],
+   "slots": {
+    "n": {
+     "nur": [
+      "kreis",
+      "viereck",
+      "dreieck",
+      "rechteck"
+     ]
+    }
+   }
+  },
+  {
+   "id": "ball_ist",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "subj",
+     "text": "der Ball"
+    },
+    {
+     "rolle": "verb",
+     "text": "ist"
+    },
+    {
+     "rolle": "obj",
+     "slot": "n"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "adjektiv",
+     "nur": [
+      "rot",
+      "blau",
+      "gelb",
+      "gruen",
+      "schwarz",
+      "weiss",
+      "braun",
+      "lila",
+      "rosa",
+      "grau"
+     ]
+    }
+   }
+  },
+  {
+   "id": "kreis_ist",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "subj",
+     "text": "der Kreis"
+    },
+    {
+     "rolle": "verb",
+     "text": "ist"
+    },
+    {
+     "rolle": "obj",
+     "slot": "n"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "adjektiv",
+     "nur": [
+      "gross",
+      "klein"
+     ]
+    }
+   }
+  },
+  {
+   "id": "ich_male",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "subj",
+     "text": "ich"
+    },
+    {
+     "rolle": "verb",
+     "text": "male"
+    },
+    {
+     "rolle": "obj",
+     "slot": "n",
+     "kasus": "akk",
+     "art": "unbest"
+    }
+   ],
+   "slots": {
+    "n": {
+     "nur": [
+      "kreis",
+      "viereck",
+      "dreieck",
+      "rechteck"
+     ]
+    }
+   }
+  },
+  {
+   "id": "stift_ist",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "subj",
+     "text": "der Stift"
+    },
+    {
+     "rolle": "verb",
+     "text": "ist"
+    },
+    {
+     "rolle": "adv",
+     "text": "sehr"
+    },
+    {
+     "rolle": "obj",
+     "slot": "n"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "adjektiv",
+     "nur": [
+      "lang",
+      "kurz"
+     ]
+    }
+   }
+  },
+  {
+   "id": "buch_ist",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "subj",
+     "text": "das Buch"
+    },
+    {
+     "rolle": "verb",
+     "text": "ist"
+    },
+    {
+     "rolle": "adv",
+     "text": "sehr"
+    },
+    {
+     "rolle": "obj",
+     "slot": "n"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "adjektiv",
+     "nur": [
+      "dick",
+      "duenn"
+     ]
+    }
+   }
+  },
+  {
+   "id": "tasche_ist",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "subj",
+     "text": "die Tasche"
+    },
+    {
+     "rolle": "verb",
+     "text": "ist"
+    },
+    {
+     "rolle": "adv",
+     "text": "sehr"
+    },
+    {
+     "rolle": "obj",
+     "slot": "n"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "adjektiv",
+     "nur": [
+      "schwer",
+      "leicht"
+     ]
+    }
+   }
+  },
+  {
+   "id": "male_gross",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "subj",
+     "text": "ich"
+    },
+    {
+     "rolle": "verb",
+     "text": "male"
+    },
+    {
+     "rolle": "zeit",
+     "text": "jetzt"
+    },
+    {
+     "rolle": "obj",
+     "slot": "n",
+     "kasus": "akk",
+     "art": "unbest",
+     "adj": "gross"
+    }
+   ],
+   "slots": {
+    "n": {
+     "nur": [
+      "kreis",
+      "viereck",
+      "dreieck",
+      "rechteck"
+     ]
+    }
+   }
+  },
+  {
+   "id": "male_klein",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "subj",
+     "text": "ich"
+    },
+    {
+     "rolle": "verb",
+     "text": "male"
+    },
+    {
+     "rolle": "zeit",
+     "text": "dann"
+    },
+    {
+     "rolle": "obj",
+     "slot": "n",
+     "kasus": "akk",
+     "art": "unbest",
+     "adj": "klein"
+    }
+   ],
+   "slots": {
+    "n": {
+     "nur": [
+      "kreis",
+      "viereck",
+      "dreieck",
+      "rechteck"
+     ]
+    }
+   }
+  },
+  {
+   "id": "ball_klein",
+   "typ": "aussage",
+   "vor": "der große Ball ist rot,",
+   "teile": [
+    {
+     "rolle": "subj",
+     "text": "der kleine"
+    },
+    {
+     "rolle": "verb",
+     "text": "ist"
+    },
+    {
+     "rolle": "obj",
+     "slot": "n"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "adjektiv",
+     "nur": [
+      "blau",
+      "gelb",
+      "gruen",
+      "schwarz",
+      "weiss",
+      "braun",
+      "lila",
+      "rosa",
+      "grau"
+     ]
+    }
+   }
+  },
+  {
+   "id": "mal_form",
+   "typ": "imp",
+   "teile": [
+    {
+     "rolle": "verb",
+     "text": "mal"
+    },
+    {
+     "rolle": "obj",
+     "slot": "n",
+     "kasus": "akk",
+     "art": "best"
+    },
+    {
+     "rolle": "adv",
+     "slot": "f"
+    }
+   ],
+   "slots": {
+    "n": {
+     "nur": [
+      "kreis",
+      "viereck",
+      "dreieck",
+      "rechteck"
+     ]
+    },
+    "f": {
+     "werte": [
+      "blau",
+      "rot",
+      "gelb",
+      "grün"
+     ]
+    }
+   }
+  }
+ ],
+ "aussagen": {
+  "N1": [
+   "das_ist",
+   "ball_ist"
+  ],
+  "N2": [
+   "das_ist",
+   "ball_ist",
+   "tasche_ist"
+  ]
+ },
+ "luecken": {
+  "N1": [
+   "das_ist",
+   "ball_ist",
+   "kreis_ist"
+  ],
+  "N2": [
+   "ball_ist",
+   "kreis_ist",
+   "stift_ist",
+   "buch_ist",
+   "tasche_ist",
+   "das_ist"
+  ]
+ },
+ "satzbau": {
+  "N1": [
+   "das_ist",
+   "ball_ist",
+   "kreis_ist",
+   "ich_male"
+  ],
+  "N2": [
+   "male_gross",
+   "male_klein",
+   "ball_klein",
+   "stift_ist",
+   "buch_ist",
+   "tasche_ist"
+  ]
+ },
+ "anweisungen": {
+  "N1": [
+   "mal_form"
+  ],
+  "N2": [
+   "mal_form"
+  ]
+ },
+ "szene": {
+  "orte": [],
+  "dinge": [
+   "kreis",
+   "viereck",
+   "dreieck",
+   "rechteck"
+  ]
+ },
+ "texte": {
+  "N1": [
+   {
+    "id": "lies_und_male",
+    "titel": "Lies und male",
+    "saetze": [
+     "Mal einen Kreis.",
+     "Der Kreis ist rot.",
+     "Mal ein Dreieck.",
+     "Das Dreieck ist gelb und klein.",
+     "Mal ein Viereck.",
+     "Das Viereck ist groß und grün."
+    ],
+    "fragen": [
+     {
+      "frage": "Welche Farbe hat der Kreis?",
+      "art": "bild",
+      "antworten": [
+       "rot",
+       "gelb",
+       "gruen"
+      ],
+      "richtig": "rot",
+      "stelle": [
+       1
+      ],
+      "ebene": "lokal"
+     },
+     {
+      "frage": "Was ist gelb?",
+      "art": "bild",
+      "antworten": [
+       "dreieck",
+       "kreis",
+       "viereck"
+      ],
+      "richtig": "dreieck",
+      "stelle": [
+       3
+      ],
+      "ebene": "lokal"
+     },
+     {
+      "frage": "Welche Farbe hat das Viereck?",
+      "art": "bild",
+      "antworten": [
+       "gruen",
+       "rot",
+       "gelb"
+      ],
+      "richtig": "gruen",
+      "stelle": [
+       5
+      ],
+      "ebene": "lokal"
+     }
+    ],
+    "neu": {
+     "Mal": "malen"
+    }
+   }
+  ],
+  "N2": [
+   {
+    "id": "raetselbild",
+    "titel": "Das Rätselbild",
+    "saetze": [
+     "Lea malt ein Bild.",
+     "Auf dem Bild sind Kreise, Dreiecke und Vierecke.",
+     "Der große Kreis ist rot, der kleine ist blau.",
+     "Das Dreieck ist gelb und sehr klein.",
+     "Neben dem Dreieck ist ein langes Rechteck.",
+     "Das Rechteck ist grün.",
+     "Unter dem Rechteck ist ein Viereck.",
+     "Es ist braun und eckig.",
+     "Dann malt Lea einen dicken Stift.",
+     "Der Stift ist lila.",
+     "Mal das Bild auch!"
+    ],
+    "fragen": [
+     {
+      "frage": "Worum geht es?",
+      "art": "auswahl",
+      "antworten": [
+       "Lea malt ein Bild mit Kreisen, Dreiecken und Vierecken.",
+       "Lea sucht ihren Stift.",
+       "Lea spielt mit einem Ball."
+      ],
+      "richtig": 0,
+      "stelle": [
+       0,
+       1
+      ],
+      "ebene": "global"
+     },
+     {
+      "frage": "Welche Farbe hat der kleine Kreis?",
+      "art": "bild",
+      "antworten": [
+       "blau",
+       "rot",
+       "gelb"
+      ],
+      "richtig": "blau",
+      "stelle": [
+       2
+      ],
+      "ebene": "lokal"
+     },
+     {
+      "frage": "Was ist braun?",
+      "art": "bild",
+      "antworten": [
+       "viereck",
+       "dreieck",
+       "kreis"
+      ],
+      "richtig": "viereck",
+      "stelle": [
+       6,
+       7
+      ],
+      "ebene": "lokal"
+     },
+     {
+      "frage": "Wo ist das Rechteck?",
+      "art": "auswahl",
+      "antworten": [
+       "Neben dem Dreieck.",
+       "Unter dem Kreis.",
+       "Auf dem Stift."
+      ],
+      "richtig": 0,
+      "stelle": [
+       4
+      ],
+      "ebene": "lokal"
+     },
+     {
+      "frage": "Das Dreieck ist groß.",
+      "art": "rf",
+      "antworten": [],
+      "richtig": false,
+      "stelle": [
+       3
+      ],
+      "ebene": "lokal"
+     },
+     {
+      "frage": "Der Stift ist lila.",
+      "art": "rf",
+      "antworten": [],
+      "richtig": true,
+      "stelle": [
+       9
+      ],
+      "ebene": "lokal"
+     }
+    ],
+    "neu": {
+     "große": "gross",
+     "kleine": "klein",
+     "langes": "lang",
+     "dicken": "dick",
+     "Stift": "stift",
+     "Mal": "malen"
+    }
+   }
+  ]
+ },
+ "passtNicht": [
+  {
+   "woerter": [
+    "rot",
+    "blau",
+    "gelb",
+    "hund"
+   ],
+   "aus": "hund",
+   "grund": "fremd",
+   "niveau": [
+    1,
+    2
+   ]
+  },
+  {
+   "woerter": [
+    "kreis",
+    "viereck",
+    "dreieck",
+    "apfel"
+   ],
+   "aus": "apfel",
+   "grund": "fremd",
+   "niveau": [
+    1,
+    2
+   ]
+  },
+  {
+   "woerter": [
+    "gruen",
+    "schwarz",
+    "weiss",
+    "stuhl"
+   ],
+   "aus": "stuhl",
+   "grund": "fremd",
+   "niveau": [
+    1,
+    2
+   ]
+  },
+  {
+   "woerter": [
+    "rot",
+    "gelb",
+    "gruen",
+    "hose"
+   ],
+   "aus": "hose",
+   "grund": "fremd",
+   "niveau": [
+    1,
+    2
+   ]
+  },
+  {
+   "woerter": [
+    "blau",
+    "weiss",
+    "schwarz",
+    "tisch"
+   ],
+   "aus": "tisch",
+   "grund": "fremd",
+   "niveau": [
+    1,
+    2
+   ]
+  },
+  {
+   "woerter": [
+    "braun",
+    "lila",
+    "rosa",
+    "fisch"
+   ],
+   "aus": "fisch",
+   "grund": "fremd",
+   "niveau": [
+    2
+   ]
+  },
+  {
+   "woerter": [
+    "rechteck",
+    "kreis",
+    "dreieck",
+    "katze"
+   ],
+   "aus": "katze",
+   "grund": "fremd",
+   "niveau": [
+    2
+   ]
+  }
+ ],
+ "gruppen": {}
+}

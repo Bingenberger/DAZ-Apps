@@ -21,6 +21,11 @@ const REF_ART = { nom: { best: { m: 'der', f: 'die', n: 'das', pl: 'die' }, unbe
   akk: { best: { m: 'den', f: 'die', n: 'das', pl: 'die' }, unbest: { m: 'einen', f: 'eine', n: 'ein' }, mein: { m: 'meinen', f: 'meine', n: 'mein', pl: 'meine' }, kein: { m: 'keinen', f: 'keine', n: 'kein', pl: 'keine' } },
   dat: { best: { m: 'dem', f: 'der', n: 'dem', pl: 'den' }, unbest: { m: 'einem', f: 'einer', n: 'einem' }, mein: { m: 'meinem', f: 'meiner', n: 'meinem', pl: 'meinen' } } };
 const REF_PRAEP = { 'in dem': 'im', 'in das': 'ins', 'zu dem': 'zum' };
+const REF_ADJ = {      // K11: Adjektivendungen – best schwach, ohne stark, sonst gemischt (Mehrzahl nach mein/kein schwach)
+  best: { nom: { m: 'e', f: 'e', n: 'e', pl: 'en' }, akk: { m: 'en', f: 'e', n: 'e', pl: 'en' }, dat: { m: 'en', f: 'en', n: 'en', pl: 'en' } },
+  ohne: { nom: { m: 'er', f: 'e', n: 'es', pl: 'e' }, akk: { m: 'en', f: 'e', n: 'es', pl: 'e' }, dat: { m: 'em', f: 'er', n: 'em', pl: 'en' } },
+  sonst: { nom: { m: 'er', f: 'e', n: 'es', pl: 'en' }, akk: { m: 'en', f: 'e', n: 'es', pl: 'en' }, dat: { m: 'en', f: 'en', n: 'en', pl: 'en' } } };
+const refAdj = (t, g) => (t.adj ? woerter[t.adj].wort + REF_ADJ[t.art === 'best' || t.art === 'ohne' ? t.art : 'sonst'][t.kasus || 'nom'][g] + ' ' : '');
 function referenz(v, b) {
   const klammer = [];
   const teil = t => {
@@ -36,7 +41,8 @@ function referenz(v, b) {
     if (e.wortart !== 'nomen') return e.wort + (t.zeichen || '');
     let nomen = pl ? e.plural : e.wort;
     if (pl && t.kasus === 'dat' && !/[ns]$/.test(nomen)) nomen += 'n';
-    let s = t.art === 'ohne' ? (t.zahlwort ? t.zahlwort + ' ' : '') + nomen : REF_ART[t.kasus][t.art][pl ? 'pl' : e.genus] + ' ' + nomen;
+    const g = pl ? 'pl' : e.genus;
+    let s = t.art === 'ohne' ? (t.zahlwort ? t.zahlwort + ' ' : '') + refAdj(t, g) + nomen : REF_ART[t.kasus || 'nom'][t.art || 'best'][g] + ' ' + refAdj(t, g) + nomen;
     if (t.praep) { const [a, ...r] = s.split(' '); s = REF_PRAEP[t.praep + ' ' + a] ? [REF_PRAEP[t.praep + ' ' + a], ...r].join(' ') : t.praep + ' ' + s; }
     return s + (t.zeichen || '');
   };
@@ -134,6 +140,17 @@ test('pruefeKiste meldet Fehler: Paket unvollständig, unbekanntes Wort, Frage o
   assert.ok(/N1: stift fehlt in den Paketen/.test(f), f);
   assert.ok(/unbekanntes Wort gibtsnicht/.test(f), f);
   assert.ok(/ohne Antwortstelle/.test(f), f);
+});
+
+test('pruefeKiste: Vorlage mit festem Adjektiv nie im Lückensatz (K11)', () => {
+  const k = JSON.parse(JSON.stringify(KISTEN.find(x => x.id === 'k2')));
+  const v = JSON.parse(JSON.stringify(k.vorlagen.find(x => x.id === k.luecken.N2[0])));
+  v.teile.find(x => x.slot === 'n').adj = 'gross';
+  k.vorlagen[k.vorlagen.findIndex(x => x.id === v.id)] = v;
+  const f = pruefeKiste(k, woerter).join(' | ');
+  assert.ok(new RegExp('luecken N2: ' + v.id + ' mit Adjektiv in der Nominalgruppe').test(f), f);
+  k.luecken = { N1: k.luecken.N1.filter(x => x !== v.id), N2: k.luecken.N2.filter(x => x !== v.id) };
+  assert.deepStrictEqual(pruefeKiste(k, woerter), []);
 });
 
 test('pruefeKiste: Verben in den Paketen nur mit wortarten [nomen, verb]; Verb-Slots über kiste: "verben"', () => {
@@ -504,6 +521,55 @@ test('k10: sinnvolle Kombinationen, schwache Nomen nur im Nominativ, ähnliche B
   assert.ok(k10.satzbau.N2.every(id => { const n = k10.vorlagen.find(x => x.id === id).teile.length; return n >= 4 && n <= 6; }), 'Satzbau N2: 4–6 Karten');
   for (const [x, y] of [['hund', 'bellen'], ['hund', 'fell'], ['schaf', 'fell'], ['hase', 'fressen'], ['vogel', 'fliegen'], ['vogel', 'feder'], ['fliegen', 'feder'], ['vogel', 'huhn'], ['huhn', 'bauernhof'], ['fisch', 'schwimmen'], ['igel', 'fell']])      // Final K10: Fell-Bild wirkt wie ein Igel
     assert.ok((woerter[x].verwechselbar || []).includes(y) && (woerter[y].verwechselbar || []).includes(x), x + '/' + y);
+});
+
+test('k11: Farben nur bei Farb-Vorlagen, Gegensätze passend, festes Adjektiv nur im Satzbau, ähnliche Bilder, Kartenzahl', () => {
+  const k11 = KISTEN.find(k => k.id === 'k11');
+  assert.ok(k11, 'daten/kisten/k11.json fehlt');
+  const V = id => k11.vorlagen.find(x => x.id === id), nur = id => V(id).slots.n.nur;
+  const ref = (id, n, f) => referenz(V(id), f ? { n, f } : { n });
+  assert.strictEqual(ref('das_ist', 'kreis'), 'Das ist ein Kreis.');
+  assert.strictEqual(ref('ball_ist', 'rot'), 'Der Ball ist rot.');
+  assert.strictEqual(ref('kreis_ist', 'gross'), 'Der Kreis ist groß.');
+  assert.strictEqual(ref('ich_male', 'kreis'), 'Ich male einen Kreis.');
+  assert.strictEqual(ref('stift_ist', 'lang'), 'Der Stift ist sehr lang.');
+  assert.strictEqual(ref('buch_ist', 'dick'), 'Das Buch ist sehr dick.');
+  assert.strictEqual(ref('tasche_ist', 'schwer'), 'Die Tasche ist sehr schwer.');
+  assert.strictEqual(ref('male_gross', 'kreis'), 'Ich male jetzt einen großen Kreis.');
+  assert.strictEqual(ref('male_klein', 'dreieck'), 'Ich male dann ein kleines Dreieck.');
+  assert.strictEqual(ref('male_klein', 'kreis'), 'Ich male dann einen kleinen Kreis.');
+  assert.strictEqual(ref('ball_klein', 'blau'), 'Der große Ball ist rot, der kleine ist blau.');
+  assert.strictEqual(ref('mal_form', 'kreis', 'rot'), 'Mal den Kreis rot.');
+  const FARBEN = ['rot', 'blau', 'gelb', 'gruen', 'schwarz', 'weiss', 'braun', 'lila', 'rosa', 'grau'];
+  assert.deepStrictEqual(nur('ball_ist').slice().sort(), FARBEN.slice().sort());
+  assert.deepStrictEqual(nur('ball_klein').slice().sort(), FARBEN.filter(x => x !== 'rot').sort(), 'nie „rot, der kleine ist rot“');
+  for (const [id, erlaubt] of [['kreis_ist', ['gross', 'klein']], ['stift_ist', ['lang', 'kurz']], ['buch_ist', ['dick', 'duenn']], ['tasche_ist', ['schwer', 'leicht']]])
+    assert.ok(nur(id).every(x => erlaubt.includes(x)), id + ': passt zum Ding');
+  const ok11 = !V('viereck_ist') && !k11.vorlagen.some(v => /^(der Kreis|das Viereck|das Dreieck|das Rechteck)$/.test((v.teile[0] || {}).text || '') && (v.slots.n.nur || []).some(x => ['rund', 'eckig'].includes(x)));
+  assert.ok(ok11, 'Final K11: nie „Der Kreis ist ___“ mit rund/eckig – immer wahr, falsche Karte wäre richtig; nie „Das Viereck ist groß“ zum Kreis-Bild');
+  for (const id of ['das_ist', 'ich_male', 'male_gross', 'male_klein', 'mal_form']) assert.ok(nur(id).every(x => ['kreis', 'viereck', 'dreieck', 'rechteck'].includes(x)), id + ': nur Formen');
+  assert.ok(V('mal_form').slots.f.werte.every(f => ['blau', 'rot', 'gelb', 'grün'].includes(f)), 'Lies und mach kennt vier Farben');
+  assert.deepStrictEqual(k11.szene.orte, []);
+  for (const lv of ['N1', 'N2']) {
+    for (const id of new Set(k11.satzbau[lv].concat(k11.luecken[lv], k11.aussagen[lv], k11.anweisungen[lv]))) {
+      const v = V(id), ids = v.slots.n.nur || [];
+      assert.ok(ids.some(x => woerter[x].kisten.includes('k11')), id + ': setzt nur Wörter anderer Kisten ein – erscheint nie');
+      if (v.teile.some(t => t.adj)) assert.ok(k11.satzbau[lv].includes(id) && !k11.aussagen[lv].includes(id), id + ': festes Adjektiv nur im Satzbau (Bild zeigt die Größe nicht)');
+    }
+    assert.ok(k11.anweisungen[lv].includes('mal_form'), 'Lesemalblatt: Lies und mach ' + lv);
+  }
+  for (const lv of ['N1', 'N2']) for (const id of k11.aussagen[lv]) {      // Final K11: Stimmt das? muss auch „nein“ können (groß/klein verwechselbar → immer „ja“)
+    const ids = V(id).slots.n.nur;
+    assert.ok(ids.some(a => ids.some(b => a !== b && !(woerter[a].verwechselbar || []).includes(b))), id + ': Stimmt das? wäre immer „ja“');
+  }
+  assert.ok(k11.pakete.N1.flat().some(id => woerter[id].wortart === 'adjektiv'), 'N1 mit Adjektiv');
+  assert.ok(k11.satzbau.N1.every(id => V(id).teile.length === 3), 'Satzbau N1: 3 Karten');
+  assert.ok(k11.satzbau.N2.every(id => { const n = V(id).teile.length; return V(id).vor ? n === 3 : n >= 4 && n <= 6; }), 'Satzbau N2: 4–6 Karten (mit festem Hauptsatz 3)');
+  const paare = [['gross', 'klein'], ['lang', 'kurz'], ['dick', 'duenn'], ['lang', 'stift'], ['kurz', 'stift'], ['dick', 'buch'], ['duenn', 'buch'], ['leicht', 'feder'], ['kreis', 'rund'],
+    ['viereck', 'rechteck'], ['eckig', 'viereck'], ['rund', 'ball'], ['gelb', 'rund'], ['schwer', 'grau'], ['schwer', 'schwarz'], ['kreis', 'gross'], ['kreis', 'klein'],
+    ['rund', 'gross'], ['rund', 'klein'], ['grau', 'kurz'], ['grau', 'lang'], ['weiss', 'leicht']]      // Final K11: Kreis-Bilder sind rund, graue Stifte, fast weiße Feder
+    .concat(['kreis', 'viereck', 'eckig', 'gross', 'klein', 'lang', 'kurz', 'dick', 'duenn', 'leicht'].map(x => ['blau', x]));      // Bild entscheidet: blaue Formen, Stifte, Bücher, Feder
+  for (const [x, y] of paare) assert.ok((woerter[x].verwechselbar || []).includes(y) && (woerter[y].verwechselbar || []).includes(x), x + '/' + y);
 });
 
 test('Final K4: Wort-Hilfe zeigt nie das Bild von alt/jung (alter Schuh, Pflanze)', () => {

@@ -28,6 +28,8 @@ Demo-App `z0_demo` (siehe `apps/z0_demo/README.md`). Alle Tests: `./test.sh z0_d
 
 Themenkiste **K10 Tiere** (`dist/k10_tiere.html`, Inhalt `daten/kisten/k10.json`): *Das ist ein Hund. Der Hund bellt laut.* → *Der Igel frisst gern Schnecken.*,
 Lesetexte „Am Bauernhof“ und „Der Igel“ (Sachtext). Tests: `./test.sh k10_tiere --shots --webkit`.
+Themenkiste **K11 Farben, Formen und Eigenschaften** (`dist/k11_farben.html`, Inhalt `daten/kisten/k11.json`): *Der Ball ist rot.* → *Der große Ball ist rot, der kleine ist blau.*,
+Lesetexte „Lies und male“ (mit Lesemalblatt in „Lies und mach“) und „Das Rätselbild“. Tests: `./test.sh k11_farben --shots --webkit`.
 
 ## Stand Auftrag 14 (2026-12-06)
 
@@ -121,7 +123,7 @@ Wörter abwählen. Text- und Vorlese-Liste: `dist/texte/k2_textliste.txt`, `dist
 Tests: `./test.sh k2_schulsachen --shots --webkit`.
 
 Offen:
-- Kisten K0, K1, K3–K19 und Werkstätten W2–W10 (Aufträge 3 ff.); die Wortliste deckt bisher K0–K10 ab, K11–K19 folgen mit den Kisten.
+- Kisten K0, K1, K3–K19 und Werkstätten W2–W10 (Aufträge 3 ff.); die Wortliste deckt bisher K0–K11 ab, K12–K19 folgen mit den Kisten.
 - „Weiter üben in“ nennt noch nicht gebaute Apps mit ihrem Kürzel (z. B. W1, W9) – der Build meldet das als HINWEIS.
 - Veröffentlichung: Repository und Web-Adresse (`WEB` in `build.py` ist ein Platzhalter).
 - Vorschaubilder für das Regal (`tests/vorschau.js` aus lernapps noch nicht übernommen) und `handbuch/grundlagen.md`.
