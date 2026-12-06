@@ -110,7 +110,8 @@
       "eltern",
       "geschwister",
       "grosseltern",
-      "familie"
+      "familie",
+      "zwilling"
      ]
     }
    }
@@ -830,7 +831,6 @@
     ],
     "neu": {
      "kommen": "kommen",
-     "älter": "alt",
      "spielen": "spielen",
      "essen": "essen",
      "macht": "machen",
@@ -938,5 +938,8 @@
    ]
   }
  ],
- "gruppen": {}
+ "gruppen": {},
+ "bildMehrere": [
+  "zwilling"
+ ]
 }

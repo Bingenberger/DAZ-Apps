@@ -110,7 +110,7 @@
     const keep = (cur.last && cur.last.dataset.id !== sol ? cur.last : null) || cur.picks.find(b => b.dataset.id !== sol);
     cur.picks.forEach(b => { if (b.dataset.id !== sol && b !== keep) b.hidden = true; });
   }
-  const artikelWort = id => LA.grammatik.artikel(W(id).genus, 'nom', 'best');
+  const artikelWort = id => LA.grammatik.artikel(W(id).nurMehrzahl ? 'pl' : W(id).genus, 'nom', 'best');      // DaZ K4: Nur-Mehrzahl (die Eltern)
 
   /* ---------- Übungsformen ---------- */
   const FORMEN = {};
@@ -148,7 +148,7 @@
   }
   function leseWort(id, ctx, zahl) {
     const e = W(id), pl = zahl === 'pl';
-    const art = e.wortart === 'nomen' ? h('span', { class: 'art-' + (pl ? 'pl' : e.genus), text: pl ? LA.grammatik.artikel('pl', 'nom', 'best') : artikelWort(id) }) : null;
+    const art = e.wortart === 'nomen' ? h('span', { class: 'art-' + (pl || e.nurMehrzahl ? 'pl' : e.genus), text: pl ? LA.grammatik.artikel('pl', 'nom', 'best') : artikelWort(id) }) : null;
     return h('div', { class: 'lese-wort' }, art, ' ', LA.Silben.render(pl ? (e.plSilben || [e.plural]) : e.silben, silbenModus(ctx)));
   }
   const grossesBild = id => h('div', { class: 'kiste-bild' }, LA.symbol(W(id).bild, ''));
@@ -635,7 +635,8 @@
   function lueckePool(v, n, tl) {
     const nur = v.slots.n && v.slots.n.nur;
     if (!Array.isArray(nur)) return null;
-    const p = nur.filter(x => x !== n && K.erlaubt(x));
+    const ohne = (KISTE.vorlagen.find(w => w.id === v.id) || { slots: {} }).slots.n;      // DaZ K4: „ohne“ der Inhaltsdatei gilt auch für falsche Karten (nie „Das ist Eltern.“)
+    const p = nur.filter(x => x !== n && K.erlaubt(x) && !((ohne && ohne.ohne) || []).includes(x));
     if (p.length >= 2) return p;
     const zahl = tl.zahl === 'pl';
     return [...new Set(KISTE.vorlagen.flatMap(w => w.teile.filter(x => x.slot && (x.zahl === 'pl') === zahl && Array.isArray((w.slots[x.slot] || {}).nur) && (w.slots[x.slot].wortart || 'nomen') === 'nomen')

@@ -497,4 +497,26 @@ test('Final K7: Stoffnamen nie mit ein/eine; Wörter mit Mehrfach-Bild (bildMehr
   }
 });
 
+test('Final K4: nie zwei gleiche Bilder unter den Antwortbildern; Lückenkarten mit Artikel, wenn die Vorlage einen hat; Zwilling zeigt zwei Kinder', () => {
+  setApp();
+  if (KISTE.id === 'k4') assert.ok((KISTE.bildMehrere || []).includes('zwilling'), 'k4: bildMehrere zwilling');
+  for (const lp of ['F', 'S']) {
+    for (const mode of ['hoeren', 'lesen', 'blitz', 'luecke']) for (const l of LA.engine.levels(M, mode, lp)) {
+      if (!LA.app.modes[mode]) continue;
+      const rng = LA.rng.mulberry32(l.id * 17 + lp.length);
+      for (let i = 0; i < 300; i++) {
+        let t; try { t = LA.app.modes[mode].generate(l.id, lp, rng); } catch (e) { break; }
+        if (!t || !t.data.choices) continue;
+        if (mode === 'luecke') {
+          if (t.data.teil && t.data.teil.art !== 'ohne') for (const c of t.data.choices) assert.ok(/ /.test(c), 'Lückenkarte ohne Artikel: ' + c + ' in ' + t.data.satz);
+          continue;
+        }
+        if (t.data.zahl === 'pl') continue;
+        const bilder = t.data.choices.map(c => W[c] && W[c].bild).filter(Boolean);
+        assert.strictEqual(new Set(bilder).size, bilder.length, mode + ' ' + lp + ': zwei gleiche Bilder ' + t.data.choices.join(','));
+      }
+    }
+  }
+});
+
 console.log(n + ' Tests bestanden (Kisten-Logik ' + APP + ').');

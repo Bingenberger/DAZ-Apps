@@ -49,7 +49,8 @@
         if ((e.verwechselbar || []).includes(x) || (f.verwechselbar || []).includes(id)) return false;
         return true;
       });
-      return rng.shuffle(cand.slice()).slice(0, n);
+      const bilder = new Set();                                   // DaZ K4: Ablenker untereinander nie mit gleichem Bild (Mama/Mutter, Papa/Vater)
+      return rng.shuffle(cand.slice()).filter(x => !W[x].bild || (!bilder.has(W[x].bild) && bilder.add(W[x].bild))).slice(0, n);
     }
   };
   woerter.init(LA.data && LA.data.woerter);

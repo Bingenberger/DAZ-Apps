@@ -384,4 +384,9 @@ test('k4: mein richtig, Nur-Mehrzahl nur mit sind/meine, älter nur Geschwister/
   }
 });
 
+test('Final K4: Wort-Hilfe zeigt nie das Bild von alt/jung (alter Schuh, Pflanze)', () => {
+  const k = KISTEN.find(x => x.id === 'k4');
+  for (const niv of ['N1', 'N2']) for (const tx of k.texte[niv]) for (const [w, id] of Object.entries(tx.neu)) assert.ok(!['alt', 'jung'].includes(id), tx.id + ': ' + w + ' → ' + id);
+});
+
 console.log(n + ' Tests bestanden (Kisten).');

@@ -237,6 +237,12 @@ async function run(browser, name, tmp) {
     eq(await page.locator('.bubble').getAttribute('data-kind'), 'ok', 'Lücke nach bei lösbar');
   }
 
+  section('Nur-Mehrzahl: Lies und zeig mit Artikel die');
+  await amStart(page, '?profil=n2&modus=lesen&stufe=2');
+  t = await suche(page, x => ['eltern', 'geschwister', 'grosseltern'].includes(x.data.id), 300);
+  ok(!!t, 'Nur-Mehrzahl-Wort gefunden: ' + (t && t.data.id));
+  if (t) ok(/^die\s*[A-ZÄÖÜ]/.test((await page.locator('.lese-wort').innerText()).replace(/\n/g, '')), 'mit Artikel: ' + (await page.locator('.lese-wort').innerText()).replace(/\n/g, ''));
+
   section('Lesetext N1: Familie mit zwei Mamas');
   await amStart(page, '?profil=n1&modus=text');
   ok((await page.locator('.rd-text').innerText()).replace(/\n/g, '').includes('zwei Mamas'), 'Lesetext „Meine Familie“ mit zwei Mamas (Silbenbögen)');
