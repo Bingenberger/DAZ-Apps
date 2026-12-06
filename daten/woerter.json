@@ -1994,7 +1994,8 @@
   ],
   "kisten": [
    "k2",
-   "k8"
+   "k8",
+   "k9"
   ],
   "niveau": 1,
   "haeufigkeit": 2,
@@ -2021,7 +2022,8 @@
    "le"
   ],
   "kisten": [
-   "k2"
+   "k2",
+   "k9"
   ],
   "niveau": 1,
   "haeufigkeit": 2,
@@ -2542,7 +2544,8 @@
    "le"
   ],
   "kisten": [
-   "k2"
+   "k2",
+   "k9"
   ],
   "niveau": 2,
   "haeufigkeit": 3,
@@ -2552,7 +2555,9 @@
   "merkmale": [
    "moebel"
   ],
-  "verwechselbar": []
+  "verwechselbar": [
+   "schrank"
+  ]
  },
  "kreide": {
   "wort": "Kreide",
@@ -3021,7 +3026,8 @@
    "ren"
   ],
   "kisten": [
-   "k3"
+   "k3",
+   "k9"
   ],
   "niveau": 1,
   "haeufigkeit": 2,
@@ -3029,7 +3035,9 @@
   "sprich": null,
   "gruppen": [],
   "merkmale": [],
-  "verwechselbar": []
+  "verwechselbar": [
+   "schrank"
+  ]
  },
  "fenster": {
   "wort": "Fenster",
@@ -3047,7 +3055,8 @@
    "ter"
   ],
   "kisten": [
-   "k3"
+   "k3",
+   "k9"
   ],
   "niveau": 1,
   "haeufigkeit": 2,
@@ -3536,7 +3545,8 @@
    "pen"
   ],
   "kisten": [
-   "k3"
+   "k3",
+   "k9"
   ],
   "niveau": 2,
   "haeufigkeit": 3,
@@ -4160,7 +4170,8 @@
    "ser"
   ],
   "kisten": [
-   "k4"
+   "k4",
+   "k9"
   ],
   "niveau": 1,
   "haeufigkeit": 2,
@@ -4171,7 +4182,8 @@
    "ort"
   ],
   "verwechselbar": [
-   "nachbarin"
+   "nachbarin",
+   "schlafzimmer"
   ]
  },
  "wohnung": {
@@ -4191,7 +4203,8 @@
    "gen"
   ],
   "kisten": [
-   "k4"
+   "k4",
+   "k9"
   ],
   "niveau": 1,
   "haeufigkeit": 2,
@@ -4219,7 +4232,8 @@
    "mer"
   ],
   "kisten": [
-   "k4"
+   "k4",
+   "k9"
   ],
   "niveau": 1,
   "haeufigkeit": 2,
@@ -4229,7 +4243,11 @@
   "merkmale": [
    "ort"
   ],
-  "verwechselbar": []
+  "verwechselbar": [
+   "kinderzimmer",
+   "wohnzimmer",
+   "schlafzimmer"
+  ]
  },
  "tochter": {
   "wort": "Tochter",
@@ -8544,7 +8562,8 @@
    "men"
   ],
   "kisten": [
-   "w3"
+   "w3",
+   "k9"
   ],
   "niveau": 2,
   "haeufigkeit": 3,
@@ -9853,7 +9872,8 @@
    "chen"
   ],
   "kisten": [
-   "k8"
+   "k8",
+   "k9"
   ],
   "niveau": 2,
   "haeufigkeit": 2,
@@ -10125,5 +10145,411 @@
   "niveau": 2,
   "haeufigkeit": 3,
   "bild": "tisch-decken"
+ },
+ "bett": {
+  "wort": "Bett",
+  "wortart": "nomen",
+  "genus": "n",
+  "silben": [
+   "Bett"
+  ],
+  "anlaut": "B",
+  "plural": "Betten",
+  "plMuster": "en",
+  "plSilben": [
+   "Bet",
+   "ten"
+  ],
+  "kisten": [
+   "k9"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 1,
+  "bild": "bett",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "moebel"
+  ],
+  "verwechselbar": [
+   "schlafzimmer",
+   "sofa",
+   "kinderzimmer"
+  ]
+ },
+ "sofa": {
+  "wort": "Sofa",
+  "wortart": "nomen",
+  "genus": "n",
+  "silben": [
+   "So",
+   "fa"
+  ],
+  "anlaut": "S",
+  "plural": "Sofas",
+  "plMuster": "s",
+  "plSilben": [
+   "So",
+   "fas"
+  ],
+  "kisten": [
+   "k9"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 1,
+  "bild": "sofa",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "moebel"
+  ],
+  "verwechselbar": [
+   "bett",
+   "wohnzimmer"
+  ]
+ },
+ "lampe": {
+  "wort": "Lampe",
+  "wortart": "nomen",
+  "genus": "f",
+  "silben": [
+   "Lam",
+   "pe"
+  ],
+  "anlaut": "L",
+  "plural": "Lampen",
+  "plMuster": "n",
+  "plSilben": [
+   "Lam",
+   "pen"
+  ],
+  "kisten": [
+   "k9"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 1,
+  "bild": "lampe",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "moebel",
+   "tragbar"
+  ],
+  "verwechselbar": [
+   "wohnzimmer",
+   "schlafzimmer"
+  ]
+ },
+ "ball": {
+  "wort": "Ball",
+  "wortart": "nomen",
+  "genus": "m",
+  "silben": [
+   "Ball"
+  ],
+  "anlaut": "B",
+  "plural": "Bälle",
+  "plMuster": "¨e",
+  "plSilben": [
+   "Bäl",
+   "le"
+  ],
+  "kisten": [
+   "k9",
+   "k12"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 1,
+  "bild": "ball",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "tragbar"
+  ],
+  "verwechselbar": []
+ },
+ "bad": {
+  "wort": "Bad",
+  "wortart": "nomen",
+  "genus": "n",
+  "silben": [
+   "Bad"
+  ],
+  "anlaut": "B",
+  "plural": "Bäder",
+  "plMuster": "¨er",
+  "plSilben": [
+   "Bä",
+   "der"
+  ],
+  "kisten": [
+   "k9"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 2,
+  "bild": "bad",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "ort"
+  ],
+  "verwechselbar": [
+   "badewanne"
+  ]
+ },
+ "kinderzimmer": {
+  "wort": "Kinderzimmer",
+  "wortart": "nomen",
+  "genus": "n",
+  "silben": [
+   "Kin",
+   "der",
+   "zim",
+   "mer"
+  ],
+  "anlaut": "K",
+  "plural": "Kinderzimmer",
+  "plMuster": "0",
+  "plSilben": [
+   "Kin",
+   "der",
+   "zim",
+   "mer"
+  ],
+  "kisten": [
+   "k9"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 2,
+  "bild": "kinderzimmer",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "ort"
+  ],
+  "verwechselbar": [
+   "schlafzimmer",
+   "wohnzimmer",
+   "zimmer",
+   "bett"
+  ]
+ },
+ "schrank": {
+  "wort": "Schrank",
+  "wortart": "nomen",
+  "genus": "m",
+  "silben": [
+   "Schrank"
+  ],
+  "anlaut": "S",
+  "plural": "Schränke",
+  "plMuster": "¨e",
+  "plSilben": [
+   "Schrän",
+   "ke"
+  ],
+  "kisten": [
+   "k9"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 2,
+  "bild": "schrank",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "moebel"
+  ],
+  "verwechselbar": [
+   "regal",
+   "tuer"
+  ]
+ },
+ "teppich": {
+  "wort": "Teppich",
+  "wortart": "nomen",
+  "genus": "m",
+  "silben": [
+   "Tep",
+   "pich"
+  ],
+  "anlaut": "T",
+  "plural": "Teppiche",
+  "plMuster": "e",
+  "plSilben": [
+   "Tep",
+   "pi",
+   "che"
+  ],
+  "kisten": [
+   "k9"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 2,
+  "bild": "teppich",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [],
+  "verwechselbar": []
+ },
+ "kissen": {
+  "wort": "Kissen",
+  "wortart": "nomen",
+  "genus": "n",
+  "silben": [
+   "Kis",
+   "sen"
+  ],
+  "anlaut": "K",
+  "plural": "Kissen",
+  "plMuster": "0",
+  "plSilben": [
+   "Kis",
+   "sen"
+  ],
+  "kisten": [
+   "k9"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 2,
+  "bild": "kissen",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "tragbar"
+  ],
+  "verwechselbar": []
+ },
+ "wohnzimmer": {
+  "wort": "Wohnzimmer",
+  "wortart": "nomen",
+  "genus": "n",
+  "silben": [
+   "Wohn",
+   "zim",
+   "mer"
+  ],
+  "anlaut": "W",
+  "plural": "Wohnzimmer",
+  "plMuster": "0",
+  "plSilben": [
+   "Wohn",
+   "zim",
+   "mer"
+  ],
+  "kisten": [
+   "k9"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 2,
+  "bild": "wohnzimmer",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "ort"
+  ],
+  "verwechselbar": [
+   "sofa",
+   "kinderzimmer",
+   "schlafzimmer",
+   "zimmer",
+   "lampe"
+  ]
+ },
+ "schlafzimmer": {
+  "wort": "Schlafzimmer",
+  "wortart": "nomen",
+  "genus": "n",
+  "silben": [
+   "Schlaf",
+   "zim",
+   "mer"
+  ],
+  "anlaut": "S",
+  "plural": "Schlafzimmer",
+  "plMuster": "0",
+  "plSilben": [
+   "Schlaf",
+   "zim",
+   "mer"
+  ],
+  "kisten": [
+   "k9"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 2,
+  "bild": "schlafzimmer",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "ort"
+  ],
+  "verwechselbar": [
+   "bett",
+   "kinderzimmer",
+   "wohnzimmer",
+   "zimmer",
+   "lampe",
+   "haus"
+  ]
+ },
+ "badewanne": {
+  "wort": "Badewanne",
+  "wortart": "nomen",
+  "genus": "f",
+  "silben": [
+   "Ba",
+   "de",
+   "wan",
+   "ne"
+  ],
+  "anlaut": "B",
+  "plural": "Badewannen",
+  "plMuster": "n",
+  "plSilben": [
+   "Ba",
+   "de",
+   "wan",
+   "nen"
+  ],
+  "kisten": [
+   "k9"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 2,
+  "bild": "badewanne",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "moebel"
+  ],
+  "verwechselbar": [
+   "bad"
+  ]
+ },
+ "spiegel": {
+  "wort": "Spiegel",
+  "wortart": "nomen",
+  "genus": "m",
+  "silben": [
+   "Spie",
+   "gel"
+  ],
+  "anlaut": "S",
+  "plural": "Spiegel",
+  "plMuster": "0",
+  "plSilben": [
+   "Spie",
+   "gel"
+  ],
+  "kisten": [
+   "k9"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 2,
+  "bild": "spiegel",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [],
+  "verwechselbar": []
  }
 }

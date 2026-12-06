@@ -424,6 +424,22 @@
   "approved": true,
   "freigabe": "2026-12-05 (Kontaktbogen)"
  },
+ "bad": {
+  "id": "bad",
+  "revision": "bad-grund-01",
+  "word": "Bad",
+  "label": "Bad",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/34ec503805af890e823e2dd5c176085c934f7fe6dceaf82a4351d612f1e98460.png",
+  "file": "bad.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
  "badeanzug": {
   "id": "badeanzug",
   "revision": "badeanzug-grund-01",
@@ -457,6 +473,22 @@
   ],
   "approved": true,
   "freigabe": "2026-12-05 (Kontaktbogen)"
+ },
+ "badewanne": {
+  "id": "badewanne",
+  "revision": "badewanne-grund-02",
+  "word": "Badewanne",
+  "label": "Badewanne",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/81c2f87e333ad92dbf196176ef82b0f07986126ec9eda228f0810ce51c5d72f2.png",
+  "file": "badewanne.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
  },
  "ball": {
   "id": "ball",
@@ -593,6 +625,22 @@
   ],
   "approved": true,
   "freigabe": "2026-12-05 (Kontaktbogen)"
+ },
+ "bett": {
+  "id": "bett",
+  "revision": "bett-grund-01",
+  "word": "Bett",
+  "label": "Bett",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/b1ad388c9aec91d39bbc741318df80b14ae3cd5250041639461ad311ea942739.svg",
+  "file": "bett.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
  },
  "bewegen": {
   "id": "bewegen",
@@ -2566,6 +2614,38 @@
   "approved": true,
   "freigabe": "2026-12-05 (Kontaktbogen)"
  },
+ "kinderzimmer": {
+  "id": "kinderzimmer",
+  "revision": "kinderzimmer-grund-01",
+  "word": "Kinderzimmer",
+  "label": "Kinderzimmer",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/c57413e2c3f72fe1fa1bf0b64cac1418ae3583a734297c56d0ca3a78e92c28ef.svg",
+  "file": "kinderzimmer.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "kissen": {
+  "id": "kissen",
+  "revision": "kissen-grund-01",
+  "word": "Kissen",
+  "label": "Kissen",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/e23cece8666d86debde2a943994ccadfea7f7455b167f3215a96f583c445629c.png",
+  "file": "kissen.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
  "klebeband": {
   "id": "klebeband",
   "revision": "klebeband-grund-01",
@@ -4487,6 +4567,22 @@
   "approved": true,
   "freigabe": "2026-12-05 (Kontaktbogen)"
  },
+ "schlafzimmer": {
+  "id": "schlafzimmer",
+  "revision": "schlafzimmer-grund-01",
+  "word": "Schlafzimmer",
+  "label": "Schlafzimmer",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/f4f6b467da57a7a288de0819675235fb046118b1be3199f7fc9703753ef0cb57.svg",
+  "file": "schlafzimmer.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
  "schmecken": {
   "id": "schmecken",
   "revision": "schmecken-grund-01",
@@ -4537,6 +4633,22 @@
   ],
   "approved": true,
   "freigabe": "2026-12-05 (Kontaktbogen)"
+ },
+ "schrank": {
+  "id": "schrank",
+  "revision": "schrank-grund-01",
+  "word": "Schrank",
+  "label": "Schrank",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/614ef1f33a339a927ef6d2fb71cb188a5debaccee77e286a5adfb9c8dd62fecd.png",
+  "file": "schrank.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
  },
  "schreiben": {
   "id": "schreiben",
@@ -4929,6 +5041,22 @@
   "approved": true,
   "freigabe": "2026-12-05 (Kontaktbogen)"
  },
+ "sofa": {
+  "id": "sofa",
+  "revision": "sofa-grund-01",
+  "word": "Sofa",
+  "label": "Sofa",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/4850c5a48d9252b823649d8656dc457db2b4f07025476c13e86f7013eafa4605.png",
+  "file": "sofa.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
  "sohn": {
   "id": "sohn",
   "revision": "sohn-grund-01",
@@ -4962,6 +5090,22 @@
   ],
   "approved": true,
   "freigabe": "2026-12-05 (Kontaktbogen)"
+ },
+ "spiegel": {
+  "id": "spiegel",
+  "revision": "spiegel-grund-01",
+  "word": "Spiegel",
+  "label": "Spiegel",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/53483f0c04a7f4eb6040cbdb6146515028cceb0dc7450cd61f870b8f4d73fca9.svg",
+  "file": "spiegel.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
  },
  "spielen": {
   "id": "spielen",
@@ -5404,6 +5548,22 @@
   ],
   "approved": true,
   "freigabe": "2026-12-06 (Kontaktbogen)"
+ },
+ "teppich": {
+  "id": "teppich",
+  "revision": "teppich-grund-01",
+  "word": "Teppich",
+  "label": "Teppich",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/879d13a0378a2c02c6d9dac32cee8f36844e5aba81102a24bdb3ef0fbe8ef5ae.png",
+  "file": "teppich.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
  },
  "text": {
   "id": "text",
@@ -6033,6 +6193,22 @@
   ],
   "approved": true,
   "freigabe": "2026-12-05 (Kontaktbogen)"
+ },
+ "wohnzimmer": {
+  "id": "wohnzimmer",
+  "revision": "wohnzimmer-grund-01",
+  "word": "Wohnzimmer",
+  "label": "Wohnzimmer",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/7badd42e2663c5efa196830027288f966313ff83fc6ffc268f8edd79fa7b1b9d.png",
+  "file": "wohnzimmer.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
  },
  "wolke": {
   "id": "wolke",
