@@ -24,6 +24,12 @@ Wortliste `daten/woerter.json` (339 Einträge, Kisten K0–K7) mit Anlauttabelle
 Demo-App `z0_demo` (siehe `apps/z0_demo/README.md`). Alle Tests: `./test.sh z0_demo --shots --webkit`, dazu `tests/e2e_learningview.js`,
 `tests/e2e_baukasten.js`, `tests/e2e_komponenten.js`, `tests/e2e_regal.js` (jeweils mit `--webkit`).
 
+## Stand Auftrag 11 (2026-12-06)
+
+Werkstatt **W8 Lese-Werkstatt** (`dist/w8_lesen.html`, siehe `apps/w8_lesen/README.md`): Wort und Bild (Blitzlesen in N2), Satz und Bild, Stimmt das?,
+Lies und mach, Text und Fragen (40 Texte, Antwortstellen geprüft), Wo steht das?, Bildergeschichten ordnen, Lesetheater für zwei.
+Tests: `./test.sh w8_lesen --shots --webkit`.
+
 ## Stand Auftrag 10 (2026-12-06)
 
 Themenkiste **K7 Essen und Trinken** (`dist/k7_essen.html`, Inhalt `daten/kisten/k7.json`): Obst, Gemüse, Essen, Getränke, *lecker/süß/sauer/satt/hungrig*;
