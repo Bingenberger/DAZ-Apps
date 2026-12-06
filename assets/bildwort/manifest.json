@@ -914,7 +914,8 @@
   "changes": [
    "in WebP 128 px umgewandelt"
   ],
-  "approved": false
+  "approved": true,
+  "freigabe": "2026-12-06 (Kontaktbogen)"
  },
  "brauchen": {
   "id": "brauchen",
@@ -1440,7 +1441,8 @@
   "changes": [
    "in WebP 128 px umgewandelt"
   ],
-  "approved": false
+  "approved": true,
+  "freigabe": "2026-12-06 (Kontaktbogen)"
  },
  "elefant": {
   "id": "elefant",
@@ -2034,7 +2036,8 @@
   "changes": [
    "in WebP 128 px umgewandelt"
   ],
-  "approved": false
+  "approved": true,
+  "freigabe": "2026-12-06 (Kontaktbogen)"
  },
  "fruehstueck": {
   "id": "fruehstueck",
@@ -2322,7 +2325,8 @@
   "changes": [
    "in WebP 128 px umgewandelt"
   ],
-  "approved": false
+  "approved": true,
+  "freigabe": "2026-12-06 (Kontaktbogen)"
  },
  "glas": {
   "id": "glas",
@@ -2814,7 +2818,8 @@
   "changes": [
    "in WebP 128 px umgewandelt"
   ],
-  "approved": false
+  "approved": true,
+  "freigabe": "2026-12-06 (Kontaktbogen)"
  },
  "herd": {
   "id": "herd",
@@ -4803,7 +4808,8 @@
   "changes": [
    "in WebP 128 px umgewandelt"
   ],
-  "approved": false
+  "approved": true,
+  "freigabe": "2026-12-06 (Kontaktbogen)"
  },
  "nebel": {
   "id": "nebel",
@@ -4819,7 +4825,8 @@
   "changes": [
    "in WebP 128 px umgewandelt"
   ],
-  "approved": false
+  "approved": true,
+  "freigabe": "2026-12-06 (Kontaktbogen)"
  },
  "neben": {
   "id": "neben",
@@ -5328,7 +5335,8 @@
   "changes": [
    "in WebP 128 px umgewandelt"
   ],
-  "approved": false
+  "approved": true,
+  "freigabe": "2026-12-06 (Kontaktbogen)"
  },
  "regenjacke": {
   "id": "regenjacke",
@@ -5770,7 +5778,8 @@
   "changes": [
    "in WebP 128 px umgewandelt"
   ],
-  "approved": false
+  "approved": true,
+  "freigabe": "2026-12-06 (Kontaktbogen)"
  },
  "schlafen": {
   "id": "schlafen",
@@ -5854,7 +5863,8 @@
   "changes": [
    "in WebP 128 px umgewandelt"
   ],
-  "approved": false
+  "approved": true,
+  "freigabe": "2026-12-06 (Kontaktbogen)"
  },
  "schneiden": {
   "id": "schneiden",
@@ -6414,7 +6424,8 @@
   "changes": [
    "in WebP 128 px umgewandelt"
   ],
-  "approved": false
+  "approved": true,
+  "freigabe": "2026-12-06 (Kontaktbogen)"
  },
  "sonne": {
   "id": "sonne",
@@ -7620,7 +7631,8 @@
   "changes": [
    "in WebP 128 px umgewandelt"
   ],
-  "approved": false
+  "approved": true,
+  "freigabe": "2026-12-06 (Kontaktbogen)"
  },
  "winter": {
   "id": "winter",
@@ -7636,7 +7648,8 @@
   "changes": [
    "in WebP 128 px umgewandelt"
   ],
-  "approved": false
+  "approved": true,
+  "freigabe": "2026-12-06 (Kontaktbogen)"
  },
  "woche": {
   "id": "woche",
