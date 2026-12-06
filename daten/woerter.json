@@ -6400,7 +6400,8 @@
   ],
   "kisten": [
    "k6",
-   "w7"
+   "w7",
+   "k15"
   ],
   "niveau": 1,
   "haeufigkeit": 2,
@@ -6697,7 +6698,8 @@
    "jacke",
    "mantel",
    "kapuze",
-   "anziehen"
+   "anziehen",
+   "nass"
   ],
   "teile": [
    "regen",
@@ -8966,12 +8968,19 @@
    "kalt"
   ],
   "kisten": [
-   "w7"
+   "w7",
+   "k15"
   ],
   "niveau": 1,
   "haeufigkeit": 2,
   "bild": "kalt",
-  "komparativ": "kälter"
+  "komparativ": "kälter",
+  "verwechselbar": [
+   "schnee",
+   "winter",
+   "eis",
+   "schneien"
+  ]
  },
  "schnell": {
   "wort": "schnell",
@@ -9402,15 +9411,23 @@
   ],
   "anlaut": "R",
   "kisten": [
-   "w1"
+   "w1",
+   "k15"
   ],
-  "niveau": 2,
+  "niveau": 1,
   "haeufigkeit": 3,
-  "bild": null,
+  "bild": "regen",
   "sprich": null,
   "gruppen": [],
   "merkmale": [],
-  "verwechselbar": [],
+  "verwechselbar": [
+   "wolke",
+   "schnee",
+   "gewitter",
+   "regenschirm",
+   "nass",
+   "regnen"
+  ],
   "nurEinzahl": true
  },
  "strumpf": {
@@ -13066,5 +13083,453 @@
   "haeufigkeit": 2,
   "bild": "zaehne-putzen",
   "verwechselbar": []
+ },
+ "sonne": {
+  "wort": "Sonne",
+  "wortart": "nomen",
+  "genus": "f",
+  "silben": [
+   "Son",
+   "ne"
+  ],
+  "anlaut": "S",
+  "plural": "Sonnen",
+  "plMuster": "n",
+  "plSilben": [
+   "Son",
+   "nen"
+  ],
+  "kisten": [
+   "k15"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "sonne",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [],
+  "verwechselbar": [
+   "sommer"
+  ]
+ },
+ "schnee": {
+  "wort": "Schnee",
+  "wortart": "nomen",
+  "genus": "m",
+  "silben": [
+   "Schnee"
+  ],
+  "anlaut": "Sch",
+  "nurEinzahl": true,
+  "kisten": [
+   "k15"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "schnee",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [],
+  "verwechselbar": [
+   "wolke",
+   "regen",
+   "gewitter",
+   "winter",
+   "kalt",
+   "eis",
+   "schneien"
+  ]
+ },
+ "wind": {
+  "wort": "Wind",
+  "wortart": "nomen",
+  "genus": "m",
+  "silben": [
+   "Wind"
+  ],
+  "anlaut": "W",
+  "plural": "Winde",
+  "plMuster": "e",
+  "plSilben": [
+   "Win",
+   "de"
+  ],
+  "kisten": [
+   "k15"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "wind",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [],
+  "verwechselbar": [
+   "herbst",
+   "windig"
+  ]
+ },
+ "wolke": {
+  "wort": "Wolke",
+  "wortart": "nomen",
+  "genus": "f",
+  "silben": [
+   "Wol",
+   "ke"
+  ],
+  "anlaut": "W",
+  "plural": "Wolken",
+  "plMuster": "n",
+  "plSilben": [
+   "Wol",
+   "ken"
+  ],
+  "kisten": [
+   "k15"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "wolke",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [],
+  "verwechselbar": [
+   "regen",
+   "schnee",
+   "gewitter",
+   "regnen",
+   "schneien"
+  ]
+ },
+ "fruehling": {
+  "wort": "Frühling",
+  "wortart": "nomen",
+  "genus": "m",
+  "silben": [
+   "Früh",
+   "ling"
+  ],
+  "anlaut": "F",
+  "nurEinzahl": true,
+  "kisten": [
+   "k15"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "fruehling",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [],
+  "verwechselbar": []
+ },
+ "sommer": {
+  "wort": "Sommer",
+  "wortart": "nomen",
+  "genus": "m",
+  "silben": [
+   "Som",
+   "mer"
+  ],
+  "anlaut": "S",
+  "nurEinzahl": true,
+  "kisten": [
+   "k15"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "sommer",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [],
+  "verwechselbar": [
+   "sonne",
+   "regenschirm"
+  ]
+ },
+ "herbst": {
+  "wort": "Herbst",
+  "wortart": "nomen",
+  "genus": "m",
+  "silben": [
+   "Herbst"
+  ],
+  "anlaut": "H",
+  "nurEinzahl": true,
+  "kisten": [
+   "k15"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "herbst",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [],
+  "verwechselbar": [
+   "wind",
+   "windig"
+  ]
+ },
+ "winter": {
+  "wort": "Winter",
+  "wortart": "nomen",
+  "genus": "m",
+  "silben": [
+   "Win",
+   "ter"
+  ],
+  "anlaut": "W",
+  "nurEinzahl": true,
+  "kisten": [
+   "k15"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "winter",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [],
+  "verwechselbar": [
+   "schnee",
+   "kalt",
+   "eis",
+   "schneien"
+  ]
+ },
+ "gewitter": {
+  "wort": "Gewitter",
+  "wortart": "nomen",
+  "genus": "n",
+  "silben": [
+   "Ge",
+   "wit",
+   "ter"
+  ],
+  "anlaut": "G",
+  "plural": "Gewitter",
+  "plMuster": "0",
+  "plSilben": [
+   "Ge",
+   "wit",
+   "ter"
+  ],
+  "kisten": [
+   "k15"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 2,
+  "bild": "gewitter",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [],
+  "verwechselbar": [
+   "wolke",
+   "regen",
+   "schnee",
+   "blitz",
+   "regnen"
+  ]
+ },
+ "blitz": {
+  "wort": "Blitz",
+  "wortart": "nomen",
+  "genus": "m",
+  "silben": [
+   "Blitz"
+  ],
+  "anlaut": "B",
+  "plural": "Blitze",
+  "plMuster": "e",
+  "plSilben": [
+   "Blit",
+   "ze"
+  ],
+  "kisten": [
+   "k15"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 2,
+  "bild": "blitz",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [],
+  "verwechselbar": [
+   "gewitter"
+  ]
+ },
+ "nebel": {
+  "wort": "Nebel",
+  "wortart": "nomen",
+  "genus": "m",
+  "silben": [
+   "Ne",
+   "bel"
+  ],
+  "anlaut": "N",
+  "nurEinzahl": true,
+  "kisten": [
+   "k15"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 2,
+  "bild": "nebel",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [],
+  "verwechselbar": []
+ },
+ "eis": {
+  "wort": "Eis",
+  "wortart": "nomen",
+  "genus": "n",
+  "silben": [
+   "Eis"
+  ],
+  "anlaut": "Ei",
+  "nurEinzahl": true,
+  "kisten": [
+   "k15"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 2,
+  "bild": "eis-gefroren",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [],
+  "verwechselbar": [
+   "schnee",
+   "winter",
+   "kalt"
+  ]
+ },
+ "regenschirm": {
+  "wort": "Regenschirm",
+  "wortart": "nomen",
+  "genus": "m",
+  "silben": [
+   "Re",
+   "gen",
+   "schirm"
+  ],
+  "anlaut": "R",
+  "plural": "Regenschirme",
+  "plMuster": "e",
+  "plSilben": [
+   "Re",
+   "gen",
+   "schir",
+   "me"
+  ],
+  "kisten": [
+   "k15"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 2,
+  "bild": "schirm",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [],
+  "verwechselbar": [
+   "sommer",
+   "regen"
+  ]
+ },
+ "nass": {
+  "wort": "nass",
+  "wortart": "adjektiv",
+  "steigerbar": true,
+  "silben": [
+   "nass"
+  ],
+  "kisten": [
+   "k15"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 2,
+  "bild": "nass",
+  "komparativ": "nasser",
+  "verwechselbar": [
+   "regen",
+   "regenjacke"
+  ]
+ },
+ "windig": {
+  "wort": "windig",
+  "wortart": "adjektiv",
+  "steigerbar": true,
+  "silben": [
+   "win",
+   "dig"
+  ],
+  "kisten": [
+   "k15"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 2,
+  "bild": "wind",
+  "komparativ": "windiger",
+  "verwechselbar": [
+   "herbst",
+   "wind"
+  ]
+ },
+ "regnen": {
+  "wort": "regnen",
+  "wortart": "verb",
+  "praesens": [
+   "regne",
+   "regnest",
+   "regnet",
+   "regnen",
+   "regnet",
+   "regnen"
+  ],
+  "partizip": "geregnet",
+  "hilfsverb": "haben",
+  "trennbar": false,
+  "silben": [
+   "reg",
+   "nen"
+  ],
+  "kisten": [
+   "k15"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 2,
+  "bild": "regen",
+  "verwechselbar": [
+   "regen",
+   "wolke",
+   "gewitter"
+  ]
+ },
+ "schneien": {
+  "wort": "schneien",
+  "wortart": "verb",
+  "praesens": [
+   "schneie",
+   "schneist",
+   "schneit",
+   "schneien",
+   "schneit",
+   "schneien"
+  ],
+  "partizip": "geschneit",
+  "hilfsverb": "haben",
+  "trennbar": false,
+  "silben": [
+   "schnei",
+   "en"
+  ],
+  "kisten": [
+   "k15"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 2,
+  "bild": "schnee",
+  "verwechselbar": [
+   "schnee",
+   "wolke",
+   "winter",
+   "kalt"
+  ]
  }
 }
