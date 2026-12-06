@@ -1740,7 +1740,9 @@
   "verwechselbar": [
    "bleistift",
    "buntstift",
-   "fueller"
+   "fueller",
+   "lang",
+   "kurz"
   ]
  },
  "heft": {
@@ -1797,7 +1799,10 @@
    "schulsache",
    "tragbar"
   ],
-  "verwechselbar": []
+  "verwechselbar": [
+   "dick",
+   "duenn"
+  ]
  },
  "schere": {
   "wort": "Schere",
@@ -8724,7 +8729,8 @@
    "rot"
   ],
   "kisten": [
-   "w7"
+   "w7",
+   "k11"
   ],
   "niveau": 1,
   "haeufigkeit": 1,
@@ -8738,11 +8744,17 @@
    "blau"
   ],
   "kisten": [
-   "w7"
+   "w7",
+   "k11"
   ],
   "niveau": 1,
   "haeufigkeit": 1,
-  "bild": "blau"
+  "bild": "blau",
+  "verwechselbar": [
+   "kreis",
+   "viereck",
+   "eckig"
+  ]
  },
  "gelb": {
   "wort": "gelb",
@@ -8752,11 +8764,15 @@
    "gelb"
   ],
   "kisten": [
-   "w7"
+   "w7",
+   "k11"
   ],
   "niveau": 1,
   "haeufigkeit": 1,
-  "bild": "gelb"
+  "bild": "gelb",
+  "verwechselbar": [
+   "rund"
+  ]
  },
  "gruen": {
   "wort": "grün",
@@ -8766,7 +8782,8 @@
    "grün"
   ],
   "kisten": [
-   "w7"
+   "w7",
+   "k11"
   ],
   "niveau": 1,
   "haeufigkeit": 1,
@@ -8780,7 +8797,8 @@
    "schwarz"
   ],
   "kisten": [
-   "w7"
+   "w7",
+   "k11"
   ],
   "niveau": 1,
   "haeufigkeit": 1,
@@ -8794,7 +8812,8 @@
    "weiß"
   ],
   "kisten": [
-   "w7"
+   "w7",
+   "k11"
   ],
   "niveau": 1,
   "haeufigkeit": 1,
@@ -8808,12 +8827,16 @@
    "groß"
   ],
   "kisten": [
-   "w7"
+   "w7",
+   "k11"
   ],
   "niveau": 1,
   "haeufigkeit": 1,
   "bild": "gross",
-  "komparativ": "größer"
+  "komparativ": "größer",
+  "verwechselbar": [
+   "klein"
+  ]
  },
  "klein": {
   "wort": "klein",
@@ -8823,12 +8846,16 @@
    "klein"
   ],
   "kisten": [
-   "w7"
+   "w7",
+   "k11"
   ],
   "niveau": 1,
   "haeufigkeit": 1,
   "bild": "klein",
-  "komparativ": "kleiner"
+  "komparativ": "kleiner",
+  "verwechselbar": [
+   "gross"
+  ]
  },
  "neu": {
   "wort": "neu",
@@ -8853,12 +8880,17 @@
    "lang"
   ],
   "kisten": [
-   "w7"
+   "w7",
+   "k11"
   ],
   "niveau": 1,
   "haeufigkeit": 2,
   "bild": "lang",
-  "komparativ": "länger"
+  "komparativ": "länger",
+  "verwechselbar": [
+   "kurz",
+   "stift"
+  ]
  },
  "kurz": {
   "wort": "kurz",
@@ -8868,12 +8900,17 @@
    "kurz"
   ],
   "kisten": [
-   "w7"
+   "w7",
+   "k11"
   ],
   "niveau": 1,
   "haeufigkeit": 2,
   "bild": "kurz",
-  "komparativ": "kürzer"
+  "komparativ": "kürzer",
+  "verwechselbar": [
+   "lang",
+   "stift"
+  ]
  },
  "kalt": {
   "wort": "kalt",
@@ -9404,7 +9441,8 @@
   "merkmale": [],
   "verwechselbar": [
    "vogel",
-   "fliegen"
+   "fliegen",
+   "leicht"
   ],
   "plural": "Federn",
   "plMuster": "n",
@@ -10288,7 +10326,9 @@
   "merkmale": [
    "tragbar"
   ],
-  "verwechselbar": []
+  "verwechselbar": [
+   "rund"
+  ]
  },
  "bad": {
   "wort": "Bad",
@@ -11239,6 +11279,300 @@
   "verwechselbar": [
    "vogel",
    "feder"
+  ]
+ },
+ "kreis": {
+  "wort": "Kreis",
+  "wortart": "nomen",
+  "genus": "m",
+  "silben": [
+   "Kreis"
+  ],
+  "anlaut": "K",
+  "plural": "Kreise",
+  "plMuster": "e",
+  "plSilben": [
+   "Krei",
+   "se"
+  ],
+  "kisten": [
+   "k11"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 1,
+  "bild": "kreis",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [],
+  "verwechselbar": [
+   "rund",
+   "blau"
+  ]
+ },
+ "viereck": {
+  "wort": "Viereck",
+  "wortart": "nomen",
+  "genus": "n",
+  "silben": [
+   "Vier",
+   "eck"
+  ],
+  "anlaut": "V",
+  "plural": "Vierecke",
+  "plMuster": "e",
+  "plSilben": [
+   "Vier",
+   "e",
+   "cke"
+  ],
+  "kisten": [
+   "k11"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 1,
+  "bild": "viereck",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [],
+  "verwechselbar": [
+   "eckig",
+   "blau",
+   "lila",
+   "rosa",
+   "rechteck"
+  ]
+ },
+ "dreieck": {
+  "wort": "Dreieck",
+  "wortart": "nomen",
+  "genus": "n",
+  "silben": [
+   "Drei",
+   "eck"
+  ],
+  "anlaut": "D",
+  "plural": "Dreiecke",
+  "plMuster": "e",
+  "plSilben": [
+   "Drei",
+   "e",
+   "cke"
+  ],
+  "kisten": [
+   "k11"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 1,
+  "bild": "dreieck",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [],
+  "verwechselbar": []
+ },
+ "rechteck": {
+  "wort": "Rechteck",
+  "wortart": "nomen",
+  "genus": "n",
+  "silben": [
+   "Recht",
+   "eck"
+  ],
+  "anlaut": "R",
+  "plural": "Rechtecke",
+  "plMuster": "e",
+  "plSilben": [
+   "Recht",
+   "e",
+   "cke"
+  ],
+  "kisten": [
+   "k11"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 2,
+  "bild": "rechteck",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [],
+  "verwechselbar": [
+   "lila",
+   "rosa",
+   "viereck"
+  ]
+ },
+ "braun": {
+  "wort": "braun",
+  "wortart": "adjektiv",
+  "steigerbar": false,
+  "silben": [
+   "braun"
+  ],
+  "kisten": [
+   "k11"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 3,
+  "bild": "braun"
+ },
+ "lila": {
+  "wort": "lila",
+  "wortart": "adjektiv",
+  "steigerbar": false,
+  "silben": [
+   "li",
+   "la"
+  ],
+  "kisten": [
+   "k11"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 3,
+  "bild": "farbkarte-lila",
+  "verwechselbar": [
+   "viereck",
+   "rechteck"
+  ]
+ },
+ "rosa": {
+  "wort": "rosa",
+  "wortart": "adjektiv",
+  "steigerbar": false,
+  "silben": [
+   "ro",
+   "sa"
+  ],
+  "kisten": [
+   "k11"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 3,
+  "bild": "farbkarte-rosa",
+  "verwechselbar": [
+   "viereck",
+   "rechteck"
+  ]
+ },
+ "grau": {
+  "wort": "grau",
+  "wortart": "adjektiv",
+  "steigerbar": false,
+  "silben": [
+   "grau"
+  ],
+  "kisten": [
+   "k11"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 3,
+  "bild": "grau"
+ },
+ "dick": {
+  "wort": "dick",
+  "wortart": "adjektiv",
+  "steigerbar": true,
+  "silben": [
+   "dick"
+  ],
+  "kisten": [
+   "k11"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 3,
+  "bild": "dick",
+  "komparativ": "dicker",
+  "verwechselbar": [
+   "duenn",
+   "buch"
+  ]
+ },
+ "duenn": {
+  "wort": "dünn",
+  "wortart": "adjektiv",
+  "steigerbar": true,
+  "silben": [
+   "dünn"
+  ],
+  "kisten": [
+   "k11"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 3,
+  "bild": "duenn",
+  "komparativ": "dünner",
+  "verwechselbar": [
+   "dick",
+   "buch"
+  ]
+ },
+ "schwer": {
+  "wort": "schwer",
+  "wortart": "adjektiv",
+  "steigerbar": true,
+  "silben": [
+   "schwer"
+  ],
+  "kisten": [
+   "k11"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 3,
+  "bild": "schwer",
+  "komparativ": "schwerer"
+ },
+ "leicht": {
+  "wort": "leicht",
+  "wortart": "adjektiv",
+  "steigerbar": true,
+  "silben": [
+   "leicht"
+  ],
+  "kisten": [
+   "k11"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 3,
+  "bild": "leicht",
+  "komparativ": "leichter",
+  "verwechselbar": [
+   "feder"
+  ]
+ },
+ "rund": {
+  "wort": "rund",
+  "wortart": "adjektiv",
+  "steigerbar": false,
+  "silben": [
+   "rund"
+  ],
+  "kisten": [
+   "k11"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 3,
+  "bild": "kugel",
+  "verwechselbar": [
+   "kreis",
+   "gelb",
+   "ball"
+  ]
+ },
+ "eckig": {
+  "wort": "eckig",
+  "wortart": "adjektiv",
+  "steigerbar": false,
+  "silben": [
+   "e",
+   "ckig"
+  ],
+  "kisten": [
+   "k11"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 3,
+  "bild": "wuerfel",
+  "verwechselbar": [
+   "viereck",
+   "blau"
   ]
  }
 }

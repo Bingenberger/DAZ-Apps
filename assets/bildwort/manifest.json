@@ -849,6 +849,22 @@
   "approved": true,
   "freigabe": "2026-12-05 (Kontaktbogen)"
  },
+ "braun": {
+  "id": "braun",
+  "revision": "braun-grund-01",
+  "word": "braun",
+  "label": "braun",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/1bd0003e3041a8f742f7f4b0d108c42499ae62756c863ebd5a94973ee67434e4.png",
+  "file": "braun.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
  "brille": {
   "id": "brille",
   "revision": "brille-grund-01",
@@ -1120,6 +1136,54 @@
   ],
   "approved": true,
   "freigabe": "2026-12-05 (Kontaktbogen)"
+ },
+ "dick": {
+  "id": "dick",
+  "revision": "dick-grund-01",
+  "word": "dick",
+  "label": "dick",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/0a9c7f695a6ed6832626b30bfc9c5c344d3e051c84b54c53565f3f39fd496962.png",
+  "file": "dick.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "dreieck": {
+  "id": "dreieck",
+  "revision": "dreieck-grund-01",
+  "word": "Dreieck",
+  "label": "Dreieck",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/26e6f9e4ea5d7052b400d760f8ff9e89a1e3e9875166decf0ee4db05098eb27b.png",
+  "file": "dreieck.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "duenn": {
+  "id": "duenn",
+  "revision": "duenn-grund-01",
+  "word": "dünn",
+  "label": "dünn",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/e9b63a9767067165ea514d3bb75e5acf9c6e5e4690a020370b0942a05b44d479.svg",
+  "file": "duenn.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
  },
  "durstig": {
   "id": "durstig",
@@ -1426,6 +1490,38 @@
   ],
   "approved": true,
   "freigabe": "2026-12-05 (Kontaktbogen)"
+ },
+ "farbkarte-lila": {
+  "id": "farbkarte-lila",
+  "revision": "farbkarte-lila-grund-01",
+  "word": "lila",
+  "label": "lila",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/a773bd000b6031af4f0b742bc9839d7fe3d7f27f7380fbc2923e203f58f30d72.png",
+  "file": "farbkarte-lila.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "farbkarte-rosa": {
+  "id": "farbkarte-rosa",
+  "revision": "farbkarte-rosa-grund-01",
+  "word": "rosa",
+  "label": "rosa",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/41e6381a9770e895983941b1be7735a482c2a9d579004f711c9a5aec99933eac.png",
+  "file": "farbkarte-rosa.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
  },
  "feder": {
   "id": "feder",
@@ -2004,6 +2100,22 @@
   ],
   "approved": true,
   "freigabe": "2026-12-05 (Kontaktbogen)"
+ },
+ "grau": {
+  "id": "grau",
+  "revision": "grau-grund-01",
+  "word": "grau",
+  "label": "grau",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/db4d0b005bbee57f304efc5b3fed49f817bbb1ef68a70fa6eaf06c60260b8464.png",
+  "file": "grau.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
  },
  "groesse": {
   "id": "groesse",
@@ -3127,6 +3239,22 @@
   "approved": true,
   "freigabe": "2026-12-05 (Kontaktbogen)"
  },
+ "kreis": {
+  "id": "kreis",
+  "revision": "kreis-grund-01",
+  "word": "Kreis",
+  "label": "Kreis",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/d777264c30ca6076e855ace7bc6567ee629bb0acf0a79dd7488f5317f0866faa.png",
+  "file": "kreis.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
  "kueche": {
   "id": "kueche",
   "revision": "kueche-kueche-01",
@@ -3160,6 +3288,22 @@
   ],
   "approved": true,
   "freigabe": "2026-12-06 (Kontaktbogen)"
+ },
+ "kugel": {
+  "id": "kugel",
+  "revision": "kugel-grund-01",
+  "word": "rund",
+  "label": "Kugel",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/37499066f0c1c6e660eb33031101c7ed1b24c33cae1979020b9cb0e17fafe62d.svg",
+  "file": "kugel.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
  },
  "kuh": {
   "id": "kuh",
@@ -3364,6 +3508,22 @@
   ],
   "approved": true,
   "freigabe": "2026-12-05 (Kontaktbogen)"
+ },
+ "leicht": {
+  "id": "leicht",
+  "revision": "leicht-grund-01",
+  "word": "leicht",
+  "label": "leicht",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/ac22631d835b872ad8b7ec47cac8a3c0f0b4bf6b6f62f45b2123b45b385bbf73.svg",
+  "file": "leicht.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
  },
  "leise": {
   "id": "leise",
@@ -4470,6 +4630,22 @@
   "approved": true,
   "freigabe": "2026-12-05 (Kontaktbogen)"
  },
+ "rechteck": {
+  "id": "rechteck",
+  "revision": "rechteck-grund-01",
+  "word": "Rechteck",
+  "label": "Rechteck",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/7794f21ada5e582e5e001c4ea5b0d8832952fa750de34ee3a5931e59f854760d.png",
+  "file": "rechteck.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
  "regal": {
   "id": "regal",
   "revision": "regal-grund-01",
@@ -5166,6 +5342,22 @@
   ],
   "approved": true,
   "freigabe": "2026-12-06 (Kontaktbogen)"
+ },
+ "schwer": {
+  "id": "schwer",
+  "revision": "schwer-grund-01",
+  "word": "schwer",
+  "label": "schwer",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/f0235b841220380a3683d67b75bc80dbed241553e7d48deab43faaa9fbe56618.svg",
+  "file": "schwer.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
  },
  "schwester": {
   "id": "schwester",
@@ -6272,6 +6464,22 @@
   "approved": true,
   "freigabe": "2026-12-05 (Kontaktbogen)"
  },
+ "viereck": {
+  "id": "viereck",
+  "revision": "viereck-grund-01",
+  "word": "Viereck",
+  "label": "Viereck",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/edfa437938c3729d970034430992b5465f4d8cdd68811205a0e5941e2c9b7e23.png",
+  "file": "viereck.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
  "vogel": {
   "id": "vogel",
   "revision": "vogel-grund-01",
@@ -6543,6 +6751,22 @@
   ],
   "approved": true,
   "freigabe": "2026-12-05 (Kontaktbogen)"
+ },
+ "wuerfel": {
+  "id": "wuerfel",
+  "revision": "wuerfel-grund-01",
+  "word": "eckig",
+  "label": "Würfel",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/dca5753d03e65d54bd901c7bd8771ea46fc92e0acfdb9fc975e772cca159434b.png",
+  "file": "wuerfel.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
  },
  "wuetend": {
   "id": "wuetend",
