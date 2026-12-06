@@ -24,6 +24,11 @@ Wortliste `daten/woerter.json` (339 Einträge, Kisten K0–K7) mit Anlauttabelle
 Demo-App `z0_demo` (siehe `apps/z0_demo/README.md`). Alle Tests: `./test.sh z0_demo --shots --webkit`, dazu `tests/e2e_learningview.js`,
 `tests/e2e_baukasten.js`, `tests/e2e_komponenten.js`, `tests/e2e_regal.js` (jeweils mit `--webkit`).
 
+## Stand Auftrag 15 (2026-12-06)
+
+Themenkiste **K10 Tiere** (`dist/k10_tiere.html`, Inhalt `daten/kisten/k10.json`): *Das ist ein Hund. Der Hund bellt laut.* → *Der Igel frisst gern Schnecken.*,
+Lesetexte „Am Bauernhof“ und „Der Igel“ (Sachtext). Tests: `./test.sh k10_tiere --shots --webkit`.
+
 ## Stand Auftrag 14 (2026-12-06)
 
 Themenkiste **K9 Wohnen** (`dist/k9_wohnen.html`, Inhalt `daten/kisten/k9.json`): *Das ist mein Bett.* → *Heute räume ich mein Zimmer auf.*,
@@ -116,7 +121,7 @@ Wörter abwählen. Text- und Vorlese-Liste: `dist/texte/k2_textliste.txt`, `dist
 Tests: `./test.sh k2_schulsachen --shots --webkit`.
 
 Offen:
-- Kisten K0, K1, K3–K19 und Werkstätten W2–W10 (Aufträge 3 ff.); die Wortliste deckt bisher K0–K9 ab, K10–K19 folgen mit den Kisten.
+- Kisten K0, K1, K3–K19 und Werkstätten W2–W10 (Aufträge 3 ff.); die Wortliste deckt bisher K0–K10 ab, K11–K19 folgen mit den Kisten.
 - „Weiter üben in“ nennt noch nicht gebaute Apps mit ihrem Kürzel (z. B. W1, W9) – der Build meldet das als HINWEIS.
 - Veröffentlichung: Repository und Web-Adresse (`WEB` in `build.py` ist ein Platzhalter).
 - Vorschaubilder für das Regal (`tests/vorschau.js` aus lernapps noch nicht übernommen) und `handbuch/grundlagen.md`.

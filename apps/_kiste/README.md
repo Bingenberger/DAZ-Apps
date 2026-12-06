@@ -185,3 +185,12 @@ und werden in *Was ist das?* gewählt statt getippt (sonst wäre auch „die Tom
 - `node apps/_kiste/tasks.test.js k9_wohnen`: alle Übungen N1/N2.
 - `./test.sh k9_wohnen --shots --webkit`: alle Übungen, Satzklammer „Heute räume ich mein Zimmer auf.“ (Umstellung richtig), „Mein Ball liegt unter …“ (N1, 3 Karten), Lückensatz mit *mein/meine/meinen*, Lesetexte, Nichtleser, Layout in vier Formaten.
 - [ ] Gegenlesen der Kindertexte durch eine Lehrkraft.
+
+## Abnahme K10 Tiere (2026-12-06)
+
+- 23 neue Wörter, 17 neue Bilder (Kontaktbogen, freigegeben 2026-12-06); Feder bekommt ein Bild.
+- Die Grammatik kennt keine n-Deklination: Hase, Löwe, Affe, Elefant stehen in Satzvorlagen nur im Nominativ (Test).
+- `node tests/kisten.test.js`: Satzmuster (*Der Hund bellt laut. Ich habe eine Katze. Die Kuh lebt auf dem Bauernhof. Der Igel frisst gern Schnecken. Im Winter hat der Hase ein dickes Fell. Das Pferd kann gut schwimmen.*), Haus-/Bauernhof-/Wald-/Zootiere, Gras nur für Pflanzenfresser, ähnliche Bilder gegenseitig verwechselbar.
+- `node apps/_kiste/tasks.test.js k10_tiere`: alle Übungen N1/N2.
+- `./test.sh k10_tiere --shots --webkit`: alle Übungen, Modalverb-Klammer „… kann gut schwimmen.“ (Umstellung richtig), „Ich habe …“ (N1, 3 Karten), Lückensatz mit *einen/eine* ohne schwache Nomen, Nominativ am Satzanfang, Lesetexte, Nichtleser, Layout in vier Formaten.
+- [ ] Gegenlesen der Kindertexte durch eine Lehrkraft (Sachtext Igel: fachlich).
