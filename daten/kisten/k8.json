@@ -64,7 +64,9 @@
  "ohneMehrzahl": [
   "fruehstueck",
   "mittagessen",
-  "abendessen"
+  "abendessen",
+  "mehl",
+  "zucker"
  ],
  "bildMehrere": [
   "pfannkuchen"
@@ -584,7 +586,8 @@
     "neu": {
      "bringt": "bringen",
      "holt": "holen",
-     "essen": "essen"
+     "essen": "essen",
+     "deckt": "decken"
     }
    }
   ],

@@ -415,11 +415,14 @@ test('k8: sinnvolle Kombinationen, Stoffnamen ohne ein/Mehrzahl, ähnliche Bilde
     if (STOFF.includes(id)) assert.ok(t.art === 'ohne' || t.art === 'best', v.id + ': ' + id + ' ohne ein/eine'), assert.ok(t.zahl !== 'pl', v.id + ': ' + id + ' ohne Mehrzahl');
   assert.ok(['fruehstueck', 'mittagessen', 'abendessen'].every(id => (k8.ohneMehrzahl || []).includes(id)), 'Mahlzeiten ohne Mehrzahlübung');
   assert.ok((k8.bildMehrere || []).includes('pfannkuchen'), 'Pfannkuchen-Bild zeigt mehrere');
+  assert.ok(['mehl', 'zucker'].every(id => (k8.ohneMehrzahl || []).includes(id)), 'Final K8: Mehl/Zucker in ohneMehrzahl (nie ein/eine in der Artikel-Garage)');
+  assert.strictEqual(k8.texte.N1[0].neu.deckt, 'decken', 'Final K8: N2-Wort decken im N1-Text mit Wort-Hilfe');
   assert.strictEqual(k8.vorlagen.find(x => x.id === 'schenke_ein').teile.slice(-1)[0].rolle, 'verb2', 'Satzklammer: ein am Ende');
   assert.ok(k8.satzbau.N1.every(id => k8.vorlagen.find(x => x.id === id).teile.length === 3), 'Satzbau N1: 3 Karten');
   assert.ok(k8.satzbau.N2.every(id => { const n = k8.vorlagen.find(x => x.id === id).teile.length; return n >= 4 && n <= 6; }), 'Satzbau N2: 4–6 Karten');
   for (const [x, y] of [['tasse', 'becher'], ['tasse', 'glas'], ['becher', 'glas'], ['teller', 'schuessel'], ['topf', 'schuessel'], ['topf', 'pfanne'], ['herd', 'kuehlschrank'], ['herd', 'kueche'], ['kuehlschrank', 'kueche'],
-    ['fruehstueck', 'mittagessen'], ['fruehstueck', 'abendessen'], ['mittagessen', 'abendessen'], ['mehl', 'zucker']])
+    ['fruehstueck', 'mittagessen'], ['fruehstueck', 'abendessen'], ['mittagessen', 'abendessen'], ['mehl', 'zucker'],
+    ['teller', 'fruehstueck'], ['teller', 'mittagessen'], ['teller', 'abendessen'], ['teller', 'pfannkuchen'], ['becher', 'fruehstueck'], ['tasse', 'fruehstueck']])
     assert.ok((woerter[x].verwechselbar || []).includes(y) && (woerter[y].verwechselbar || []).includes(x), x + '/' + y);
 });
 

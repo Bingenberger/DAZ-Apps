@@ -30,14 +30,14 @@
 .garage.is-ok, .garage.is-solution { box-shadow: 0 0 0 5px #cfead7; }
 /* breites Layout: Eingabe unter dem Material */
 .round.is-wide .entry > .pick-grid, .round.is-wide .entry > .art-pool, .round.is-wide .entry > .garagen, .round.is-wide .entry > .merk-box { flex: 1 1 100%; max-width: 46rem; }
-.round.is-wide .pick-grid.n3 { --cols: 3; } .round.is-wide .pick-grid.n6 { --cols: 6; } .round.is-wide .pick-grid.n2 { --cols: 2; }
+.round.is-wide .pick-grid.n3 { --cols: 3; } .round.is-wide .pick-grid.n6 { --cols: 6; } .round.is-wide .pick-grid.n2 { --cols: 2; } .round.is-wide .pick-grid.n5 { --cols: 5; }   /* DaZ K8: fünf Verben in N2 – eine Reihe wie bei sechs */
 .round.is-wide .garagen { margin-top: .4rem; }
 .round.is-wide .garage { min-height: 7.2rem; }
 .round.is-wide .stage .wordcard { width: 12.5rem; min-height: 0; padding: .5rem; }
 .round.is-wide .stage .wordcard .wc-bild img { width: 96px; height: 96px; }
 .round.is-wide .stage .wordcard .wc-wort { font-size: 1.6rem; }
 .round.is-wide .kb-anlaut .kb-letter { min-height: 3.8rem; }
-@media (max-width: 800px) { .round.is-wide .pick-grid.n6 { --cols: 3; } }
+@media (max-width: 800px) { .round.is-wide .pick-grid.n6, .round.is-wide .pick-grid.n5 { --cols: 3; } }
 
 /* Bildwahl mit Anzahl, Wortkarten als Knöpfe */
 .pick-eins, .pick-drei { display: flex; align-items: center; justify-content: center; gap: .2rem; width: 100%; }

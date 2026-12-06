@@ -519,4 +519,16 @@ test('Final K4: nie zwei gleiche Bilder unter den Antwortbildern; Lückenkarten 
   }
 });
 
+test('Final K8: Was ist das? – bei Mehrfach-Bild (bildMehrere) nie die Mehrzahl-Karte als falsche Karte (die Pfannkuchen)', () => {
+  setApp();
+  for (const id of (KISTE.bildMehrere || [])) {
+    const rng = LA.rng.mulberry32(11);
+    for (let i = 0; i < 400; i++) {
+      const t = LA.app.FORMEN.wasistdas.make(id, 'S', rng);
+      if (t.data.sub !== 'karten') continue;
+      if (W[id].plural === W[id].wort && W[id].genus !== 'f') assert.ok(!t.data.choices.includes(id + '|f'), id + ': „die ' + W[id].wort + '“ ist die richtige Mehrzahl ' + t.data.choices);
+    }
+  }
+});
+
 console.log(n + ' Tests bestanden (Kisten-Logik ' + APP + ').');

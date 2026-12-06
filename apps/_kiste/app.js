@@ -201,7 +201,7 @@
       if (nichtleser()) return aufgabe('wasistdas', id, { key: 'wasistdas:' + id + ':selbst', prompt: t('p.wasistdas.sag'), solution: 'gut', data: { id, sub: 'selbst', ablenker: [] }, hints: hinweise('wasistdas', id, t('h1.wasistdas.sag')) });
       if (lp === 'F' || !NUR_BUCHSTABEN.test(e.wort) || (KISTE.bildMehrere || []).includes(id)) {      // DaZ K7: Bild mit zwei Tomaten – „die Tomaten“ wäre auch richtig      // DaZ K6: Wörter mit Bindestrich („T-Shirt“) kann die Tastatur nicht schreiben → Karten
         const abl = nimmAblenker(id, 2, rng, nomenEinzahl);
-        const falsch = rng.pick(GENUS.filter(gn => gn !== e.genus));
+        const falsch = rng.pick(GENUS.filter(gn => gn !== e.genus && !(gn === 'f' && e.plural === e.wort && (KISTE.bildMehrere || []).includes(id))));      // DaZ K8: „die Pfannkuchen“ wäre beim Mehrfach-Bild richtig
         const zweite = rng.next() < 0.5 || abl.length < 2 ? id + '|' + falsch : abl[1] + '|' + W(abl[1]).genus;
         const choices = rng.shuffle([id + '|' + e.genus, zweite].concat(abl.slice(0, 1).map(a => a + '|' + W(a).genus)));
         return aufgabe('wasistdas', id, { key: 'wasistdas:' + id + ':karten', prompt: t('p.wasistdas'), solution: id + '|' + e.genus,
