@@ -24,6 +24,12 @@ Wortliste `daten/woerter.json` (339 Einträge, Kisten K0–K7) mit Anlauttabelle
 Demo-App `z0_demo` (siehe `apps/z0_demo/README.md`). Alle Tests: `./test.sh z0_demo --shots --webkit`, dazu `tests/e2e_learningview.js`,
 `tests/e2e_baukasten.js`, `tests/e2e_komponenten.js`, `tests/e2e_regal.js` (jeweils mit `--webkit`).
 
+## Stand Auftrag 10 (2026-12-06)
+
+Themenkiste **K7 Essen und Trinken** (`dist/k7_essen.html`, Inhalt `daten/kisten/k7.json`): Obst, Gemüse, Essen, Getränke, *lecker/süß/sauer/satt/hungrig*;
+*Ich mag keinen Käse.* → *Ich esse ein Brot mit Käse.*; Lesetexte „Das Pausenbrot“ und „Wir machen Obstsalat“; Wortgruppe „Schweinefleisch (Schinken)“ im Lehrkraftbereich abwählbar.
+Tests: `./test.sh k7_essen --shots --webkit`.
+
 ## Stand Auftrag 9 (2026-12-06)
 
 Themenkiste **K6 Kleidung** (`dist/k6_kleidung.html`, Inhalt `daten/kisten/k6.json`): Kleidung N1/N2, *Ich trage eine Hose.* → *Heute ziehe ich eine Mütze an.*,

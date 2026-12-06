@@ -147,3 +147,10 @@ zeigen dann Karten, *Mehrzahl* lässt wählen statt tippen, das *Merkwort* läss
 - `node apps/_kiste/tasks.test.js k6_kleidung`: alle Übungen N1/N2, Tippen nur mit schreibbaren Wörtern.
 - `./test.sh k6_kleidung --shots --webkit`: alle Übungen, Satzstreifen „Heute ziehe ich eine Mütze an.“, „Ich trage Schuhe.“ (N1), Lückensatz mit Akkusativ und Mehrzahl, Nichtleser, Layout in vier Formaten.
 - [ ] Gegenlesen von `dist/texte/k6_textliste.txt` durch eine Lehrkraft (Satzmuster *heute* statt *im Winter*: *Winter* kommt erst mit K15).
+
+## Abnahme K7 Essen und Trinken (2026-12-06)
+
+- `node tests/kisten.test.js`: *kein* richtig dekliniert (eigene Referenztabelle), Stoffnamen (Milch, Wasser, Saft, Butter, Reis, Käse, Müsli, Fleisch, Schinken, Hunger, Durst) nie in der Mehrzahl oder mit *ein*, *trinke* nur Getränke, *esse* nie Getränke, *sauer* nur Zitrone, *süß* nur Süßes, Schinken nie in Lesetexten oder festen Karten, ähnliche Bilder gegenseitig verwechselbar (Hunger = hungrig in getrennten Paketen).
+- `node apps/_kiste/tasks.test.js k7_essen`: alle Übungen N1/N2.
+- `./test.sh k7_essen --shots --webkit`: alle Übungen, Satzstreifen „Ich esse ein Brot mit Käse.“, „Ich mag keinen Käse.“ (N1), Lückensatz mit *kein* und nach *mit*, Wortgruppe „Schweinefleisch (Schinken)“ abgewählt → kein Schinken in irgendeiner Übung, Nichtleser, Layout in vier Formaten.
+- [ ] Gegenlesen von `dist/texte/k7_textliste.txt` durch eine Lehrkraft (ohne *Frühstück*/*Obst*: kommen mit K8 bzw. fehlen in der Wortliste).
