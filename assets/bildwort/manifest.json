@@ -438,7 +438,8 @@
   "changes": [
    "in WebP 128 px umgewandelt"
   ],
-  "approved": false
+  "approved": true,
+  "freigabe": "2026-12-06 (Kontaktbogen)"
  },
  "badeanzug": {
   "id": "badeanzug",
@@ -488,7 +489,8 @@
   "changes": [
    "in WebP 128 px umgewandelt"
   ],
-  "approved": false
+  "approved": true,
+  "freigabe": "2026-12-06 (Kontaktbogen)"
  },
  "ball": {
   "id": "ball",
@@ -640,7 +642,8 @@
   "changes": [
    "in WebP 128 px umgewandelt"
   ],
-  "approved": false
+  "approved": true,
+  "freigabe": "2026-12-06 (Kontaktbogen)"
  },
  "bewegen": {
   "id": "bewegen",
@@ -2628,7 +2631,8 @@
   "changes": [
    "in WebP 128 px umgewandelt"
   ],
-  "approved": false
+  "approved": true,
+  "freigabe": "2026-12-06 (Kontaktbogen)"
  },
  "kissen": {
   "id": "kissen",
@@ -2644,7 +2648,8 @@
   "changes": [
    "in WebP 128 px umgewandelt"
   ],
-  "approved": false
+  "approved": true,
+  "freigabe": "2026-12-06 (Kontaktbogen)"
  },
  "klebeband": {
   "id": "klebeband",
@@ -4581,7 +4586,8 @@
   "changes": [
    "in WebP 128 px umgewandelt"
   ],
-  "approved": false
+  "approved": true,
+  "freigabe": "2026-12-06 (Kontaktbogen)"
  },
  "schmecken": {
   "id": "schmecken",
@@ -4648,7 +4654,8 @@
   "changes": [
    "in WebP 128 px umgewandelt"
   ],
-  "approved": false
+  "approved": true,
+  "freigabe": "2026-12-06 (Kontaktbogen)"
  },
  "schreiben": {
   "id": "schreiben",
@@ -5055,7 +5062,8 @@
   "changes": [
    "in WebP 128 px umgewandelt"
   ],
-  "approved": false
+  "approved": true,
+  "freigabe": "2026-12-06 (Kontaktbogen)"
  },
  "sohn": {
   "id": "sohn",
@@ -5105,7 +5113,8 @@
   "changes": [
    "in WebP 128 px umgewandelt"
   ],
-  "approved": false
+  "approved": true,
+  "freigabe": "2026-12-06 (Kontaktbogen)"
  },
  "spielen": {
   "id": "spielen",
@@ -5563,7 +5572,8 @@
   "changes": [
    "in WebP 128 px umgewandelt"
   ],
-  "approved": false
+  "approved": true,
+  "freigabe": "2026-12-06 (Kontaktbogen)"
  },
  "text": {
   "id": "text",
@@ -6208,7 +6218,8 @@
   "changes": [
    "in WebP 128 px umgewandelt"
   ],
-  "approved": false
+  "approved": true,
+  "freigabe": "2026-12-06 (Kontaktbogen)"
  },
  "wolke": {
   "id": "wolke",
