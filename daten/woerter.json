@@ -8277,11 +8277,15 @@
    "men"
   ],
   "kisten": [
-   "w3"
+   "w3",
+   "k10"
   ],
   "niveau": 1,
   "haeufigkeit": 2,
-  "bild": "schwimmen"
+  "bild": "schwimmen",
+  "verwechselbar": [
+   "fisch"
+  ]
  },
  "kaufen": {
   "wort": "kaufen",
@@ -9389,15 +9393,19 @@
   ],
   "anlaut": "F",
   "kisten": [
-   "w1"
+   "w1",
+   "k10"
   ],
   "niveau": 2,
   "haeufigkeit": 3,
-  "bild": null,
+  "bild": "feder",
   "sprich": null,
   "gruppen": [],
   "merkmale": [],
-  "verwechselbar": [],
+  "verwechselbar": [
+   "vogel",
+   "fliegen"
+  ],
   "plural": "Federn",
   "plMuster": "n",
   "plSilben": [
@@ -10567,5 +10575,667 @@
   "gruppen": [],
   "merkmale": [],
   "verwechselbar": []
+ },
+ "hund": {
+  "wort": "Hund",
+  "wortart": "nomen",
+  "genus": "m",
+  "silben": [
+   "Hund"
+  ],
+  "anlaut": "H",
+  "plural": "Hunde",
+  "plMuster": "e",
+  "plSilben": [
+   "Hun",
+   "de"
+  ],
+  "kisten": [
+   "k10"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 1,
+  "bild": "hund",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "belebt"
+  ],
+  "verwechselbar": [
+   "bellen",
+   "fell"
+  ]
+ },
+ "katze": {
+  "wort": "Katze",
+  "wortart": "nomen",
+  "genus": "f",
+  "silben": [
+   "Kat",
+   "ze"
+  ],
+  "anlaut": "K",
+  "plural": "Katzen",
+  "plMuster": "n",
+  "plSilben": [
+   "Kat",
+   "zen"
+  ],
+  "kisten": [
+   "k10"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 1,
+  "bild": "katze",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "belebt"
+  ],
+  "verwechselbar": []
+ },
+ "maus": {
+  "wort": "Maus",
+  "wortart": "nomen",
+  "genus": "f",
+  "silben": [
+   "Maus"
+  ],
+  "anlaut": "M",
+  "plural": "Mäuse",
+  "plMuster": "¨e",
+  "plSilben": [
+   "Mäu",
+   "se"
+  ],
+  "kisten": [
+   "k10"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 1,
+  "bild": "maus",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "belebt"
+  ],
+  "verwechselbar": []
+ },
+ "vogel": {
+  "wort": "Vogel",
+  "wortart": "nomen",
+  "genus": "m",
+  "silben": [
+   "Vo",
+   "gel"
+  ],
+  "anlaut": "V",
+  "plural": "Vögel",
+  "plMuster": "¨0",
+  "plSilben": [
+   "Vö",
+   "gel"
+  ],
+  "kisten": [
+   "k10"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 1,
+  "bild": "vogel",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "belebt"
+  ],
+  "verwechselbar": [
+   "fliegen",
+   "feder",
+   "huhn"
+  ]
+ },
+ "fisch": {
+  "wort": "Fisch",
+  "wortart": "nomen",
+  "genus": "m",
+  "silben": [
+   "Fisch"
+  ],
+  "anlaut": "F",
+  "plural": "Fische",
+  "plMuster": "e",
+  "plSilben": [
+   "Fi",
+   "sche"
+  ],
+  "kisten": [
+   "k10"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 1,
+  "bild": "fisch",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "belebt"
+  ],
+  "verwechselbar": [
+   "schwimmen"
+  ]
+ },
+ "pferd": {
+  "wort": "Pferd",
+  "wortart": "nomen",
+  "genus": "n",
+  "silben": [
+   "Pferd"
+  ],
+  "anlaut": "P",
+  "plural": "Pferde",
+  "plMuster": "e",
+  "plSilben": [
+   "Pfer",
+   "de"
+  ],
+  "kisten": [
+   "k10"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 1,
+  "bild": "pferd",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "belebt"
+  ],
+  "verwechselbar": []
+ },
+ "kuh": {
+  "wort": "Kuh",
+  "wortart": "nomen",
+  "genus": "f",
+  "silben": [
+   "Kuh"
+  ],
+  "anlaut": "K",
+  "plural": "Kühe",
+  "plMuster": "¨e",
+  "plSilben": [
+   "Kü",
+   "he"
+  ],
+  "kisten": [
+   "k10"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 1,
+  "bild": "kuh",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "belebt"
+  ],
+  "verwechselbar": []
+ },
+ "schwein": {
+  "wort": "Schwein",
+  "wortart": "nomen",
+  "genus": "n",
+  "silben": [
+   "Schwein"
+  ],
+  "anlaut": "S",
+  "plural": "Schweine",
+  "plMuster": "e",
+  "plSilben": [
+   "Schwei",
+   "ne"
+  ],
+  "kisten": [
+   "k10"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 1,
+  "bild": "schwein",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "belebt"
+  ],
+  "verwechselbar": []
+ },
+ "schaf": {
+  "wort": "Schaf",
+  "wortart": "nomen",
+  "genus": "n",
+  "silben": [
+   "Schaf"
+  ],
+  "anlaut": "S",
+  "plural": "Schafe",
+  "plMuster": "e",
+  "plSilben": [
+   "Scha",
+   "fe"
+  ],
+  "kisten": [
+   "k10"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 1,
+  "bild": "schaf",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "belebt"
+  ],
+  "verwechselbar": [
+   "fell"
+  ]
+ },
+ "hase": {
+  "wort": "Hase",
+  "wortart": "nomen",
+  "genus": "m",
+  "silben": [
+   "Ha",
+   "se"
+  ],
+  "anlaut": "H",
+  "plural": "Hasen",
+  "plMuster": "n",
+  "plSilben": [
+   "Ha",
+   "sen"
+  ],
+  "kisten": [
+   "k10"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 1,
+  "bild": "hase",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "belebt"
+  ],
+  "verwechselbar": [
+   "fressen"
+  ]
+ },
+ "huhn": {
+  "wort": "Huhn",
+  "wortart": "nomen",
+  "genus": "n",
+  "silben": [
+   "Huhn"
+  ],
+  "anlaut": "H",
+  "plural": "Hühner",
+  "plMuster": "¨er",
+  "plSilben": [
+   "Hüh",
+   "ner"
+  ],
+  "kisten": [
+   "k10"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 1,
+  "bild": "huhn",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "belebt"
+  ],
+  "verwechselbar": [
+   "vogel",
+   "bauernhof"
+  ]
+ },
+ "igel": {
+  "wort": "Igel",
+  "wortart": "nomen",
+  "genus": "m",
+  "silben": [
+   "I",
+   "gel"
+  ],
+  "anlaut": "I",
+  "plural": "Igel",
+  "plMuster": "0",
+  "plSilben": [
+   "I",
+   "gel"
+  ],
+  "kisten": [
+   "k10"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 2,
+  "bild": "igel",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "belebt"
+  ],
+  "verwechselbar": []
+ },
+ "fuchs": {
+  "wort": "Fuchs",
+  "wortart": "nomen",
+  "genus": "m",
+  "silben": [
+   "Fuchs"
+  ],
+  "anlaut": "F",
+  "plural": "Füchse",
+  "plMuster": "¨e",
+  "plSilben": [
+   "Füch",
+   "se"
+  ],
+  "kisten": [
+   "k10"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 2,
+  "bild": "fuchs",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "belebt"
+  ],
+  "verwechselbar": []
+ },
+ "eichhoernchen": {
+  "wort": "Eichhörnchen",
+  "wortart": "nomen",
+  "genus": "n",
+  "silben": [
+   "Eich",
+   "hörn",
+   "chen"
+  ],
+  "anlaut": "E",
+  "plural": "Eichhörnchen",
+  "plMuster": "0",
+  "plSilben": [
+   "Eich",
+   "hörn",
+   "chen"
+  ],
+  "kisten": [
+   "k10"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 2,
+  "bild": "eichhoernchen",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "belebt"
+  ],
+  "verwechselbar": []
+ },
+ "elefant": {
+  "wort": "Elefant",
+  "wortart": "nomen",
+  "genus": "m",
+  "silben": [
+   "E",
+   "le",
+   "fant"
+  ],
+  "anlaut": "E",
+  "plural": "Elefanten",
+  "plMuster": "en",
+  "plSilben": [
+   "E",
+   "le",
+   "fan",
+   "ten"
+  ],
+  "kisten": [
+   "k10"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 2,
+  "bild": "elefant",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "belebt"
+  ],
+  "verwechselbar": []
+ },
+ "loewe": {
+  "wort": "Löwe",
+  "wortart": "nomen",
+  "genus": "m",
+  "silben": [
+   "Lö",
+   "we"
+  ],
+  "anlaut": "L",
+  "plural": "Löwen",
+  "plMuster": "n",
+  "plSilben": [
+   "Lö",
+   "wen"
+  ],
+  "kisten": [
+   "k10"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 2,
+  "bild": "loewe",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "belebt"
+  ],
+  "verwechselbar": []
+ },
+ "affe": {
+  "wort": "Affe",
+  "wortart": "nomen",
+  "genus": "m",
+  "silben": [
+   "Af",
+   "fe"
+  ],
+  "anlaut": "A",
+  "plural": "Affen",
+  "plMuster": "n",
+  "plSilben": [
+   "Af",
+   "fen"
+  ],
+  "kisten": [
+   "k10"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 2,
+  "bild": "affe",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "belebt"
+  ],
+  "verwechselbar": []
+ },
+ "fell": {
+  "wort": "Fell",
+  "wortart": "nomen",
+  "genus": "n",
+  "silben": [
+   "Fell"
+  ],
+  "anlaut": "F",
+  "plural": "Felle",
+  "plMuster": "e",
+  "plSilben": [
+   "Fel",
+   "le"
+  ],
+  "kisten": [
+   "k10"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 2,
+  "bild": "fell",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [],
+  "verwechselbar": [
+   "hund",
+   "schaf"
+  ]
+ },
+ "schnecke": {
+  "wort": "Schnecke",
+  "wortart": "nomen",
+  "genus": "f",
+  "silben": [
+   "Schne",
+   "cke"
+  ],
+  "anlaut": "S",
+  "plural": "Schnecken",
+  "plMuster": "n",
+  "plSilben": [
+   "Schne",
+   "cken"
+  ],
+  "kisten": [
+   "k10"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 2,
+  "bild": "schnecke",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "belebt"
+  ],
+  "verwechselbar": []
+ },
+ "bauernhof": {
+  "wort": "Bauernhof",
+  "wortart": "nomen",
+  "genus": "m",
+  "silben": [
+   "Bau",
+   "ern",
+   "hof"
+  ],
+  "anlaut": "B",
+  "plural": "Bauernhöfe",
+  "plMuster": "¨e",
+  "plSilben": [
+   "Bau",
+   "ern",
+   "hö",
+   "fe"
+  ],
+  "kisten": [
+   "k10"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 2,
+  "bild": "bauernhof",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "ort"
+  ],
+  "verwechselbar": [
+   "huhn"
+  ]
+ },
+ "bellen": {
+  "wort": "bellen",
+  "wortart": "verb",
+  "praesens": [
+   "belle",
+   "bellst",
+   "bellt",
+   "bellen",
+   "bellt",
+   "bellen"
+  ],
+  "partizip": "gebellt",
+  "hilfsverb": "haben",
+  "trennbar": false,
+  "silben": [
+   "bel",
+   "len"
+  ],
+  "kisten": [
+   "k10"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "bellen",
+  "verwechselbar": [
+   "hund"
+  ]
+ },
+ "fressen": {
+  "wort": "fressen",
+  "wortart": "verb",
+  "praesens": [
+   "fresse",
+   "frisst",
+   "frisst",
+   "fressen",
+   "fresst",
+   "fressen"
+  ],
+  "partizip": "gefressen",
+  "hilfsverb": "haben",
+  "trennbar": false,
+  "silben": [
+   "fres",
+   "sen"
+  ],
+  "kisten": [
+   "k10"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 3,
+  "bild": "fressen",
+  "verwechselbar": [
+   "hase"
+  ]
+ },
+ "fliegen": {
+  "wort": "fliegen",
+  "wortart": "verb",
+  "praesens": [
+   "fliege",
+   "fliegst",
+   "fliegt",
+   "fliegen",
+   "fliegt",
+   "fliegen"
+  ],
+  "partizip": "geflogen",
+  "hilfsverb": "sein",
+  "trennbar": false,
+  "silben": [
+   "flie",
+   "gen"
+  ],
+  "kisten": [
+   "k10"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 3,
+  "bild": "fliegen",
+  "verwechselbar": [
+   "vogel",
+   "feder"
+  ]
  }
 }

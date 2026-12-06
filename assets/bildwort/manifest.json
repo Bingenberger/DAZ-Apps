@@ -67,6 +67,22 @@
   "approved": true,
   "freigabe": "2026-12-05 (Kontaktbogen)"
  },
+ "affe": {
+  "id": "affe",
+  "revision": "affe-grund-01",
+  "word": "Affe",
+  "label": "Affe",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/42a6c920ac35d5eccb30a21b8901e237233a7a5be4985a0538bf50376da2fed3.png",
+  "file": "affe.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
  "alt": {
   "id": "alt",
   "revision": "alt-grund-01",
@@ -560,6 +576,22 @@
   "approved": true,
   "freigabe": "2026-12-05 (Kontaktbogen)"
  },
+ "bauernhof": {
+  "id": "bauernhof",
+  "revision": "bauernhof-grund-01",
+  "word": "Bauernhof",
+  "label": "Bauernhof",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/a6fe562a4710b3c11ce69d049cf8d47d3b48c63710d1109964235c4cb9c267f0.svg",
+  "file": "bauernhof.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
  "becher": {
   "id": "becher",
   "revision": "becher-01",
@@ -610,6 +642,22 @@
   ],
   "approved": true,
   "freigabe": "2026-12-05 (Kontaktbogen)"
+ },
+ "bellen": {
+  "id": "bellen",
+  "revision": "bellen-grund-01",
+  "word": "bellen",
+  "label": "bellen",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/09c16c8a49e1aeaf7de1fff00d7af5a3bb8b4ef4369f4af2d129c0a94390a54b.svg",
+  "file": "bellen.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
  },
  "besuchen": {
   "id": "besuchen",
@@ -1104,6 +1152,22 @@
   "approved": true,
   "freigabe": "2026-12-05 (Kontaktbogen)"
  },
+ "eichhoernchen": {
+  "id": "eichhoernchen",
+  "revision": "eichhoernchen-grund-01",
+  "word": "Eichhörnchen",
+  "label": "Eichhörnchen",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/75e357d466715ccd8d1dc039df91d82111099d678e462a38a0e3a5a72ec46aad.png",
+  "file": "eichhoernchen.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
  "einkreisen": {
   "id": "einkreisen",
   "revision": "einkreisen-grund-01",
@@ -1154,6 +1218,22 @@
   ],
   "approved": true,
   "freigabe": "2026-12-05 (Kontaktbogen)"
+ },
+ "elefant": {
+  "id": "elefant",
+  "revision": "elefant-grund-01",
+  "word": "Elefant",
+  "label": "Elefant",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/e8b3c2d1ed7456b526b10b080c3d595af156d01722003623926b6126d75335ba.png",
+  "file": "elefant.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
  },
  "ellbogen": {
   "id": "ellbogen",
@@ -1342,6 +1422,22 @@
   "approved": true,
   "freigabe": "2026-12-05 (Kontaktbogen)"
  },
+ "feder": {
+  "id": "feder",
+  "revision": "feder-grund-01",
+  "word": "Feder",
+  "label": "Feder",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/454153337235a07ec2424a48d3bb49684be3ffc3042acdbb20a47c54088f64cb.png",
+  "file": "feder.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
  "federmaeppchen": {
   "id": "federmaeppchen",
   "revision": "federmaeppchen-grund-01",
@@ -1358,6 +1454,22 @@
   ],
   "approved": true,
   "freigabe": "2026-12-05 (Kontaktbogen)"
+ },
+ "fell": {
+  "id": "fell",
+  "revision": "fell-grund-01",
+  "word": "Fell",
+  "label": "Fell",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/9871c621cedb23fd2d386e4e4dc90adce73bc3f8709a2d85dfd1cb53beaad393.svg",
+  "file": "fell.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
  },
  "fenster": {
   "id": "fenster",
@@ -1461,6 +1573,22 @@
   "approved": true,
   "freigabe": "2026-12-05 (Kontaktbogen)"
  },
+ "fliegen": {
+  "id": "fliegen",
+  "revision": "fliegen-grund-01",
+  "word": "fliegen",
+  "label": "fliegen",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/48316ff3cade95a2f94eb73fa20deb49140dffb329d15fbd783f0864534c3e5e.png",
+  "file": "fliegen.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
  "flur": {
   "id": "flur",
   "revision": "flur-grund-01",
@@ -1529,6 +1657,22 @@
   "approved": true,
   "freigabe": "2026-12-05 (Kontaktbogen)"
  },
+ "fressen": {
+  "id": "fressen",
+  "revision": "fressen-grund-01",
+  "word": "fressen",
+  "label": "fressen",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/e4f9a29c28249a98f02811930b51b768eccf2e803db37f07cc047b390e3c028a.svg",
+  "file": "fressen.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
  "freund": {
   "id": "freund",
   "revision": "freund-grund-01",
@@ -1596,6 +1740,22 @@
   ],
   "approved": true,
   "freigabe": "2026-12-06 (Kontaktbogen)"
+ },
+ "fuchs": {
+  "id": "fuchs",
+  "revision": "fuchs-grund-01",
+  "word": "Fuchs",
+  "label": "Fuchs",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/bb67ceee1a9b21b089e439e823d9c97732b6e8c4c6af156afbe55433e26c79fc.png",
+  "file": "fuchs.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
  },
  "fuehlen": {
   "id": "fuehlen",
@@ -2039,6 +2199,22 @@
   "approved": true,
   "freigabe": "2026-12-05 (Kontaktbogen)"
  },
+ "hase": {
+  "id": "hase",
+  "revision": "hase-grund-01",
+  "word": "Hase",
+  "label": "Hase",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/0e93f87c9b8c8758ca84db9b00026583b5558ce4c4f7a75fda5aec912fe5ec83.png",
+  "file": "hase.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
  "haus": {
   "id": "haus",
   "revision": "haus-grund-01",
@@ -2327,6 +2503,22 @@
   ],
   "approved": true,
   "freigabe": "2026-12-05 (Kontaktbogen)"
+ },
+ "huhn": {
+  "id": "huhn",
+  "revision": "huhn-grund-01",
+  "word": "Huhn",
+  "label": "Huhn",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/3fa438a18fc779accb48cbb6b8786871b1b8392a2d75eed63f799636d1239996.png",
+  "file": "huhn.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
  },
  "hund": {
   "id": "hund",
@@ -2957,6 +3149,22 @@
   "approved": true,
   "freigabe": "2026-12-06 (Kontaktbogen)"
  },
+ "kuh": {
+  "id": "kuh",
+  "revision": "kuh-grund-01",
+  "word": "Kuh",
+  "label": "Kuh",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/b5a22e89c1eabee2fc23adaec7c07d619c23602cc75873e128e8b174bf5213f5.svg",
+  "file": "kuh.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
  "kunst": {
   "id": "kunst",
   "revision": "kunst-grund-01",
@@ -3313,6 +3521,22 @@
   ],
   "approved": true,
   "freigabe": "2026-12-06 (Kontaktbogen)"
+ },
+ "loewe": {
+  "id": "loewe",
+  "revision": "loewe-grund-01",
+  "word": "Löwe",
+  "label": "Löwe",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/12a6421a17baa140974ffd425a4e2570a324fc5272cebef3379d82f8bb2487dc.png",
+  "file": "loewe.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
  },
  "luecke-reihe": {
   "id": "luecke-reihe",
@@ -4113,6 +4337,22 @@
   "approved": true,
   "freigabe": "2026-12-06 (Kontaktbogen)"
  },
+ "pferd": {
+  "id": "pferd",
+  "revision": "pferd-grund-01",
+  "word": "Pferd",
+  "label": "Pferd",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/e7d42826b207bd0d36496d71b82abbb497501dbb0707b230235a531b4787ae15.png",
+  "file": "pferd.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
  "pinsel": {
   "id": "pinsel",
   "revision": "pinsel-grund-01",
@@ -4606,6 +4846,22 @@
   "approved": true,
   "freigabe": "2026-12-05 (Kontaktbogen)"
  },
+ "schnecke": {
+  "id": "schnecke",
+  "revision": "schnecke-grund-01",
+  "word": "Schnecke",
+  "label": "Schnecke",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/fe3803aacdb7aa08fcc837e7e4d277f2a0629f61d252b53da5bc2154d986122c.png",
+  "file": "schnecke.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
  "schneiden": {
   "id": "schneiden",
   "revision": "schneiden-kueche-01",
@@ -4877,6 +5133,22 @@
   ],
   "approved": true,
   "freigabe": "2026-12-05 (Kontaktbogen)"
+ },
+ "schwein": {
+  "id": "schwein",
+  "revision": "schwein-grund-01",
+  "word": "Schwein",
+  "label": "Schwein",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/df26c2c0348fce7ed72e85b047da23ae52cefd0703338e2d480562021845d765.png",
+  "file": "schwein.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
  },
  "schwester": {
   "id": "schwester",
