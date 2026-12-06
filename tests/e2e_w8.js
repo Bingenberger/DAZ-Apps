@@ -155,6 +155,10 @@ async function run(browser, name) {
   section('Wo steht das?: Satz antippen; falscher Satz → LV_LOKAL/LV_WORT');
   await amStart(page, '?profil=n2&modus=wosteht&stufe=5');
   t = await task(page);
+  await page.locator('.rd-alle').click();      // Text vorlesen darf nicht antworten
+  await page.waitForTimeout(400);
+  eq(await page.evaluate(() => LA.shell.round.st.err.length), 0, '„Text vorlesen“ gibt keine Antwort ab');
+  ok(!(await page.locator('.bubble[data-kind="ok"]').count()), '„Text vorlesen“ löst die Aufgabe nicht');
   await page.locator('.rd-satz').nth((t.solution + 1) % t.data.saetze).click();
   ok(CODES.test((await page.evaluate(() => LA.shell.round.st.err))[0] || ''), 'falscher Satz → LV-Code');
   await page.locator('.rd-satz').nth(t.solution).click();
@@ -167,8 +171,8 @@ async function run(browser, name) {
   ok(!!t, 'Satz mit Ort: ' + (t && t.say));
   const lagen = await page.locator('.w8-pick .w8-ortbild').evaluateAll(els => els.map(e => e.dataset.lage));
   eq(lagen.length, 3, 'drei Ortsbilder');
-  const pos = await page.locator('.w8-pick .w8-ortbild').evaluateAll(els => els.map(e => { const o = e.querySelector('.w8-ort').getBoundingClientRect(), d = e.querySelector('.w8-ding').getBoundingClientRect(); return { lage: e.dataset.lage, ueber: d.bottom <= o.top + o.height * 0.4, rechts: d.left >= o.right - o.width * 0.15, unten: d.bottom >= o.bottom - 4 && d.left < o.right - o.width * 0.15 }; }));
-  for (const p of pos) ok(p.lage === 'auf' ? p.ueber : p.lage === 'neben' ? p.rechts : p.unten, 'Ding liegt sichtbar ' + p.lage + ' dem Möbel');
+  const pos = await page.locator('.w8-pick .w8-ortbild').evaluateAll(els => els.map(e => { const o = e.querySelector('.w8-ort').getBoundingClientRect(), d = e.querySelector('.w8-ding').getBoundingClientRect(); const img = e.querySelector('.w8-ort img').getBoundingClientRect(); return { lage: e.dataset.lage, ueber: d.bottom > img.top + img.height * 0.15 && d.bottom < img.top + img.height * 0.7 && d.top < img.top + img.height * 0.4, rechts: d.left >= o.right - o.width * 0.15, unten: d.bottom >= o.bottom - 4 && d.left < o.right - o.width * 0.15 }; }));
+  for (const p of pos) ok(p.lage === 'auf' ? p.ueber : p.lage === 'neben' ? p.rechts : p.unten, 'Ding liegt sichtbar ' + p.lage + ' dem Möbel (auf: auf der Fläche, nicht darüber schwebend)');
   if (full) await shotAll(page, 'satzbild_ort');
 
   section('Lesetheater zu zweit');

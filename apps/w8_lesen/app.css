@@ -31,6 +31,8 @@
 .w8-ding { position: absolute; width: 26%; height: 30%; }
 .w8-ding img { width: 100%; height: 100%; object-fit: contain; object-position: bottom; display: block; }
 .lage-auf .w8-ding { left: 24%; bottom: 66%; }
+.lage-auf[data-ort="stuhl"] .w8-ding { bottom: 36%; left: 22%; }   /* DaZ Final: auf der Sitzfläche, nicht über der Lehne */
+.lage-auf[data-ort="tisch"] .w8-ding { bottom: 60%; }
 .lage-unter .w8-ding { left: 25%; bottom: 5%; width: 24%; height: 26%; }
 .lage-neben .w8-ding { left: 70%; bottom: 5%; }
 .w8-pick .w8-ortbild { max-height: 20vh; }

@@ -14,7 +14,7 @@ globalThis.LA_DATA = { manifest, woerter, texts: Object.assign({}, require(path.
 require('./data.js');
 const LA = globalThis.LA, W8 = LA.w8;
 let n = 0;
-const test = (name, fn) => { fn(); n++; console.log('  ✔ ' + name); };
+const test = (name, fn) => { if (process.env.ALLE) { try { fn(); n++; console.log('  ✔ ' + name); } catch (e) { console.log('  ✘ ' + name + ': ' + e.message.split('\n')[0]); process.exitCode = 1; } return; } fn(); n++; console.log('  ✔ ' + name); };
 const woerterZahl = s => (s.match(/[A-Za-zÄÖÜäöüß]+(?:-[A-Za-zÄÖÜäöüß]+)*/g) || []).length;
 const alleTexte = () => W8.texte.N1.concat(W8.texte.N2);
 
@@ -218,6 +218,46 @@ test('Bildergeschichte: Stufe 4 höchstens 4 Bilder, Stufe 5 höchstens 5; Lösu
 test('Lesetheater: freie Übung zu zweit', () => {
   const m = manifest.modes.find(x => x.id === 'theater');
   assert.ok(m.free && m.partner && typeof M.theater.free === 'function');
+});
+
+/* ---------- Final (Abschlussprüfung) ---------- */
+test('Final W8: Fragen und Antworten nur mit Wörtern des Wortschatzes (nicht nur die Texte)', () => {
+  for (const t of alleTexte()) for (const f of t.fragen) {
+    const teile = [f.frage].concat(f.art === 'auswahl' || f.art === 'reihe' ? f.antworten : []);
+    assert.deepStrictEqual(W8.fremdeWoerter(teile), [], t.id + ' „' + f.frage + '“');
+  }
+});
+test('Final W8: Bildergeschichten eindeutig – letzter Schritt „Am Ende …“, ab vier Schritten erster Schritt „Zuerst …“', () => {
+  for (const g of W8.geschichten) {
+    assert.ok(/^Am Ende /.test(g.schritte[g.schritte.length - 1].satz), g.id + ': letzter Schritt');
+    if (g.schritte.length >= 4) assert.ok(/^Zuerst /.test(g.schritte[0].satz), g.id + ': erster Schritt');
+  }
+});
+test('Final W8: Reihenfolgefragen in Sachtexten nur, wo der Text die Zeit nennt', () => {
+  const ZEIT = /\b(Zuerst|Dann|Danach|Nach|Am|Mittags|Morgens|Abends)\b/;
+  for (const t of alleTexte().filter(x => x.art === 'sach')) for (const f of t.fragen.filter(x => x.art === 'reihe'))
+    f.stelle.slice(1).forEach(i => assert.ok(ZEIT.test(t.saetze[i]), t.id + ': „' + t.saetze[i] + '“ nennt keine Zeit'));
+});
+test('Final W8: Wo steht das? nur mit Fragen ohne Bild-Anweisung (lokal)', () => {
+  for (const t of alleTexte()) for (const i of W8.wostehtFragen(t)) {
+    assert.strictEqual(t.fragen[i].ebene, 'lokal', t.id);
+    assert.ok(!/Bild/.test(LA.app.modes.wosteht.variant(M.wosteht.generate(4, 'F', LA.rng.mulberry32(1)), LA.rng.mulberry32(1), 'F').prompt), t.id);
+  }
+  for (const t of alleTexte()) for (const f of t.fragen) assert.ok(!/Tipp auf das Bild/.test(f.frage), t.id + ': Anweisung gehört nicht in den Fragetext');
+});
+test('Final W8: Beispiel vor der Runde verbraucht keine Frage – die Runde fragt alle Fragen des Texts genau einmal', () => {
+  for (const [level, lp] of [[4, 'F'], [5, 'S'], [6, 'S']]) {
+    const rng = LA.rng.mulberry32(level), n = M.text.roundSize(level, lp);
+    M.text.example(level, lp, rng);
+    const tks = Array.from({ length: n }, () => M.text.generate(level, lp, rng));
+    assert.strictEqual(new Set(tks.map(x => x.data.text)).size, 1, 'ein Text');
+    assert.deepStrictEqual(tks.map(x => x.data.frage), Array.from({ length: n }, (_, i) => i), 'Fragen 0…n-1');
+  }
+});
+test('Final W8: „Jetzt ist ihm warm“ statt „Jetzt ist Ben warm“', () => {
+  const NAME = /\bist (Ali|Lea|Mira|Jonas|Elif|Milan|Sara|Noah|Ben) (warm|kalt)\b/;
+  for (const t of alleTexte()) for (const s of t.saetze) assert.ok(!NAME.test(s), t.id + ': „' + s + '“');
+  for (const g of W8.geschichten) for (const s of g.schritte) assert.ok(!NAME.test(s.satz), g.id + ': „' + s.satz + '“');
 });
 
 console.log(n + ' Tests bestanden (Lese-Werkstatt W8).');

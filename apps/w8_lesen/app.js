@@ -152,7 +152,7 @@
   /** Satz-Bild: Dinge in ihrer Anzahl; mit Ort: großes Möbel, Ding auf / unter / neben. */
   function szenenBild(b) {
     if (b.ort) {
-      return h('div', { class: 'w8-ortbild lage-' + b.lage, 'data-lage': b.lage },
+      return h('div', { class: 'w8-ortbild lage-' + b.lage, 'data-lage': b.lage, 'data-ort': b.ort },
         h('span', { class: 'w8-boden', 'aria-hidden': 'true' }), h('span', { class: 'w8-ort' }, sym(b.ort)), h('span', { class: 'w8-ding' }, sym(b.dinge[0].id)));
     }
     return h('div', { class: 'w8-mengen' }, b.dinge.map(d => h('div', { class: 'w8-menge n' + d.n }, Array.from({ length: d.n }, () => h('span', { class: 'w8-stueck' }, sym(d.id))))));
@@ -179,11 +179,16 @@
       case 'stimmt': stage.append(h('div', { class: 'w8-stimmt' }, h('p', { class: 'w8-satz', text: d.satz }), h('div', { class: 'w8-bild', 'aria-label': bildLabel(d.bild) }, szenenBild(d.bild)))); break;
       case 'text': case 'wosteht': {
         const tx = textVon(d.text);
-        const onSatz = task.kind === 'wosteht' ? i => { if (cur.submit) cur.submit(i); } : null;
-        cur.rd = new LA.Reader(stage, { saetze: tx.saetze, neu: task.kind === 'wosteht' ? {} : W8.neuFuer(tx.saetze),      /* Wo steht das?: Tipp in den Satz wählt ihn – keine Wort-Hilfe */ silben: ctx && ctx.lp === 'F' ? 'boegen' : null, onSatz,
+        cur.rd = new LA.Reader(stage, { saetze: tx.saetze, neu: task.kind === 'wosteht' ? {} : W8.neuFuer(tx.saetze),      /* Wo steht das?: Tipp in den Satz wählt ihn – keine Wort-Hilfe */ silben: ctx && ctx.lp === 'F' ? 'boegen' : null,
           onWortHilfe: () => { task.wortHilfen = (task.wortHilfen || 0) + 1; } });
         cur.rd.el.classList.add('w8-reader');
-        if (task.kind === 'wosteht') cur.rd.el.classList.add('is-antippen');
+        if (task.kind === 'wosteht') {      /* DaZ Final: nur ein Tipp wählt den Satz – „Text vorlesen“ (onSatz je Satz) darf nicht antworten */
+          cur.rd.el.classList.add('is-antippen');
+          cur.rd.saetze.forEach((el, i) => {
+            el.addEventListener('click', () => { if (cur.submit) cur.submit(i); });
+            el.addEventListener('keydown', ev => { if ((ev.key === 'Enter' || ev.key === ' ') && cur.submit) cur.submit(i); });
+          });
+        }
         const leiste = cur.rd.el.querySelector('.rd-leiste'), titel = h('h2', { class: 'w8-titel', text: tx.titel });      // Titel in der Vorlese-Leiste: spart eine Zeile
         if (leiste) leiste.prepend(titel); else stage.prepend(titel);
         if (ctx && ctx.onLeave) ctx.onLeave(() => cur.rd && cur.rd.destroy());
@@ -305,7 +310,8 @@
       make: gen, generate: gen, check, render, input, applyHint, brief, praise: task => task.praise,
       variant: (task, rng, lp) => (task.kind === 'text' ? textFrage(textVon(task.data.text), task.data.frage, task.level, rng)
         : task.kind === 'wosteht' ? wostehtAufgabe(textVon(task.data.text), task.data.frage, task.level) : gen(task.level, lp, rng)),
-      example: (level, lp, rng) => gen(level, lp, rng),
+      example: (level, lp, rng) => (m === 'text'      /* DaZ Final: Beispiel aus einem anderen Text, ohne Rundenzustand (sonst fehlt der Runde eine Frage) */
+        ? textFrage(texteFuer(level).find(x => x !== naechsterText) || texteFuer(level)[0], 0, level, LA.rng.mulberry32(level)) : gen(level, lp, rng)),
       label: task => task.say,
       resultText: sum => t('res.' + sum.stars)
     };
