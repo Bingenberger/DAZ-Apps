@@ -1,0 +1,13 @@
+{
+  "index": true,
+  "id": "k10",
+  "file": "k10_tiere.html",
+  "title": "Tiere",
+  "subtitle": "Themenkiste: Haustiere, Bauernhof, Wald und Zoo",
+  "logik": "_kiste",
+  "inhalt": "kisten/k10.json",
+  "regal": "themen",
+  "ohneModes": [
+    "liesmach"
+  ]
+}

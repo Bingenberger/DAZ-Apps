@@ -14,7 +14,7 @@
 
 - Datei `k10_tiere.html`, Kennung `k10`, Regal „themen“, `wortarten: ["nomen", "verb"]`.
 - Wortschatz: Wörter mit Kiste k10 (23 neu + Feder, schwimmen).
-- Satzmuster N1 *Das ist ein Hund. Der Hund bellt laut. Ich habe eine Katze. Die Kuh lebt auf dem Bauernhof. Der Fisch schwimmt im Wasser.* → N2 *Der Igel frisst gern Schnecken. Jetzt fliegt der Vogel auf den Baum. Im Wald lebt auch ein Fuchs. Im Zoo lebt auch ein Elefant. Im Winter hat der Hase ein dickes Fell. Das Schaf frisst Gras auf der Wiese. Das Pferd kann gut schwimmen.*
+- Satzmuster N1 *Das ist ein Hund. Der Hund bellt laut. Ich habe eine Katze. Die Kuh lebt auf dem Bauernhof. Der Fisch schwimmt im Wasser.* → N2 *Der Igel frisst gern Schnecken. Jetzt fliegt der Vogel auf den Baum. Der Fuchs lebt gern im Wald. Der Elefant lebt hier im Zoo. Im Winter hat der Hase ein dickes Fell. Das Schaf frisst Gras auf der Wiese. Das Pferd kann gut schwimmen.*
 - Keine weiteren neuen Bilder; Fehlercodes nur aus Anhang 1; alle anderen Apps bleiben grün.
 
 ## Review Focus

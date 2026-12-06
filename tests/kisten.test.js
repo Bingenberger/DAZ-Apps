@@ -464,6 +464,47 @@ test('k9: sinnvolle Kombinationen, Possessiv, ähnliche Bilder, Kartenzahl', () 
     assert.ok((woerter[x].verwechselbar || []).includes(y) && (woerter[y].verwechselbar || []).includes(x), x + '/' + y);
 });
 
+test('k10: sinnvolle Kombinationen, schwache Nomen nur im Nominativ, ähnliche Bilder, Kartenzahl', () => {
+  const k10 = KISTEN.find(k => k.id === 'k10');
+  assert.ok(k10, 'daten/kisten/k10.json fehlt');
+  const nur = id => k10.vorlagen.find(x => x.id === id).slots.n.nur;
+  const ref = (id, n) => { const v = k10.vorlagen.find(x => x.id === id); return referenz(v, { n: n || v.slots.n.nur[0] }); };
+  assert.strictEqual(ref('das_ist', 'hund'), 'Das ist ein Hund.');
+  assert.strictEqual(ref('hund_bellt', 'hund'), 'Der Hund bellt laut.');
+  assert.strictEqual(ref('ich_habe_ein', 'katze'), 'Ich habe eine Katze.');
+  assert.strictEqual(ref('ich_habe_ein', 'hund'), 'Ich habe einen Hund.');
+  assert.strictEqual(ref('lebt_bauernhof', 'kuh'), 'Die Kuh lebt auf dem Bauernhof.');
+  assert.strictEqual(ref('fisch_schwimmt', 'fisch'), 'Der Fisch schwimmt im Wasser.');
+  assert.strictEqual(ref('igel_frisst', 'igel'), 'Der Igel frisst gern Schnecken.');
+  assert.strictEqual(ref('vogel_fliegt', 'vogel'), 'Jetzt fliegt der Vogel auf den Baum.');
+  assert.strictEqual(ref('im_wald', 'fuchs'), 'Der Fuchs lebt gern im Wald.');
+  assert.strictEqual(ref('im_zoo', 'elefant'), 'Der Elefant lebt hier im Zoo.');
+  assert.strictEqual(ref('im_winter_fell', 'hase'), 'Im Winter hat der Hase ein dickes Fell.');
+  assert.strictEqual(ref('frisst_gras', 'schaf'), 'Das Schaf frisst Gras auf der Wiese.');
+  assert.strictEqual(ref('kann_schwimmen', 'pferd'), 'Das Pferd kann gut schwimmen.');
+  for (const lv of ['N1', 'N2']) for (const id of new Set(k10.satzbau[lv].concat(k10.luecken[lv]))) {
+    const v = k10.vorlagen.find(x => x.id === id);
+    assert.ok(v.slots.n.kiste || v.slots.n.nur.some(x => woerter[x].kisten.includes('k10')), id + ': setzt nur Wörter anderer Kisten ein – erscheint nie');
+  }
+  const SCHWACH = ['hase', 'loewe', 'affe', 'elefant'];      // n-Deklination kennt die Grammatik nicht („einen Hase“)
+  for (const v of k10.vorlagen) for (const t of v.teile) if (t.slot) {
+    const ids = v.slots[t.slot].nur || Object.keys(woerter).filter(id => woerter[id].kisten.includes('k10') && woerter[id].wortart === 'nomen' && !(v.slots[t.slot].ohne || []).includes(id));
+    if ((t.kasus || 'nom') !== 'nom') assert.ok(!ids.some(id => SCHWACH.includes(id)), v.id + ': schwaches Nomen im ' + t.kasus);
+  }
+  assert.ok(nur('ich_habe_ein').every(id => ['hund', 'katze', 'maus', 'fisch', 'vogel'].includes(id)), 'Haustiere');
+  assert.ok(nur('lebt_bauernhof').every(id => ['kuh', 'pferd', 'schwein', 'schaf', 'huhn'].includes(id)), 'Bauernhoftiere');
+  assert.ok(nur('frisst_gras').every(id => ['kuh', 'pferd', 'schaf'].includes(id)), 'Gras fressen Kuh/Pferd/Schaf');
+  assert.ok(nur('im_wald').every(id => ['igel', 'fuchs', 'eichhoernchen'].includes(id)), 'Waldtiere');
+  assert.ok(nur('im_zoo').every(id => ['elefant', 'loewe', 'affe'].includes(id)), 'Zootiere');
+  assert.deepStrictEqual(nur('hund_bellt'), ['hund']);
+  assert.strictEqual(k10.vorlagen.find(x => x.id === 'kann_schwimmen').teile.slice(-1)[0].rolle, 'verb2', 'Satzklammer: schwimmen am Ende');
+  assert.ok(k10.pakete.N1.flat().some(id => woerter[id].wortart === 'verb'), 'N1 mit Verb');
+  assert.ok(k10.satzbau.N1.every(id => k10.vorlagen.find(x => x.id === id).teile.length === 3), 'Satzbau N1: 3 Karten');
+  assert.ok(k10.satzbau.N2.every(id => { const n = k10.vorlagen.find(x => x.id === id).teile.length; return n >= 4 && n <= 6; }), 'Satzbau N2: 4–6 Karten');
+  for (const [x, y] of [['hund', 'bellen'], ['hund', 'fell'], ['schaf', 'fell'], ['hase', 'fressen'], ['vogel', 'fliegen'], ['vogel', 'feder'], ['fliegen', 'feder'], ['vogel', 'huhn'], ['huhn', 'bauernhof'], ['fisch', 'schwimmen']])
+    assert.ok((woerter[x].verwechselbar || []).includes(y) && (woerter[y].verwechselbar || []).includes(x), x + '/' + y);
+});
+
 test('Final K4: Wort-Hilfe zeigt nie das Bild von alt/jung (alter Schuh, Pflanze)', () => {
   const k = KISTEN.find(x => x.id === 'k4');
   for (const niv of ['N1', 'N2']) for (const tx of k.texte[niv]) for (const [w, id] of Object.entries(tx.neu)) assert.ok(!['alt', 'jung'].includes(id), tx.id + ': ' + w + ' → ' + id);

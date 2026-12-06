@@ -1,0 +1,751 @@
+{
+ "id": "k10",
+ "titel": "Tiere",
+ "gruppe": "Tiere",
+ "grundFremd": "Das ist kein Tier.",
+ "wortarten": [
+  "nomen",
+  "verb"
+ ],
+ "pakete": {
+  "N1": [
+   [
+    "hund",
+    "katze",
+    "maus",
+    "vogel",
+    "fisch",
+    "hase",
+    "bellen"
+   ],
+   [
+    "pferd",
+    "kuh",
+    "schwein",
+    "schaf",
+    "huhn",
+    "schwimmen"
+   ]
+  ],
+  "N2": [
+   [
+    "hund",
+    "katze",
+    "maus",
+    "vogel",
+    "fisch",
+    "hase",
+    "feder",
+    "fliegen",
+    "schwimmen"
+   ],
+   [
+    "pferd",
+    "kuh",
+    "schwein",
+    "schaf",
+    "huhn",
+    "bauernhof",
+    "fell",
+    "bellen"
+   ],
+   [
+    "igel",
+    "fuchs",
+    "eichhoernchen",
+    "elefant",
+    "loewe",
+    "affe",
+    "schnecke",
+    "fressen"
+   ]
+  ]
+ },
+ "klein": [],
+ "ohneMehrzahl": [],
+ "bildMehrere": [],
+ "vorlagen": [
+  {
+   "id": "das_ist",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "subj",
+     "text": "das"
+    },
+    {
+     "rolle": "verb",
+     "text": "ist"
+    },
+    {
+     "rolle": "obj",
+     "slot": "n",
+     "kasus": "nom",
+     "art": "unbest"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "kiste": true
+    }
+   }
+  },
+  {
+   "id": "hund_bellt",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "subj",
+     "slot": "n",
+     "kasus": "nom",
+     "art": "best"
+    },
+    {
+     "rolle": "verb",
+     "text": "bellt"
+    },
+    {
+     "rolle": "adv",
+     "text": "laut"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "hund"
+     ]
+    }
+   }
+  },
+  {
+   "id": "ich_habe_ein",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "subj",
+     "text": "ich"
+    },
+    {
+     "rolle": "verb",
+     "text": "habe"
+    },
+    {
+     "rolle": "obj",
+     "slot": "n",
+     "kasus": "akk",
+     "art": "unbest"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "hund",
+      "katze",
+      "maus",
+      "fisch",
+      "vogel"
+     ]
+    }
+   }
+  },
+  {
+   "id": "lebt_bauernhof",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "subj",
+     "slot": "n",
+     "kasus": "nom",
+     "art": "best"
+    },
+    {
+     "rolle": "verb",
+     "text": "lebt"
+    },
+    {
+     "rolle": "ort",
+     "text": "auf dem Bauernhof"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "kuh",
+      "pferd",
+      "schwein",
+      "schaf",
+      "huhn"
+     ]
+    }
+   }
+  },
+  {
+   "id": "fisch_schwimmt",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "subj",
+     "slot": "n",
+     "kasus": "nom",
+     "art": "best"
+    },
+    {
+     "rolle": "verb",
+     "text": "schwimmt"
+    },
+    {
+     "rolle": "ort",
+     "text": "im Wasser"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "fisch"
+     ]
+    }
+   }
+  },
+  {
+   "id": "igel_frisst",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "subj",
+     "slot": "n",
+     "kasus": "nom",
+     "art": "best"
+    },
+    {
+     "rolle": "verb",
+     "text": "frisst"
+    },
+    {
+     "rolle": "adv",
+     "text": "gern"
+    },
+    {
+     "rolle": "obj",
+     "text": "Schnecken"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "igel"
+     ]
+    }
+   }
+  },
+  {
+   "id": "vogel_fliegt",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "zeit",
+     "text": "jetzt"
+    },
+    {
+     "rolle": "verb",
+     "text": "fliegt"
+    },
+    {
+     "rolle": "subj",
+     "slot": "n",
+     "kasus": "nom",
+     "art": "best"
+    },
+    {
+     "rolle": "ort",
+     "text": "auf den Baum"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "vogel"
+     ]
+    }
+   }
+  },
+  {
+   "id": "im_wald",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "subj",
+     "slot": "n",
+     "kasus": "nom",
+     "art": "best"
+    },
+    {
+     "rolle": "verb",
+     "text": "lebt"
+    },
+    {
+     "rolle": "adv",
+     "text": "gern"
+    },
+    {
+     "rolle": "ort",
+     "text": "im Wald"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "igel",
+      "fuchs",
+      "eichhoernchen"
+     ]
+    }
+   }
+  },
+  {
+   "id": "im_zoo",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "subj",
+     "slot": "n",
+     "kasus": "nom",
+     "art": "best"
+    },
+    {
+     "rolle": "verb",
+     "text": "lebt"
+    },
+    {
+     "rolle": "adv",
+     "text": "hier"
+    },
+    {
+     "rolle": "ort",
+     "text": "im Zoo"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "elefant",
+      "loewe",
+      "affe"
+     ]
+    }
+   }
+  },
+  {
+   "id": "im_winter_fell",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "zeit",
+     "text": "im Winter"
+    },
+    {
+     "rolle": "verb",
+     "text": "hat"
+    },
+    {
+     "rolle": "subj",
+     "slot": "n",
+     "kasus": "nom",
+     "art": "best"
+    },
+    {
+     "rolle": "obj",
+     "text": "ein dickes Fell"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "hase",
+      "schaf",
+      "fuchs"
+     ]
+    }
+   }
+  },
+  {
+   "id": "frisst_gras",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "subj",
+     "slot": "n",
+     "kasus": "nom",
+     "art": "best"
+    },
+    {
+     "rolle": "verb",
+     "text": "frisst"
+    },
+    {
+     "rolle": "obj",
+     "text": "Gras"
+    },
+    {
+     "rolle": "ort",
+     "text": "auf der Wiese"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "kuh",
+      "pferd",
+      "schaf"
+     ]
+    }
+   }
+  },
+  {
+   "id": "kann_schwimmen",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "subj",
+     "slot": "n",
+     "kasus": "nom",
+     "art": "best"
+    },
+    {
+     "rolle": "verb",
+     "text": "kann"
+    },
+    {
+     "rolle": "adv",
+     "text": "gut"
+    },
+    {
+     "rolle": "verb2",
+     "text": "schwimmen"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "hund",
+      "pferd",
+      "elefant"
+     ]
+    }
+   }
+  }
+ ],
+ "aussagen": {
+  "N1": [
+   "das_ist"
+  ],
+  "N2": [
+   "das_ist"
+  ]
+ },
+ "luecken": {
+  "N1": [
+   "das_ist",
+   "ich_habe_ein",
+   "lebt_bauernhof"
+  ],
+  "N2": [
+   "das_ist",
+   "ich_habe_ein",
+   "lebt_bauernhof",
+   "im_wald",
+   "im_zoo"
+  ]
+ },
+ "satzbau": {
+  "N1": [
+   "hund_bellt",
+   "ich_habe_ein",
+   "lebt_bauernhof",
+   "fisch_schwimmt"
+  ],
+  "N2": [
+   "igel_frisst",
+   "vogel_fliegt",
+   "im_wald",
+   "im_zoo",
+   "im_winter_fell",
+   "frisst_gras",
+   "kann_schwimmen"
+  ]
+ },
+ "anweisungen": {
+  "N1": [],
+  "N2": []
+ },
+ "szene": {
+  "orte": [],
+  "dinge": []
+ },
+ "texte": {
+  "N1": [
+   {
+    "id": "bauernhof",
+    "titel": "Am Bauernhof",
+    "saetze": [
+     "Ben ist auf dem Bauernhof.",
+     "Hier sind eine Kuh, ein Pferd und ein Schwein.",
+     "Ein Huhn läuft zu Ben.",
+     "Ein Hund bellt.",
+     "Die Katze schläft."
+    ],
+    "fragen": [
+     {
+      "frage": "Wer bellt?",
+      "art": "bild",
+      "antworten": [
+       "hund",
+       "katze",
+       "kuh"
+      ],
+      "richtig": "hund",
+      "stelle": [
+       3
+      ],
+      "ebene": "lokal"
+     },
+     {
+      "frage": "Was macht die Katze?",
+      "art": "bild",
+      "antworten": [
+       "schlafen",
+       "bellen",
+       "schwimmen"
+      ],
+      "richtig": "schlafen",
+      "stelle": [
+       4
+      ],
+      "ebene": "lokal"
+     },
+     {
+      "frage": "Was läuft zu Ben?",
+      "art": "bild",
+      "antworten": [
+       "huhn",
+       "schwein",
+       "pferd"
+      ],
+      "richtig": "huhn",
+      "stelle": [
+       2
+      ],
+      "ebene": "lokal"
+     }
+    ],
+    "neu": {
+     "Bauernhof": "bauernhof",
+     "läuft": "laufen",
+     "schläft": "schlafen"
+    }
+   }
+  ],
+  "N2": [
+   {
+    "id": "igel",
+    "titel": "Der Igel",
+    "saetze": [
+     "Das ist ein Igel.",
+     "Der Igel ist klein.",
+     "Er hat kleine Augen und kleine Ohren.",
+     "Aber seine Nase ist sehr gut.",
+     "Mit der Nase riecht er Schnecken.",
+     "Dann frisst der Igel die Schnecken.",
+     "Der Igel hat vier Beine.",
+     "Ein Igel kann schnell laufen."
+    ],
+    "fragen": [
+     {
+      "frage": "Worum geht es?",
+      "art": "auswahl",
+      "antworten": [
+       "Der Text erklärt, wie ein Igel ist.",
+       "Ein Fuchs sucht einen Igel.",
+       "Ein Kind hat einen Hund."
+      ],
+      "richtig": 0,
+      "stelle": [
+       0
+      ],
+      "ebene": "global"
+     },
+     {
+      "frage": "Was frisst der Igel?",
+      "art": "bild",
+      "antworten": [
+       "schnecke",
+       "fisch",
+       "feder"
+      ],
+      "richtig": "schnecke",
+      "stelle": [
+       5
+      ],
+      "ebene": "lokal"
+     },
+     {
+      "frage": "Womit riecht der Igel?",
+      "art": "bild",
+      "antworten": [
+       "nase",
+       "ohr",
+       "auge"
+      ],
+      "richtig": "nase",
+      "stelle": [
+       4
+      ],
+      "ebene": "lokal"
+     },
+     {
+      "frage": "Der Igel ist groß.",
+      "art": "rf",
+      "antworten": [],
+      "richtig": false,
+      "stelle": [
+       1
+      ],
+      "ebene": "lokal"
+     },
+     {
+      "frage": "Der Igel hat eine gute Nase.",
+      "art": "rf",
+      "antworten": [],
+      "richtig": true,
+      "stelle": [
+       3
+      ],
+      "ebene": "lokal"
+     }
+    ],
+    "neu": {
+     "klein": "klein",
+     "kleine": "klein",
+     "Augen": "auge",
+     "Ohren": "ohr",
+     "Nase": "nase",
+     "riecht": "riechen",
+     "Beine": "bein",
+     "kann": "koennen",
+     "schnell": "schnell",
+     "laufen": "laufen"
+    }
+   }
+  ]
+ },
+ "passtNicht": [
+  {
+   "woerter": [
+    "hund",
+    "katze",
+    "maus",
+    "stift"
+   ],
+   "aus": "stift",
+   "grund": "fremd",
+   "niveau": [
+    1,
+    2
+   ]
+  },
+  {
+   "woerter": [
+    "kuh",
+    "pferd",
+    "schwein",
+    "schuh"
+   ],
+   "aus": "schuh",
+   "grund": "fremd",
+   "niveau": [
+    1,
+    2
+   ]
+  },
+  {
+   "woerter": [
+    "fisch",
+    "vogel",
+    "hase",
+    "tisch"
+   ],
+   "aus": "tisch",
+   "grund": "fremd",
+   "niveau": [
+    1,
+    2
+   ]
+  },
+  {
+   "woerter": [
+    "schaf",
+    "huhn",
+    "kuh",
+    "ball"
+   ],
+   "aus": "ball",
+   "grund": "fremd",
+   "niveau": [
+    1,
+    2
+   ]
+  },
+  {
+   "woerter": [
+    "katze",
+    "hase",
+    "hund",
+    "hose"
+   ],
+   "aus": "hose",
+   "grund": "fremd",
+   "niveau": [
+    1,
+    2
+   ]
+  },
+  {
+   "woerter": [
+    "igel",
+    "fuchs",
+    "eichhoernchen",
+    "bett"
+   ],
+   "aus": "bett",
+   "grund": "fremd",
+   "niveau": [
+    2
+   ]
+  },
+  {
+   "woerter": [
+    "elefant",
+    "loewe",
+    "affe",
+    "lampe"
+   ],
+   "aus": "lampe",
+   "grund": "fremd",
+   "niveau": [
+    2
+   ]
+  }
+ ],
+ "gruppen": {}
+}
