@@ -1329,7 +1329,8 @@
    "nen"
   ],
   "kisten": [
-   "k1"
+   "k1",
+   "k9"
   ],
   "niveau": 1,
   "haeufigkeit": 2,
@@ -3276,7 +3277,8 @@
    "zen"
   ],
   "kisten": [
-   "k3"
+   "k3",
+   "k9"
   ],
   "niveau": 1,
   "haeufigkeit": 2,
@@ -8057,7 +8059,8 @@
    "fen"
   ],
   "kisten": [
-   "w3"
+   "w3",
+   "k9"
   ],
   "niveau": 1,
   "haeufigkeit": 1,

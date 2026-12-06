@@ -1,0 +1,13 @@
+{
+  "index": true,
+  "id": "k9",
+  "file": "k9_wohnen.html",
+  "title": "Wohnen",
+  "subtitle": "Themenkiste: Zimmer, Möbel und im Haus",
+  "logik": "_kiste",
+  "inhalt": "kisten/k9.json",
+  "regal": "themen",
+  "ohneModes": [
+    "liesmach"
+  ]
+}

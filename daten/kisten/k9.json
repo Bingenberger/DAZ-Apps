@@ -1,0 +1,760 @@
+{
+ "id": "k9",
+ "titel": "Wohnen",
+ "gruppe": "Wohnen",
+ "grundFremd": "Das passt nicht zu „Wohnen“.",
+ "wortarten": [
+  "nomen",
+  "verb"
+ ],
+ "pakete": {
+  "N1": [
+   [
+    "haus",
+    "wohnung",
+    "tuer",
+    "fenster",
+    "zimmer",
+    "tisch",
+    "wohnen"
+   ],
+   [
+    "bett",
+    "sofa",
+    "stuhl",
+    "lampe",
+    "ball",
+    "schlafen",
+    "sitzen"
+   ]
+  ],
+  "N2": [
+   [
+    "haus",
+    "wohnung",
+    "tuer",
+    "fenster",
+    "treppe",
+    "zimmer",
+    "tisch",
+    "stuhl",
+    "wohnen"
+   ],
+   [
+    "bett",
+    "sofa",
+    "schrank",
+    "regal",
+    "teppich",
+    "kissen",
+    "lampe",
+    "ball",
+    "aufraeumen"
+   ],
+   [
+    "kueche",
+    "bad",
+    "badewanne",
+    "spiegel",
+    "kinderzimmer",
+    "wohnzimmer",
+    "schlafzimmer",
+    "schlafen",
+    "sitzen"
+   ]
+  ]
+ },
+ "klein": [],
+ "ohneMehrzahl": [],
+ "bildMehrere": [],
+ "vorlagen": [
+  {
+   "id": "das_ist",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "subj",
+     "text": "das"
+    },
+    {
+     "rolle": "verb",
+     "text": "ist"
+    },
+    {
+     "rolle": "obj",
+     "slot": "n",
+     "kasus": "nom",
+     "art": "best"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "kiste": true
+    }
+   }
+  },
+  {
+   "id": "das_ist_mein",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "subj",
+     "text": "das"
+    },
+    {
+     "rolle": "verb",
+     "text": "ist"
+    },
+    {
+     "rolle": "obj",
+     "slot": "n",
+     "kasus": "nom",
+     "art": "mein"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "bett",
+      "zimmer",
+      "ball",
+      "stuhl",
+      "tisch",
+      "lampe",
+      "sofa",
+      "kissen",
+      "schrank",
+      "kinderzimmer"
+     ]
+    }
+   }
+  },
+  {
+   "id": "ball_unter",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "subj",
+     "text": "mein Ball"
+    },
+    {
+     "rolle": "verb",
+     "text": "liegt"
+    },
+    {
+     "rolle": "ort",
+     "slot": "n",
+     "kasus": "dat",
+     "art": "best",
+     "praep": "unter"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "bett",
+      "sofa",
+      "tisch",
+      "stuhl",
+      "schrank"
+     ]
+    }
+   }
+  },
+  {
+   "id": "ich_sitze_auf",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "subj",
+     "text": "ich"
+    },
+    {
+     "rolle": "verb",
+     "text": "sitze"
+    },
+    {
+     "rolle": "ort",
+     "slot": "n",
+     "kasus": "dat",
+     "art": "best",
+     "praep": "auf"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "stuhl",
+      "sofa"
+     ]
+    }
+   }
+  },
+  {
+   "id": "ich_wohne_in",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "subj",
+     "text": "ich"
+    },
+    {
+     "rolle": "verb",
+     "text": "wohne"
+    },
+    {
+     "rolle": "ort",
+     "slot": "n",
+     "kasus": "dat",
+     "art": "unbest",
+     "praep": "in"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "haus",
+      "wohnung"
+     ]
+    }
+   }
+  },
+  {
+   "id": "raeume_auf",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "zeit",
+     "text": "heute"
+    },
+    {
+     "rolle": "verb",
+     "text": "räume"
+    },
+    {
+     "rolle": "subj",
+     "text": "ich"
+    },
+    {
+     "rolle": "obj",
+     "slot": "n",
+     "kasus": "akk",
+     "art": "mein"
+    },
+    {
+     "rolle": "verb2",
+     "text": "auf"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "zimmer",
+      "kinderzimmer",
+      "schrank",
+      "regal"
+     ]
+    }
+   }
+  },
+  {
+   "id": "ball_unter_jetzt",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "zeit",
+     "text": "jetzt"
+    },
+    {
+     "rolle": "verb",
+     "text": "liegt"
+    },
+    {
+     "rolle": "subj",
+     "text": "mein Ball"
+    },
+    {
+     "rolle": "ort",
+     "slot": "n",
+     "kasus": "dat",
+     "art": "best",
+     "praep": "unter"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "bett",
+      "sofa",
+      "tisch",
+      "stuhl",
+      "schrank"
+     ]
+    }
+   }
+  },
+  {
+   "id": "lege_auf_bett",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "zeit",
+     "text": "dann"
+    },
+    {
+     "rolle": "verb",
+     "text": "lege"
+    },
+    {
+     "rolle": "subj",
+     "text": "ich"
+    },
+    {
+     "rolle": "obj",
+     "slot": "n",
+     "kasus": "akk",
+     "art": "best"
+    },
+    {
+     "rolle": "ort",
+     "text": "auf das Bett"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "kissen",
+      "ball"
+     ]
+    }
+   }
+  },
+  {
+   "id": "im_bad",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "ort",
+     "text": "im Bad"
+    },
+    {
+     "rolle": "verb",
+     "text": "hängt"
+    },
+    {
+     "rolle": "subj",
+     "slot": "n",
+     "kasus": "nom",
+     "art": "unbest"
+    },
+    {
+     "rolle": "adv",
+     "text": "an der Wand"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "spiegel"
+     ]
+    }
+   }
+  },
+  {
+   "id": "wir_wohnen",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "zeit",
+     "text": "jetzt"
+    },
+    {
+     "rolle": "verb",
+     "text": "wohnen"
+    },
+    {
+     "rolle": "subj",
+     "text": "wir"
+    },
+    {
+     "rolle": "ort",
+     "slot": "n",
+     "kasus": "dat",
+     "art": "unbest",
+     "praep": "in"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "haus",
+      "wohnung"
+     ]
+    }
+   }
+  },
+  {
+   "id": "schlafe_in",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "zeit",
+     "text": "am Abend"
+    },
+    {
+     "rolle": "verb",
+     "text": "schlafe"
+    },
+    {
+     "rolle": "subj",
+     "text": "ich"
+    },
+    {
+     "rolle": "ort",
+     "slot": "n",
+     "kasus": "dat",
+     "art": "mein",
+     "praep": "in"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "bett",
+      "kinderzimmer",
+      "zimmer"
+     ]
+    }
+   }
+  }
+ ],
+ "aussagen": {
+  "N1": [
+   "das_ist"
+  ],
+  "N2": [
+   "das_ist"
+  ]
+ },
+ "luecken": {
+  "N1": [
+   "das_ist",
+   "das_ist_mein",
+   "ball_unter"
+  ],
+  "N2": [
+   "raeume_auf",
+   "ball_unter_jetzt",
+   "das_ist_mein",
+   "das_ist"
+  ]
+ },
+ "satzbau": {
+  "N1": [
+   "das_ist_mein",
+   "ball_unter",
+   "ich_sitze_auf",
+   "ich_wohne_in"
+  ],
+  "N2": [
+   "raeume_auf",
+   "ball_unter_jetzt",
+   "lege_auf_bett",
+   "im_bad",
+   "wir_wohnen",
+   "schlafe_in"
+  ]
+ },
+ "anweisungen": {
+  "N1": [],
+  "N2": []
+ },
+ "szene": {
+  "orte": [],
+  "dinge": []
+ },
+ "texte": {
+  "N1": [
+   {
+    "id": "zimmer",
+    "titel": "Mein Zimmer",
+    "saetze": [
+     "Ich heiße Elif.",
+     "Das ist mein Zimmer.",
+     "Hier steht mein Bett.",
+     "Am Fenster steht ein Tisch.",
+     "Auf dem Tisch ist eine Lampe.",
+     "Mein Ball liegt unter dem Bett."
+    ],
+    "fragen": [
+     {
+      "frage": "Was steht am Fenster?",
+      "art": "bild",
+      "antworten": [
+       "tisch",
+       "sofa",
+       "schrank"
+      ],
+      "richtig": "tisch",
+      "stelle": [
+       3
+      ],
+      "ebene": "lokal"
+     },
+     {
+      "frage": "Was ist auf dem Tisch?",
+      "art": "bild",
+      "antworten": [
+       "lampe",
+       "ball",
+       "kissen"
+      ],
+      "richtig": "lampe",
+      "stelle": [
+       4
+      ],
+      "ebene": "lokal"
+     },
+     {
+      "frage": "Was liegt unter dem Bett?",
+      "art": "bild",
+      "antworten": [
+       "ball",
+       "lampe",
+       "stuhl"
+      ],
+      "richtig": "ball",
+      "stelle": [
+       5
+      ],
+      "ebene": "lokal"
+     }
+    ],
+    "neu": {
+     "steht": "stehen",
+     "liegt": "liegen"
+    }
+   }
+  ],
+  "N2": [
+   {
+    "id": "aufraeumen",
+    "titel": "Wir räumen auf",
+    "saetze": [
+     "Heute räumen Ali und Sara die Wohnung auf.",
+     "Zuerst ist Ali im Kinderzimmer.",
+     "Er legt die Bücher in das Regal.",
+     "Dann sucht er seinen Ball.",
+     "Der Ball liegt unter dem Bett!",
+     "Sara ist im Wohnzimmer.",
+     "Sie legt die Kissen auf das Sofa.",
+     "Dann hilft sie Mama in der Küche.",
+     "Papa räumt das Bad auf.",
+     "Danach sind alle müde.",
+     "Ali liegt im Bett und schläft."
+    ],
+    "fragen": [
+     {
+      "frage": "Worum geht es?",
+      "art": "auswahl",
+      "antworten": [
+       "Die Familie räumt die Wohnung auf.",
+       "Ali und Sara spielen Ball.",
+       "Die Familie kauft ein Sofa."
+      ],
+      "richtig": 0,
+      "stelle": [
+       0
+      ],
+      "ebene": "global"
+     },
+     {
+      "frage": "Wo liegt der Ball?",
+      "art": "bild",
+      "antworten": [
+       "bett",
+       "tisch",
+       "schrank"
+      ],
+      "richtig": "bett",
+      "stelle": [
+       4
+      ],
+      "ebene": "lokal"
+     },
+     {
+      "frage": "Was legt Sara auf das Sofa?",
+      "art": "bild",
+      "antworten": [
+       "kissen",
+       "ball",
+       "lampe"
+      ],
+      "richtig": "kissen",
+      "stelle": [
+       6
+      ],
+      "ebene": "lokal"
+     },
+     {
+      "frage": "Papa ist in der Küche.",
+      "art": "rf",
+      "antworten": [],
+      "richtig": false,
+      "stelle": [
+       8
+      ],
+      "ebene": "lokal"
+     },
+     {
+      "frage": "Wohin legt Ali die Bücher?",
+      "art": "bild",
+      "antworten": [
+       "regal",
+       "bett",
+       "tisch"
+      ],
+      "richtig": "regal",
+      "stelle": [
+       2
+      ],
+      "ebene": "lokal"
+     }
+    ],
+    "neu": {
+     "legt": "legen",
+     "Bücher": "buch",
+     "sucht": "suchen",
+     "liegt": "liegen",
+     "hilft": "helfen",
+     "Mama": "mama",
+     "Papa": "papa",
+     "müde": "muede"
+    }
+   }
+  ]
+ },
+ "passtNicht": [
+  {
+   "woerter": [
+    "bett",
+    "sofa",
+    "stuhl",
+    "banane"
+   ],
+   "aus": "banane",
+   "grund": "fremd",
+   "niveau": [
+    1,
+    2
+   ]
+  },
+  {
+   "woerter": [
+    "tuer",
+    "fenster",
+    "lampe",
+    "nase"
+   ],
+   "aus": "nase",
+   "grund": "fremd",
+   "niveau": [
+    1,
+    2
+   ]
+  },
+  {
+   "woerter": [
+    "haus",
+    "wohnung",
+    "zimmer",
+    "apfel"
+   ],
+   "aus": "apfel",
+   "grund": "fremd",
+   "niveau": [
+    1,
+    2
+   ]
+  },
+  {
+   "woerter": [
+    "tisch",
+    "stuhl",
+    "lampe",
+    "fuss"
+   ],
+   "aus": "fuss",
+   "grund": "fremd",
+   "niveau": [
+    1,
+    2
+   ]
+  },
+  {
+   "woerter": [
+    "bett",
+    "ball",
+    "tuer",
+    "ohr"
+   ],
+   "aus": "ohr",
+   "grund": "fremd",
+   "niveau": [
+    1,
+    2
+   ]
+  },
+  {
+   "woerter": [
+    "schrank",
+    "regal",
+    "teppich",
+    "hand"
+   ],
+   "aus": "hand",
+   "grund": "fremd",
+   "niveau": [
+    2
+   ]
+  },
+  {
+   "woerter": [
+    "bad",
+    "kueche",
+    "wohnzimmer",
+    "ohr"
+   ],
+   "aus": "ohr",
+   "grund": "fremd",
+   "niveau": [
+    2
+   ]
+  },
+  {
+   "woerter": [
+    "badewanne",
+    "spiegel",
+    "kissen",
+    "apfel"
+   ],
+   "aus": "apfel",
+   "grund": "fremd",
+   "niveau": [
+    2
+   ]
+  }
+ ],
+ "gruppen": {}
+}

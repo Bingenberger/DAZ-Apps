@@ -426,6 +426,43 @@ test('k8: sinnvolle Kombinationen, Stoffnamen ohne ein/Mehrzahl, ähnliche Bilde
     assert.ok((woerter[x].verwechselbar || []).includes(y) && (woerter[y].verwechselbar || []).includes(x), x + '/' + y);
 });
 
+test('k9: sinnvolle Kombinationen, Possessiv, ähnliche Bilder, Kartenzahl', () => {
+  const k9 = KISTEN.find(k => k.id === 'k9');
+  assert.ok(k9, 'daten/kisten/k9.json fehlt');
+  const nur = id => k9.vorlagen.find(x => x.id === id).slots.n.nur;
+  const ref = (id, n) => { const v = k9.vorlagen.find(x => x.id === id); return referenz(v, { n: n || v.slots.n.nur[0] }); };
+  assert.strictEqual(ref('das_ist_mein', 'bett'), 'Das ist mein Bett.');
+  assert.strictEqual(ref('das_ist_mein', 'lampe'), 'Das ist meine Lampe.');
+  assert.strictEqual(ref('ball_unter', 'bett'), 'Mein Ball liegt unter dem Bett.');
+  assert.strictEqual(ref('ich_sitze_auf', 'stuhl'), 'Ich sitze auf dem Stuhl.');
+  assert.strictEqual(ref('ich_wohne_in', 'haus'), 'Ich wohne in einem Haus.');
+  assert.strictEqual(ref('raeume_auf', 'zimmer'), 'Heute räume ich mein Zimmer auf.');
+  assert.strictEqual(ref('raeume_auf', 'schrank'), 'Heute räume ich meinen Schrank auf.');
+  assert.strictEqual(ref('ball_unter_jetzt', 'sofa'), 'Jetzt liegt mein Ball unter dem Sofa.');
+  assert.strictEqual(ref('lege_auf_bett', 'kissen'), 'Dann lege ich das Kissen auf das Bett.');
+  assert.strictEqual(ref('im_bad', 'spiegel'), 'Im Bad hängt ein Spiegel an der Wand.');
+  assert.strictEqual(ref('wir_wohnen', 'wohnung'), 'Jetzt wohnen wir in einer Wohnung.');
+  assert.strictEqual(ref('schlafe_in', 'bett'), 'Am Abend schlafe ich in meinem Bett.');
+  for (const lv of ['N1', 'N2']) for (const id of new Set(k9.satzbau[lv].concat(k9.luecken[lv]))) {
+    const v = k9.vorlagen.find(x => x.id === id);
+    assert.ok(v.slots.n.kiste || v.slots.n.nur.some(x => woerter[x].kisten.includes('k9')), id + ': setzt nur Wörter anderer Kisten ein – erscheint nie');
+  }
+  assert.deepStrictEqual(nur('ich_sitze_auf').slice().sort(), ['sofa', 'stuhl'], 'sitzen auf Stuhl/Sofa');
+  assert.deepStrictEqual(nur('ich_wohne_in').slice().sort(), ['haus', 'wohnung'], 'wohnen in Haus/Wohnung');
+  assert.deepStrictEqual(nur('wir_wohnen').slice().sort(), ['haus', 'wohnung']);
+  assert.ok(nur('ball_unter').concat(nur('ball_unter_jetzt')).every(id => woerter[id].merkmale.includes('moebel') && id !== 'lampe'), 'Ball unter Möbeln');
+  assert.deepStrictEqual(nur('im_bad'), ['spiegel'], 'an der Wand im Bad hängt der Spiegel');
+  assert.ok(nur('raeume_auf').every(id => ['zimmer', 'kinderzimmer', 'schrank', 'regal'].includes(id)), 'aufräumen: Zimmer/Schrank/Regal');
+  assert.ok(nur('lege_auf_bett').every(id => ['kissen', 'ball'].includes(id)), 'aufs Bett legt man Kissen/Ball');
+  assert.strictEqual(k9.vorlagen.find(x => x.id === 'raeume_auf').teile.slice(-1)[0].rolle, 'verb2', 'Satzklammer: auf am Ende');
+  assert.ok(k9.pakete.N1.flat().some(id => woerter[id].wortart === 'verb'), 'N1 mit Verb');
+  assert.ok(k9.satzbau.N1.every(id => k9.vorlagen.find(x => x.id === id).teile.length === 3), 'Satzbau N1: 3 Karten');
+  assert.ok(k9.satzbau.N2.every(id => { const n = k9.vorlagen.find(x => x.id === id).teile.length; return n >= 4 && n <= 6; }), 'Satzbau N2: 4–6 Karten');
+  for (const [x, y] of [['bett', 'sofa'], ['bett', 'schlafzimmer'], ['bett', 'kinderzimmer'], ['sofa', 'wohnzimmer'], ['bad', 'badewanne'], ['schrank', 'regal'], ['schrank', 'tuer'],
+    ['kinderzimmer', 'wohnzimmer'], ['kinderzimmer', 'schlafzimmer'], ['wohnzimmer', 'schlafzimmer'], ['zimmer', 'kinderzimmer'], ['zimmer', 'wohnzimmer'], ['zimmer', 'schlafzimmer']])
+    assert.ok((woerter[x].verwechselbar || []).includes(y) && (woerter[y].verwechselbar || []).includes(x), x + '/' + y);
+});
+
 test('Final K4: Wort-Hilfe zeigt nie das Bild von alt/jung (alter Schuh, Pflanze)', () => {
   const k = KISTEN.find(x => x.id === 'k4');
   for (const niv of ['N1', 'N2']) for (const tx of k.texte[niv]) for (const [w, id] of Object.entries(tx.neu)) assert.ok(!['alt', 'jung'].includes(id), tx.id + ': ' + w + ' → ' + id);
