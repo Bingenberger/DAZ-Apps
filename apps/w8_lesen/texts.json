@@ -22,7 +22,7 @@
   "p.wosteht": "{frage} Tipp auf den Satz mit der Antwort.",
   "h1.wosteht": "Such im Text das Wort: {wort}",
   "ok.wosteht": "Richtig! Hier steht es: {satz}",
-  "p.geschichte": "Was passiert zuerst? Tipp die Bilder der Reihe nach an.",
+  "p.geschichte": "{titel}: Was passiert zuerst? Tipp die Bilder der Reihe nach an.",
   "h1.geschichte": "Das erste Bild ist schon da. Was passiert danach?",
   "h2.geschichte": "So geht die Geschichte: {satz}",
   "ok.geschichte": "Richtig! Die Geschichte stimmt.",

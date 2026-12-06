@@ -112,7 +112,7 @@
       let ord;
       do ord = rng.shuffle(richtig.slice()); while (ord.every((x, k) => x === k));
       const karten = ord.map(k => gs.schritte[k]);
-      return aufgabe('geschichte', level, { key: 'w8|geschichte|' + gs.id, prompt: t('p.geschichte'), say: gs.titel, solution: richtig.map(k => ord.indexOf(k)),
+      return aufgabe('geschichte', level, { key: 'w8|geschichte|' + gs.id, prompt: t('p.geschichte', { titel: gs.titel }), say: gs.titel, solution: richtig.map(k => ord.indexOf(k)),
         data: { geschichte: gs.id, titel: gs.titel, karten },
         hints: [{ stage: 1, text: t('h1.geschichte'), action: 'h1' }, { stage: 2, text: t('h2.geschichte', { satz: gs.schritte.map(s => s.satz).join(' ') }), action: 'h2' }],
         praise: t('ok.geschichte') });
@@ -194,7 +194,7 @@
         if (ctx && ctx.onLeave) ctx.onLeave(() => cur.rd && cur.rd.destroy());
         break;
       }
-      case 'geschichte': stage.append(h('h2', { class: 'w8-titel', text: d.titel })); break;
+      /* geschichte: Titel steht in der Anweisung – der Platz gehört den Bildkarten (Hilfe 2 mit langer Sprechblase) */
     }
   }
   function bildKnoepfe(entry, werte, submit, inhalt, aria) {
