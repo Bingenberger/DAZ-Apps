@@ -20,7 +20,7 @@ const KISTEN = fs.readdirSync(path.join(ROOT, 'daten', 'kisten')).filter(f => f.
 const REF_ART = { nom: { best: { m: 'der', f: 'die', n: 'das', pl: 'die' }, unbest: { m: 'ein', f: 'eine', n: 'ein' }, mein: { m: 'mein', f: 'meine', n: 'mein', pl: 'meine' }, kein: { m: 'kein', f: 'keine', n: 'kein', pl: 'keine' } },
   akk: { best: { m: 'den', f: 'die', n: 'das', pl: 'die' }, unbest: { m: 'einen', f: 'eine', n: 'ein' }, mein: { m: 'meinen', f: 'meine', n: 'mein', pl: 'meine' }, kein: { m: 'keinen', f: 'keine', n: 'kein', pl: 'keine' } },
   dat: { best: { m: 'dem', f: 'der', n: 'dem', pl: 'den' }, unbest: { m: 'einem', f: 'einer', n: 'einem' }, mein: { m: 'meinem', f: 'meiner', n: 'meinem', pl: 'meinen' } } };
-const REF_PRAEP = { 'in dem': 'im', 'in das': 'ins', 'zu dem': 'zum' };
+const REF_PRAEP = { 'in dem': 'im', 'in das': 'ins', 'zu dem': 'zum', 'zu der': 'zur', 'bei dem': 'beim' };
 const REF_ADJ = {      // K11: Adjektivendungen – best schwach, ohne stark, sonst gemischt (Mehrzahl nach mein/kein schwach)
   best: { nom: { m: 'e', f: 'e', n: 'e', pl: 'en' }, akk: { m: 'en', f: 'e', n: 'e', pl: 'en' }, dat: { m: 'en', f: 'en', n: 'en', pl: 'en' } },
   ohne: { nom: { m: 'er', f: 'e', n: 'es', pl: 'e' }, akk: { m: 'en', f: 'e', n: 'es', pl: 'e' }, dat: { m: 'em', f: 'er', n: 'em', pl: 'en' } },
@@ -622,6 +622,51 @@ test('k12: sinnvolle Kombinationen, N1 nur N1-Wörter, Szene eine Präposition j
   assert.ok(k12.satzbau.N1.every(id => V(id).teile.length === 3), 'Satzbau N1: 3 Karten');
   assert.ok(k12.satzbau.N2.every(id => { const n = V(id).teile.length; return n >= 4 && n <= 6; }), 'Satzbau N2: 4–6 Karten');
   for (const [x, y] of [['schaukel', 'klettergeruest'], ['spielplatz', 'schaukel'], ['spielplatz', 'rutsche'], ['spielplatz', 'sandkasten'], ['ball', 'fussball'], ['spielen', 'ball'], ['spielen', 'fussball'], ['fahrrad', 'roller'], ['spielplatz', 'klettergeruest'], ['rutsche', 'klettergeruest']])      // Final K12: Klettergerüst ist Spielplatzgerät, Rutsche mit gleicher Leiter
+    assert.ok((woerter[x].verwechselbar || []).includes(y) && (woerter[y].verwechselbar || []).includes(x), x + '/' + y);
+});
+
+test('k13: Krankheiten ohne Artikel, Bauchschmerzen nur Mehrzahl, zur Ärztin, ähnliche Bilder, Kartenzahl', () => {
+  const k13 = KISTEN.find(k => k.id === 'k13');
+  assert.ok(k13, 'daten/kisten/k13.json fehlt');
+  const V = id => k13.vorlagen.find(x => x.id === id);
+  const ref = (id, n) => referenz(V(id), { n });
+  assert.strictEqual(ref('das_ist', 'seife'), 'Das ist eine Seife.');
+  assert.strictEqual(ref('bin_beim_arzt', 'arzt'), 'Ich bin beim Arzt.');
+  assert.strictEqual(ref('bin_beim_arzt', 'aerztin'), 'Ich bin bei der Ärztin.');
+  assert.strictEqual(ref('ich_brauche', 'pflaster'), 'Ich brauche ein Pflaster.');
+  assert.strictEqual(ref('arzt_hilft', 'aerztin'), 'Die Ärztin hilft mir.');
+  assert.strictEqual(ref('ich_wasche', 'waschen'), 'Ich wasche meine Hände.');
+  assert.strictEqual(ref('mit_krank', 'fieber'), 'Mit Fieber bleibe ich zu Hause.');
+  assert.strictEqual(ref('bauch_bleibe', 'bauchschmerzen'), 'Mit Bauchschmerzen bleibe ich zu Hause.');
+  assert.strictEqual(ref('ich_habe_krank', 'husten'), 'Ich habe Husten.');
+  assert.strictEqual(ref('zum_arzt', 'aerztin'), 'Heute gehe ich zur Ärztin.');
+  assert.strictEqual(ref('zum_arzt', 'arzt'), 'Heute gehe ich zum Arzt.');
+  assert.strictEqual(ref('arbeitet', 'aerztin'), 'Die Ärztin arbeitet heute im Krankenhaus.');
+  assert.strictEqual(ref('dusche', 'duschen'), 'Jeden Abend dusche ich mit Seife.');
+  assert.strictEqual(ref('kaemme', 'kaemmen'), 'Jeden Morgen kämme ich meine Haare.');
+  const KRANKHEIT = ['fieber', 'husten', 'schnupfen', 'bauchschmerzen'];
+  for (const v of k13.vorlagen) for (const t of v.teile) if (t.slot && v.slots[t.slot].nur && v.slots[t.slot].nur.some(x => KRANKHEIT.includes(x)))
+    assert.strictEqual(t.art, 'ohne', v.id + ': Krankheit ohne Artikel');
+  assert.ok((V('das_ist').slots.n.ohne || []).filter(x => KRANKHEIT.includes(x)).length >= 3, 'nie „Das ist ein Fieber.“');
+  assert.strictEqual(V('bauch_bleibe').teile.find(t => t.slot).zahl, 'pl', 'Bauchschmerzen nur in der Mehrzahl');
+  for (const lv of ['N1', 'N2']) {
+    assert.ok(!k13.luecken[lv].includes('zum_arzt'), 'zum/zur nie als Lücke');
+    for (const id of k13.aussagen[lv]) { const d = V(id).slots.n; if (Array.isArray(d.nur)) assert.ok(d.nur.some(a => d.nur.some(b => a !== b && !(woerter[a].verwechselbar || []).includes(b))), id + ': immer „ja“'); }
+    for (const id of k13.satzbau[lv]) { const v = V(id); if (v.teile.some(t => /^(mich|dich|sich|mir|dir|ihm)$/.test(t.text || ''))) assert.ok(v.teile.length <= 3, id + ': Pronomen mit weiterem Satzglied im Mittelfeld'); }
+  }
+  for (const lv of ['N1', 'N2']) assert.ok(['nomen', 'verb'].every(wa => k13.pakete[lv][0].some(id => woerter[id].wortart === wa)), lv + ': erstes Paket mit Nomen und Verb (Stufe 1 Bildkarten)');
+  for (const feld of ['aussagen', 'luecken', 'satzbau']) for (const lv of ['N1', 'N2']) for (const id of k13[feld][lv]) {      // Sätze erscheinen nur, wenn ihr Wort im Paket der Stufe steht
+    const v = V(id), d = v.slots.n, pool = k13.pakete[lv].flat();
+    assert.ok(d.kiste || d.nur.some(x => pool.includes(x)), feld + ' ' + lv + ': ' + id + ' erscheint nie (Wort nicht in den Paketen)');
+  }
+  assert.deepStrictEqual(k13.wortarten, ['nomen', 'verb'], 'krank ist das einzige Adjektiv mit Bild – Hör genau hätte nur ein Bild');
+  assert.ok(k13.satzbau.N1.every(id => V(id).teile.length === 3), 'Satzbau N1: 3 Karten');
+  assert.ok(k13.satzbau.N2.every(id => { const n = V(id).teile.length; return n >= 4 && n <= 6; }), 'Satzbau N2: 4–6 Karten');
+  const KRANK = ['krank', 'fieber', 'husten', 'schnupfen', 'bauchschmerzen'];      // Final K13: kranke Kinder sehen sich ähnlich – nie zwei davon in einer Bildfrage
+  for (const lv of ['N1', 'N2']) for (const tx of k13.texte[lv]) for (const f of tx.fragen) if (f.art === 'bild') assert.ok(f.antworten.filter(a => KRANK.includes(a)).length <= 1, tx.id + ' „' + f.frage + '“');
+  assert.deepStrictEqual(V('mit_krank').slots.n.nur, ['fieber'], 'Final K13: zu Hause bleiben nur mit Fieber (nicht mit Schnupfen/Husten)');
+  assert.ok((woerter.fuehlen.verwechselbar || []).includes('waschen') && (woerter.waschen.verwechselbar || []).includes('fuehlen'), 'Final K13: fühlen (Hand auf Wasser) / Hände waschen');
+  for (const [x, y] of [['krank', 'fieber'], ['krank', 'husten'], ['krank', 'schnupfen'], ['krank', 'bauchschmerzen'], ['arzt', 'aerztin'], ['waschen', 'hand'], ['waschen', 'seife'], ['waschen', 'duschen']])
     assert.ok((woerter[x].verwechselbar || []).includes(y) && (woerter[y].verwechselbar || []).includes(x), x + '/' + y);
 });
 

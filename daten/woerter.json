@@ -5043,7 +5043,8 @@
    "finger",
    "daumen",
    "fuehlen",
-   "handschuh"
+   "handschuh",
+   "waschen"
   ]
  },
  "arm": {
@@ -5321,11 +5322,18 @@
   ],
   "kisten": [
    "k5",
-   "w3"
+   "w3",
+   "k13"
   ],
   "niveau": 1,
   "haeufigkeit": 2,
-  "bild": "waschen"
+  "bild": "haende-waschen",
+  "verwechselbar": [
+   "hand",
+   "seife",
+   "duschen",
+   "fuehlen"
+  ]
  },
  "sehen": {
   "wort": "sehen",
@@ -5430,7 +5438,8 @@
   "haeufigkeit": 2,
   "bild": "fuehlen",
   "verwechselbar": [
-   "hand"
+   "hand",
+   "waschen"
   ]
  },
  "zeh": {
@@ -12040,5 +12049,451 @@
   "haeufigkeit": 3,
   "bild": "verlieren",
   "verwechselbar": []
+ },
+ "zahnbuerste": {
+  "wort": "Zahnbürste",
+  "wortart": "nomen",
+  "genus": "f",
+  "silben": [
+   "Zahn",
+   "bürs",
+   "te"
+  ],
+  "anlaut": "Z",
+  "plural": "Zahnbürsten",
+  "plMuster": "n",
+  "plSilben": [
+   "Zahn",
+   "bürs",
+   "ten"
+  ],
+  "kisten": [
+   "k13"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "zahnbuerste",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [],
+  "verwechselbar": []
+ },
+ "seife": {
+  "wort": "Seife",
+  "wortart": "nomen",
+  "genus": "f",
+  "silben": [
+   "Sei",
+   "fe"
+  ],
+  "anlaut": "S",
+  "plural": "Seifen",
+  "plMuster": "n",
+  "plSilben": [
+   "Sei",
+   "fen"
+  ],
+  "kisten": [
+   "k13"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "seife",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [],
+  "verwechselbar": [
+   "waschen"
+  ]
+ },
+ "handtuch": {
+  "wort": "Handtuch",
+  "wortart": "nomen",
+  "genus": "n",
+  "silben": [
+   "Hand",
+   "tuch"
+  ],
+  "anlaut": "H",
+  "plural": "Handtücher",
+  "plMuster": "¨er",
+  "plSilben": [
+   "Hand",
+   "tü",
+   "cher"
+  ],
+  "kisten": [
+   "k13"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "handtuch",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [],
+  "verwechselbar": []
+ },
+ "arzt": {
+  "wort": "Arzt",
+  "wortart": "nomen",
+  "genus": "m",
+  "silben": [
+   "Arzt"
+  ],
+  "anlaut": "A",
+  "plural": "Ärzte",
+  "plMuster": "¨e",
+  "plSilben": [
+   "Ärz",
+   "te"
+  ],
+  "kisten": [
+   "k13"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "arzt",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "belebt",
+   "person"
+  ],
+  "verwechselbar": [
+   "aerztin"
+  ]
+ },
+ "aerztin": {
+  "wort": "Ärztin",
+  "wortart": "nomen",
+  "genus": "f",
+  "silben": [
+   "Ärz",
+   "tin"
+  ],
+  "anlaut": "Ä",
+  "plural": "Ärztinnen",
+  "plMuster": "x",
+  "plSilben": [
+   "Ärz",
+   "tin",
+   "nen"
+  ],
+  "kisten": [
+   "k13"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "aerztin-auswahl-kurze-haare",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "belebt",
+   "person"
+  ],
+  "verwechselbar": [
+   "arzt"
+  ]
+ },
+ "pflaster": {
+  "wort": "Pflaster",
+  "wortart": "nomen",
+  "genus": "n",
+  "silben": [
+   "Pflas",
+   "ter"
+  ],
+  "anlaut": "Pf",
+  "plural": "Pflaster",
+  "plMuster": "0",
+  "plSilben": [
+   "Pflas",
+   "ter"
+  ],
+  "kisten": [
+   "k13"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "pflaster",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [],
+  "verwechselbar": []
+ },
+ "fieber": {
+  "wort": "Fieber",
+  "wortart": "nomen",
+  "genus": "n",
+  "silben": [
+   "Fie",
+   "ber"
+  ],
+  "anlaut": "F",
+  "nurEinzahl": true,
+  "kisten": [
+   "k13"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 2,
+  "bild": "fieber",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [],
+  "verwechselbar": [
+   "krank"
+  ]
+ },
+ "husten": {
+  "wort": "Husten",
+  "wortart": "nomen",
+  "genus": "m",
+  "silben": [
+   "Hus",
+   "ten"
+  ],
+  "anlaut": "H",
+  "nurEinzahl": true,
+  "kisten": [
+   "k13"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 2,
+  "bild": "husten",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [],
+  "verwechselbar": [
+   "krank"
+  ]
+ },
+ "schnupfen": {
+  "wort": "Schnupfen",
+  "wortart": "nomen",
+  "genus": "m",
+  "silben": [
+   "Schnup",
+   "fen"
+  ],
+  "anlaut": "Sch",
+  "nurEinzahl": true,
+  "kisten": [
+   "k13"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 2,
+  "bild": "schnupfen",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [],
+  "verwechselbar": [
+   "krank"
+  ]
+ },
+ "bauchschmerzen": {
+  "wort": "Bauchschmerzen",
+  "wortart": "nomen",
+  "silben": [
+   "Bauch",
+   "schmer",
+   "zen"
+  ],
+  "anlaut": "B",
+  "nurMehrzahl": true,
+  "plural": "Bauchschmerzen",
+  "plSilben": [
+   "Bauch",
+   "schmer",
+   "zen"
+  ],
+  "plMuster": "x",
+  "kisten": [
+   "k13"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 2,
+  "bild": "bauchweh",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [],
+  "verwechselbar": [
+   "krank"
+  ]
+ },
+ "medikament": {
+  "wort": "Medikament",
+  "wortart": "nomen",
+  "genus": "n",
+  "silben": [
+   "Me",
+   "di",
+   "ka",
+   "ment"
+  ],
+  "anlaut": "M",
+  "plural": "Medikamente",
+  "plMuster": "e",
+  "plSilben": [
+   "Me",
+   "di",
+   "ka",
+   "men",
+   "te"
+  ],
+  "kisten": [
+   "k13"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 2,
+  "bild": "medikament",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [],
+  "verwechselbar": []
+ },
+ "krankenhaus": {
+  "wort": "Krankenhaus",
+  "wortart": "nomen",
+  "genus": "n",
+  "silben": [
+   "Kran",
+   "ken",
+   "haus"
+  ],
+  "anlaut": "K",
+  "plural": "Krankenhäuser",
+  "plMuster": "¨er",
+  "plSilben": [
+   "Kran",
+   "ken",
+   "häu",
+   "ser"
+  ],
+  "kisten": [
+   "k13"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 2,
+  "bild": "krankenhaus",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [],
+  "verwechselbar": []
+ },
+ "krank": {
+  "wort": "krank",
+  "wortart": "adjektiv",
+  "steigerbar": true,
+  "silben": [
+   "krank"
+  ],
+  "kisten": [
+   "k13"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "krank",
+  "komparativ": "kränker",
+  "verwechselbar": [
+   "fieber",
+   "husten",
+   "schnupfen",
+   "bauchschmerzen"
+  ]
+ },
+ "kaemmen": {
+  "wort": "kämmen",
+  "wortart": "verb",
+  "praesens": [
+   "kämme",
+   "kämmst",
+   "kämmt",
+   "kämmen",
+   "kämmt",
+   "kämmen"
+  ],
+  "partizip": "gekämmt",
+  "hilfsverb": "haben",
+  "trennbar": false,
+  "silben": [
+   "käm",
+   "men"
+  ],
+  "kisten": [
+   "k13"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 3,
+  "bild": "kaemmen",
+  "verwechselbar": []
+ },
+ "duschen": {
+  "wort": "duschen",
+  "wortart": "verb",
+  "praesens": [
+   "dusche",
+   "duschst",
+   "duscht",
+   "duschen",
+   "duscht",
+   "duschen"
+  ],
+  "partizip": "geduscht",
+  "hilfsverb": "haben",
+  "trennbar": false,
+  "silben": [
+   "du",
+   "schen"
+  ],
+  "kisten": [
+   "k13"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 3,
+  "bild": "duschen",
+  "verwechselbar": [
+   "waschen"
+  ]
+ },
+ "gesund": {
+  "wort": "gesund",
+  "wortart": "adjektiv",
+  "steigerbar": true,
+  "silben": [
+   "ge",
+   "sund"
+  ],
+  "kisten": [
+   "k13"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 2,
+  "bild": null,
+  "komparativ": "gesünder"
+ },
+ "bleiben": {
+  "wort": "bleiben",
+  "wortart": "verb",
+  "praesens": [
+   "bleibe",
+   "bleibst",
+   "bleibt",
+   "bleiben",
+   "bleibt",
+   "bleiben"
+  ],
+  "partizip": "geblieben",
+  "hilfsverb": "sein",
+  "trennbar": false,
+  "silben": [
+   "blei",
+   "ben"
+  ],
+  "kisten": [
+   "k13"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 2,
+  "bild": null
  }
 }

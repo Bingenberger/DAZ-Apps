@@ -67,6 +67,23 @@
   "approved": true,
   "freigabe": "2026-12-05 (Kontaktbogen)"
  },
+ "aerztin-auswahl-kurze-haare": {
+  "id": "aerztin-auswahl-kurze-haare",
+  "revision": "aerztin-auswahl-kurze-haare-grund-01",
+  "word": "Ärztin",
+  "label": "Ärztin (kurze Haare)",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/7dc272c0b650e8126f920a4b623cf05bed0c3a9f99256bd907b615d3fa6f8e3d.png",
+  "file": "aerztin-auswahl-kurze-haare.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": true,
+  "freigabe": "2026-12-06 (Kontaktbogen)"
+ },
  "affe": {
   "id": "affe",
   "revision": "affe-grund-01",
@@ -236,6 +253,23 @@
   ],
   "approved": true,
   "freigabe": "2026-12-05 (Kontaktbogen)"
+ },
+ "arzt": {
+  "id": "arzt",
+  "revision": "arzt-grund-01",
+  "word": "Arzt",
+  "label": "Arzt",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/2b101719017c8151617e99563586d20b8ce2a82eaadc27d618be25527430bebe.png",
+  "file": "arzt.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": true,
+  "freigabe": "2026-12-06 (Kontaktbogen)"
  },
  "auf": {
   "id": "auf",
@@ -576,6 +610,23 @@
   ],
   "approved": true,
   "freigabe": "2026-12-05 (Kontaktbogen)"
+ },
+ "bauchweh": {
+  "id": "bauchweh",
+  "revision": "bauchweh-grund-01",
+  "word": "Bauchschmerzen",
+  "label": "Bauchweh",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/b21d069b5c53d2c606e4d001e970ebc13aa716087cb0361eb9bdd1366aad2f18.png",
+  "file": "bauchweh.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": true,
+  "freigabe": "2026-12-06 (Kontaktbogen)"
  },
  "bauernhof": {
   "id": "bauernhof",
@@ -1206,6 +1257,23 @@
   "approved": true,
   "freigabe": "2026-12-05 (Kontaktbogen)"
  },
+ "duschen": {
+  "id": "duschen",
+  "revision": "duschen-grund-01",
+  "word": "duschen",
+  "label": "duschen",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/e52ce7d834452f9f6c1f7664bdebd2331f2e47c0b8780d9afb1fbc5296de4b9c.png",
+  "file": "duschen.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": true,
+  "freigabe": "2026-12-06 (Kontaktbogen)"
+ },
  "ei": {
   "id": "ei",
   "revision": "ei-kueche-01",
@@ -1596,6 +1664,23 @@
   ],
   "approved": true,
   "freigabe": "2026-12-05 (Kontaktbogen)"
+ },
+ "fieber": {
+  "id": "fieber",
+  "revision": "fieber-grund-01",
+  "word": "Fieber",
+  "label": "Fieber",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/e64dd71b74a0e16746a7dbe60d92f3bfa7f3e8e3df74fd301dde6ff8853c3eb1.png",
+  "file": "fieber.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": true,
+  "freigabe": "2026-12-06 (Kontaktbogen)"
  },
  "finden": {
   "id": "finden",
@@ -2277,6 +2362,23 @@
   "approved": true,
   "freigabe": "2026-12-05 (Kontaktbogen)"
  },
+ "haende-waschen": {
+  "id": "haende-waschen",
+  "revision": "haende-waschen-kueche-01",
+  "word": "waschen",
+  "label": "Hände waschen",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/b17d4abfa8f731e9238630640c5ace3eb80295f5e97e863e2f81b3f5460e3e40.png",
+  "file": "haende-waschen.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": true,
+  "freigabe": "2026-12-06 (Kontaktbogen)"
+ },
  "hallo": {
   "id": "hallo",
   "revision": "hallo-grund-01",
@@ -2344,6 +2446,23 @@
   ],
   "approved": true,
   "freigabe": "2026-12-05 (Kontaktbogen)"
+ },
+ "handtuch": {
+  "id": "handtuch",
+  "revision": "handtuch-grund-01",
+  "word": "Handtuch",
+  "label": "Handtuch",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/e531e8965fba0b97d909df6027b6f2f00cea0669cb669bda580935231507aa55.png",
+  "file": "handtuch.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": true,
+  "freigabe": "2026-12-06 (Kontaktbogen)"
  },
  "hase": {
   "id": "hase",
@@ -2702,6 +2821,23 @@
   "approved": true,
   "freigabe": "2026-12-05 (Kontaktbogen)"
  },
+ "husten": {
+  "id": "husten",
+  "revision": "husten-grund-01",
+  "word": "Husten",
+  "label": "husten",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/12c4ef193b38f59100acb03f832ff590290df37ca2b40c4174d2d43812fa5366.png",
+  "file": "husten.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": true,
+  "freigabe": "2026-12-06 (Kontaktbogen)"
+ },
  "igel": {
   "id": "igel",
   "revision": "igel-grund-01",
@@ -2820,6 +2956,23 @@
   ],
   "approved": true,
   "freigabe": "2026-12-05 (Kontaktbogen)"
+ },
+ "kaemmen": {
+  "id": "kaemmen",
+  "revision": "kaemmen-grund-01",
+  "word": "kämmen",
+  "label": "kämmen",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/bb6dc4a500113959505558a7ee353c2aa9862f45e2c2795cd405b4042ee89b08.png",
+  "file": "kaemmen.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": true,
+  "freigabe": "2026-12-06 (Kontaktbogen)"
  },
  "kaese": {
   "id": "kaese",
@@ -3262,6 +3415,40 @@
   ],
   "approved": true,
   "freigabe": "2026-12-05 (Kontaktbogen)"
+ },
+ "krank": {
+  "id": "krank",
+  "revision": "krank-grund-01",
+  "word": "krank",
+  "label": "krank",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/8bf2688b16f16bf45ac72ab30f16591869fb267263f08e168f18086d90c07ecd.png",
+  "file": "krank.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": true,
+  "freigabe": "2026-12-06 (Kontaktbogen)"
+ },
+ "krankenhaus": {
+  "id": "krankenhaus",
+  "revision": "krankenhaus-grund-01",
+  "word": "Krankenhaus",
+  "label": "Krankenhaus",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/66ee85e1a7046c99fd3b77f85d0eae8de680258971a427baac1b365ad3e51fdf.png",
+  "file": "krankenhaus.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": true,
+  "freigabe": "2026-12-06 (Kontaktbogen)"
  },
  "kreide": {
   "id": "kreide",
@@ -3961,6 +4148,23 @@
   "approved": true,
   "freigabe": "2026-12-05 (Kontaktbogen)"
  },
+ "medikament": {
+  "id": "medikament",
+  "revision": "medikament-grund-01",
+  "word": "Medikament",
+  "label": "Medikament",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/648d1cc54fa0e3012c69a9002c4edde5bd1c743dae7c4f083b015c4ea44f8a0c.png",
+  "file": "medikament.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": true,
+  "freigabe": "2026-12-06 (Kontaktbogen)"
+ },
  "mehl": {
   "id": "mehl",
   "revision": "mehl-kueche-01",
@@ -4601,6 +4805,23 @@
   "source": "https://symbole.urff.app",
   "imageUrl": "https://symbole.urff.app/images/e7d42826b207bd0d36496d71b82abbb497501dbb0707b230235a531b4787ae15.png",
   "file": "pferd.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": true,
+  "freigabe": "2026-12-06 (Kontaktbogen)"
+ },
+ "pflaster": {
+  "id": "pflaster",
+  "revision": "pflaster-grund-01",
+  "word": "Pflaster",
+  "label": "Pflaster",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/e2655ea280de6d674305c18c6ae17b0227ea955bc27c8cd727d7d8a2a3c5cf03.png",
+  "file": "pflaster.webp",
   "changes": [
    "in WebP 128 px umgewandelt"
   ],
@@ -5271,6 +5492,23 @@
   "approved": true,
   "freigabe": "2026-12-05 (Kontaktbogen)"
  },
+ "schnupfen": {
+  "id": "schnupfen",
+  "revision": "schnupfen-grund-01",
+  "word": "Schnupfen",
+  "label": "Schnupfen",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/dbe5fe2f8a180bd1ab5ceeac92afa7021542f10d8c08a6501575f28d1a10f34f.png",
+  "file": "schnupfen.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": true,
+  "freigabe": "2026-12-06 (Kontaktbogen)"
+ },
  "schrank": {
   "id": "schrank",
   "revision": "schrank-grund-01",
@@ -5593,6 +5831,23 @@
   ],
   "approved": true,
   "freigabe": "2026-12-05 (Kontaktbogen)"
+ },
+ "seife": {
+  "id": "seife",
+  "revision": "seife-grund-01",
+  "word": "Seife",
+  "label": "Seife",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/8048617565a458f18c833a49f53c1f8d4ad6477872ba3a370f50d6a8f740ba06.png",
+  "file": "seife.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": true,
+  "freigabe": "2026-12-06 (Kontaktbogen)"
  },
  "sein": {
   "id": "sein",
@@ -7106,6 +7361,23 @@
   ],
   "approved": true,
   "freigabe": "2026-12-05 (Kontaktbogen)"
+ },
+ "zahnbuerste": {
+  "id": "zahnbuerste",
+  "revision": "zahnbuerste-grund-01",
+  "word": "Zahnbürste",
+  "label": "Zahnbürste",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/4366386082055d9bcb29b1684ed8870f9844a23ea3514969575db43ee485bc35.png",
+  "file": "zahnbuerste.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": true,
+  "freigabe": "2026-12-06 (Kontaktbogen)"
  },
  "zebra": {
   "id": "zebra",

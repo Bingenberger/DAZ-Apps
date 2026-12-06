@@ -85,7 +85,7 @@
   const OBJEKT = {
     machen: 'die Hausaufgabe', finden: 'den Stift', nehmen: 'den Apfel', geben: 'Mama den Apfel', oeffnen: 'die Tür', holen: 'das Buch', tragen: 'die Tasche',
     zeigen: 'das Bild', anziehen: 'die Jacke', ausziehen: 'den Pullover', kaufen: 'Brot', suchen: 'den Stift', ankreuzen: 'das Wort', einkreisen: 'den Satz',
-    ausleihen: 'ein Buch', abschreiben: 'den Text', ausmalen: 'das Bild', aufraeumen: 'das Zimmer', kochen: 'eine Suppe', waschen: 'die Möhre', lesen: 'ein Buch',
+    ausleihen: 'ein Buch', abschreiben: 'den Text', ausmalen: 'das Bild', aufraeumen: 'das Zimmer', kochen: 'eine Suppe', waschen: 'die Hände', lesen: 'ein Buch',
     essen: 'einen Apfel', trinken: 'Milch', schreiben: 'einen Satz', malen: 'ein Bild', fragen: 'die Lehrerin', helfen: 'Mama', hoeren: 'Musik', sehen: 'die Tafel',
     lernen: 'Deutsch', sprechen: 'Deutsch'
   };
