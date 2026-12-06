@@ -1,0 +1,942 @@
+{
+ "id": "k4",
+ "titel": "Familie",
+ "gruppe": "Familie",
+ "grundFremd": "Das passt nicht zu „Familie“.",
+ "wortarten": [
+  "nomen",
+  "verb"
+ ],
+ "pakete": {
+  "N1": [
+   [
+    "mama",
+    "papa",
+    "baby",
+    "oma",
+    "opa",
+    "familie",
+    "lieben"
+   ],
+   [
+    "mutter",
+    "vater",
+    "schwester",
+    "bruder",
+    "eltern",
+    "besuchen"
+   ],
+   [
+    "sohn",
+    "tochter",
+    "haus",
+    "wohnung",
+    "zimmer"
+   ]
+  ],
+  "N2": [
+   [
+    "mama",
+    "papa",
+    "schwester",
+    "bruder",
+    "baby",
+    "oma",
+    "opa",
+    "familie"
+   ],
+   [
+    "mutter",
+    "vater",
+    "eltern",
+    "geschwister",
+    "grosseltern",
+    "sohn",
+    "tochter",
+    "zwilling"
+   ],
+   [
+    "tante",
+    "onkel",
+    "cousin",
+    "cousine",
+    "lieben",
+    "besuchen"
+   ],
+   [
+    "haus",
+    "wohnung",
+    "zimmer",
+    "nachbar",
+    "nachbarin",
+    "haustier"
+   ],
+   [
+    "foto",
+    "hochzeit",
+    "geburtstag",
+    "feier",
+    "erzaehlen"
+   ]
+  ]
+ },
+ "klein": [],
+ "ohneMehrzahl": [],
+ "vorlagen": [
+  {
+   "id": "das_ist",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "subj",
+     "text": "das"
+    },
+    {
+     "rolle": "verb",
+     "text": "ist"
+    },
+    {
+     "rolle": "obj",
+     "slot": "n",
+     "kasus": "nom",
+     "art": "best"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "kiste": true,
+     "ohne": [
+      "eltern",
+      "geschwister",
+      "grosseltern",
+      "familie"
+     ]
+    }
+   }
+  },
+  {
+   "id": "das_ist_meine",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "subj",
+     "text": "das"
+    },
+    {
+     "rolle": "verb",
+     "text": "ist"
+    },
+    {
+     "rolle": "obj",
+     "slot": "n",
+     "kasus": "nom",
+     "art": "mein"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "mama",
+      "papa",
+      "mutter",
+      "vater",
+      "schwester",
+      "bruder",
+      "oma",
+      "opa",
+      "tante",
+      "onkel",
+      "cousin",
+      "cousine",
+      "familie"
+     ]
+    }
+   }
+  },
+  {
+   "id": "das_sind_meine",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "subj",
+     "text": "das"
+    },
+    {
+     "rolle": "verb",
+     "text": "sind"
+    },
+    {
+     "rolle": "obj",
+     "slot": "n",
+     "kasus": "nom",
+     "art": "mein",
+     "zahl": "pl"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "eltern",
+      "geschwister",
+      "grosseltern"
+     ]
+    }
+   }
+  },
+  {
+   "id": "ich_habe_einen",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "subj",
+     "text": "ich"
+    },
+    {
+     "rolle": "verb",
+     "text": "habe"
+    },
+    {
+     "rolle": "obj",
+     "slot": "n",
+     "kasus": "akk",
+     "art": "unbest"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "bruder",
+      "schwester",
+      "cousin",
+      "cousine",
+      "onkel",
+      "tante",
+      "haustier"
+     ]
+    }
+   }
+  },
+  {
+   "id": "ich_habe_zwei",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "subj",
+     "text": "ich"
+    },
+    {
+     "rolle": "verb",
+     "text": "habe"
+    },
+    {
+     "rolle": "obj",
+     "slot": "n",
+     "kasus": "akk",
+     "art": "ohne",
+     "zahl": "pl",
+     "zahlwort": "zwei"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "bruder",
+      "schwester",
+      "mama",
+      "papa",
+      "cousin",
+      "cousine"
+     ]
+    }
+   }
+  },
+  {
+   "id": "opa_alt",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "subj",
+     "slot": "n",
+     "kasus": "nom",
+     "art": "mein"
+    },
+    {
+     "rolle": "verb",
+     "text": "ist"
+    },
+    {
+     "rolle": "adv",
+     "text": "alt"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "opa",
+      "oma"
+     ]
+    }
+   }
+  },
+  {
+   "id": "ich_besuche",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "subj",
+     "text": "ich"
+    },
+    {
+     "rolle": "verb",
+     "text": "besuche"
+    },
+    {
+     "rolle": "obj",
+     "slot": "n",
+     "kasus": "akk",
+     "art": "mein"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "oma",
+      "opa"
+     ]
+    }
+   }
+  },
+  {
+   "id": "ich_liebe",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "subj",
+     "text": "ich"
+    },
+    {
+     "rolle": "verb",
+     "text": "liebe"
+    },
+    {
+     "rolle": "obj",
+     "slot": "n",
+     "kasus": "akk",
+     "art": "mein"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "familie",
+      "mama",
+      "papa",
+      "oma",
+      "opa",
+      "schwester",
+      "bruder"
+     ]
+    }
+   }
+  },
+  {
+   "id": "ich_wohne_in",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "subj",
+     "text": "ich"
+    },
+    {
+     "rolle": "verb",
+     "text": "wohne"
+    },
+    {
+     "rolle": "ort",
+     "slot": "n",
+     "kasus": "dat",
+     "art": "unbest",
+     "praep": "in"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "haus",
+      "wohnung"
+     ]
+    }
+   }
+  },
+  {
+   "id": "ist_aelter",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "subj",
+     "slot": "n",
+     "kasus": "nom",
+     "art": "mein"
+    },
+    {
+     "rolle": "verb",
+     "text": "ist"
+    },
+    {
+     "rolle": "adv",
+     "text": "älter"
+    },
+    {
+     "rolle": "adv",
+     "text": "als ich"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "bruder",
+      "schwester",
+      "cousin",
+      "cousine"
+     ]
+    }
+   }
+  },
+  {
+   "id": "ist_juenger",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "subj",
+     "slot": "n",
+     "kasus": "nom",
+     "art": "mein"
+    },
+    {
+     "rolle": "verb",
+     "text": "ist"
+    },
+    {
+     "rolle": "adv",
+     "text": "jünger"
+    },
+    {
+     "rolle": "adv",
+     "text": "als ich"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "bruder",
+      "schwester",
+      "cousin",
+      "cousine"
+     ]
+    }
+   }
+  },
+  {
+   "id": "heute_besuche",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "zeit",
+     "text": "heute"
+    },
+    {
+     "rolle": "verb",
+     "text": "besuche"
+    },
+    {
+     "rolle": "subj",
+     "text": "ich"
+    },
+    {
+     "rolle": "obj",
+     "slot": "n",
+     "kasus": "akk",
+     "art": "mein"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "oma",
+      "opa",
+      "tante",
+      "onkel",
+      "cousin",
+      "cousine"
+     ]
+    }
+   }
+  },
+  {
+   "id": "heute_besuche_pl",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "zeit",
+     "text": "heute"
+    },
+    {
+     "rolle": "verb",
+     "text": "besuche"
+    },
+    {
+     "rolle": "subj",
+     "text": "ich"
+    },
+    {
+     "rolle": "obj",
+     "slot": "n",
+     "kasus": "akk",
+     "art": "mein",
+     "zahl": "pl"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "grosseltern",
+      "eltern"
+     ]
+    }
+   }
+  },
+  {
+   "id": "heute_geburtstag",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "zeit",
+     "text": "heute"
+    },
+    {
+     "rolle": "verb",
+     "text": "hat"
+    },
+    {
+     "rolle": "subj",
+     "slot": "n",
+     "kasus": "nom",
+     "art": "mein"
+    },
+    {
+     "rolle": "obj",
+     "text": "Geburtstag"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "mama",
+      "papa",
+      "mutter",
+      "vater",
+      "schwester",
+      "bruder",
+      "oma",
+      "opa",
+      "tante",
+      "onkel",
+      "cousin",
+      "cousine"
+     ]
+    }
+   }
+  },
+  {
+   "id": "wohne_bei",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "subj",
+     "text": "ich"
+    },
+    {
+     "rolle": "verb",
+     "text": "wohne"
+    },
+    {
+     "rolle": "ort",
+     "slot": "n",
+     "kasus": "dat",
+     "art": "mein",
+     "praep": "bei"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "oma",
+      "opa",
+      "mama",
+      "papa",
+      "tante",
+      "onkel"
+     ]
+    }
+   }
+  },
+  {
+   "id": "jetzt_wohne_bei",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "zeit",
+     "text": "jetzt"
+    },
+    {
+     "rolle": "verb",
+     "text": "wohne"
+    },
+    {
+     "rolle": "subj",
+     "text": "ich"
+    },
+    {
+     "rolle": "ort",
+     "slot": "n",
+     "kasus": "dat",
+     "art": "mein",
+     "praep": "bei"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "oma",
+      "opa",
+      "tante",
+      "onkel"
+     ]
+    }
+   }
+  }
+ ],
+ "aussagen": {
+  "N1": [
+   "das_ist"
+  ],
+  "N2": [
+   "das_ist"
+  ]
+ },
+ "luecken": {
+  "N1": [
+   "das_ist",
+   "das_ist_meine",
+   "ich_habe_einen",
+   "ich_habe_zwei",
+   "opa_alt"
+  ],
+  "N2": [
+   "das_sind_meine",
+   "ist_aelter",
+   "heute_besuche",
+   "heute_geburtstag",
+   "wohne_bei",
+   "ich_wohne_in"
+  ]
+ },
+ "satzbau": {
+  "N1": [
+   "ich_habe_einen",
+   "ich_habe_zwei",
+   "opa_alt",
+   "ich_besuche",
+   "ich_wohne_in"
+  ],
+  "N2": [
+   "ist_aelter",
+   "ist_juenger",
+   "heute_besuche",
+   "heute_besuche_pl",
+   "heute_geburtstag",
+   "jetzt_wohne_bei"
+  ]
+ },
+ "anweisungen": {
+  "N1": [],
+  "N2": []
+ },
+ "szene": {
+  "orte": [],
+  "dinge": []
+ },
+ "texte": {
+  "N1": [
+   {
+    "id": "familie",
+    "titel": "Meine Familie",
+    "saetze": [
+     "Ich heiße Noah.",
+     "Ich habe zwei Mamas.",
+     "Ich habe auch einen Bruder.",
+     "Mein Bruder heißt Ben.",
+     "Wir wohnen in einer Wohnung.",
+     "Oma und Opa wohnen in einem Haus."
+    ],
+    "fragen": [
+     {
+      "frage": "Wer ist Ben?",
+      "art": "bild",
+      "antworten": [
+       "bruder",
+       "opa",
+       "baby"
+      ],
+      "richtig": "bruder",
+      "stelle": [
+       3
+      ],
+      "ebene": "lokal"
+     },
+     {
+      "frage": "Wer wohnt mit Noah in der Wohnung?",
+      "art": "bild",
+      "antworten": [
+       "mama",
+       "oma",
+       "opa"
+      ],
+      "richtig": "mama",
+      "stelle": [
+       1,
+       4
+      ],
+      "ebene": "schluss"
+     },
+     {
+      "frage": "Wo wohnen Oma und Opa?",
+      "art": "bild",
+      "antworten": [
+       "haus",
+       "wohnung",
+       "zimmer"
+      ],
+      "richtig": "haus",
+      "stelle": [
+       5
+      ],
+      "ebene": "lokal"
+     }
+    ],
+    "neu": {}
+   }
+  ],
+  "N2": [
+   {
+    "id": "fest",
+    "titel": "Ein Familienfest",
+    "saetze": [
+     "Heute hat meine Oma Geburtstag.",
+     "Ich wohne bei Oma und Opa.",
+     "Meine Tante und mein Onkel kommen mit dem Baby.",
+     "Auch meine Cousine Elif ist da.",
+     "Elif ist älter als ich.",
+     "Wir spielen in meinem Zimmer.",
+     "Dann essen alle.",
+     "Opa macht ein Foto von der Familie.",
+     "Oma lacht und sagt: „Ich liebe meine Familie!“",
+     "Dann erzählt Opa von der Hochzeit mit Oma."
+    ],
+    "fragen": [
+     {
+      "frage": "Worum geht es?",
+      "art": "auswahl",
+      "antworten": [
+       "Oma hat Geburtstag und die Familie kommt.",
+       "Elif hat Geburtstag.",
+       "Opa und Oma haben heute Hochzeit."
+      ],
+      "richtig": 0,
+      "stelle": [
+       0,
+       1
+      ],
+      "ebene": "global"
+     },
+     {
+      "frage": "Wer ist Elif?",
+      "art": "bild",
+      "antworten": [
+       "cousine",
+       "oma",
+       "baby"
+      ],
+      "richtig": "cousine",
+      "stelle": [
+       3
+      ],
+      "ebene": "lokal"
+     },
+     {
+      "frage": "Was macht Opa von der Familie?",
+      "art": "bild",
+      "antworten": [
+       "foto",
+       "haus",
+       "geburtstag"
+      ],
+      "richtig": "foto",
+      "stelle": [
+       7
+      ],
+      "ebene": "lokal"
+     },
+     {
+      "frage": "Elif ist jünger als ich.",
+      "art": "rf",
+      "antworten": [],
+      "richtig": false,
+      "stelle": [
+       4
+      ],
+      "ebene": "lokal"
+     },
+     {
+      "frage": "Wovon erzählt Opa?",
+      "art": "bild",
+      "antworten": [
+       "hochzeit",
+       "haus",
+       "foto"
+      ],
+      "richtig": "hochzeit",
+      "stelle": [
+       9
+      ],
+      "ebene": "lokal"
+     }
+    ],
+    "neu": {
+     "kommen": "kommen",
+     "älter": "alt",
+     "spielen": "spielen",
+     "essen": "essen",
+     "macht": "machen",
+     "lacht": "lachen",
+     "sagt": "sagen"
+    }
+   }
+  ]
+ },
+ "passtNicht": [
+  {
+   "woerter": [
+    "oma",
+    "opa",
+    "mama",
+    "apfel"
+   ],
+   "aus": "apfel",
+   "grund": "fremd",
+   "niveau": [
+    1,
+    2
+   ]
+  },
+  {
+   "woerter": [
+    "bruder",
+    "schwester",
+    "baby",
+    "stift"
+   ],
+   "aus": "stift",
+   "grund": "fremd",
+   "niveau": [
+    1,
+    2
+   ]
+  },
+  {
+   "woerter": [
+    "mama",
+    "papa",
+    "oma",
+    "schuh"
+   ],
+   "aus": "schuh",
+   "grund": "fremd",
+   "niveau": [
+    1,
+    2
+   ]
+  },
+  {
+   "woerter": [
+    "vater",
+    "mutter",
+    "bruder",
+    "tisch"
+   ],
+   "aus": "tisch",
+   "grund": "fremd",
+   "niveau": [
+    1,
+    2
+   ]
+  },
+  {
+   "woerter": [
+    "opa",
+    "baby",
+    "schwester",
+    "hose"
+   ],
+   "aus": "hose",
+   "grund": "fremd",
+   "niveau": [
+    1,
+    2
+   ]
+  },
+  {
+   "woerter": [
+    "tante",
+    "onkel",
+    "cousine",
+    "banane"
+   ],
+   "aus": "banane",
+   "grund": "fremd",
+   "niveau": [
+    2
+   ]
+  },
+  {
+   "woerter": [
+    "eltern",
+    "geschwister",
+    "grosseltern",
+    "fenster"
+   ],
+   "aus": "fenster",
+   "grund": "fremd",
+   "niveau": [
+    2
+   ]
+  }
+ ],
+ "gruppen": {}
+}

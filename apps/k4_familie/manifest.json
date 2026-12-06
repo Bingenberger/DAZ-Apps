@@ -1,0 +1,13 @@
+{
+  "index": true,
+  "id": "k4",
+  "file": "k4_familie.html",
+  "title": "Familie",
+  "subtitle": "Themenkiste: Familie, Verwandte, Wohnen und Feste",
+  "logik": "_kiste",
+  "inhalt": "kisten/k4.json",
+  "regal": "themen",
+  "ohneModes": [
+    "liesmach"
+  ]
+}

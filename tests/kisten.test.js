@@ -19,7 +19,7 @@ const KISTEN = fs.readdirSync(path.join(ROOT, 'daten', 'kisten')).filter(f => f.
 /* Unabhängige Referenz (eigene Tabellen, nicht aus grammatik.js) */
 const REF_ART = { nom: { best: { m: 'der', f: 'die', n: 'das', pl: 'die' }, unbest: { m: 'ein', f: 'eine', n: 'ein' }, mein: { m: 'mein', f: 'meine', n: 'mein', pl: 'meine' }, kein: { m: 'kein', f: 'keine', n: 'kein', pl: 'keine' } },
   akk: { best: { m: 'den', f: 'die', n: 'das', pl: 'die' }, unbest: { m: 'einen', f: 'eine', n: 'ein' }, mein: { m: 'meinen', f: 'meine', n: 'mein', pl: 'meine' }, kein: { m: 'keinen', f: 'keine', n: 'kein', pl: 'keine' } },
-  dat: { best: { m: 'dem', f: 'der', n: 'dem', pl: 'den' }, mein: { m: 'meinem', f: 'meiner', n: 'meinem', pl: 'meinen' } } };
+  dat: { best: { m: 'dem', f: 'der', n: 'dem', pl: 'den' }, unbest: { m: 'einem', f: 'einer', n: 'einem' }, mein: { m: 'meinem', f: 'meiner', n: 'meinem', pl: 'meinen' } } };
 const REF_PRAEP = { 'in dem': 'im', 'in das': 'ins' };
 function referenz(v, b) {
   const klammer = [];
@@ -340,6 +340,46 @@ test('k7: kein, Stoffnamen ohne Mehrzahl/ein, trinke nur Getränke, sauer/süß 
   assert.ok(k7.satzbau.N2.every(id => { const n = k7.vorlagen.find(x => x.id === id).teile.length; return n >= 4 && n <= 6; }), 'Satzbau N2: 4–6 Karten');
   for (const [x, y] of [['hunger', 'hungrig'], ['saft', 'orange'], ['orange', 'zitrone'], ['saft', 'zitrone'], ['milch', 'joghurt'], ['wasser', 'durst'], ['trinken', 'durst'],
     ['reis', 'muesli'], ['reis', 'suppe'], ['muesli', 'suppe'], ['apfel', 'tomate'], ['fleisch', 'schinken'], ['essen', 'lecker'], ['satt', 'hungrig'], ['kaese', 'butter'], ['sauer', 'zitrone'], ['kartoffel', 'ei']]) {
+    assert.ok((woerter[x].verwechselbar || []).includes(y) && (woerter[y].verwechselbar || []).includes(x), x + '/' + y);
+  }
+});
+
+test('k4: mein richtig, Nur-Mehrzahl nur mit sind/meine, älter nur Geschwister/Cousins, alt nur Oma/Opa, Vielfalt, ähnliche Bilder', () => {
+  const k4 = KISTEN.find(k => k.id === 'k4');
+  assert.ok(k4, 'daten/kisten/k4.json fehlt');
+  const NUR_PL = ['eltern', 'geschwister', 'grosseltern'], VERGLEICH = ['bruder', 'schwester', 'cousin', 'cousine', 'zwilling'];
+  for (const v of k4.vorlagen) {
+    const verb = (v.teile.find(t => t.rolle === 'verb' && t.text) || {}).text, adv = v.teile.filter(t => t.rolle === 'adv').map(t => t.text).join(' ');
+    for (const t of v.teile) {
+      if (!t.slot || !(v.slots[t.slot] || {}).nur) continue;
+      for (const id of v.slots[t.slot].nur) {
+        if (NUR_PL.includes(id)) { assert.strictEqual(t.zahl, 'pl', v.id + ': ' + id + ' nur Mehrzahl'); if (t.rolle === 'subj' || /^(ist|hat)$/.test(verb)) assert.ok(verb !== 'ist' && verb !== 'hat', v.id + ': ' + id + ' mit ' + verb); }
+        if (/älter|jünger/.test(adv)) assert.ok(VERGLEICH.includes(id), v.id + ': ' + id + ' älter/jünger als ich');
+        if (/^alt$/.test(adv)) assert.ok(['oma', 'opa'].includes(id), v.id + ': ' + id + ' ist alt');
+      }
+    }
+    for (const t of v.teile) if (t.slot && v.slots[t.slot].kiste) for (const id of NUR_PL) assert.ok((v.slots[t.slot].ohne || []).includes(id) || t.zahl === 'pl', v.id + ': kiste-Slot ohne ' + id);
+  }
+  for (const lv of ['N1', 'N2']) for (const p of k4.pakete[lv]) assert.ok(!p.includes('alt') && !p.includes('jung'), 'alt/jung nicht in Bildübungen');
+  const ref = (id, n) => { const v = k4.vorlagen.find(x => x.id === id); return referenz(v, Object.fromEntries(Object.entries(v.slots).map(([k, d]) => [k, n || d.nur[0]]))); };
+  assert.strictEqual(ref('das_ist_meine', 'mama'), 'Das ist meine Mama.');
+  assert.strictEqual(ref('das_ist_meine', 'opa'), 'Das ist mein Opa.');
+  assert.strictEqual(ref('das_sind_meine', 'eltern'), 'Das sind meine Eltern.');
+  assert.strictEqual(ref('ich_habe_zwei', 'bruder'), 'Ich habe zwei Brüder.');
+  assert.strictEqual(ref('ich_habe_zwei', 'mama'), 'Ich habe zwei Mamas.');
+  assert.strictEqual(ref('ist_aelter', 'bruder'), 'Mein Bruder ist älter als ich.');
+  assert.strictEqual(ref('heute_besuche', 'onkel'), 'Heute besuche ich meinen Onkel.');
+  assert.strictEqual(ref('wohne_bei', 'oma'), 'Ich wohne bei meiner Oma.');
+  assert.strictEqual(ref('ich_wohne_in', 'wohnung'), 'Ich wohne in einer Wohnung.');
+  assert.ok(k4.satzbau.N1.every(id => k4.vorlagen.find(x => x.id === id).teile.length === 3), 'Satzbau N1: 3 Karten');
+  assert.ok(k4.satzbau.N2.every(id => { const n = k4.vorlagen.find(x => x.id === id).teile.length; return n >= 4 && n <= 6; }), 'Satzbau N2: 4–6 Karten');
+  const alleTexte = JSON.stringify(k4.texte);
+  assert.ok(/zwei Mamas|zwei Papas|bei (der|meiner|seiner|ihrer) Oma/.test(alleTexte), 'Lesetexte zeigen eine andere Familienform');
+  assert.ok(!/(jede|eine richtige) Familie (hat|braucht|ist)/i.test(alleTexte), 'keine Aussage, wie eine Familie sein muss');
+  for (const [x, y] of [['schwester', 'tochter'], ['schwester', 'cousine'], ['tochter', 'cousine'], ['schwester', 'zwilling'], ['cousine', 'zwilling'], ['bruder', 'sohn'], ['bruder', 'cousin'], ['sohn', 'cousin'],
+    ['cousin', 'cousine'], ['tante', 'mama'], ['tante', 'mutter'], ['tante', 'tochter'], ['mama', 'tochter'], ['mutter', 'tochter'], ['onkel', 'papa'], ['onkel', 'vater'], ['onkel', 'sohn'], ['papa', 'sohn'], ['vater', 'sohn'],
+    ['familie', 'eltern'], ['familie', 'grosseltern'], ['eltern', 'grosseltern'], ['grosseltern', 'oma'], ['grosseltern', 'opa'], ['geschwister', 'bruder'], ['geschwister', 'schwester'], ['geschwister', 'zwilling'],
+    ['nachbar', 'nachbarin'], ['nachbarin', 'haus'], ['geburtstag', 'feier'], ['hochzeit', 'feier'], ['haustier', 'familie']]) {
     assert.ok((woerter[x].verwechselbar || []).includes(y) && (woerter[y].verwechselbar || []).includes(x), x + '/' + y);
   }
 });

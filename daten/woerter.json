@@ -3782,7 +3782,9 @@
    "person"
   ],
   "verwechselbar": [
-   "mutter"
+   "mutter",
+   "tante",
+   "tochter"
   ]
  },
  "papa": {
@@ -3813,7 +3815,9 @@
    "person"
   ],
   "verwechselbar": [
-   "vater"
+   "vater",
+   "onkel",
+   "sohn"
   ]
  },
  "mutter": {
@@ -3844,7 +3848,9 @@
    "person"
   ],
   "verwechselbar": [
-   "mama"
+   "mama",
+   "tante",
+   "tochter"
   ]
  },
  "vater": {
@@ -3875,7 +3881,9 @@
    "person"
   ],
   "verwechselbar": [
-   "papa"
+   "papa",
+   "onkel",
+   "sohn"
   ]
  },
  "schwester": {
@@ -3905,7 +3913,12 @@
    "belebt",
    "person"
   ],
-  "verwechselbar": []
+  "verwechselbar": [
+   "tochter",
+   "cousine",
+   "zwilling",
+   "geschwister"
+  ]
  },
  "bruder": {
   "wort": "Bruder",
@@ -3934,7 +3947,11 @@
    "belebt",
    "person"
   ],
-  "verwechselbar": []
+  "verwechselbar": [
+   "sohn",
+   "cousin",
+   "geschwister"
+  ]
  },
  "baby": {
   "wort": "Baby",
@@ -3992,7 +4009,9 @@
    "belebt",
    "person"
   ],
-  "verwechselbar": []
+  "verwechselbar": [
+   "grosseltern"
+  ]
  },
  "opa": {
   "wort": "Opa",
@@ -4021,7 +4040,9 @@
    "belebt",
    "person"
   ],
-  "verwechselbar": []
+  "verwechselbar": [
+   "grosseltern"
+  ]
  },
  "familie": {
   "wort": "Familie",
@@ -4050,7 +4071,11 @@
   "sprich": null,
   "gruppen": [],
   "merkmale": [],
-  "verwechselbar": []
+  "verwechselbar": [
+   "eltern",
+   "grosseltern",
+   "haustier"
+  ]
  },
  "eltern": {
   "wort": "Eltern",
@@ -4079,7 +4104,10 @@
    "belebt",
    "person"
   ],
-  "verwechselbar": []
+  "verwechselbar": [
+   "familie",
+   "grosseltern"
+  ]
  },
  "sohn": {
   "wort": "Sohn",
@@ -4107,7 +4135,13 @@
    "belebt",
    "person"
   ],
-  "verwechselbar": []
+  "verwechselbar": [
+   "bruder",
+   "cousin",
+   "onkel",
+   "papa",
+   "vater"
+  ]
  },
  "haus": {
   "wort": "Haus",
@@ -4134,7 +4168,9 @@
   "merkmale": [
    "ort"
   ],
-  "verwechselbar": []
+  "verwechselbar": [
+   "nachbarin"
+  ]
  },
  "wohnung": {
   "wort": "Wohnung",
@@ -4220,7 +4256,13 @@
    "belebt",
    "person"
   ],
-  "verwechselbar": []
+  "verwechselbar": [
+   "schwester",
+   "cousine",
+   "tante",
+   "mama",
+   "mutter"
+  ]
  },
  "lieben": {
   "wort": "lieben",
@@ -4330,7 +4372,11 @@
    "belebt",
    "person"
   ],
-  "verwechselbar": []
+  "verwechselbar": [
+   "mama",
+   "mutter",
+   "tochter"
+  ]
  },
  "onkel": {
   "wort": "Onkel",
@@ -4359,7 +4405,11 @@
    "belebt",
    "person"
   ],
-  "verwechselbar": []
+  "verwechselbar": [
+   "papa",
+   "vater",
+   "sohn"
+  ]
  },
  "cousin": {
   "wort": "Cousin",
@@ -4388,7 +4438,11 @@
    "belebt",
    "person"
   ],
-  "verwechselbar": []
+  "verwechselbar": [
+   "bruder",
+   "sohn",
+   "cousine"
+  ]
  },
  "cousine": {
   "wort": "Cousine",
@@ -4419,7 +4473,12 @@
    "belebt",
    "person"
   ],
-  "verwechselbar": []
+  "verwechselbar": [
+   "schwester",
+   "tochter",
+   "zwilling",
+   "cousin"
+  ]
  },
  "geschwister": {
   "wort": "Geschwister",
@@ -4450,7 +4509,11 @@
    "belebt",
    "person"
   ],
-  "verwechselbar": []
+  "verwechselbar": [
+   "bruder",
+   "schwester",
+   "zwilling"
+  ]
  },
  "grosseltern": {
   "wort": "Großeltern",
@@ -4481,7 +4544,12 @@
    "belebt",
    "person"
   ],
-  "verwechselbar": []
+  "verwechselbar": [
+   "familie",
+   "eltern",
+   "oma",
+   "opa"
+  ]
  },
  "zwilling": {
   "wort": "Zwilling",
@@ -4511,7 +4579,11 @@
    "belebt",
    "person"
   ],
-  "verwechselbar": []
+  "verwechselbar": [
+   "schwester",
+   "cousine",
+   "geschwister"
+  ]
  },
  "nachbar": {
   "wort": "Nachbar",
@@ -4540,7 +4612,9 @@
    "belebt",
    "person"
   ],
-  "verwechselbar": []
+  "verwechselbar": [
+   "nachbarin"
+  ]
  },
  "nachbarin": {
   "wort": "Nachbarin",
@@ -4572,7 +4646,10 @@
    "belebt",
    "person"
   ],
-  "verwechselbar": []
+  "verwechselbar": [
+   "nachbar",
+   "haus"
+  ]
  },
  "haustier": {
   "wort": "Haustier",
@@ -4601,7 +4678,9 @@
   "merkmale": [
    "belebt"
   ],
-  "verwechselbar": [],
+  "verwechselbar": [
+   "familie"
+  ],
   "teile": [
    "haus",
    "tier"
@@ -4658,7 +4737,9 @@
   "sprich": null,
   "gruppen": [],
   "merkmale": [],
-  "verwechselbar": []
+  "verwechselbar": [
+   "feier"
+  ]
  },
  "foto": {
   "wort": "Foto",
@@ -4715,7 +4796,9 @@
   "sprich": null,
   "gruppen": [],
   "merkmale": [],
-  "verwechselbar": []
+  "verwechselbar": [
+   "feier"
+  ]
  },
  "feier": {
   "wort": "Feier",
@@ -4741,7 +4824,10 @@
   "sprich": null,
   "gruppen": [],
   "merkmale": [],
-  "verwechselbar": []
+  "verwechselbar": [
+   "geburtstag",
+   "hochzeit"
+  ]
  },
  "kopf": {
   "wort": "Kopf",
