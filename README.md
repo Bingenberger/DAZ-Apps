@@ -24,6 +24,12 @@ Wortliste `daten/woerter.json` (339 Einträge, Kisten K0–K7) mit Anlauttabelle
 Demo-App `z0_demo` (siehe `apps/z0_demo/README.md`). Alle Tests: `./test.sh z0_demo --shots --webkit`, dazu `tests/e2e_learningview.js`,
 `tests/e2e_baukasten.js`, `tests/e2e_komponenten.js`, `tests/e2e_regal.js` (jeweils mit `--webkit`).
 
+## Stand Auftrag 12 (2026-12-06)
+
+Themenkiste **K4 Familie** (`dist/k4_familie.html`, Inhalt `daten/kisten/k4.json`): *Das ist meine Mama. Ich habe zwei Brüder.* → *Mein Bruder ist älter als ich.*,
+Lesetexte „Meine Familie“ (Noah mit zwei Mamas) und „Ein Familienfest“; verschiedene Familienformen ohne Vorgabe. Damit ist Stufe 1 vollständig.
+Tests: `./test.sh k4_familie --shots --webkit`.
+
 ## Stand Auftrag 11 (2026-12-06)
 
 Werkstatt **W8 Lese-Werkstatt** (`dist/w8_lesen.html`, siehe `apps/w8_lesen/README.md`): Wort und Bild (Blitzlesen in N2), Satz und Bild, Stimmt das?,

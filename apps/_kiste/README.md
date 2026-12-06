@@ -160,3 +160,12 @@ und werden in *Was ist das?* gewählt statt getippt (sonst wäre auch „die Tom
 - `node apps/_kiste/tasks.test.js k7_essen`: alle Übungen N1/N2.
 - `./test.sh k7_essen --shots --webkit`: alle Übungen, Satzstreifen „Ich esse ein Brot mit Käse.“, „Ich mag keinen Käse.“ (N1), Lückensatz mit *kein* und nach *mit*, Wortgruppe „Schweinefleisch (Schinken)“ abgewählt → kein Schinken in irgendeiner Übung, Nichtleser, Layout in vier Formaten.
 - [ ] Gegenlesen von `dist/texte/k7_textliste.txt` durch eine Lehrkraft (ohne *Frühstück*/*Obst*: kommen mit K8 bzw. fehlen in der Wortliste).
+
+## Abnahme K4 Familie (2026-12-06)
+
+- `node tests/kisten.test.js`: *mein* in allen Fällen (meine Mama, meinen Onkel, bei meiner Oma, meine Eltern; Referenztabelle jetzt auch mit Dativ *einem/einer*), Nur-Mehrzahl-Wörter (Eltern, Geschwister, Großeltern) nur mit *sind/meine*, *älter/jünger als ich* nur mit Geschwistern und Cousins, *alt* nur mit Oma/Opa, Lesetexte mit anderer Familienform (zwei Mamas, bei Oma und Opa wohnen), ähnliche Bilder gegenseitig verwechselbar.
+- *alt/jung* stehen nicht in den Paketen (Bilder: alter Schuh, Pflanze); *als* ist Grundwortschatz der Kisten (Satzmuster *älter als ich*).
+- `node apps/_kiste/tasks.test.js k4_familie`: alle Übungen N1/N2.
+- `./test.sh k4_familie --shots --webkit`: alle Übungen, Satzstreifen „Mein Bruder ist älter als ich.“, „Ich habe zwei …“ (N1), Lückensatz mit *mein/meine* und nach *bei*, Lesetext mit zwei Mamas, Nichtleser, Layout in vier Formaten.
+- Kisten-Logik: Artikelknöpfe brechen um, wenn vier Formen nicht in eine Zeile passen (*meinem, meiner, mein, meine*).
+- [ ] Gegenlesen der Kindertexte durch eine Lehrkraft.
