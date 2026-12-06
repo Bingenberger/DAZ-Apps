@@ -15,7 +15,7 @@
 
   /* ---------- Einstellungen und Wortvorrat ---------- */
   const einst = () => Object.assign({ kiste: 'alle', farben: true, symbole: true, silben: 'boegen' }, (LA.profiles && LA.profiles.root && LA.profiles.settings.app) || {});
-  const nomenMitBild = () => LA.woerter.liste({ wortart: 'nomen', mitBild: true });
+  const nomenMitBild = () => LA.woerter.liste({ wortart: 'nomen', mitBild: true }).filter(id => !(LA.data.manifest.teilwoerter || []).includes(id));      // DaZ K10: Teilwörter der Komposita (die Feder hat ein Bild) sind keine Bildwörter
   /** Grundvorrat je Lernweg: N1 nur Kernwortschatz (Niveau 1), N2 alle Nomen mit Bild. */
   function basis(lp) {
     const alle = nomenMitBild(), n1 = alle.filter(id => W(id).niveau === 1);

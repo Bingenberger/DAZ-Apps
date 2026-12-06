@@ -25,10 +25,21 @@ const mode = id => LA.app.modes[id];
 
 /* ---------- Wortauswahl ---------- */
 test('Manifest: genau 80 Wörter mit Bild, alle aus den Kisten K0–K7', () => {
-  const mitBild = manifest.woerter.filter(id => alle[id].bild);
+  const teil = new Set(manifest.teilwoerter || []);      // DaZ K10: Teilwörter der Komposita (die Feder hat seit K10 ein Bild) zählen nicht als Bildwörter
+  assert.deepStrictEqual([...teil].sort(), ['arbeit', 'blei', 'feder', 'hof', 'maeppchen', 'plan', 'ranzen', 'regen', 'strumpf', 'stunde', 'tier']);
+  const mitBild = manifest.woerter.filter(id => alle[id].bild && !teil.has(id));
   assert.strictEqual(mitBild.length, 80);
   for (const id of mitBild) assert.ok(alle[id].kisten.some(k => /^k[0-7]$/.test(k)), id + ' aus K0–K7');
   for (const id of manifest.woerter) assert.strictEqual(alle[id].wortart, 'nomen', id);
+});
+
+test('Final K10: Teilwörter mit Bild (die Feder) sind nie Aufgabe der Bildübungen', () => {
+  let n = 0;
+  for (const lp of LPS) for (let level = 1; level <= 7; level++) {
+    const p = W1.pool(lp, level); n += p.length;
+    assert.ok(!p.some(id => manifest.teilwoerter.includes(id)), lp + ' Stufe ' + level + ': ' + p.filter(id => manifest.teilwoerter.includes(id)));
+  }
+  assert.ok(n > 0);
 });
 
 test('Garagen je Stufe', () => {

@@ -72,6 +72,7 @@ Diese Datei wird aus den Dateiköpfen erzeugt: `python3 tools/kern_abgleich.py`.
 | `tests/bildwort_test.py` | Einbettung der BildWort-Bilder im Build (DAZ-LERNAPPS.md T1, T3.3): python3 tests/bildwort_test.py |
 | `tests/e2e_k0.js` | E2E-Test der Themenkiste K0 Arbeitsanweisungen: node tests/e2e_k0.js [--shots] [--webkit] |
 | `tests/e2e_k1.js` | E2E-Test der Themenkiste K1 Ich und du: node tests/e2e_k1.js [--shots] [--webkit] |
+| `tests/e2e_k10.js` | E2E-Test der Themenkiste K10 Tiere: node tests/e2e_k10.js [--shots] [--webkit] |
 | `tests/e2e_k2.js` | E2E-Test der Themenkiste K2 Schulsachen: node tests/e2e_k2.js [--shots] [--webkit] |
 | `tests/e2e_k3.js` | E2E-Test der Themenkiste K3 Schulhaus und Schultag: node tests/e2e_k3.js [--shots] [--webkit] |
 | `tests/e2e_k4.js` | E2E-Test der Themenkiste K4 Familie: node tests/e2e_k4.js [--shots] [--webkit] |
