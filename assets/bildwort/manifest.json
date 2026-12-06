@@ -1478,6 +1478,22 @@
   "approved": true,
   "freigabe": "2026-12-05 (Kontaktbogen)"
  },
+ "fahrrad": {
+  "id": "fahrrad",
+  "revision": "fahrrad-grund-01",
+  "word": "Fahrrad",
+  "label": "Fahrrad",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/07f2dc0cfd1e8a4f74d73862232793788fcc30938dc348c9e6055c90d56d5da7.svg",
+  "file": "fahrrad.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
  "familie": {
   "id": "familie",
   "revision": "familie-grund-01",
@@ -1886,6 +1902,22 @@
   "approved": true,
   "freigabe": "2026-12-05 (Kontaktbogen)"
  },
+ "fussball": {
+  "id": "fussball",
+  "revision": "fussball-grund-01",
+  "word": "Fußball",
+  "label": "Fußball",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/103ac7b273409497a5d1067b159170aba0308c909193aab2ffa0dbc5423adbaf.png",
+  "file": "fussball.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
  "gabel": {
   "id": "gabel",
   "revision": "gabel-kueche-01",
@@ -2038,6 +2070,22 @@
   ],
   "approved": true,
   "freigabe": "2026-12-05 (Kontaktbogen)"
+ },
+ "gewinnen": {
+  "id": "gewinnen",
+  "revision": "gewinnen-grund-01",
+  "word": "gewinnen",
+  "label": "gewinnen",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/e1e1439166995d653c0d73af57456a3bc268ab5801caf28a98ea68fe7fe167b2.png",
+  "file": "gewinnen.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
  },
  "glas": {
   "id": "glas",
@@ -3059,6 +3107,22 @@
   "approved": true,
   "freigabe": "2026-12-05 (Kontaktbogen)"
  },
+ "klettergeruest": {
+  "id": "klettergeruest",
+  "revision": "klettergeruest-grund-02",
+  "word": "Klettergerüst",
+  "label": "Klettergerüst",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/3870f954f51052a0fcb45bf4a090e6f3e889e6005703ba6c54e27359f35ac6cb.png",
+  "file": "klettergeruest.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
  "knie": {
   "id": "knie",
   "revision": "knie-grund-01",
@@ -3330,6 +3394,22 @@
   ],
   "approved": true,
   "freigabe": "2026-12-05 (Kontaktbogen)"
+ },
+ "kuschelbaer": {
+  "id": "kuschelbaer",
+  "revision": "kuschelbaer-grund-01",
+  "word": "Teddy",
+  "label": "Kuschelbär",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/114c5bf582f54e688370e06dc0b7175e833785a18442c6bc902f8d6ef44539b1.png",
+  "file": "kuschelbaer.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
  },
  "lachen": {
   "id": "lachen",
@@ -4556,6 +4636,22 @@
   "approved": true,
   "freigabe": "2026-12-05 (Kontaktbogen)"
  },
+ "puppe": {
+  "id": "puppe",
+  "revision": "puppe-grund-01",
+  "word": "Puppe",
+  "label": "Puppe",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/f498abd1c6cdedec7bd4e7f6770e98163e47b1d0726e66df5294eb37d54d76ea.svg",
+  "file": "puppe.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
  "pyjama": {
   "id": "pyjama",
   "revision": "pyjama-grund-01",
@@ -4743,6 +4839,22 @@
   "approved": true,
   "freigabe": "2026-12-05 (Kontaktbogen)"
  },
+ "roller": {
+  "id": "roller",
+  "revision": "roller-grund-01",
+  "word": "Roller",
+  "label": "Roller",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/3bae2ce8a2b94b2a4c5e30b04530255f5f462590d21d40da97c8941dde70f7e3.png",
+  "file": "roller.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
  "rosa": {
   "id": "rosa",
   "revision": "rosa-abgeleitet-01",
@@ -4829,6 +4941,22 @@
   "approved": true,
   "freigabe": "2026-12-06 (Kontaktbogen)"
  },
+ "rutsche": {
+  "id": "rutsche",
+  "revision": "rutsche-grund-01",
+  "word": "Rutsche",
+  "label": "Rutsche",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/775d99ef73f7ff2b9f92f98350dcfae33c89ec99f3df9e637b95f2db18220a7f.svg",
+  "file": "rutsche.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
  "saft": {
   "id": "saft",
   "revision": "saft-kueche-01",
@@ -4896,6 +5024,22 @@
   ],
   "approved": true,
   "freigabe": "2026-12-05 (Kontaktbogen)"
+ },
+ "sandkasten": {
+  "id": "sandkasten",
+  "revision": "sandkasten-grund-02",
+  "word": "Sandkasten",
+  "label": "Sandkasten",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/e2ae9a83a19d61f62570ebc25c923fafe9909c16c0112c231eb295c47d01294a.png",
+  "file": "sandkasten.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
  },
  "satt": {
   "id": "satt",
@@ -4981,6 +5125,22 @@
   ],
   "approved": true,
   "freigabe": "2026-12-05 (Kontaktbogen)"
+ },
+ "schaukel": {
+  "id": "schaukel",
+  "revision": "schaukel-grund-01",
+  "word": "Schaukel",
+  "label": "Schaukel",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/255fe79302e9d4d4cfeb1bd9a3bb5aacf135d79a8af95edb2a4bcf1ac929377e.svg",
+  "file": "schaukel.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
  },
  "schinken": {
   "id": "schinken",
@@ -5627,6 +5787,22 @@
   ],
   "approved": true,
   "freigabe": "2026-12-05 (Kontaktbogen)"
+ },
+ "spielplatz": {
+  "id": "spielplatz",
+  "revision": "spielplatz-grund-01",
+  "word": "Spielplatz",
+  "label": "Spielplatz",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/f44cbed11c2afcfeed674308db45c556310cb9fe181fe9aaa0200924f88f7a7e.svg",
+  "file": "spielplatz.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
  },
  "spitzer": {
   "id": "spitzer",
@@ -6478,6 +6654,38 @@
   "approved": true,
   "freigabe": "2026-12-05 (Kontaktbogen)"
  },
+ "verlieren": {
+  "id": "verlieren",
+  "revision": "verlieren-grund-01",
+  "word": "verlieren",
+  "label": "verlieren",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/851f40d43b5dfecc73b4b180ee4bea6b11204d485e25ef184d923557284d4e38.svg",
+  "file": "verlieren.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "verstecken": {
+  "id": "verstecken",
+  "revision": "verstecken-grund-01",
+  "word": "verstecken",
+  "label": "verstecken",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/ca6f7bd115f28951d74f6b5f4cbd20084018cfb30a8e2dce959dc133af6c75c8.png",
+  "file": "verstecken.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
  "viereck": {
   "id": "viereck",
   "revision": "viereck-grund-01",
@@ -6783,6 +6991,22 @@
   ],
   "approved": true,
   "freigabe": "2026-12-06 (Kontaktbogen)"
+ },
+ "wuerfeln": {
+  "id": "wuerfeln",
+  "revision": "wuerfeln-grund-01",
+  "word": "Würfel",
+  "label": "würfeln",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/e0ac5d73986885fa76218e0433df1a9d4960f5ef255857d8c6a4fd2dd2d7c5de.png",
+  "file": "wuerfeln.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
  },
  "wuetend": {
   "id": "wuetend",
