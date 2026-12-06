@@ -863,7 +863,8 @@
   "changes": [
    "in WebP 128 px umgewandelt"
   ],
-  "approved": false
+  "approved": true,
+  "freigabe": "2026-12-06 (Kontaktbogen)"
  },
  "brille": {
   "id": "brille",
@@ -1151,7 +1152,8 @@
   "changes": [
    "in WebP 128 px umgewandelt"
   ],
-  "approved": false
+  "approved": true,
+  "freigabe": "2026-12-06 (Kontaktbogen)"
  },
  "dreieck": {
   "id": "dreieck",
@@ -1167,7 +1169,8 @@
   "changes": [
    "in WebP 128 px umgewandelt"
   ],
-  "approved": false
+  "approved": true,
+  "freigabe": "2026-12-06 (Kontaktbogen)"
  },
  "duenn": {
   "id": "duenn",
@@ -1183,7 +1186,8 @@
   "changes": [
    "in WebP 128 px umgewandelt"
   ],
-  "approved": false
+  "approved": true,
+  "freigabe": "2026-12-06 (Kontaktbogen)"
  },
  "durstig": {
   "id": "durstig",
@@ -1490,38 +1494,6 @@
   ],
   "approved": true,
   "freigabe": "2026-12-05 (Kontaktbogen)"
- },
- "farbkarte-lila": {
-  "id": "farbkarte-lila",
-  "revision": "farbkarte-lila-grund-01",
-  "word": "lila",
-  "label": "lila",
-  "license": "CC-BY-4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
-  "attribution": "symbole.urff.app",
-  "source": "https://symbole.urff.app",
-  "imageUrl": "https://bilder.bildwort.app/images/a773bd000b6031af4f0b742bc9839d7fe3d7f27f7380fbc2923e203f58f30d72.png",
-  "file": "farbkarte-lila.webp",
-  "changes": [
-   "in WebP 128 px umgewandelt"
-  ],
-  "approved": false
- },
- "farbkarte-rosa": {
-  "id": "farbkarte-rosa",
-  "revision": "farbkarte-rosa-grund-01",
-  "word": "rosa",
-  "label": "rosa",
-  "license": "CC-BY-4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
-  "attribution": "symbole.urff.app",
-  "source": "https://symbole.urff.app",
-  "imageUrl": "https://bilder.bildwort.app/images/41e6381a9770e895983941b1be7735a482c2a9d579004f711c9a5aec99933eac.png",
-  "file": "farbkarte-rosa.webp",
-  "changes": [
-   "in WebP 128 px umgewandelt"
-  ],
-  "approved": false
  },
  "feder": {
   "id": "feder",
@@ -2115,7 +2087,8 @@
   "changes": [
    "in WebP 128 px umgewandelt"
   ],
-  "approved": false
+  "approved": true,
+  "freigabe": "2026-12-06 (Kontaktbogen)"
  },
  "groesse": {
   "id": "groesse",
@@ -3253,7 +3226,8 @@
   "changes": [
    "in WebP 128 px umgewandelt"
   ],
-  "approved": false
+  "approved": true,
+  "freigabe": "2026-12-06 (Kontaktbogen)"
  },
  "kueche": {
   "id": "kueche",
@@ -3303,7 +3277,8 @@
   "changes": [
    "in WebP 128 px umgewandelt"
   ],
-  "approved": false
+  "approved": true,
+  "freigabe": "2026-12-06 (Kontaktbogen)"
  },
  "kuh": {
   "id": "kuh",
@@ -3523,7 +3498,8 @@
   "changes": [
    "in WebP 128 px umgewandelt"
   ],
-  "approved": false
+  "approved": true,
+  "freigabe": "2026-12-06 (Kontaktbogen)"
  },
  "leise": {
   "id": "leise",
@@ -3609,6 +3585,24 @@
   ],
   "approved": true,
   "freigabe": "2026-12-05 (Kontaktbogen)"
+ },
+ "lila": {
+  "id": "lila",
+  "revision": "lila-abgeleitet-01",
+  "word": "lila",
+  "label": "lila",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/a77194842139ce19d0baa474c6f6f91d8697127dce06318507a8a4afbc1904c4.png",
+  "file": "lila.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt",
+   "abgeleitet vom Bild „rot“: rote Fläche in #9B3FD1 umgefärbt"
+  ],
+  "approved": true,
+  "freigabe": "2026-12-06 (Kontaktbogen)"
  },
  "lineal": {
   "id": "lineal",
@@ -4644,7 +4638,8 @@
   "changes": [
    "in WebP 128 px umgewandelt"
   ],
-  "approved": false
+  "approved": true,
+  "freigabe": "2026-12-06 (Kontaktbogen)"
  },
  "regal": {
   "id": "regal",
@@ -4747,6 +4742,24 @@
   ],
   "approved": true,
   "freigabe": "2026-12-05 (Kontaktbogen)"
+ },
+ "rosa": {
+  "id": "rosa",
+  "revision": "rosa-abgeleitet-01",
+  "word": "rosa",
+  "label": "rosa",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/a77194842139ce19d0baa474c6f6f91d8697127dce06318507a8a4afbc1904c4.png",
+  "file": "rosa.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt",
+   "abgeleitet vom Bild „rot“: rote Fläche in #FF9CC6 umgefärbt"
+  ],
+  "approved": true,
+  "freigabe": "2026-12-06 (Kontaktbogen)"
  },
  "rose": {
   "id": "rose",
@@ -5357,7 +5370,8 @@
   "changes": [
    "in WebP 128 px umgewandelt"
   ],
-  "approved": false
+  "approved": true,
+  "freigabe": "2026-12-06 (Kontaktbogen)"
  },
  "schwester": {
   "id": "schwester",
@@ -6478,7 +6492,8 @@
   "changes": [
    "in WebP 128 px umgewandelt"
   ],
-  "approved": false
+  "approved": true,
+  "freigabe": "2026-12-06 (Kontaktbogen)"
  },
  "vogel": {
   "id": "vogel",
@@ -6766,7 +6781,8 @@
   "changes": [
    "in WebP 128 px umgewandelt"
   ],
-  "approved": false
+  "approved": true,
+  "freigabe": "2026-12-06 (Kontaktbogen)"
  },
  "wuetend": {
   "id": "wuetend",

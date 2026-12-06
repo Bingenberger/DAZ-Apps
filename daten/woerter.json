@@ -11337,8 +11337,6 @@
   "verwechselbar": [
    "eckig",
    "blau",
-   "lila",
-   "rosa",
    "rechteck"
   ]
  },
@@ -11395,8 +11393,6 @@
   "gruppen": [],
   "merkmale": [],
   "verwechselbar": [
-   "lila",
-   "rosa",
    "viereck"
   ]
  },
@@ -11427,11 +11423,8 @@
   ],
   "niveau": 2,
   "haeufigkeit": 3,
-  "bild": "farbkarte-lila",
-  "verwechselbar": [
-   "viereck",
-   "rechteck"
-  ]
+  "bild": "lila",
+  "verwechselbar": []
  },
  "rosa": {
   "wort": "rosa",
@@ -11446,11 +11439,8 @@
   ],
   "niveau": 2,
   "haeufigkeit": 3,
-  "bild": "farbkarte-rosa",
-  "verwechselbar": [
-   "viereck",
-   "rechteck"
-  ]
+  "bild": "rosa",
+  "verwechselbar": []
  },
  "grau": {
   "wort": "grau",
