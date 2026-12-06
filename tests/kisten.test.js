@@ -497,11 +497,12 @@ test('k10: sinnvolle Kombinationen, schwache Nomen nur im Nominativ, ähnliche B
   assert.ok(nur('im_wald').every(id => ['igel', 'fuchs', 'eichhoernchen'].includes(id)), 'Waldtiere');
   assert.ok(nur('im_zoo').every(id => ['elefant', 'loewe', 'affe'].includes(id)), 'Zootiere');
   assert.deepStrictEqual(nur('hund_bellt'), ['hund']);
+  assert.ok((k10.vorlagen.find(x => x.id === 'das_ist').slots.n.ohne || []).includes('fell'), 'Final K10: nie „Das ist ein Fell.“ zum Bild eines Tiers mit Fell');
   assert.strictEqual(k10.vorlagen.find(x => x.id === 'kann_schwimmen').teile.slice(-1)[0].rolle, 'verb2', 'Satzklammer: schwimmen am Ende');
   assert.ok(k10.pakete.N1.flat().some(id => woerter[id].wortart === 'verb'), 'N1 mit Verb');
   assert.ok(k10.satzbau.N1.every(id => k10.vorlagen.find(x => x.id === id).teile.length === 3), 'Satzbau N1: 3 Karten');
   assert.ok(k10.satzbau.N2.every(id => { const n = k10.vorlagen.find(x => x.id === id).teile.length; return n >= 4 && n <= 6; }), 'Satzbau N2: 4–6 Karten');
-  for (const [x, y] of [['hund', 'bellen'], ['hund', 'fell'], ['schaf', 'fell'], ['hase', 'fressen'], ['vogel', 'fliegen'], ['vogel', 'feder'], ['fliegen', 'feder'], ['vogel', 'huhn'], ['huhn', 'bauernhof'], ['fisch', 'schwimmen']])
+  for (const [x, y] of [['hund', 'bellen'], ['hund', 'fell'], ['schaf', 'fell'], ['hase', 'fressen'], ['vogel', 'fliegen'], ['vogel', 'feder'], ['fliegen', 'feder'], ['vogel', 'huhn'], ['huhn', 'bauernhof'], ['fisch', 'schwimmen'], ['igel', 'fell']])      // Final K10: Fell-Bild wirkt wie ein Igel
     assert.ok((woerter[x].verwechselbar || []).includes(y) && (woerter[y].verwechselbar || []).includes(x), x + '/' + y);
 });
 

@@ -10918,7 +10918,9 @@
   "merkmale": [
    "belebt"
   ],
-  "verwechselbar": []
+  "verwechselbar": [
+   "fell"
+  ]
  },
  "fuchs": {
   "wort": "Fuchs",
@@ -11089,7 +11091,8 @@
   "merkmale": [],
   "verwechselbar": [
    "hund",
-   "schaf"
+   "schaf",
+   "igel"
   ]
  },
  "schnecke": {

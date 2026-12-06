@@ -87,7 +87,10 @@
    "slots": {
     "n": {
      "wortart": "nomen",
-     "kiste": true
+     "kiste": true,
+     "ohne": [
+      "fell"
+     ]
     }
    }
   },
