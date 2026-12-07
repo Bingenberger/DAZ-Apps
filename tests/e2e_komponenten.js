@@ -203,6 +203,12 @@ async function tastatur(page) {
   eq(await page.evaluate(() => kb.text), 'Ich bin. Da!', 'physische Leertaste und Satzzeichen');
   await page.evaluate(() => { kb.clear(); kb.type('Der Ball', true); });
   eq(await page.locator('.kb-display').innerText(), 'Der Ball', 'Leerzeichen in der Anzeige');
+  await page.evaluate(() => { const b = document.createElement('button'); b.id = 'aussen'; b.textContent = 'Fertig'; window.geklickt = 0; b.onclick = () => window.geklickt++; document.getElementById('app').append(b); kb.clear(); });
+  await page.locator('#aussen').focus(); await page.keyboard.press(' ');
+  eq(await page.evaluate(() => [kb.text, window.geklickt]), ['', 1], 'Leertaste auf einem Knopf außerhalb der Tastatur bedient den Knopf');
+  await page.evaluate(() => { window.leer = 0; kb.opts.onBackLeer = () => window.leer++; kb.clear(); });
+  await page.locator('.kb-back').click();
+  eq(await page.evaluate(() => window.leer), 1, 'onBackLeer bei ⌫ ohne Text');
   await neu({ layout: 'abc' });
   eq(await page.locator('.kb-space, .kb-punkt').count(), 0, 'ohne Optionen keine Leertaste, keine Satzzeichen');
   await page.keyboard.type('a b.');

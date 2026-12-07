@@ -1,6 +1,6 @@
 /* DaZ: neu – Bildschirmtastatur (DAZ-LERNAPPS.md D3 Schreiben, T4).
    const kb = new LA.Keyboard(host, { layout: 'anlaut'|'abc'|'vorgabe', buchstaben, ablenker, gross: 'auto'|'immer', ersterGross, maxLen: 20, leertaste, satzzeichen, onInput(text), onOk(text) });
-   DaZ W9: leertaste (Taste ␣) und satzzeichen (. ! ? ,) für freie Sätze; ohne diese Optionen tippt auch die physische Tastatur nur Buchstaben.
+   DaZ W9: leertaste (Taste ␣) und satzzeichen (. ! ? ,) für freie Sätze; ohne diese Optionen tippt auch die physische Tastatur nur Buchstaben; onBackLeer() bei ⌫ ohne Text.
    anlaut: Buchstaben mit kleinem Bild aus LA_DATA.anlaute (dazu Sch, Ch, Ei, Au, Eu); abc: QWERTZ und Zeile ä ö ü ß; vorgabe: nur die Buchstaben
    des Zielworts und `ablenker` weitere, gemischt. ⇧ schaltet für einen Buchstaben auf groß; ersterGross belegt den ersten Buchstaben groß vor.
    Kein input/textarea: auf dem Tablet öffnet sich keine Systemtastatur, nichts wird automatisch korrigiert. Physische Tastatur tippt mit. */
@@ -113,7 +113,8 @@
       this._changed();
     }
     back() {
-      if (this.locked || !this.text) return;
+      if (this.locked) return;
+      if (!this.text) { if (this.opts.onBackLeer) this.opts.onBackLeer(); return; }      // DaZ W9: ⌫ ohne Text (z. B. zur vorigen Silbe)
       this.text = this.text.slice(0, -1);
       this._changed();
     }
@@ -131,7 +132,7 @@
       if (this.locked || !this.el.isConnected || e.ctrlKey || e.metaKey || e.altKey) return;
       if (e.target && e.target.closest && e.target.closest('input, textarea, select, .dialog')) return;
       if (BUCHSTABE.test(e.key)) { e.preventDefault(); this.type(this.opts.gross === 'immer' ? e.key.toUpperCase() : e.key, true); }
-      else if (e.key === ' ' && this.opts.leertaste) { e.preventDefault(); this.type(' ', true); }      // DaZ W9
+      else if (e.key === ' ' && this.opts.leertaste && !(e.target && e.target.closest && e.target.closest('button') && !this.el.contains(e.target))) { e.preventDefault(); this.type(' ', true); }      // DaZ W9: Leertaste auf einem Knopf außerhalb der Tastatur bedient den Knopf
       else if (SATZZEICHEN.includes(e.key) && this.opts.satzzeichen) { e.preventDefault(); this.type(e.key, true); }
       else if (e.key === 'Backspace') { e.preventDefault(); this.back(); }
       else if (e.key === 'Enter' && !(e.target && e.target.closest && e.target.closest('button'))) { e.preventDefault(); this.ok(); }

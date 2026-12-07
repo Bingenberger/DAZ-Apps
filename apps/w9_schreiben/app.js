@@ -138,7 +138,11 @@
       const zeige = jetzt => cur.kaesten.forEach((k, i) => { k.textContent = i < fertig.length ? fertig[i] : i === fertig.length ? jetzt || '' : ''; k.classList.toggle('is-jetzt', i === fertig.length); });
       const erster = ctx.lp === 'F' && !grossModus() && W(task.data.id).wortart === 'nomen';      // N1: erste Silbe des Nomens groß vorbelegt
       const inp = tastatur(entry, task, submit, ctx, {
-        kb: { ersterGross: erster, onInput: tx => zeige(tx), onOk: tx => {
+        kb: { ersterGross: erster, onInput: tx => zeige(tx), onBackLeer: () => {      // ⌫ im leeren Kasten: vorige Silbe wieder bearbeiten
+          if (!fertig.length) return;
+          const vorige = fertig.pop(); if (!fertig.length) cur.kb.opts.ersterGross = erster;
+          cur.kb.type(vorige, true); zeige(vorige);
+        }, onOk: tx => {
           if (!tx) return;
           fertig.push(tx); cur.kb.opts.ersterGross = false; cur.kb.clear();
           if (fertig.length < task.data.silben.length) { zeige(''); return; }
@@ -196,9 +200,9 @@
   /* ---------- 4 Sätze nach Muster (S4): Bild wählen → Wort schreiben („Das ist ein Ball.“) ---------- */
   const musterVorne = (task, id) => W9.musterSatz(task.data.frame, id).vorne;
   const muster = {
-    pool: (level, lp) => W9.FRAMES.flatMap(f => W9.musterNomen(lp).map(id => f.id + '|' + id)),
+    pool: (level, lp) => W9.musterPaare(lp),
     make(keim, level, lp, rng) {
-      const [frame, id] = keim.split('|'), andere = rng.shuffle(W9.musterNomen(lp).filter(x => x !== id)).slice(0, 2), s = W9.musterSatz(frame, id);
+      const [frame, id] = keim.split('|'), andere = rng.shuffle(W9.musterNomen(lp).filter(x => x !== id && W9.passtZuFrame(frame, x))).slice(0, 2), s = W9.musterSatz(frame, id);
       return { key: 'muster:' + keim, kind: 'muster', answerType: 'component', wide: true, level, prompt: t('p.muster'), spoken: t('p.muster'),
         solution: id + '|' + (grossModus() ? s.wort.toUpperCase() : s.wort), loesung: s.satz, data: { frame, bilder: [id].concat(andere), woerter: [id].concat(andere) }, meta: { competence: 'saetze' },
         hints: hinweise(t('h1.muster'), s.satz) };
@@ -220,6 +224,8 @@
         cur.gewaehlt = id;
         cur.bildReihe.querySelectorAll('button').forEach(x => x.classList.toggle('is-gewaehlt', x === b));
         cur.zeile.textContent = musterVorne(task, id) + ' ___.';
+        task.hints[1].text = t('h2', { loesung: W9.musterSatz(task.data.frame, id).satz });      // Hilfe 2 und Lösung zum gewählten Bild (D3.8)
+        task.hints[1].spoken = task.hints[1].text;
         if (cur.kb) { cur.kb.el.hidden = false; }
         sprich(musterVorne(task, id) + ' ' + label(id).split(' ').pop());
       }
@@ -228,7 +234,7 @@
     input(entry, task, submit, ctx) {
       const zeige = tx => { if (cur.gewaehlt) cur.zeile.textContent = musterVorne(task, cur.gewaehlt) + ' ' + (tx || '___') + '.'; };
       const inp = tastatur(entry, task, submit, ctx, { kb: { onInput: zeige, ersterGross: !grossModus() && ctx.lp === 'F' }, collect: tx => (cur.gewaehlt || '') + '|' + tx, ziel: () => wort(cur.gewaehlt || task.data.bilder[0]),
-        solutionText: tk => tk.solution.split('|')[1], onSolution: tk => { const id = tk.solution.split('|')[0]; cur.waehle(id, cur.bildReihe.querySelector('[data-wahl="' + id + '"]')); zeige(tk.solution.split('|')[1]); } });
+        solutionText: tk => wort(cur.gewaehlt || tk.data.bilder[0]), onSolution: tk => { const id = cur.gewaehlt || tk.data.bilder[0]; cur.waehle(id, cur.bildReihe.querySelector('[data-wahl="' + id + '"]')); zeige(wort(id)); } });
       cur.kb.el.hidden = true;
       return Object.assign({}, inp, { lock: () => { inp.lock(); cur.gesperrt = true; cur.bildReihe.querySelectorAll('button').forEach(b => { b.disabled = true; }); } });
     },
@@ -236,7 +242,7 @@
       if (hint.action !== 'h1') return;
       const id = cur.gewaehlt || task.data.bilder[0];
       sprich(label(id));
-      cur.zeile.textContent = musterVorne(task, id) + ' ' + wort(id).charAt(0) + '… .';
+      cur.zeile.textContent = musterVorne(task, id) + ' ' + wort(id).charAt(0) + '….';
     }
   };
 

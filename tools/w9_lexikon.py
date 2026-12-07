@@ -23,7 +23,9 @@ bin bist ist sind seid war waren hat habe hast haben hatte kann kannst können w
 und oder aber denn dann danach zuerst später am ende im in ins an auf aus bei mit nach von vor zu zum zur über unter neben hinter zwischen durch für ohne um
 nicht auch sehr gern gerne heute morgen gestern jetzt immer oft nie da hier dort was wer wie wo wann warum ja nein noch schon nur viel viele alle alles
 toll schön lecker lieb liebe lieber lustig super gut prima klein groß neu alt so mehr etwas nichts
-hallo tschüss danke bitte ab mit los raus rein herum zusammen ganz wieder Ende Mama Papa Oma Opa Lieblingstier Lieblingsfarbe Schultasche Winter Sommer""".split()
+hallo tschüss danke bitte ab mit los raus rein herum zusammen ganz wieder Ende Mama Papa Oma Opa Lieblingstier Lieblingsfarbe Schultasche Winter Sommer
+beide beiden Hause Kino Garten Wetter Zoo Park Wald Stadt Dorf Ferien Freundin Freunde Brötchen Fußball Schwimmbad Bauernhof sonnig windig
+liebsten meisten raus draußen eins zwei drei vier fünf sechs sieben acht neun zehn elf zwölf rennen renne rennst rennt wohne wohnst wohnt fahre fährst fährt""".split()
 
 
 def formen(e: dict) -> list[str]:

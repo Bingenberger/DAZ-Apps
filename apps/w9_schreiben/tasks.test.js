@@ -61,7 +61,7 @@ test('Rechtschreib-Tricks: falsche Schreibung nie richtig und nie ein Wort; Verl
   assert.deepStrictEqual(W9.TRICKS, ['auslaut', 'gross', 'ie', 'spst', 'doppel']);
   const t = W9.trick('auslaut', 'hund');
   assert.deepStrictEqual([t.richtig, t.falsch, t.code, t.probe], ['Hund', 'Hunt', 'RS_AUSLAUT', 'Hunde']);
-  assert.deepStrictEqual([W9.trick('gross', 'ball').falsch, W9.trick('gross', 'spielen').falsch, W9.trick('gross', 'spielen').richtig], ['ball', 'Spielen', 'spielen']);
+  assert.strictEqual(W9.trick('gross', 'ball').falsch, 'ball');
   assert.strictEqual(W9.trick('ie', 'spiegel').falsch, 'Spigel');
   assert.strictEqual(W9.trick('spst', 'stift').falsch, 'Schtift');
   assert.strictEqual(W9.trick('doppel', 'ball').falsch, 'Bal');
@@ -137,6 +137,30 @@ test('Mappe: Eintrag mit Titel, Text, Datum; höchstens 40 Einträge; nie in SCO
   assert.strictEqual(pd.mappe[39].titel, 'T44');
   assert.ok(/^\d{4}-\d\d-\d\d$/.test(pd.mappe[0].datum));
   assert.ok(!LA.scorm.pack(pd, 'F', manifest).includes('Äpfel'));
+});
+
+test('Review: Satzmuster ohne n-Deklination im Akkusativ (kein „einen Hase“); Paare nur grammatisch', () => {
+  for (const lp of ['F', 'S']) for (const k of W9.musterPaare(lp)) {
+    const [f, id] = k.split('|');
+    assert.ok(!(W9.FRAMES.find(x => x.id === f).kasus === 'akk' && W9.SCHWACH.includes(id)), k);
+  }
+  assert.ok(W9.musterPaare('S').includes('das|hase'));
+});
+
+test('Review: Textprüfung fragt nie bei richtigen Sätzen, Namen und eigenen Karten der App', () => {
+  const saetze = ['Ich gehe nach Hause.', 'Im Garten spiele ich.', 'Das Wetter ist schön.', 'Ich bin sieben.', 'Wir gehen ins Kino.', 'Heute ist es sonnig.',
+    'Ich esse ein Brötchen.', 'Ich wünsche mir einen Ball.', 'Ich renne schnell.', 'Ich wohne in Berlin.', 'Leila und Bello spielen.', 'Am Ende lachen beide.', 'Wir fahren in die Türkei.'];
+  for (const tx of W9.TEXTE) for (const [k, sl] of Object.entries(tx.slots)) for (const c of W9.karten(sl)) saetze.push(W9.fuelle(tx, Object.fromEntries(Object.keys(tx.slots).map(x => [x, x === k ? c : W9.karten(tx.slots[x])[0]]))));
+  for (const g of W9.GESCHICHTEN) g.gelaender.forEach((gl, i) => gl.forEach(p => saetze.push(W9.anfaenge(g.bilder.length)[i] + ' ' + p + '.')));
+  for (const f of W9.FRAMES) for (const id of W9.musterNomen('S')) saetze.push(W9.musterSatz(f.id, id).satz);
+  for (const s of saetze) assert.deepStrictEqual(W9.pruefeText(s).woerter.filter(w => w.frage).map(w => w.text + '→' + w.frage), [], s);
+  assert.deepStrictEqual(W9.pruefeText('Der Hunt bellt.').woerter.filter(w => w.frage).map(w => w.frage), ['Hund']);
+});
+
+test('Review: Großschreibung-Trick nur mit Nomen; Hilfe ohne Lösung; Anlaut nicht bei V (klingt wie f); bei ä nie e als Ablenker', () => {
+  for (const id of W9.trickWoerter('gross')) assert.strictEqual(alle[id].wortart, 'nomen', id);
+  assert.strictEqual(W9.anlaut('vogel'), null);
+  assert.ok(!W9.luecke('kaese').ablenker.includes('e'));
 });
 
 if (fs.existsSync(path.join(__dirname, 'app.js'))) require('./app.tests.js')(test, { LA, W9, alle, manifest, CODES, assert });

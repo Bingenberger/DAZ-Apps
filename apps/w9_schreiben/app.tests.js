@@ -76,12 +76,12 @@ module.exports = function (test, { LA, W9, alle, manifest, CODES, assert }) {
     assert.strictEqual(M.muster.check(tk, 'ball|Ball').ok, true);
   });
 
-  test('Rechtschreib-Tricks: zwei Schreibweisen, Code des Tricks (Hunt → RS_AUSLAUT, Bal → RS_DOPPEL); Hilfe nennt den Trick (Hunde, der Ball)', () => {
+  test('Rechtschreib-Tricks: zwei Schreibweisen, Code des Tricks (Hunt → RS_AUSLAUT, Bal → RS_DOPPEL); Hilfe nennt den Trick (Hunde, Artikelprobe)', () => {
     const a = M.tricks.make('auslaut|hund', 5, 'S', LA.rng.mulberry32(1));
     assert.deepStrictEqual(a.data.choices.slice().sort(), ['Hund', 'Hunt']);
     assert.strictEqual(M.tricks.check(a, 'Hunt').errorCode, 'RS_AUSLAUT');
     assert.ok(a.hints[0].text.includes('Hunde'));
-    assert.ok(M.tricks.make('gross|ball', 5, 'S', LA.rng.mulberry32(1)).hints[0].text.includes('der Ball'));
+    assert.ok(M.tricks.make('gross|ball', 5, 'S', LA.rng.mulberry32(1)).hints[0].text.startsWith('Artikelprobe'));
     assert.strictEqual(M.tricks.check(M.tricks.make('doppel|ball', 5, 'S', LA.rng.mulberry32(1)), 'Bal').errorCode, 'RS_DOPPEL');
     const arten = new Set(), rng = LA.rng.mulberry32(7);
     for (let i = 0; i < 60; i++) arten.add(M.tricks.generate(5, 'S', rng).data.art);
@@ -93,6 +93,13 @@ module.exports = function (test, { LA, W9, alle, manifest, CODES, assert }) {
     void doc;
     assert.deepStrictEqual(LA.app.W9.mappeZeilen({ mappe: [{ titel: 'Ich mag …', datum: '2026-12-07', text: 'Ich mag Äpfel.', art: 'mustertext' }] }), [['Ich mag … (2026-12-07)', 'Ich mag Äpfel.']]);
     assert.deepStrictEqual(LA.app.W9.mappeZeilen({}), []);
+  });
+
+  test('Review: Sätze nach Muster – im Akkusativ nie Hase/Affe unter den Bildern; Hilfe 1 ohne Leerzeichen vor dem Punkt; Trick-Hilfe ohne Lösung', () => {
+    const rng = LA.rng.mulberry32(21);
+    for (let i = 0; i < 300; i++) { const tk = M.muster.generate(4, 'S', rng); if (tk.data.frame !== 'das') assert.ok(!tk.data.bilder.some(id => W9.SCHWACH.includes(id)), tk.key); }
+    const tr = M.tricks.make('gross|ball', 5, 'S', LA.rng.mulberry32(1));
+    assert.ok(!tr.hints[0].text.includes('der Ball') && !/\s$/.test(tr.hints[0].text), tr.hints[0].text);
   });
 
   test('Texte: alle Schlüssel aus app.js vorhanden', () => {

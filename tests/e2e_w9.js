@@ -23,7 +23,7 @@ const weiter = page => page.locator('.confirm-box .btn-go').click();
 /** Text über die Bildschirmtastatur tippen (⇧ für Großbuchstaben), vorher leeren; ok: Fertig-Taste. */
 async function tippe(page, text, okDruecken, scope) {
   const s = scope || '.entry';
-  await page.evaluate(sc => { const b = document.querySelector(sc + ' .kb-back'); for (let i = 0; i < 60; i++) b.click(); }, s);
+  await page.evaluate(sc => { const b = document.querySelector(sc + ' .kb-back'), d = document.querySelector(sc + ' .kb-display'); for (let i = 0; i < 60 && d.innerText.trim(); i++) b.click(); }, s);
   for (const c of text) {
     if (c === ' ') { await page.locator(s + ' .kb-space').click(); continue; }
     if ('.!?,'.includes(c)) { await page.locator(s + ' .kb-punkt[data-k="' + c + '"]').click(); continue; }
@@ -147,6 +147,27 @@ async function run(browser, name) {
   eq(await fehler(page), ['RS_LAUTGETREU'], 'Code RS_LAUTGETREU');
   ok(await page.locator('.kb-ch.is-stelle').count() >= 1, 'Stelle orange markiert');
   if (full) await shotAll(page, 'merkwort_lautgetreu');
+
+  section('Silben schreiben: ⌫ im leeren Kasten holt die vorige Silbe zurück');
+  await amStart(page, '?profil=n2&modus=silben&stufe=2');
+  t = await task(page);
+  await tippe(page, t.data.silben[0] + 'x');
+  eq(await page.locator('.w9-silbe').first().innerText(), t.data.silben[0] + 'x', 'erste Silbe (mit Tippfehler) bestätigt');
+  await page.locator('.entry .kb-back').click();
+  eq(await page.evaluate(() => document.querySelector('.entry .kb-display').innerText.trim()), t.data.silben[0] + 'x', 'vorige Silbe wieder in der Anzeige');
+  await page.locator('.entry .kb-back').click();
+  await page.locator('.entry .kb-ok').click();
+  for (const sl of t.data.silben.slice(1)) await tippe(page, sl);
+  eq(await page.locator('.bubble').getAttribute('data-kind'), 'ok', 'korrigiert → richtig');
+
+  section('Sätze nach Muster: Hilfe 2 und Lösung zum gewählten Bild');
+  await amStart(page, '?profil=n1&modus=muster&stufe=4');
+  t = await task(page);
+  const zweites = t.data.bilder[1], wort2 = await page.evaluate(id => LA.woerter.get(id).wort, zweites);
+  await page.locator('.w9-musterbild[data-wahl="' + zweites + '"]').click();
+  for (let i = 0; i < 3; i++) await tippe(page, falschVon(wort2));
+  ok((await bubble(page)).includes(wort2 + '.'), 'Hilfe 2 nennt das gewählte Wort (' + (await bubble(page)) + ')');
+  eq(await page.evaluate(() => document.querySelector('.entry .kb-display').innerText.trim()), wort2, 'Lösung zeigt das gewählte Wort');
 
   section('Text nach Mustertext: lesen, Stellen füllen, „Meinst du …?“, Mappe');
   await zurStart(page, 'Mia');
