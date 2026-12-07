@@ -7020,7 +7020,8 @@
   ],
   "kisten": [
    "k7",
-   "w4"
+   "w4",
+   "k17"
   ],
   "niveau": 1,
   "haeufigkeit": 1,
@@ -7053,7 +7054,8 @@
    "nen"
   ],
   "kisten": [
-   "k7"
+   "k7",
+   "k17"
   ],
   "niveau": 1,
   "haeufigkeit": 1,
@@ -7080,7 +7082,8 @@
    "te"
   ],
   "kisten": [
-   "k7"
+   "k7",
+   "k17"
   ],
   "niveau": 1,
   "haeufigkeit": 1,
@@ -8349,7 +8352,8 @@
    "fen"
   ],
   "kisten": [
-   "w3"
+   "w3",
+   "k17"
   ],
   "niveau": 1,
   "haeufigkeit": 2,
@@ -13810,7 +13814,8 @@
    "en"
   ],
   "kisten": [
-   "k16"
+   "k16",
+   "k17"
   ],
   "niveau": 2,
   "haeufigkeit": 2,
@@ -13843,7 +13848,8 @@
    "te"
   ],
   "kisten": [
-   "k16"
+   "k16",
+   "k17"
   ],
   "niveau": 2,
   "haeufigkeit": 2,
@@ -13988,5 +13994,573 @@
   "gruppen": [],
   "merkmale": [],
   "verwechselbar": []
+ },
+ "laden": {
+  "wort": "Laden",
+  "wortart": "nomen",
+  "genus": "m",
+  "silben": [
+   "La",
+   "den"
+  ],
+  "anlaut": "L",
+  "plural": "Läden",
+  "plMuster": "¨0",
+  "plSilben": [
+   "Lä",
+   "den"
+  ],
+  "kisten": [
+   "k17"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "geschaeft",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "ort"
+  ],
+  "verwechselbar": [
+   "supermarkt",
+   "markt"
+  ]
+ },
+ "geld": {
+  "wort": "Geld",
+  "wortart": "nomen",
+  "genus": "n",
+  "silben": [
+   "Geld"
+  ],
+  "anlaut": "G",
+  "nurEinzahl": true,
+  "kisten": [
+   "k17"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 1,
+  "bild": "geld",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [],
+  "verwechselbar": [
+   "geldschein",
+   "muenze"
+  ]
+ },
+ "euro": {
+  "wort": "Euro",
+  "wortart": "nomen",
+  "genus": "m",
+  "silben": [
+   "Eu",
+   "ro"
+  ],
+  "anlaut": "E",
+  "plural": "Euros",
+  "plMuster": "s",
+  "plSilben": [
+   "Eu",
+   "ros"
+  ],
+  "kisten": [
+   "k17"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "euro",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [],
+  "verwechselbar": [
+   "cent"
+  ]
+ },
+ "cent": {
+  "wort": "Cent",
+  "wortart": "nomen",
+  "genus": "m",
+  "silben": [
+   "Cent"
+  ],
+  "anlaut": "C",
+  "plural": "Cent",
+  "plMuster": "0",
+  "plSilben": [
+   "Cent"
+  ],
+  "kisten": [
+   "k17"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "cent",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [],
+  "verwechselbar": [
+   "euro"
+  ]
+ },
+ "tuete": {
+  "wort": "Tüte",
+  "wortart": "nomen",
+  "genus": "f",
+  "silben": [
+   "Tü",
+   "te"
+  ],
+  "anlaut": "T",
+  "plural": "Tüten",
+  "plMuster": "n",
+  "plSilben": [
+   "Tü",
+   "ten"
+  ],
+  "kisten": [
+   "k17"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "tuete",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "tragbar"
+  ],
+  "verwechselbar": [
+   "korb"
+  ]
+ },
+ "korb": {
+  "wort": "Korb",
+  "wortart": "nomen",
+  "genus": "m",
+  "silben": [
+   "Korb"
+  ],
+  "anlaut": "K",
+  "plural": "Körbe",
+  "plMuster": "¨e",
+  "plSilben": [
+   "Kör",
+   "be"
+  ],
+  "kisten": [
+   "k17"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "einkaufskorb",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "tragbar"
+  ],
+  "verwechselbar": [
+   "tuete"
+  ]
+ },
+ "kasse": {
+  "wort": "Kasse",
+  "wortart": "nomen",
+  "genus": "f",
+  "silben": [
+   "Kas",
+   "se"
+  ],
+  "anlaut": "K",
+  "plural": "Kassen",
+  "plMuster": "n",
+  "plSilben": [
+   "Kas",
+   "sen"
+  ],
+  "kisten": [
+   "k17"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 2,
+  "bild": "kasse",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [],
+  "verwechselbar": [
+   "kassiererin"
+  ]
+ },
+ "kassiererin": {
+  "wort": "Kassiererin",
+  "wortart": "nomen",
+  "genus": "f",
+  "silben": [
+   "Kas",
+   "sie",
+   "re",
+   "rin"
+  ],
+  "anlaut": "K",
+  "plural": "Kassiererinnen",
+  "plMuster": "x",
+  "plSilben": [
+   "Kas",
+   "sie",
+   "re",
+   "rin",
+   "nen"
+  ],
+  "kisten": [
+   "k17"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 2,
+  "bild": "kassiererin-auswahl-brille",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "belebt",
+   "person"
+  ],
+  "verwechselbar": [
+   "kasse"
+  ]
+ },
+ "wechselgeld": {
+  "wort": "Wechselgeld",
+  "wortart": "nomen",
+  "genus": "n",
+  "silben": [
+   "Wech",
+   "sel",
+   "geld"
+  ],
+  "anlaut": "W",
+  "nurEinzahl": true,
+  "kisten": [
+   "k17"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 2,
+  "bild": "wechselgeld",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [],
+  "verwechselbar": [
+   "geld"
+  ]
+ },
+ "angebot": {
+  "wort": "Angebot",
+  "wortart": "nomen",
+  "genus": "n",
+  "silben": [
+   "An",
+   "ge",
+   "bot"
+  ],
+  "anlaut": "A",
+  "plural": "Angebote",
+  "plMuster": "e",
+  "plSilben": [
+   "An",
+   "ge",
+   "bo",
+   "te"
+  ],
+  "kisten": [
+   "k17"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 2,
+  "bild": "angebot",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [],
+  "verwechselbar": [
+   "preis"
+  ]
+ },
+ "preis": {
+  "wort": "Preis",
+  "wortart": "nomen",
+  "genus": "m",
+  "silben": [
+   "Preis"
+  ],
+  "anlaut": "P",
+  "plural": "Preise",
+  "plMuster": "e",
+  "plSilben": [
+   "Prei",
+   "se"
+  ],
+  "kisten": [
+   "k17"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 2,
+  "bild": "kosten",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [],
+  "verwechselbar": [
+   "angebot"
+  ]
+ },
+ "apotheke": {
+  "wort": "Apotheke",
+  "wortart": "nomen",
+  "genus": "f",
+  "silben": [
+   "A",
+   "po",
+   "the",
+   "ke"
+  ],
+  "anlaut": "A",
+  "plural": "Apotheken",
+  "plMuster": "n",
+  "plSilben": [
+   "A",
+   "po",
+   "the",
+   "ken"
+  ],
+  "kisten": [
+   "k17"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 2,
+  "bild": "apotheke",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "ort"
+  ],
+  "verwechselbar": [
+   "baeckerei",
+   "supermarkt"
+  ]
+ },
+ "einkaufszettel": {
+  "wort": "Einkaufszettel",
+  "wortart": "nomen",
+  "genus": "m",
+  "silben": [
+   "Ein",
+   "kaufs",
+   "zet",
+   "tel"
+  ],
+  "anlaut": "E",
+  "plural": "Einkaufszettel",
+  "plMuster": "0",
+  "plSilben": [
+   "Ein",
+   "kaufs",
+   "zet",
+   "tel"
+  ],
+  "kisten": [
+   "k17"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 2,
+  "bild": "einkaufszettel",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "tragbar"
+  ],
+  "verwechselbar": []
+ },
+ "geldschein": {
+  "wort": "Geldschein",
+  "wortart": "nomen",
+  "genus": "m",
+  "silben": [
+   "Geld",
+   "schein"
+  ],
+  "anlaut": "G",
+  "plural": "Geldscheine",
+  "plMuster": "e",
+  "plSilben": [
+   "Geld",
+   "schei",
+   "ne"
+  ],
+  "kisten": [
+   "k17"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 2,
+  "bild": "geldschein",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [],
+  "verwechselbar": [
+   "muenze"
+  ]
+ },
+ "muenze": {
+  "wort": "Münze",
+  "wortart": "nomen",
+  "genus": "f",
+  "silben": [
+   "Mün",
+   "ze"
+  ],
+  "anlaut": "M",
+  "plural": "Münzen",
+  "plMuster": "n",
+  "plSilben": [
+   "Mün",
+   "zen"
+  ],
+  "kisten": [
+   "k17"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 2,
+  "bild": "geld-muenze",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [],
+  "verwechselbar": [
+   "geldschein"
+  ]
+ },
+ "markt": {
+  "wort": "Markt",
+  "wortart": "nomen",
+  "genus": "m",
+  "silben": [
+   "Markt"
+  ],
+  "anlaut": "M",
+  "plural": "Märkte",
+  "plMuster": "¨e",
+  "plSilben": [
+   "Märk",
+   "te"
+  ],
+  "kisten": [
+   "k17"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 2,
+  "bild": "markt",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "ort"
+  ],
+  "verwechselbar": [
+   "laden",
+   "supermarkt"
+  ]
+ },
+ "portemonnaie": {
+  "wort": "Portemonnaie",
+  "wortart": "nomen",
+  "genus": "n",
+  "silben": [
+   "Por",
+   "te",
+   "mon",
+   "naie"
+  ],
+  "anlaut": "P",
+  "plural": "Portemonnaies",
+  "plMuster": "s",
+  "plSilben": [
+   "Por",
+   "te",
+   "mon",
+   "naies"
+  ],
+  "kisten": [
+   "k17"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 2,
+  "bild": "portmonee",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "tragbar"
+  ],
+  "verwechselbar": [
+   "tuete"
+  ]
+ },
+ "bezahlen": {
+  "wort": "bezahlen",
+  "wortart": "verb",
+  "praesens": [
+   "bezahle",
+   "bezahlst",
+   "bezahlt",
+   "bezahlen",
+   "bezahlt",
+   "bezahlen"
+  ],
+  "partizip": "bezahlt",
+  "hilfsverb": "haben",
+  "trennbar": false,
+  "silben": [
+   "be",
+   "zah",
+   "len"
+  ],
+  "kisten": [
+   "k17"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "bezahlen",
+  "verwechselbar": [
+   "kaufen"
+  ]
+ },
+ "teuer": {
+  "wort": "teuer",
+  "wortart": "adjektiv",
+  "steigerbar": true,
+  "silben": [
+   "teu",
+   "er"
+  ],
+  "kisten": [
+   "k17"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "teuer",
+  "komparativ": "teurer",
+  "verwechselbar": [
+   "billig"
+  ]
+ },
+ "billig": {
+  "wort": "billig",
+  "wortart": "adjektiv",
+  "steigerbar": true,
+  "silben": [
+   "bil",
+   "lig"
+  ],
+  "kisten": [
+   "k17"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "billig",
+  "komparativ": "billiger",
+  "verwechselbar": [
+   "teuer"
+  ]
  }
 }

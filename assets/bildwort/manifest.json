@@ -169,6 +169,22 @@
   "approved": true,
   "freigabe": "2026-12-05 (Kontaktbogen)"
  },
+ "angebot": {
+  "id": "angebot",
+  "revision": "angebot-grund-01",
+  "word": "Angebot",
+  "label": "Angebot",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/9f82c29352ead90960e54524919659e64649b9d1cbf600947d177d4fbb3dc607.png",
+  "file": "angebot.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
  "angst": {
   "id": "angst",
   "revision": "angst-grund-01",
@@ -253,6 +269,22 @@
   ],
   "approved": true,
   "freigabe": "2026-12-05 (Kontaktbogen)"
+ },
+ "apotheke": {
+  "id": "apotheke",
+  "revision": "apotheke-grund-01",
+  "word": "Apotheke",
+  "label": "Apotheke",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/2c76a4cc27a58598eedd27faf10f60e08cb68dc4d9e6f011d4008444c7f6ada6.svg",
+  "file": "apotheke.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
  },
  "arbeitsblatt": {
   "id": "arbeitsblatt",
@@ -815,6 +847,22 @@
   "approved": true,
   "freigabe": "2026-12-05 (Kontaktbogen)"
  },
+ "bezahlen": {
+  "id": "bezahlen",
+  "revision": "bezahlen-grund-01",
+  "word": "bezahlen",
+  "label": "bezahlen",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/8d3cdf18e1058a5fbe0a90fae21d21c6b3845e0367c630de86c707115dc4de9e.png",
+  "file": "bezahlen.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
  "bibliothek": {
   "id": "bibliothek",
   "revision": "bibliothek-grund-01",
@@ -848,6 +896,22 @@
   ],
   "approved": true,
   "freigabe": "2026-12-05 (Kontaktbogen)"
+ },
+ "billig": {
+  "id": "billig",
+  "revision": "billig-grund-01",
+  "word": "billig",
+  "label": "billig",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/e045171b6d3e5d9feed5659b6ad1070e5dfccf8b627dbee0ce16a3de663aa301.png",
+  "file": "billig.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
  },
  "birne": {
   "id": "birne",
@@ -1120,6 +1184,22 @@
   ],
   "approved": true,
   "freigabe": "2026-12-05 (Kontaktbogen)"
+ },
+ "cent": {
+  "id": "cent",
+  "revision": "cent-grund-01",
+  "word": "Cent",
+  "label": "Cent",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/06c560708bc5bbe36ccfa703158a5cdbfa2681f7d958ca6861deb6a89a7395fd.png",
+  "file": "cent.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
  },
  "chamaeleon": {
   "id": "chamaeleon",
@@ -1427,6 +1507,38 @@
   "approved": true,
   "freigabe": "2026-12-06 (Kontaktbogen)"
  },
+ "einkaufskorb": {
+  "id": "einkaufskorb",
+  "revision": "einkaufskorb-grund-01",
+  "word": "Korb",
+  "label": "Einkaufskorb",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/495c71ee23be64d0fe74c6dae000cf5734325ab69d07e959c37ad2eb52601c05.png",
+  "file": "einkaufskorb.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "einkaufszettel": {
+  "id": "einkaufszettel",
+  "revision": "einkaufszettel-grund-01",
+  "word": "Einkaufszettel",
+  "label": "Einkaufszettel",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/1755458b222d23da85122693c4e6898dafd64149b50d3518c5be88d1965834a7.png",
+  "file": "einkaufszettel.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
  "einkreisen": {
   "id": "einkreisen",
   "revision": "einkreisen-grund-01",
@@ -1664,6 +1776,22 @@
   ],
   "approved": true,
   "freigabe": "2026-12-05 (Kontaktbogen)"
+ },
+ "euro": {
+  "id": "euro",
+  "revision": "euro-grund-01",
+  "word": "Euro",
+  "label": "Euro",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/9108614bb2d02f703c3d98787a5cfe35725d0c3849501ca3442384273754a03f.png",
+  "file": "euro.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
  },
  "fahren": {
   "id": "fahren",
@@ -2328,6 +2456,54 @@
   "approved": true,
   "freigabe": "2026-12-05 (Kontaktbogen)"
  },
+ "geld": {
+  "id": "geld",
+  "revision": "geld-grund-01",
+  "word": "Geld",
+  "label": "Geld",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/f20633d2ef9113de58d64412068203ad5e5ae599ecfefedb16d6906fe1cbb9ef.png",
+  "file": "geld.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "geld-muenze": {
+  "id": "geld-muenze",
+  "revision": "geld-muenze-grund-01",
+  "word": "Münze",
+  "label": "Münze",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/f9be00ac00f37c37f646a3e1d8ba57259fbb4a915c41f9463d3f140ba801273e.png",
+  "file": "geld-muenze.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "geldschein": {
+  "id": "geldschein",
+  "revision": "geldschein-grund-01",
+  "word": "Geldschein",
+  "label": "Geldschein",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/07f84e14f31f6600e739e727a2dc17530c2ebe48b90408f99892d067c54079dc.png",
+  "file": "geldschein.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
  "geradeaus": {
   "id": "geradeaus",
   "revision": "geradeaus-grund-01",
@@ -2344,6 +2520,22 @@
   ],
   "approved": true,
   "freigabe": "2026-12-07 (Kontaktbogen)"
+ },
+ "geschaeft": {
+  "id": "geschaeft",
+  "revision": "geschaeft-grund-01",
+  "word": "Laden",
+  "label": "Geschäft",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/de4b37581fd28f1d3263cfce95bdd1847e10ee2fa18cd4459933bb7d69e9f051.png",
+  "file": "geschaeft.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
  },
  "geschwister": {
   "id": "geschwister",
@@ -3348,6 +3540,38 @@
   "approved": true,
   "freigabe": "2026-12-05 (Kontaktbogen)"
  },
+ "kasse": {
+  "id": "kasse",
+  "revision": "kasse-grund-01",
+  "word": "Kasse",
+  "label": "Kasse",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/447366b317899f075f15bb6988365a6a845954c058601cd1fabf03522d59a2c2.png",
+  "file": "kasse.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "kassiererin-auswahl-brille": {
+  "id": "kassiererin-auswahl-brille",
+  "revision": "kassiererin-auswahl-brille-grund-01",
+  "word": "Kassiererin",
+  "label": "Kassiererin (Brille)",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/ee4811aa7eb16fffac16c74c0a0c02dd3431ab0cf9be898b9eea5484ec04ffc1.png",
+  "file": "kassiererin-auswahl-brille.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
  "katze": {
   "id": "katze",
   "revision": "katze-grund-01",
@@ -3704,6 +3928,22 @@
   ],
   "approved": true,
   "freigabe": "2026-12-05 (Kontaktbogen)"
+ },
+ "kosten": {
+  "id": "kosten",
+  "revision": "kosten-grund-01",
+  "word": "Preis",
+  "label": "Kosten",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/f59c9f15495d1477ad7296560abc58d986882725111a76d9ae12c939cf5ffbfa.png",
+  "file": "kosten.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
  },
  "krank": {
   "id": "krank",
@@ -4402,6 +4642,22 @@
   ],
   "approved": true,
   "freigabe": "2026-12-05 (Kontaktbogen)"
+ },
+ "markt": {
+  "id": "markt",
+  "revision": "markt-grund-01",
+  "word": "Markt",
+  "label": "Markt",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/ca622170128ea5f8c1a23d70e494db45b3a07da0a467c603f9f48945fb7a169f.png",
+  "file": "markt.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
  },
  "mathe-zeile": {
   "id": "mathe-zeile",
@@ -5320,6 +5576,22 @@
   ],
   "approved": true,
   "freigabe": "2026-12-07 (Kontaktbogen)"
+ },
+ "portmonee": {
+  "id": "portmonee",
+  "revision": "portmonee-grund-01",
+  "word": "Portemonnaie",
+  "label": "Portmonee",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/eb4bbeb26c56eba96006ce7a8a12f91e97a1b7a34f902538fe3f47e61d9f2d9f.png",
+  "file": "portmonee.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
  },
  "pullover": {
   "id": "pullover",
@@ -7158,6 +7430,22 @@
   "approved": true,
   "freigabe": "2026-12-06 (Kontaktbogen)"
  },
+ "teuer": {
+  "id": "teuer",
+  "revision": "teuer-grund-01",
+  "word": "teuer",
+  "label": "teuer",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/04e85bf467ef5c410aac608dbef63c182c0a71016691faa63d841a3ae0c53206.png",
+  "file": "teuer.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
  "text": {
   "id": "text",
   "revision": "text-grund-01",
@@ -7395,6 +7683,22 @@
   ],
   "approved": true,
   "freigabe": "2026-12-05 (Kontaktbogen)"
+ },
+ "tuete": {
+  "id": "tuete",
+  "revision": "tuete-grund-01",
+  "word": "Tüte",
+  "label": "Tüte",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/7242cf6e452df1112b8e63f40d604439e79dfab4f49bc5939235d16e94e59634.png",
+  "file": "tuete.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
  },
  "turnhalle": {
   "id": "turnhalle",
@@ -7752,6 +8056,22 @@
   ],
   "approved": true,
   "freigabe": "2026-12-05 (Kontaktbogen)"
+ },
+ "wechselgeld": {
+  "id": "wechselgeld",
+  "revision": "wechselgeld-grund-01",
+  "word": "Wechselgeld",
+  "label": "Wechselgeld",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/be7a879c90e61ad76771611ed747f43a73eca28bb3ab53bc7cf404d2438e83f2.png",
+  "file": "wechselgeld.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
  },
  "weinen": {
   "id": "weinen",
