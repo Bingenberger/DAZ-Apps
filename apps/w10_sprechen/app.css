@@ -1,0 +1,72 @@
+/* DaZ: neu – Werkstatt W10 Sprechen im Alltag */
+.w10-bild { display: inline-flex; align-items: center; justify-content: center; }
+.w10-bild img { width: 64px; height: 64px; object-fit: contain; pointer-events: none; }
+.w10-bild.is-gross img { width: min(110px, 14vh); height: min(110px, 14vh); }
+.w10-situation { display: flex; align-items: center; justify-content: center; gap: .8rem; flex-wrap: wrap; }
+.w10-situation-text { display: flex; align-items: center; gap: .6rem; max-width: 30rem; }
+.w10-satz { font-size: 1.4rem; font-weight: 700; margin: 0; }
+.w10-hoer { width: 3.2rem; height: 3.2rem; border-radius: 50%; padding: 0; display: inline-flex; align-items: center; justify-content: center; flex: none; }
+.w10-hoer svg { width: 1.6rem; height: 1.6rem; }
+.w10-hoer.klein { width: 48px; height: 48px; }
+.w10-hoer.klein svg { width: 1.3rem; height: 1.3rem; }
+.w10-gespraech { width: 100%; display: flex; justify-content: center; }
+.w10-kopf { display: flex; align-items: center; justify-content: center; gap: 1rem; }
+.w10-leiste { display: flex; gap: .6rem; justify-content: center; align-items: center; flex-wrap: wrap; }
+.w10-leiste .btn { display: inline-flex; align-items: center; gap: .4rem; min-height: 48px; }
+.w10-leiste .btn svg { width: 1.4rem; height: 1.4rem; }
+.w10-karten { display: flex; flex-direction: column; gap: .5rem; width: 100%; max-width: 34rem; margin: 0 auto; }
+.w10-kartenzeile { display: flex; align-items: center; gap: .5rem; }
+.w10-kartenzeile[hidden] { display: none; }
+.w10-karte { flex: 1; min-height: 3.2rem; font-size: 1.25rem; font-weight: 600; text-align: left; justify-content: flex-start; padding: .4rem .8rem; display: flex; gap: .4rem; flex-wrap: wrap; }
+.w10-karte.is-ok, .w10-karte.is-solution { box-shadow: 0 0 0 5px #cfead7; border-color: #2f8a4a; }
+.w10-wer { color: #6b7378; font-weight: 700; }
+.w10-zeile-du .w10-wer { color: #2f6fb5; }
+.w10-aufnahme { display: flex; justify-content: center; }
+.dl-zeile.is-unklar .dl-blase { color: #9aa3a9; font-style: italic; letter-spacing: .3em; }
+.dl-zeile.is-schnell .dl-blase { letter-spacing: -.02em; font-style: italic; overflow-wrap: anywhere; }
+
+/* Rollenspiel */
+.w10-rs { display: flex; flex-direction: column; gap: .5rem; align-items: center; }
+.w10-rs .free-hint { margin: 0; }
+.w10-ruf { font-size: 1.25rem; font-weight: 700; text-align: center; margin: 0; }
+.w10-rs-platz { display: flex; flex-direction: column; gap: .5rem; align-items: center; width: 100%; }
+.w10-rs-wahl { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .6rem; width: min(52rem, 94vw); }
+@media (orientation: portrait) { .w10-rs-wahl { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.w10-rs-thema { display: flex; flex-direction: column; align-items: center; gap: .3rem; padding: .4rem; min-height: 6rem; }
+.w10-rs-thema .w10-bild img { width: 52px; height: 52px; }
+.w10-rs-titel { font-size: .95rem; font-weight: 600; line-height: 1.25; text-align: center; }
+.w10-rollen, .w10-wer-jetzt { margin: 0; font-size: 1.2rem; font-weight: 700; text-align: center; }
+.w10-wer-jetzt { color: #5b3f8c; min-height: 1.4em; }
+.w10-rs-modus { display: inline-flex; align-items: center; gap: .4rem; font-weight: 600; min-height: 48px; }
+.w10-rs-modus input { width: 1.6rem; height: 1.6rem; }
+
+/* breites Layout im Querformat: Aufgabe links, Antwort rechts */
+@media (orientation: landscape) {
+  .round.is-wide[data-kind] { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); grid-template-areas: "p p" "w e"; }
+  .round.is-wide[data-kind] .entry { align-content: center; }
+}
+.round[data-kind] .stage { gap: .5rem; }
+.round[data-kind] .dl-blase { font-size: 1.2rem; }
+@media (orientation: portrait) {
+  .round[data-kind] .w10-bild.is-gross img { width: min(80px, 8vh); height: min(80px, 8vh); }
+  .round[data-kind] .dl-figur { width: 46px; height: 46px; }
+  .round[data-kind] .dl-figur img { width: 40px; height: 40px; }
+  .round[data-kind] .w10-karte { min-height: 3rem; font-size: 1.15rem; }
+}
+
+/* kompakt: Gespräche mit 4–5 Zeilen */
+.w10-situation.is-klein { flex-wrap: nowrap; gap: .5rem; }
+.w10-situation.is-klein .w10-bild img, .w10-bild.is-mini img { width: 48px; height: 48px; }
+.w10-situation.is-klein .w10-satz { font-size: 1.2rem; }
+.w10-situation.is-klein .w10-hoer { width: 48px; height: 48px; }
+.round[data-kind] .dl { gap: .3rem; }
+.round[data-kind] .dl-blase { font-size: 1.1rem; padding: .25rem .7rem; min-height: 48px; }
+.round[data-kind] .dl-figur { width: 44px; height: 44px; }
+.round[data-kind] .dl-figur img { width: 38px; height: 38px; }
+.w10-ordnen .w10-karte[disabled] { display: none; }
+.w10-ordnen .w10-karte { min-height: 3rem; font-size: 1.15rem; }
+.w10-rs-titel { font-size: 1.25rem; }
+@media (orientation: landscape) {
+  .round.is-wide[data-kind="ordnen"], .round.is-wide[data-kind="luecke"], .round.is-wide[data-kind="nachfragen"] { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); }
+  .w10-rs-wahl { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
