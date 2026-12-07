@@ -1,0 +1,46 @@
+{
+ "index": true,
+ "id": "w4",
+ "file": "w4_praepositionen.html",
+ "title": "Wo ist die Katze?",
+ "subtitle": "auf, unter, in, neben … · Wo? oder Wohin?",
+ "klassen": [
+  1,
+  2,
+  3,
+  4
+ ],
+ "regal": "sprache",
+ "bereich": "Sprache und Sprachgebrauch untersuchen · Präpositionen, Wo?/Wohin?",
+ "components": [
+  "dropzones"
+ ],
+ "woerter": [
+  "tisch",
+  "stuhl",
+  "bett",
+  "sofa",
+  "schrank",
+  "regal",
+  "tasche",
+  "wand",
+  "katze",
+  "hund",
+  "teddy",
+  "puppe",
+  "ball",
+  "buch",
+  "apfel",
+  "heft",
+  "bild",
+  "in",
+  "auf",
+  "unter",
+  "neben",
+  "hinter",
+  "vor",
+  "zwischen",
+  "ueber",
+  "an"
+ ]
+}
