@@ -1,0 +1,874 @@
+{
+ "id": "k16",
+ "titel": "Stadt, Verkehr, Wege",
+ "gruppe": "Stadt",
+ "grundFremd": "Das hat nichts mit der Stadt zu tun.",
+ "wortarten": [
+  "nomen",
+  "funktion"
+ ],
+ "pakete": {
+  "N1": [
+   [
+    "auto",
+    "bus",
+    "zug",
+    "ampel"
+   ],
+   [
+    "strasse",
+    "haus",
+    "schule"
+   ]
+  ],
+  "N2": [
+   [
+    "auto",
+    "bus",
+    "zug",
+    "ampel",
+    "strasse",
+    "haus",
+    "schule"
+   ],
+   [
+    "fahrrad",
+    "spielplatz",
+    "polizei",
+    "feuerwehr",
+    "links",
+    "rechts",
+    "geradeaus"
+   ],
+   [
+    "baeckerei",
+    "supermarkt",
+    "haltestelle",
+    "zebrastreifen"
+   ]
+  ]
+ },
+ "klein": [],
+ "ohneMehrzahl": [],
+ "bildMehrere": [],
+ "vorlagen": [
+  {
+   "id": "das_ist",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "subj",
+     "text": "das"
+    },
+    {
+     "rolle": "verb",
+     "text": "ist"
+    },
+    {
+     "rolle": "obj",
+     "slot": "n",
+     "kasus": "nom",
+     "art": "best"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "auto",
+      "bus",
+      "zug",
+      "ampel",
+      "strasse",
+      "haus",
+      "schule",
+      "fahrrad",
+      "spielplatz",
+      "polizei",
+      "feuerwehr",
+      "baeckerei",
+      "supermarkt",
+      "haltestelle",
+      "zebrastreifen"
+     ]
+    }
+   }
+  },
+  {
+   "id": "ampel_rot",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "subj",
+     "slot": "n",
+     "kasus": "nom",
+     "art": "best"
+    },
+    {
+     "rolle": "verb",
+     "text": "ist"
+    },
+    {
+     "rolle": "adj",
+     "text": "rot"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "ampel"
+     ]
+    }
+   }
+  },
+  {
+   "id": "ich_sehe",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "subj",
+     "text": "ich"
+    },
+    {
+     "rolle": "verb",
+     "text": "sehe"
+    },
+    {
+     "rolle": "obj",
+     "slot": "n",
+     "kasus": "akk",
+     "art": "best"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "auto",
+      "bus",
+      "zug",
+      "ampel",
+      "haus",
+      "schule",
+      "fahrrad",
+      "spielplatz",
+      "polizei",
+      "feuerwehr",
+      "baeckerei",
+      "supermarkt",
+      "haltestelle",
+      "zebrastreifen"
+     ]
+    }
+   }
+  },
+  {
+   "id": "gehe_zur",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "subj",
+     "text": "ich"
+    },
+    {
+     "rolle": "verb",
+     "text": "gehe"
+    },
+    {
+     "rolle": "ort",
+     "slot": "n",
+     "kasus": "dat",
+     "art": "best",
+     "praep": "zu"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "schule",
+      "spielplatz",
+      "baeckerei",
+      "supermarkt",
+      "haltestelle"
+     ]
+    }
+   }
+  },
+  {
+   "id": "ist_lang",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "subj",
+     "slot": "n",
+     "kasus": "nom",
+     "art": "best"
+    },
+    {
+     "rolle": "verb",
+     "text": "ist"
+    },
+    {
+     "rolle": "adj",
+     "text": "lang"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "strasse",
+      "zug"
+     ]
+    }
+   }
+  },
+  {
+   "id": "ist_gross",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "subj",
+     "slot": "n",
+     "kasus": "nom",
+     "art": "best"
+    },
+    {
+     "rolle": "verb",
+     "text": "ist"
+    },
+    {
+     "rolle": "adj",
+     "text": "groß"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "haus",
+      "schule",
+      "bus"
+     ]
+    }
+   }
+  },
+  {
+   "id": "ampel_bleibe",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "ort",
+     "slot": "n",
+     "kasus": "dat",
+     "art": "best",
+     "praep": "an"
+    },
+    {
+     "rolle": "verb",
+     "text": "bleibe"
+    },
+    {
+     "rolle": "subj",
+     "text": "ich"
+    },
+    {
+     "rolle": "verb2",
+     "text": "stehen"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "ampel"
+     ]
+    }
+   }
+  },
+  {
+   "id": "ueber_strasse",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "zeit",
+     "text": "bei Grün"
+    },
+    {
+     "rolle": "verb",
+     "text": "gehe"
+    },
+    {
+     "rolle": "subj",
+     "text": "ich"
+    },
+    {
+     "rolle": "ort",
+     "slot": "n",
+     "kasus": "akk",
+     "art": "best",
+     "praep": "über"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "strasse",
+      "zebrastreifen"
+     ]
+    }
+   }
+  },
+  {
+   "id": "gehe_richtung",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "ort",
+     "text": "an der Ampel"
+    },
+    {
+     "rolle": "verb",
+     "text": "gehe"
+    },
+    {
+     "rolle": "subj",
+     "text": "ich"
+    },
+    {
+     "rolle": "adv",
+     "slot": "n"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "funktion",
+     "nur": [
+      "links",
+      "rechts",
+      "geradeaus"
+     ]
+    }
+   }
+  },
+  {
+   "id": "mit_fahre",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "adv",
+     "slot": "n",
+     "kasus": "dat",
+     "art": "best",
+     "praep": "mit"
+    },
+    {
+     "rolle": "verb",
+     "text": "fahre"
+    },
+    {
+     "rolle": "subj",
+     "text": "ich"
+    },
+    {
+     "rolle": "ort",
+     "text": "zur Schule"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "bus",
+      "zug",
+      "auto",
+      "fahrrad"
+     ]
+    }
+   }
+  },
+  {
+   "id": "haltestelle_warte",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "ort",
+     "slot": "n",
+     "kasus": "dat",
+     "art": "best",
+     "praep": "an"
+    },
+    {
+     "rolle": "verb",
+     "text": "warte"
+    },
+    {
+     "rolle": "subj",
+     "text": "ich"
+    },
+    {
+     "rolle": "obj",
+     "text": "auf den Bus"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "haltestelle"
+     ]
+    }
+   }
+  },
+  {
+   "id": "kaufe_brot",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "ort",
+     "slot": "n",
+     "kasus": "dat",
+     "art": "best",
+     "praep": "in"
+    },
+    {
+     "rolle": "verb",
+     "text": "kaufe"
+    },
+    {
+     "rolle": "subj",
+     "text": "ich"
+    },
+    {
+     "rolle": "obj",
+     "text": "Brot"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "baeckerei",
+      "supermarkt"
+     ]
+    }
+   }
+  },
+  {
+   "id": "polizei_hilft",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "subj",
+     "slot": "n",
+     "kasus": "nom",
+     "art": "best"
+    },
+    {
+     "rolle": "verb",
+     "text": "hilft"
+    },
+    {
+     "rolle": "obj",
+     "text": "den Kindern"
+    },
+    {
+     "rolle": "ort",
+     "text": "auf der Straße"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "polizei"
+     ]
+    }
+   }
+  },
+  {
+   "id": "feuer_rufen",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "zeit",
+     "text": "bei Feuer"
+    },
+    {
+     "rolle": "verb",
+     "text": "rufen"
+    },
+    {
+     "rolle": "subj",
+     "text": "wir"
+    },
+    {
+     "rolle": "obj",
+     "slot": "n",
+     "kasus": "akk",
+     "art": "best"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "feuerwehr"
+     ]
+    }
+   }
+  },
+  {
+   "id": "zum_spielplatz",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "zeit",
+     "text": "nach der Schule"
+    },
+    {
+     "rolle": "verb",
+     "text": "gehe"
+    },
+    {
+     "rolle": "subj",
+     "text": "ich"
+    },
+    {
+     "rolle": "ort",
+     "slot": "n",
+     "kasus": "dat",
+     "art": "best",
+     "praep": "zu"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "spielplatz"
+     ]
+    }
+   }
+  }
+ ],
+ "aussagen": {
+  "N1": [
+   "das_ist"
+  ],
+  "N2": [
+   "das_ist"
+  ]
+ },
+ "luecken": {
+  "N1": [
+   "ich_sehe"
+  ],
+  "N2": [
+   "ich_sehe",
+   "feuer_rufen"
+  ]
+ },
+ "satzbau": {
+  "N1": [
+   "ampel_rot",
+   "ich_sehe",
+   "gehe_zur",
+   "ist_lang",
+   "ist_gross"
+  ],
+  "N2": [
+   "ampel_bleibe",
+   "ueber_strasse",
+   "gehe_richtung",
+   "mit_fahre",
+   "haltestelle_warte",
+   "kaufe_brot",
+   "polizei_hilft",
+   "feuer_rufen",
+   "zum_spielplatz"
+  ]
+ },
+ "anweisungen": {
+  "N1": [],
+  "N2": []
+ },
+ "szene": {
+  "orte": [],
+  "dinge": []
+ },
+ "passtNicht": [
+  {
+   "woerter": [
+    "auto",
+    "bus",
+    "zug",
+    "apfel"
+   ],
+   "aus": "apfel",
+   "grund": "fremd",
+   "niveau": [
+    1,
+    2
+   ]
+  },
+  {
+   "woerter": [
+    "strasse",
+    "ampel",
+    "haus",
+    "hose"
+   ],
+   "aus": "hose",
+   "grund": "fremd",
+   "niveau": [
+    1,
+    2
+   ]
+  },
+  {
+   "woerter": [
+    "schule",
+    "haus",
+    "bus",
+    "katze"
+   ],
+   "aus": "katze",
+   "grund": "fremd",
+   "niveau": [
+    1,
+    2
+   ]
+  },
+  {
+   "woerter": [
+    "zug",
+    "ampel",
+    "auto",
+    "tasse"
+   ],
+   "aus": "tasse",
+   "grund": "fremd",
+   "niveau": [
+    1,
+    2
+   ]
+  },
+  {
+   "woerter": [
+    "bus",
+    "strasse",
+    "schule",
+    "ball"
+   ],
+   "aus": "ball",
+   "grund": "fremd",
+   "niveau": [
+    1,
+    2
+   ]
+  },
+  {
+   "woerter": [
+    "polizei",
+    "feuerwehr",
+    "haltestelle",
+    "seife"
+   ],
+   "aus": "seife",
+   "grund": "fremd",
+   "niveau": [
+    2
+   ]
+  },
+  {
+   "woerter": [
+    "supermarkt",
+    "zebrastreifen",
+    "fahrrad",
+    "teddy"
+   ],
+   "aus": "teddy",
+   "grund": "fremd",
+   "niveau": [
+    2
+   ]
+  }
+ ],
+ "gruppen": {},
+ "texte": {
+  "N1": [
+   {
+    "id": "schulweg",
+    "titel": "Mein Schulweg",
+    "saetze": [
+     "Ali geht zur Schule.",
+     "Dann kommt die Ampel.",
+     "Die Ampel ist rot.",
+     "Ali bleibt stehen.",
+     "Jetzt ist die Ampel grün.",
+     "Ali geht über die Straße."
+    ],
+    "fragen": [
+     {
+      "frage": "Wohin geht Ali?",
+      "art": "bild",
+      "antworten": [
+       "schule",
+       "zug",
+       "auto"
+      ],
+      "richtig": "schule",
+      "stelle": [
+       0
+      ],
+      "ebene": "lokal"
+     },
+     {
+      "frage": "Was ist rot?",
+      "art": "bild",
+      "antworten": [
+       "ampel",
+       "bus",
+       "schule"
+      ],
+      "richtig": "ampel",
+      "stelle": [
+       2
+      ],
+      "ebene": "lokal"
+     },
+     {
+      "frage": "Worüber geht Ali?",
+      "art": "bild",
+      "antworten": [
+       "strasse",
+       "zug",
+       "bus"
+      ],
+      "richtig": "strasse",
+      "stelle": [
+       5
+      ],
+      "ebene": "lokal"
+     }
+    ],
+    "neu": {
+     "geht": "gehen",
+     "kommt": "kommen",
+     "bleibt": "bleiben",
+     "stehen": "stehen",
+     "grün": "gruen",
+     "rot": "rot"
+    }
+   }
+  ],
+  "N2": [
+   {
+    "id": "wege",
+    "titel": "Wege beschreiben",
+    "saetze": [
+     "Mira sucht die Bäckerei.",
+     "Sie fragt einen Mann.",
+     "Der Mann sagt: Geh geradeaus und dann links.",
+     "An der Ampel gehst du rechts.",
+     "Neben dem Supermarkt ist die Bäckerei.",
+     "Mira geht geradeaus und dann links.",
+     "Die Ampel ist rot.",
+     "Mira bleibt stehen.",
+     "Bei Grün geht sie rechts über den Zebrastreifen.",
+     "Dann sieht sie den Supermarkt und die Bäckerei.",
+     "Dort kauft sie ein Brot."
+    ],
+    "fragen": [
+     {
+      "frage": "Worum geht es?",
+      "art": "auswahl",
+      "antworten": [
+       "Mira sucht die Bäckerei.",
+       "Mira fährt mit dem Zug.",
+       "Mira spielt Fußball."
+      ],
+      "richtig": 0,
+      "stelle": [
+       0
+      ],
+      "ebene": "global"
+     },
+     {
+      "frage": "Was sucht Mira?",
+      "art": "bild",
+      "antworten": [
+       "baeckerei",
+       "polizei",
+       "zug"
+      ],
+      "richtig": "baeckerei",
+      "stelle": [
+       0
+      ],
+      "ebene": "lokal"
+     },
+     {
+      "frage": "Wo geht Mira über die Straße?",
+      "art": "bild",
+      "antworten": [
+       "zebrastreifen",
+       "haltestelle",
+       "spielplatz"
+      ],
+      "richtig": "zebrastreifen",
+      "stelle": [
+       8
+      ],
+      "ebene": "lokal"
+     },
+     {
+      "frage": "Die Bäckerei ist neben dem Supermarkt.",
+      "art": "rf",
+      "antworten": [],
+      "richtig": true,
+      "stelle": [
+       4
+      ],
+      "ebene": "lokal"
+     },
+     {
+      "frage": "Warum bleibt Mira an der Ampel stehen?",
+      "art": "auswahl",
+      "antworten": [
+       "Die Ampel ist rot.",
+       "Sie ist müde.",
+       "Sie hat Hunger."
+      ],
+      "richtig": 0,
+      "stelle": [
+       6,
+       7
+      ],
+      "ebene": "schluss"
+     }
+    ],
+    "neu": {
+     "sucht": "suchen",
+     "fragt": "fragen",
+     "Mann": "mann",
+     "sagt": "sagen",
+     "Geh": "gehen",
+     "gehst": "gehen",
+     "geht": "gehen",
+     "bleibt": "bleiben",
+     "stehen": "stehen",
+     "Grün": "gruen",
+     "sieht": "sehen",
+     "kauft": "kaufen",
+     "Brot": "brot",
+     "rot": "rot"
+    }
+   }
+  ]
+ }
+}
