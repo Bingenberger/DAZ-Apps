@@ -8,7 +8,7 @@ app=z0_demo; flags=()
 for a in "$@"; do case "$a" in --*) flags+=("$a");; *) app="$a";; esac; done
 [ -f tests/env.local.sh ] && . tests/env.local.sh
 export PW_PATH=${PW_PATH:-playwright}
-set -e
+set -eo pipefail      # DaZ: sonst verdeckt „| tail -1“ einen roten Unit-Test
 python3 build.py "$app" --scorm
 node tests/core.test.js | tail -1
 node tests/learningview.test.js | tail -1

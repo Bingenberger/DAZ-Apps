@@ -14,7 +14,10 @@ python3 build.py --all --scorm      # alle Apps, Regal, Sammel-ZIPs
 
 Browser-Tests brauchen Playwright; Pfade stehen in `tests/env.local.sh`.
 
-Veröffentlichung: `WEB` in `build.py` ist ein Platzhalter (`https://bingenberger.github.io/daz_lernapps/`), bis das Repository angelegt ist.
+Veröffentlichung: GitHub Pages unter `https://bingenberger.github.io/DAZ-Apps/` (`WEB` in `build.py`, Ziel der Direktlinks und QR-Codes).
+Die Action `.github/workflows/pages.yml` baut bei jedem Push auf `main` alle Apps (`python3 build.py --all --scorm`), prüft sie mit
+`tests/ohne_browser.sh` (alle Tests ohne Browser) und veröffentlicht `dist/` ohne `dist/texte/`; Pull Requests werden nur gebaut und geprüft.
+`dist/` wird nie committet. Vorschaubilder und E2E-Tests (Playwright) laufen nur lokal. Einmalig nötig: Settings → Pages → Source „GitHub Actions“.
 
 ## Stand Auftrag 0 (2026-12-05)
 
@@ -155,6 +158,5 @@ Tests: `./test.sh k2_schulsachen --shots --webkit`.
 Offen:
 - Kisten K0, K1, K3–K19 und Werkstätten W2–W10 (Aufträge 3 ff.); die Wortliste deckt K0–K19 ab (K18/K19-Bilder freigegeben 2026-12-07).
 - „Weiter üben in“ nennt noch nicht gebaute Apps mit ihrem Kürzel (z. B. W1, W9) – der Build meldet das als HINWEIS.
-- Veröffentlichung: Repository und Web-Adresse (`WEB` in `build.py` ist ein Platzhalter).
 - Vorschaubilder für das Regal (`tests/vorschau.js` aus lernapps noch nicht übernommen) und `handbuch/grundlagen.md`.
 - Die Sprachausgabe hängt an der deutschen Gerätestimme; ohne Stimme zeigen die Apps das Wort geschrieben (Hör-Übungen werden zu Lese-Übungen).
