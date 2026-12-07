@@ -1,0 +1,60 @@
+/* DaZ: neu – Fälle-Werkstatt W6 */
+.w6-bild { display: inline-flex; align-items: center; justify-content: center; }
+.w6-bild img { width: 96px; height: 96px; object-fit: contain; pointer-events: none; }
+.w6-bild.is-gross img { width: min(150px, 22vh); height: min(150px, 22vh); }
+.w6-pick .w6-bild img { width: min(130px, 20vh); height: min(130px, 20vh); }
+
+.w6-satz { font-size: 1.7rem; font-weight: 700; margin: .2rem 0 0; text-align: center; }
+.w6-satzbox { display: flex; align-items: center; justify-content: center; gap: .7rem; flex-wrap: wrap; margin: 0 auto; }
+.w6-bildbox { display: flex; flex-direction: column; align-items: center; gap: .5rem; margin: auto; }
+.w6-hoer { width: 4rem; height: 4rem; border-radius: 50%; padding: 0; display: inline-flex; align-items: center; justify-content: center; flex: none; }
+.w6-hoer svg { width: 2rem; height: 2rem; }
+
+.w6-wahl { display: grid; grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr)); gap: .7rem; width: 100%; max-width: 40rem; margin: 0 auto; }
+.w6-wahl.n2 { --n: 2; max-width: 30rem; } .w6-wahl.n3 { --n: 3; }
+.w6-pick { min-height: 4rem; display: flex; align-items: center; justify-content: center; padding: .35rem; }
+.w6-pick[hidden] { display: none; }
+.w6-pick.is-ok, .w6-pick.is-solution, .w6-wort.is-ok, .w6-wort.is-solution { box-shadow: 0 0 0 5px #cfead7; border-color: #2f8a4a; }
+.w6-karte { font-size: 1.5rem; font-weight: 700; }
+
+/* Artikel-Drehscheibe (Hilfe 1) */
+.w6-scheibe { margin: .4rem auto 0; text-align: center; }
+.w6-scheibe-titel { margin: 0 0 .2rem; font-weight: 700; font-size: 1rem; color: #4a5560; }
+.w6-scheibe table, .w6-tabelle { border-collapse: separate; border-spacing: .25rem; margin: 0 auto; font-size: 1.2rem; }
+.w6-scheibe th, .w6-scheibe td { padding: .2rem .6rem; border-radius: .4rem; background: #f3f5f7; }
+.w6-scheibe tr.is-mark th, .w6-scheibe th.is-mark { background: #fff3c4; }
+.w6-scheibe td.is-ziel { background: #2f6fb5; color: #fff; font-weight: 700; }
+
+/* Fall-Detektiv */
+.w6-detektivbox { margin: auto; display: flex; flex-direction: column; gap: .8rem; align-items: center; }
+.w6-detektiv { display: flex; flex-wrap: wrap; gap: .45rem; justify-content: center; max-width: 46rem; margin: 0 auto; }
+.w6-wort { min-width: 4rem; min-height: 3.2rem; font-size: 1.4rem; font-weight: 700; }
+.w6-richtig { color: #2f8a4a; }
+
+/* Regel-Tabelle (Profi) */
+.w6-pr { display: flex; flex-direction: column; gap: .6rem; align-items: center; }
+.w6-pr .free-hint { margin: 0; }
+.w6-reihe { display: flex; flex-wrap: wrap; gap: .45rem; justify-content: center; }
+.w6-wort.is-gewaehlt { box-shadow: 0 0 0 4px #cfe3f6; border-color: #2f6fb5; }
+.w6-tabelle th { padding: .2rem .5rem; }
+.w6-zelle { min-width: 5rem; min-height: 3rem; font-size: 1.3rem; font-weight: 700; }
+.w6-zelle.is-ok { box-shadow: 0 0 0 4px #cfead7; border-color: #2f8a4a; }
+.w6-zelle.is-falsch { box-shadow: 0 0 0 4px #f6d2cf; border-color: #c0392b; }
+.w6-ruf { font-size: 1.3rem; font-weight: 700; text-align: center; margin: 0; min-height: 1.6rem; }
+
+@media (orientation: landscape) {
+  .round.is-wide[data-kind="wer"], .round.is-wide[data-kind="wen"], .round.is-wide[data-kind="wem"], .round.is-wide[data-kind="praep"] {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); grid-template-areas: "p p" "w e"; }
+  .round.is-wide[data-kind] .entry { align-content: center; }
+  .round.is-wide[data-kind="wen"] .w6-wahl, .round.is-wide[data-kind="wem"] .w6-wahl, .round.is-wide[data-kind="praep"] .w6-wahl { --n: 1; max-width: 18rem; }
+}
+
+/* Hilfe 1: Drehscheibe passt ohne Scrollen (1024×768) – Bild kleiner, Scheibe kompakt */
+.stage.has-hint .w6-bild.is-gross img { width: min(96px, 13vh); height: min(96px, 13vh); }
+.stage.has-hint .w6-bildbox, .stage.has-hint .w6-satzbox { gap: .25rem; }
+@media (max-height: 820px) {
+  .w6-scheibe-titel { display: none; }
+  .w6-scheibe table { font-size: 1rem; border-spacing: .15rem; }
+  .w6-scheibe th, .w6-scheibe td { padding: .05rem .45rem; }
+  .stage.has-hint .w6-satz { font-size: 1.45rem; }
+}

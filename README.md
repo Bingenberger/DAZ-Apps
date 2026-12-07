@@ -64,6 +64,9 @@ Wo? oder Wohin?, Versteckspiel (zu zweit), Zimmer nach Plan. Tests: `./test.sh w
 Werkstatt **W7 Wie ist es?** (`dist/w7_adjektive.html`, siehe `apps/w7_adjektive/README.md`): Lies und male, Gegensatz-Paare, Wie ist es?,
 Rätsel, Wer ist größer?, Der rote Ball, Rätsel für Partner (zu zweit). Tests: `./test.sh w7_adjektive --shots --webkit`.
 
+Werkstatt **W6 Wer? Wen? Wem?** (`dist/w6_faelle.html`, nur N2, siehe `apps/w6_faelle/README.md`): Wer macht was?, Wen siehst du?, Wem gibt sie es?,
+mit/bei/zu/von, Fall-Detektiv, Regel-Tabelle (Profi); Hilfe 1 zeigt die Artikel-Drehscheibe. Tests: `./test.sh w6_faelle --shots --webkit`.
+
 Werkstatt **W9 Schreib-Werkstatt** (`dist/w9_schreiben.html`, siehe `apps/w9_schreiben/README.md`): Laute hören, Silben schreiben, Merkwort,
 Sätze nach Muster, Rechtschreib-Tricks, Text nach Mustertext, Bildergeschichte, Meine Mappe. Tests: `./test.sh w9_schreiben --shots --webkit`.
 

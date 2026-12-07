@@ -1,0 +1,246 @@
+{
+ "index": true,
+ "id": "w6",
+ "file": "w6_faelle.html",
+ "title": "Wer? Wen? Wem?",
+ "subtitle": "Fälle · der → den → dem · mit, bei, zu, von",
+ "klassen": [
+  3,
+  4
+ ],
+ "regal": "sprache",
+ "bereich": "Sprache und Sprachgebrauch untersuchen · Fälle",
+ "components": [],
+ "woerter": [
+  "mann",
+  "junge",
+  "opa",
+  "arzt",
+  "baecker",
+  "frau",
+  "oma",
+  "lehrerin",
+  "aerztin",
+  "polizistin",
+  "kind",
+  "maedchen",
+  "baby",
+  "hund",
+  "vogel",
+  "hase",
+  "katze",
+  "maus",
+  "pferd",
+  "schaf",
+  "ball",
+  "apfel",
+  "stift",
+  "kuchen",
+  "pullover",
+  "loeffel",
+  "banane",
+  "schere",
+  "tasse",
+  "muetze",
+  "jacke",
+  "blume",
+  "gabel",
+  "buch",
+  "heft",
+  "geschenk",
+  "messer",
+  "bild",
+  "bus",
+  "zug",
+  "auto",
+  "fahrrad",
+  "schule",
+  "sehen",
+  "haben",
+  "brauchen",
+  "suchen",
+  "geben",
+  "helfen",
+  "zeigen"
+ ],
+ "modes": [
+  {
+   "id": "wer",
+   "title": "Wer macht was?",
+   "icon": "eye",
+   "profiles": [
+    "S"
+   ],
+   "nichtleser": false,
+   "levels": [
+    1,
+    5
+   ],
+   "rp": "R"
+  },
+  {
+   "id": "wen",
+   "title": "Wen siehst du?",
+   "icon": "schreiben",
+   "profiles": [
+    "S"
+   ],
+   "nichtleser": false,
+   "levels": [
+    1,
+    2,
+    5
+   ],
+   "rp": "P"
+  },
+  {
+   "id": "wem",
+   "title": "Wem gibt sie es?",
+   "icon": "schreiben",
+   "profiles": [
+    "S"
+   ],
+   "nichtleser": false,
+   "levels": [
+    3,
+    5
+   ],
+   "rp": "P"
+  },
+  {
+   "id": "praep",
+   "title": "mit, bei, zu, von",
+   "icon": "schreiben",
+   "profiles": [
+    "S"
+   ],
+   "nichtleser": false,
+   "levels": [
+    4,
+    5
+   ],
+   "rp": "P"
+  },
+  {
+   "id": "detektiv",
+   "title": "Fall-Detektiv",
+   "icon": "lesen",
+   "profiles": [
+    "S"
+   ],
+   "nichtleser": false,
+   "levels": [
+    5
+   ],
+   "rp": "R"
+  },
+  {
+   "id": "profi",
+   "title": "Regel-Tabelle (Profi)",
+   "icon": "partner",
+   "profiles": [
+    "S"
+   ],
+   "nichtleser": false,
+   "levels": [
+    6
+   ],
+   "rp": "P",
+   "free": true
+  }
+ ],
+ "levels": [
+  {
+   "id": 1,
+   "title": "der → den",
+   "profiles": [
+    "S"
+   ]
+  },
+  {
+   "id": 2,
+   "title": "Wen? (alle)",
+   "profiles": [
+    "S"
+   ]
+  },
+  {
+   "id": 3,
+   "title": "Wem?",
+   "profiles": [
+    "S"
+   ]
+  },
+  {
+   "id": 4,
+   "title": "mit, bei, zu, von",
+   "profiles": [
+    "S"
+   ]
+  },
+  {
+   "id": 5,
+   "title": "gemischt",
+   "profiles": [
+    "S"
+   ]
+  },
+  {
+   "id": 6,
+   "title": "Regel-Tabelle (Profi)",
+   "profiles": [
+    "S"
+   ]
+  }
+ ],
+ "settings": {},
+ "errorCodes": {
+  "KASUS_AKK": "Akkusativ falsch (Wen?)",
+  "KASUS_DAT": "Dativ falsch (Wem?)",
+  "KASUS_NOM_UEBER": "immer Nominativ (der/die/das statt den/dem)",
+  "DAT_AKK": "Dativ und Akkusativ verwechselt"
+ },
+ "competences": [
+  {
+   "id": "rollen",
+   "title": "Wer? und Wen? am Artikel erkennen",
+   "modes": [
+    "wer"
+   ],
+   "weiter": [
+    "w5"
+   ]
+  },
+  {
+   "id": "akk",
+   "title": "Akkusativ (Wen?)",
+   "modes": [
+    "wen"
+   ],
+   "weiter": [
+    "w7"
+   ]
+  },
+  {
+   "id": "dat",
+   "title": "Dativ (Wem?) und Dativ-Präpositionen",
+   "modes": [
+    "wem",
+    "praep"
+   ],
+   "weiter": [
+    "w4"
+   ]
+  },
+  {
+   "id": "detektiv",
+   "title": "Fehler in Fällen finden",
+   "modes": [
+    "detektiv"
+   ],
+   "weiter": [
+    "w5"
+   ]
+  }
+ ]
+}
