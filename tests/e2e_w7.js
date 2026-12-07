@@ -133,8 +133,8 @@ async function run(browser, name) {
   if (await page.locator('.btn-go').count()) await page.locator('.btn-go').click();
   ok((await page.locator('.w7-ruf').innerText()).startsWith('Kind A: '), 'Kind A denkt sich ein Rätsel aus');
   const plan = await page.evaluate(() => {
-    const bilder = [...document.querySelectorAll('.w7-pr-bild')].map(b => b.dataset.wahl), M = LA.w7.MERKMALE;
-    for (const g of bilder) for (const a of M[g]) for (const b of M[g]) if (a < b && bilder.filter(n => M[n].includes(a) && M[n].includes(b)).length === 1) return { g, a, b, bilder };
+    const bilder = [...document.querySelectorAll('.w7-pr-bild')].map(b => b.dataset.wahl), W7 = LA.w7;
+    for (const g of bilder) for (const a of W7.raetselMerkmale(g, 'S')) for (const b of W7.raetselMerkmale(g, 'S')) if (a < b && bilder.filter(n => W7.sichtbar(n, a) && W7.sichtbar(n, b)).length === 1) return { g, a, b, bilder };
     return null;
   });
   ok(!!plan, 'eindeutiges Rätsel möglich');
@@ -156,6 +156,7 @@ async function run(browser, name) {
   await page.locator('.w7-pr-rate[data-wahl="' + plan.g + '"]').click();
   ok((await page.locator('.w7-ruf').innerText()).startsWith('Richtig! Es ist '), 'richtig geraten');
   ok((await page.evaluate(() => window.spoken.slice(-1)[0])).startsWith('Richtig! '), 'Antwort wird vorgelesen');
+  eq(await page.locator('.w7-pr-rate:not([disabled])').count(), 0, 'nach dem Raten keine Bilder mehr wählbar (keine Sterne sammeln)');
   eq(ctx.network, [], 'keine Netzzugriffe');
   eq(page.errors, [], 'keine Fehler im Browser');
   await ctx.close();

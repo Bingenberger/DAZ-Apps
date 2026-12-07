@@ -119,6 +119,28 @@ module.exports = function (test, { LA, W7, alle, manifest, CODES, assert }) {
     assert.ok(LA.app.W7.passt('apfel', ['rund', 'rot']) && !LA.app.W7.passt('banane', ['rund', 'rot']));
   });
 
+  test('Review: Rätsel nie mit relativen Wörtern (groß, klein, schwer, leicht, schnell, laut); Ablenker passen auch nicht zum Bild (Sperrliste)', () => {
+    const rng = LA.rng.mulberry32(11);
+    for (const lp of ['F', 'S']) for (let i = 0; i < 300; i++) {
+      const tk = lp === 'S' ? M.raetsel.generate(3, 'S', rng) : null;
+      if (tk) {
+        assert.ok(tk.data.merkmale.every(m => !W7.RELATIV.includes(m)), tk.key);
+        for (const n of tk.data.choices) if (n !== tk.solution) assert.ok(!tk.data.merkmale.every(m => W7.MERKMALE[n].includes(m) || (W7.NICHT_ABLENKEN[n] || []).includes(m)), tk.key + ': ' + n);
+      }
+      const s = M.satz.generate(3, lp, rng);
+      for (const c of s.data.choices) if (c !== s.solution) assert.ok(!(W7.NICHT_ABLENKEN[s.data.nomen] || []).includes(c), s.key + ': ' + c);
+    }
+    assert.ok(!W7.MERKMALE.schnee.includes('weiss'), 'Schnee-Bild ist blau');
+    assert.ok(!LA.app.W7.passt('maus', ['klein', 'leicht']) || W7.RELATIV.includes('klein'));
+    assert.ok(W7.raetselMerkmale('maus').every(m => !W7.RELATIV.includes(m)));
+  });
+
+  test('Review: Wer ist größer? fragt nach groß und klein (alle vier Fragen kommen vor)', () => {
+    const rng = LA.rng.mulberry32(12), fr = new Set();
+    for (let i = 0; i < 400; i++) { const tk = M.steigern.generate(4, 'S', rng); if (tk.data.sub === 'bild') fr.add(tk.key.split('|')[2]); }
+    assert.deepStrictEqual([...fr].sort(), ['groesser', 'groesste', 'kleiner', 'kleinste']);
+  });
+
   test('Texte: alle Schlüssel aus app.js vorhanden', () => {
     const src = require('fs').readFileSync(path.join(__dirname, 'app.js'), 'utf8');
     for (const [, k] of src.matchAll(/\bt\('([\w.]+)'(?! \+)/g)) if (!k.endsWith('.')) assert.ok(texts[k] !== undefined, 'Text fehlt: ' + k);

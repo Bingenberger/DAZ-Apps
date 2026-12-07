@@ -46,20 +46,27 @@
 
   /* Merkmale der Rätsel-Nomen: Farbe aus dem Bild, dazu, was allgemein stimmt (Apfel süß, Elefant schwer). */
   const MERKMALE = {
-    apfel: ['rot', 'rund', 'suess'], banane: ['gelb', 'lang', 'suess'], sonne: ['gelb', 'rund', 'warm'], ball: ['rund', 'rot', 'blau'], schnee: ['weiss', 'kalt'],
+    apfel: ['rot', 'rund', 'suess'], banane: ['gelb', 'lang', 'suess'], sonne: ['gelb', 'rund', 'warm'], ball: ['rund', 'rot', 'blau'], schnee: ['kalt'],
     eis: ['kalt'], elefant: ['grau', 'gross', 'schwer'], maus: ['grau', 'klein', 'leicht'], tomate: ['rot', 'rund'], gurke: ['gruen', 'lang'],
     zitrone: ['gelb', 'sauer'], erdbeere: ['rot', 'suess'], kaese: ['gelb'], moehre: ['lang'], schwein: ['rosa'], schaf: ['weiss'], kuh: ['schwarz', 'weiss'],
     feuerwehr: ['rot', 'laut', 'schnell'], fisch: ['blau']
   };
-  const raetselNomen = lp => Object.keys(MERKMALE).filter(n => MERKMALE[n].filter(m => lp !== 'F' || W(m).niveau === 1).length >= 2 && (lp !== 'F' || W(n).niveau === 1));
-  /** Rätsel: Nomen und zwei seiner Merkmale (N1 nur Niveau-1-Merkmale). */
+  /** Relative Wörter: stimmen für viele Bilder (eine Maus ist klein – ein Apfel auch) – nie im Rätsel. */
+  const RELATIV = ['gross', 'klein', 'schwer', 'leicht', 'schnell', 'laut'];
+  /** Was im BildWort-Bild auch zu sehen ist (Blätter, Kopf, Räder) oder das Bild anders zeigt (Schnee: blaue Wolke) – nie als falsche Wahl. */
+  const NICHT_ABLENKEN = { schnee: ['blau', 'weiss', 'grau'], eis: ['blau', 'weiss'], tomate: ['gruen'], apfel: ['gruen'], erdbeere: ['gruen', 'gelb'], moehre: ['gruen', 'orange'],
+    schaf: ['grau', 'schwarz'], maus: ['rosa'], kuh: ['rosa'], feuerwehr: ['schwarz', 'grau', 'weiss', 'blau'], banane: ['braun'] };
+  const raetselMerkmale = (n, lp) => MERKMALE[n].filter(m => !RELATIV.includes(m) && (lp !== 'F' || W(m).niveau === 1));
+  const raetselNomen = lp => Object.keys(MERKMALE).filter(n => raetselMerkmale(n, lp).length >= 2 && (lp !== 'F' || W(n).niveau === 1));
+  /** Rätsel: Nomen und zwei seiner Merkmale (keine relativen Wörter; N1 nur Niveau-1-Merkmale). */
   function raetsel(rng, lp, nomen) {
     const n = nomen || rng.pick(raetselNomen(lp));
-    const mm = rng.shuffle(MERKMALE[n].filter(m => lp !== 'F' || W(m).niveau === 1)).slice(0, 2);
-    return { nomen: n, merkmale: mm };
+    return { nomen: n, merkmale: rng.shuffle(raetselMerkmale(n, lp)).slice(0, 2) };
   }
-  /** Ablenker-Nomen, die nicht alle Merkmale erfüllen. */
-  const ablenkerNomen = (nomen, merkmale, k, rng, lp) => rng.shuffle(Object.keys(MERKMALE).filter(n => n !== nomen && (lp !== 'F' || W(n).niveau === 1) && !merkmale.every(m => MERKMALE[n].includes(m)))).slice(0, k);
+  /** Trifft das Merkmal auf das Bild zu oder ist es darin zu sehen? */
+  const sichtbar = (n, m) => MERKMALE[n].includes(m) || (NICHT_ABLENKEN[n] || []).includes(m);
+  /** Ablenker-Nomen, auf die nicht alle Merkmale zutreffen – auch nicht im Bild. */
+  const ablenkerNomen = (nomen, merkmale, k, rng, lp) => rng.shuffle(Object.keys(MERKMALE).filter(n => n !== nomen && (lp !== 'F' || W(n).niveau === 1) && !merkmale.every(m => sichtbar(n, m)))).slice(0, k);
 
   /* Malen und Endungen: Dinge ohne feste Farbe. */
   const MAL_NOMEN = ['ball', 'stift', 'becher', 'pullover', 'tasse', 'jacke', 'muetze', 'auto', 'heft', 'buch', 'kleid'];
@@ -75,6 +82,6 @@
     return { ok: false, errorCode: andere.includes(x) ? 'ADJ_ART_KONGR' : 'ADJ_ENDUNG' };
   }
 
-  LA.w7 = { FARBEN, FARBEN_N1, FARBE_HEX, END_FARBEN, PAARE, gegenteil, paare, SUPERLATIV, STEIGBAR, steigerung, steigFehler, MERKMALE, raetselNomen, raetsel, ablenkerNomen,
+  LA.w7 = { FARBEN, FARBEN_N1, FARBE_HEX, END_FARBEN, PAARE, gegenteil, paare, SUPERLATIV, STEIGBAR, steigerung, steigFehler, MERKMALE, RELATIV, NICHT_ABLENKEN, raetselMerkmale, sichtbar, raetselNomen, raetsel, ablenkerNomen,
     MAL_NOMEN, ENDUNGEN, adjNp, pruefeEndung };
 })(typeof window !== 'undefined' ? window : globalThis);

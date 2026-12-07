@@ -116,8 +116,8 @@
   /* Ablenker: das Gegenteil (wenn es sicher nicht zutrifft; „sauer“ nie – Äpfel und Erdbeeren können sauer sein) und Farben, die das Bild nicht hat. */
   const satzAblenker = (nomen, merkmal, lp, rng) => {
     const mm = W7.MERKMALE[nomen], out = [], geg = W7.gegenteil(merkmal);
-    if (geg && geg !== 'sauer' && !mm.includes(geg) && n1(lp, geg)) out.push(geg);
-    for (const f of rng.shuffle((lp === 'F' ? W7.FARBEN_N1 : W7.FARBEN).filter(f => !mm.includes(f)))) if (out.length < 2) out.push(f);
+    if (geg && geg !== 'sauer' && !W7.sichtbar(nomen, geg) && n1(lp, geg)) out.push(geg);
+    for (const f of rng.shuffle((lp === 'F' ? W7.FARBEN_N1 : W7.FARBEN).filter(f => !W7.sichtbar(nomen, f)))) if (out.length < 2) out.push(f);
     return out;
   };
   const satz = {
@@ -145,7 +145,9 @@
 
   /* ---------- 4 Rätsel (N2, Lesen): „Es ist rund und rot. Was ist es?“ ---------- */
   const raetselText = mm => 'Es ist ' + wort(mm[0]) + ' und ' + wort(mm[1]) + '.';
+  /** Partner-Rätsel: „passt auch zu einem anderen Bild“ prüft auch, was im Bild zu sehen ist. */
   const passt = (nomen, mm) => mm.every(m => W7.MERKMALE[nomen].includes(m));
+  const mehrdeutig = (bilder, geheim, mm) => bilder.some(n => n !== geheim && mm.every(m => W7.sichtbar(n, m)));
   const raetsel = {
     pool: (level, lp) => W7.raetselNomen(lp),
     make(nomen, level, lp, rng) {
@@ -170,7 +172,7 @@
   const FRAGEN = { groesste: ['l', 3, 'am größten'], kleinste: ['s', 3, 'am kleinsten'], groesser: ['l', 2, 'größer'], kleiner: ['s', 2, 'kleiner'] };
   const welch = id => ({ m: 'Welcher', f: 'Welche', n: 'Welches' })[W(id).genus];
   const steigern = {
-    pool: () => STEIG_NOMEN.flatMap(n => Object.keys(FRAGEN).map(f => 'bild|' + n + '|' + f)).filter((x, i) => i % 2 === 0)
+    pool: () => STEIG_NOMEN.flatMap(n => Object.keys(FRAGEN).map(f => 'bild|' + n + '|' + f))
       .concat(W7.STEIGBAR.flatMap(a => ['form|' + a + '|1', 'form|' + a + '|2'])),
     make(keim, level, lp, rng) {
       const [sub, x, y] = keim.split('|'), base = { key: 'steigern:' + keim, kind: 'steigern', answerType: 'component', wide: true, level, meta: { competence: 'vergleichen' } };
@@ -242,7 +244,7 @@
     function kindA() {
       geheim = null; karten = [];
       sag(t('pr.a'));
-      const mm = [...new Set(bilder.flatMap(n => W7.MERKMALE[n]))];
+      const mm = [...new Set(bilder.flatMap(n => W7.raetselMerkmale(n, 'S')))];
       const zeile = h('p', { class: 'w7-satz w7-pr-text', text: '' });
       const bildReihe = h('div', { class: 'w7-wahl n4 is-bilder' }, bilder.map(n => h('button', { type: 'button', class: 'pick w7-pick w7-pr-bild', 'data-wahl': n, 'aria-label': wort(n),
         onclick: ev => { geheim = n; bildReihe.querySelectorAll('button').forEach(b => b.classList.toggle('is-gewaehlt', b === ev.currentTarget)); pruefe(); } }, bild(n))));
@@ -258,7 +260,7 @@
         knopf.replaceChildren();
         if (!geheim || karten.length < 2) return;
         if (!passt(geheim, karten)) return sag(t('pr.passtnicht'));
-        if (bilder.filter(n => passt(n, karten)).length > 1) return sag(t('pr.mehr'));
+        if (mehrdeutig(bilder, geheim, karten)) return sag(t('pr.mehr'));
         sag(t('pr.gut'));
         knopf.append(knopfMit('check', 'btn-primary w7-pr-fertig', t('pr.fertig'), kindB));
       }
@@ -272,12 +274,13 @@
         onclick: ev => {
           if (n !== geheim) { ev.currentTarget.disabled = true; sag(t('pr.nein')); return; }
           sag(t('pr.richtig', { np: label(n) }));
+          platz.querySelectorAll('.w7-pr-rate').forEach(b => { b.disabled = true; });
           const s0 = LA.shell && LA.shell.session; if (s0 && s0.pdata) { s0.pdata.stars += 1; LA.shell.save(); }
           knopf.replaceChildren(knopfMit('play', 'btn-primary', t('pr.neu'), neu));
         } }, bild(n)))));
       knopf.replaceChildren();
     }
-    function neu() { bilder = rng.shuffle(Object.keys(W7.MERKMALE).filter(n => W7.MERKMALE[n].length >= 2)).slice(0, 4); kindA(); }
+    function neu() { bilder = rng.shuffle(W7.raetselNomen('S')).slice(0, 4); kindA(); }
     box.classList.add('w7-pr');
     box.append(h('p', { class: 'free-hint', text: t('pr.hinweis') }), ruf, platz, knopf);
     neu();

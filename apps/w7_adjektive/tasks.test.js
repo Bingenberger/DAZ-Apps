@@ -53,11 +53,11 @@ test('Steigerung: Fehlformen nie richtig, verschieden, zwei je Stufe („am grö
   assert.ok(W7.steigFehler('gross', 1).includes('großer'));
   assert.ok(!W7.steigFehler('neu', 2).includes('am neusten') && !W7.steigFehler('frueh', 2).includes('am frühsten'), 'Nebenformen sind richtig');
 });
-test('Rätsel-Merkmale: Rätsel mit zwei Merkmalen, je ≥ 10; Ablenker erfüllen nie beide Merkmale', () => {
+test('Rätsel-Merkmale: Rätsel mit zwei Merkmalen, je ≥ 9 (ohne relative Wörter); Ablenker erfüllen nie beide Merkmale', () => {
   const rng = LA.rng.mulberry32(3);
   const r = W7.raetsel(rng, 'S');
   assert.ok(r.merkmale.length === 2 && W7.MERKMALE[r.nomen].includes(r.merkmale[0]) && W7.MERKMALE[r.nomen].includes(r.merkmale[1]));
-  assert.ok(W7.raetselNomen('S').length >= 10 && W7.raetselNomen('F').length >= 6);
+  assert.ok(W7.raetselNomen('S').length >= 9 && W7.raetselNomen('F').length >= 6);
   for (let i = 0; i < 300; i++) {
     const x = W7.raetsel(rng, 'S'), abl = W7.ablenkerNomen(x.nomen, x.merkmale, 2, rng);
     assert.strictEqual(abl.length, 2);
