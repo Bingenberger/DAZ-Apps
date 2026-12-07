@@ -43,7 +43,7 @@ Lesetexte „Das Wetter heute“ und „Im Winter“. Tests: `./test.sh k15_wett
 Themenkiste **K16 Stadt, Verkehr, Wege** (`dist/k16_stadt.html`, Inhalt `daten/kisten/k16.json`): *Die Ampel ist rot.* → *An der Ampel gehe ich links.*,
 Lesetexte „Mein Schulweg“ und „Wege beschreiben“. Tests: `./test.sh k16_stadt --shots --webkit`.
 
-Themenkiste **K17 Einkaufen und Geld** (`dist/k17_einkaufen.html`, Inhalt `daten/kisten/k17.json`): *Ich möchte ein Brot.* → *Wie viel kostet die Banane heute?*,
+Themenkiste **K17 Einkaufen und Geld** (`dist/k17_einkaufen.html`, Inhalt `daten/kisten/k17.json`): *Ich möchte ein Brot.* → *Wie viel kostet die Banane im Laden?*,
 Lesetexte „Einkaufen mit Mama“ und „Der Einkaufszettel“. Tests: `./test.sh k17_einkaufen --shots --webkit`.
 
 Werkstatt **W2 Mehrzahl-Werkstatt** (`dist/w2_mehrzahl.html`, siehe `apps/w2_mehrzahl/README.md`): Eins oder viele?, Mehrzahl hören und wählen, Mehrzahl bauen,

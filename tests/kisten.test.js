@@ -825,8 +825,9 @@ test('k17: Ware mit unbestimmtem Artikel, W-Frage, Geld ohne Mehrzahl, jede Vorl
   assert.strictEqual(ref('nehme', 'korb'), 'Ich nehme den Korb.');
   assert.strictEqual(ref('ist_billig', 'billig'), 'Die Banane ist billig.');
   assert.strictEqual(ref('ist_billig', 'teuer'), 'Die Banane ist teuer.');
-  assert.strictEqual(ref('wie_viel', 'banane'), 'Wie viel kostet die Banane heute?');
-  assert.strictEqual(ref('wie_viel', 'apfel'), 'Wie viel kostet der Apfel heute?');
+  assert.strictEqual(ref('wie_viel', 'banane'), 'Wie viel kostet die Banane im Laden?');
+  assert.strictEqual(ref('wie_viel', 'apfel'), 'Wie viel kostet der Apfel im Laden?');
+  assert.ok(!V('wie_viel').slots.n.nur.includes('korb'), 'Review: kein „Wie viel kostet der Korb?“');
   assert.strictEqual(ref('kasse_bezahle', 'kasse'), 'An der Kasse bezahle ich das Brot.');
   assert.strictEqual(ref('wechselgeld', 'wechselgeld'), 'An der Kasse bekomme ich das Wechselgeld.');
   assert.strictEqual(ref('kassiererin', 'kassiererin'), 'Die Kassiererin arbeitet heute an der Kasse.');
@@ -861,7 +862,9 @@ test('k17: Ware mit unbestimmtem Artikel, W-Frage, Geld ohne Mehrzahl, jede Vorl
   }
   const GRUPPEN = [['geld', 'euro', 'cent', 'muenze', 'geldschein', 'wechselgeld', 'kaufen'], ['preis', 'angebot', 'teuer', 'billig'],
     ['laden', 'markt', 'baeckerei', 'apotheke', 'supermarkt'], ['kasse', 'kassiererin', 'bezahlen'], ['tuete', 'korb', 'portemonnaie', 'kaufen']];
-  const AUSNAHMEN = [['geldschein', 'wechselgeld'], ['geldschein', 'euro'], ['geldschein', 'cent'], ['cent', 'wechselgeld'], ['euro', 'wechselgeld'], ['geldschein', 'kaufen'],
+  for (const [x, y] of [['euro', 'wechselgeld'], ['cent', 'wechselgeld'], ['geld', 'portemonnaie'], ['preis', 'geld'], ['preis', 'muenze']])      // Review: Münzen sehen gleich aus
+    assert.ok((woerter[x].verwechselbar || []).includes(y) && (woerter[y].verwechselbar || []).includes(x), 'Review: ' + x + '/' + y);
+  const AUSNAHMEN = [['geldschein', 'wechselgeld'], ['geldschein', 'euro'], ['geldschein', 'cent'], ['geldschein', 'kaufen'],
     ['euro', 'kaufen'], ['cent', 'kaufen'], ['korb', 'portemonnaie'], ['korb', 'kaufen'], ['portemonnaie', 'kaufen'],
     ['baeckerei', 'markt'], ['apotheke', 'markt'], ['teuer', 'billig']];
   const aus = (x, y) => AUSNAHMEN.some(([a, b]) => (a === x && b === y) || (a === y && b === x));

@@ -1,7 +1,7 @@
 /* DaZ: neu – E2E-Test der Themenkiste K17 Einkaufen und Geld: node tests/e2e_k17.js [--shots] [--webkit]
    Geprüft: file://, keine Netzzugriffe, nachgebildete Sprachausgabe; Bildkarten von Nomen, Verben, Adjektiven; je Rundenübung eine Runde N2 und N1
    (richtig / falsch / Hilfe 1 / Hilfe 2, Rest richtig), kein „Lies und mach“; Hör genau mit teuer/billig (drei Bilder); Lückensatz „Ich möchte ___.“;
-   Sätze bauen „Wie viel kostet die Banane heute?“ (W-Frage, Fehler FRAGE_STELLUNG); Lesetexte Einkaufen mit Mama / Der Einkaufszettel; Nichtleser; Info-Seite;
+   Sätze bauen „Wie viel kostet die Banane im Laden?“ (W-Frage, Fehler FRAGE_STELLUNG); Lesetexte Einkaufen mit Mama / Der Einkaufszettel; Nichtleser; Info-Seite;
    Layout in vier Formaten (mit --shots); Dateigröße < 1 MB. */
 'use strict';
 const fs = require('fs');
@@ -227,22 +227,22 @@ async function run(browser, name, tmp) {
     if (full) await shotAll(page, 'luecke_moechte');
   }
 
-  section('Sätze bauen: Wie viel kostet die Banane heute?');
+  section('Sätze bauen: Wie viel kostet die Banane im Laden?');
   await amStart(page, '?profil=n2&modus=saetze&stufe=2');
   t = await suche(page, x => x.data.vorlage === 'wie_viel', 300);
   ok(!!t, 'Frage gefunden: ' + (t && t.data.satz));
   if (t) {
-    ok(/^Wie viel kostet (die|der|das) \S+ heute\?$/.test(t.data.satz), 'W-Frage: ' + t.data.satz);
+    ok(/^Wie viel kostet (die|der|das) \S+ im Laden\?$/.test(t.data.satz), 'W-Frage: ' + t.data.satz);
     eq(t.data.karten.length, 4, 'N2: 4 Karten');
-    const k = t.data.karten.map(x => x.text.toLowerCase()), wv = k.indexOf('wie viel'), ko = k.indexOf('kostet'), he = k.indexOf('heute');
+    const k = t.data.karten.map(x => x.text.toLowerCase()), wv = k.indexOf('wie viel'), ko = k.indexOf('kostet'), he = k.indexOf('im laden');
     const sj = [0, 1, 2, 3].find(i => ![wv, ko, he].includes(i));
     await legeReihe(page, [sj, ko, wv, he]);
-    ok((await page.evaluate(() => LA.shell.round.st.err.slice())).includes('FRAGE_STELLUNG'), '„… kostet wie viel heute“ → FRAGE_STELLUNG');
+    ok((await page.evaluate(() => LA.shell.round.st.err.slice())).includes('FRAGE_STELLUNG'), '„… kostet wie viel im Laden“ → FRAGE_STELLUNG');
     for (let i = 0; i < 8 && await page.locator('.entry .ss-platz .ss-karte').count(); i++) {
       await page.locator('.entry .ss-platz .ss-karte').first().click(); await page.locator('.entry .ss-pool').click({ position: { x: 24, y: 24 } });
     }
     await legeReihe(page, [wv, ko, sj, he]);
-    eq(await page.locator('.bubble').getAttribute('data-kind'), 'ok', '„Wie viel kostet … heute?“ – Subjekt direkt nach dem Verb');
+    eq(await page.locator('.bubble').getAttribute('data-kind'), 'ok', '„Wie viel kostet … im Laden?“ – Subjekt direkt nach dem Verb');
     if (full) await shotAll(page, 'saetze_frage');
   }
   await amStart(page, '?profil=n1&modus=saetze&stufe=1');

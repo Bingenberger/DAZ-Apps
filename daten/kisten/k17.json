@@ -82,8 +82,7 @@
  },
  "luecken": {
   "N1": [
-   "moechte",
-   "kostet"
+   "moechte"
   ],
   "N2": [
    "moechte",
@@ -152,7 +151,7 @@
   },
   {
    "woerter": [
-    "laden",
+    "brot",
     "banane",
     "apfel",
     "auto"
@@ -181,7 +180,7 @@
    "woerter": [
     "euro",
     "cent",
-    "tuete",
+    "geld",
     "blume"
    ],
    "aus": "blume",
@@ -193,12 +192,12 @@
   },
   {
    "woerter": [
-    "brot",
-    "banane",
+    "laden",
+    "tuete",
     "korb",
-    "schuh"
+    "sonne"
    ],
-   "aus": "schuh",
+   "aus": "sonne",
    "grund": "fremd",
    "niveau": [
     1,
@@ -460,8 +459,8 @@
      "art": "best"
     },
     {
-     "rolle": "zeit",
-     "text": "heute"
+     "rolle": "ort",
+     "text": "im Laden"
     }
    ],
    "slots": {
@@ -471,8 +470,7 @@
       "banane",
       "apfel",
       "brot",
-      "tuete",
-      "korb"
+      "tuete"
      ]
     }
    }
@@ -847,7 +845,7 @@
      "Sie kaufen Brot und Bananen.",
      "Die Bananen sind billig.",
      "Mama bezahlt mit Geld.",
-     "Lea trägt die Tüte."
+     "Lea trägt eine Tüte."
     ],
     "fragen": [
      {
