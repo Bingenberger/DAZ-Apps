@@ -24,7 +24,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 CORE, APPS, ASSETS, DIST = ROOT / "core", ROOT / "apps", ROOT / "assets", ROOT / "dist"
 VERSION = "1.0"
-WEB = "https://bingenberger.github.io/daz_lernapps/"     # veröffentlichte Fassung: Ziel der Direktlinks und QR-Codes (core/link.js)
+WEB = "https://bingenberger.github.io/DAZ-Apps/"     # GitHub Pages von Bingenberger/DAZ-Apps: Ziel der Direktlinks und QR-Codes (core/link.js)
 
 # Reihenfolge ist wichtig: base zuerst, shell zuletzt.
 CORE_MODULES = ["base", "rng", "grammatik", "woerter", "schreibcheck", "speech", "storage", "profiles", "log", "engine", "feedback",

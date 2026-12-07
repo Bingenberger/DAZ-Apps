@@ -11,7 +11,7 @@ from pathlib import Path
 
 DIST = Path(__file__).resolve().parent.parent / "dist"
 TARGET, LIMIT = 700 * 1024, 1024 * 1024        # DaZ: Ziel 700 KB, Obergrenze 1 MB
-ALLOWED = re.compile(r"https?://(www\.w3\.org/|www\.imsproject\.org/xsd/|www\.adlnet\.org/xsd/|www\.imsglobal\.org/xsd/|bingenberger\.github\.io/daz_lernapps/|symbole\.urff\.app|learningview\.org(?![/\w.])|creativecommons\.org/licenses/by/4\.0/)")
+ALLOWED = re.compile(r"https?://(www\.w3\.org/|www\.imsproject\.org/xsd/|www\.adlnet\.org/xsd/|www\.imsglobal\.org/xsd/|bingenberger\.github\.io/DAZ-Apps/|symbole\.urff\.app|learningview\.org(?![/\w.])|creativecommons\.org/licenses/by/4\.0/)")
 FORBIDDEN = [r"https?://", r"\bfetch\s*\(", r"XMLHttpRequest", r"\bWebSocket\b", r"\bEventSource\b", r"sendBeacon", r"\bimport\s*\(", r"<link\b", r"<script[^>]+\bsrc=", r"@import", r"url\(\s*(?!['\"]?data:)"]
 fails = 0
 
