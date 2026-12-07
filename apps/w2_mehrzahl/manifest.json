@@ -17,6 +17,309 @@
   "keyboard",
   "syllables"
  ],
+ "modes": [
+  {
+   "id": "einsviele",
+   "title": "Eins oder viele?",
+   "icon": "hoeren",
+   "profiles": [
+    "F",
+    "S"
+   ],
+   "nichtleser": "stimme",
+   "levels": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "rp": "R"
+  },
+  {
+   "id": "hoeren",
+   "title": "Mehrzahl hören und wählen",
+   "icon": "hoeren",
+   "profiles": [
+    "F",
+    "S"
+   ],
+   "nichtleser": "stimme",
+   "levels": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "rp": "R"
+  },
+  {
+   "id": "bauen",
+   "title": "Mehrzahl bauen",
+   "icon": "ziehen",
+   "profiles": [
+    "F",
+    "S"
+   ],
+   "nichtleser": false,
+   "levels": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "rp": "P"
+  },
+  {
+   "id": "haeuser",
+   "title": "Muster-Häuser",
+   "icon": "ziehen",
+   "profiles": [
+    "F",
+    "S"
+   ],
+   "nichtleser": false,
+   "levels": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "rp": "P"
+  },
+  {
+   "id": "schreiben",
+   "title": "Mehrzahl schreiben",
+   "icon": "schreiben",
+   "profiles": [
+    "S"
+   ],
+   "nichtleser": false,
+   "levels": [
+    5
+   ],
+   "rp": "P"
+  },
+  {
+   "id": "zaehlen",
+   "title": "Zählen und sprechen",
+   "icon": "sprechen",
+   "profiles": [
+    "F",
+    "S"
+   ],
+   "nichtleser": false,
+   "levels": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "rp": "P"
+  },
+  {
+   "id": "forscher",
+   "title": "Muster-Forscher (Profi)",
+   "icon": "eye",
+   "profiles": [
+    "S"
+   ],
+   "nichtleser": false,
+   "levels": [
+    6
+   ],
+   "rp": "R"
+  }
+ ],
+ "levels": [
+  {
+   "id": 1,
+   "title": "Einzahl oder Mehrzahl"
+  },
+  {
+   "id": 2,
+   "title": "-e, -en, -n"
+  },
+  {
+   "id": 3,
+   "title": "+ -er, -s"
+  },
+  {
+   "id": 4,
+   "title": "Umlaut (Ball – Bälle)",
+   "profiles": [
+    "S"
+   ]
+  },
+  {
+   "id": 5,
+   "title": "Alle gemischt, schreiben",
+   "profiles": [
+    "S"
+   ]
+  },
+  {
+   "id": 6,
+   "title": "Muster-Forscher (Profi)",
+   "profiles": [
+    "S"
+   ]
+  }
+ ],
+ "settings": {
+  "kiste": "alle",
+  "silben": "boegen"
+ },
+ "settingsInfo": {
+  "kiste": {
+   "label": "Nur Wörter aus Kiste",
+   "options": [
+    [
+     "alle",
+     "alle Kisten"
+    ],
+    [
+     "k0",
+     "K0 Arbeitsanweisungen"
+    ],
+    [
+     "k1",
+     "K1 Ich und du"
+    ],
+    [
+     "k2",
+     "K2 Schulsachen"
+    ],
+    [
+     "k3",
+     "K3 Schulhaus und Schultag"
+    ],
+    [
+     "k4",
+     "K4 Familie"
+    ],
+    [
+     "k5",
+     "K5 Mein Körper"
+    ],
+    [
+     "k6",
+     "K6 Kleidung"
+    ],
+    [
+     "k7",
+     "K7 Essen und Trinken"
+    ],
+    [
+     "k8",
+     "K8 Küche und Mahlzeiten"
+    ],
+    [
+     "k9",
+     "K9 Wohnen"
+    ],
+    [
+     "k10",
+     "K10 Tiere"
+    ],
+    [
+     "k11",
+     "K11 Farben, Formen und Eigenschaften"
+    ],
+    [
+     "k12",
+     "K12 Spielen und Freizeit"
+    ],
+    [
+     "k13",
+     "K13 Gesundheit und Körperpflege"
+    ],
+    [
+     "k14",
+     "K14 Zeit und Tageslauf"
+    ],
+    [
+     "k15",
+     "K15 Wetter und Jahreszeiten"
+    ],
+    [
+     "k16",
+     "K16 Stadt, Verkehr, Wege"
+    ]
+   ]
+  },
+  "silben": {
+   "label": "Silben auf der Wortkarte",
+   "options": [
+    [
+     "boegen",
+     "Bögen"
+    ],
+    [
+     "farben",
+     "Farben"
+    ],
+    [
+     "aus",
+     "aus"
+    ]
+   ]
+  }
+ },
+ "errorCodes": {
+  "PL_ENDUNG": "falsche Endung",
+  "PL_UMLAUT": "Umlaut fehlt oder zu viel",
+  "PL_S_UEBER": "-s übergeneralisiert",
+  "PL_DOPPELT": "Endung doppelt (Kinderen)",
+  "ART_PL": "Mehrzahl ohne die (der/das + Mehrzahl) oder Einzahl/Mehrzahl nicht erkannt",
+  "WORT_VERWECHSELT": "anderes Wort gewählt",
+  "RS_GROSS": "Nomen kleingeschrieben"
+ },
+ "competences": [
+  {
+   "id": "erkennen",
+   "title": "Einzahl und Mehrzahl hören und erkennen",
+   "modes": [
+    "einsviele"
+   ],
+   "weiter": [
+    "w1"
+   ]
+  },
+  {
+   "id": "bilden",
+   "title": "Mehrzahl bilden (Endung, Umlaut)",
+   "modes": [
+    "hoeren",
+    "bauen",
+    "schreiben"
+   ],
+   "weiter": [
+    "w1"
+   ]
+  },
+  {
+   "id": "muster",
+   "title": "Pluralmuster ordnen und Regeln entdecken",
+   "modes": [
+    "haeuser",
+    "forscher"
+   ],
+   "weiter": [
+    "w1"
+   ]
+  },
+  {
+   "id": "zaehlen",
+   "title": "Zahlwort und Mehrzahl (ein Apfel, zwei Äpfel)",
+   "modes": [
+    "zaehlen"
+   ],
+   "weiter": [
+    "w1"
+   ]
+  }
+ ],
  "woerter": [
   "kleber",
   "loeffel",
