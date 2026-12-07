@@ -52,6 +52,9 @@ Wo? oder Wohin?, Versteckspiel (zu zweit), Zimmer nach Plan. Tests: `./test.sh w
 Werkstatt **W7 Wie ist es?** (`dist/w7_adjektive.html`, siehe `apps/w7_adjektive/README.md`): Lies und male, Gegensatz-Paare, Wie ist es?,
 Rätsel, Wer ist größer?, Der rote Ball, Rätsel für Partner (zu zweit). Tests: `./test.sh w7_adjektive --shots --webkit`.
 
+Werkstatt **W9 Schreib-Werkstatt** (`dist/w9_schreiben.html`, siehe `apps/w9_schreiben/README.md`): Laute hören, Silben schreiben, Merkwort,
+Sätze nach Muster, Rechtschreib-Tricks, Text nach Mustertext, Bildergeschichte, Meine Mappe. Tests: `./test.sh w9_schreiben --shots --webkit`.
+
 ## Stand Auftrag 14 (2026-12-06)
 
 Themenkiste **K9 Wohnen** (`dist/k9_wohnen.html`, Inhalt `daten/kisten/k9.json`): *Das ist mein Bett.* → *Heute räume ich mein Zimmer auf.*,

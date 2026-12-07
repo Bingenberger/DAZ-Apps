@@ -1,0 +1,127 @@
+/* DaZ: neu – Schreib-Werkstatt W9 */
+.w9-bild { display: inline-flex; align-items: center; justify-content: center; }
+.w9-bild img { width: 72px; height: 72px; object-fit: contain; pointer-events: none; }
+.w9-bild.is-gross img { width: min(140px, 18vh); height: min(140px, 18vh); }
+.w9-pick .w9-bild img { width: min(88px, 11vh); height: min(88px, 11vh); }
+.w9-bildbox, .w9-musterbox { display: flex; flex-direction: column; align-items: center; gap: .4rem; margin: auto; }
+.w9-satzbox { display: flex; align-items: center; justify-content: center; gap: .7rem; flex-wrap: wrap; }
+.w9-hoer { width: 3.6rem; height: 3.6rem; border-radius: 50%; padding: 0; display: inline-flex; align-items: center; justify-content: center; flex: none; }
+.w9-hoer svg { width: 1.8rem; height: 1.8rem; }
+.w9-hoer.klein { width: 2.6rem; height: 2.6rem; vertical-align: middle; margin-right: .4rem; }
+.w9-hoer.klein svg { width: 1.3rem; height: 1.3rem; }
+.w9-luecke { font-size: 2.6rem; font-weight: 700; letter-spacing: .12em; margin: 0; }
+.w9-satz { font-size: 1.6rem; font-weight: 700; margin: 0; text-align: center; }
+.w9-lob { margin: 0; text-align: center; font-weight: 700; color: #8a4b00; min-height: 1.3em; }
+
+/* Auswahl */
+.w9-wahl { display: grid; grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr)); gap: .6rem; width: 100%; max-width: 40rem; margin: 0 auto; }
+.w9-wahl.n2 { --n: 2; max-width: 30rem; } .w9-wahl.n3 { --n: 3; }
+.w9-pick { min-height: 4rem; display: flex; align-items: center; justify-content: center; padding: .35rem; }
+.w9-pick[hidden] { display: none; }
+.w9-pick.is-ok, .w9-pick.is-solution { box-shadow: 0 0 0 5px #cfead7; border-color: #2f8a4a; }
+.w9-pick.is-gewaehlt { box-shadow: 0 0 0 4px #cfe3f6; border-color: #2f6fb5; }
+.w9-karte { font-size: 1.6rem; font-weight: 700; }
+.w9-karte.gross { font-size: 2.2rem; }
+.w9-karte.wort { font-size: 1.9rem; letter-spacing: .03em; }
+
+/* Silben */
+.round[data-kind="silben"] .w9-bild.is-gross img { width: min(96px, 11vh); height: min(96px, 11vh); }
+.w9-falsch:empty { display: none; }
+.round[data-kind="silben"] .w9-bildbox { gap: .25rem; }
+.w9-silben { display: flex; gap: .4rem; }
+.w9-silbe { min-width: 4.2rem; min-height: 3rem; padding: .2rem .5rem; border: 3px dashed #c6ccd1; border-radius: 12px; font-size: 1.7rem; font-weight: 700;
+  display: inline-flex; align-items: center; justify-content: center; background: #fff; }
+.w9-silbe.is-jetzt { border-color: #2f6fb5; border-style: solid; }
+.w9-silbe.is-tipp:empty::before { content: attr(data-silbe); color: #9aa3a9; }
+.w9-falsch { margin: 0; text-align: center; font-size: 1.4rem; color: #6b7378; min-height: 1.2em; letter-spacing: .04em; }
+.w9-falsch .is-stelle { text-decoration: underline 4px #f2a33a; text-underline-offset: 6px; color: #333; }
+.w9-silben-wort { font-size: 1.4rem; text-align: center; margin: 0; }
+.w9-schreibbox, .w9-merk { width: 100%; display: flex; flex-direction: column; align-items: center; gap: .3rem; }
+.w9-merk-go { min-height: 3.4rem; font-size: 1.25rem; }
+.round[data-kind] .kb-anlaut .kb-letter { min-height: 3.2rem; }
+.round[data-kind] .kb-keys { gap: .3rem; }
+.round[data-kind] .kb-row { gap: .3rem; }
+.round[data-kind] .kb-anlaut .kb-letter img { width: 26px; height: 26px; }
+.round[data-kind] .kb-key { min-height: 48px; font-size: 1.35rem; }
+.round[data-kind] .kb-display { min-height: 3rem; font-size: 1.8rem; }
+
+/* freie Texte */
+.w9-frei { display: flex; flex-direction: column; gap: .5rem; align-items: center; }
+.w9-frei .free-hint { margin: 0; }
+.w9-ruf { font-size: 1.2rem; font-weight: 700; text-align: center; margin: 0; min-height: 1.3em; }
+.w9-titel { margin: 0; font-size: 1.35rem; text-align: center; }
+.w9-auswahl { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .6rem; width: min(50rem, 92vw); }
+@media (orientation: portrait) { .w9-auswahl { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.w9-thema { flex-direction: column; gap: .3rem; min-height: 6.5rem; font-size: 1.15rem; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+.w9-mustertext, .w9-text, .w9-fertigtext { font-size: 1.55rem; line-height: 1.75; max-width: 46rem; margin: 0; text-align: left; }
+.w9-tausch { background: #fff0c2; border-radius: 6px; padding: 0 .2em; font-weight: 700; }
+.w9-stelle { font: inherit; font-weight: 700; min-width: 4.5rem; min-height: 2.4rem; padding: 0 .4rem; margin: .1rem; border: 2px solid #f2c94c; border-radius: 8px; background: #fff7dc; cursor: pointer; }
+.w9-stelle.is-leer { color: #9aa3a9; }
+.w9-stelle.is-aktiv { border-color: #2f6fb5; box-shadow: 0 0 0 3px #cfe3f6; }
+.w9-gelaender, .w9-fragen { display: flex; flex-wrap: wrap; gap: .4rem; justify-content: center; max-width: 50rem; }
+.w9-wortkarte { min-height: 2.8rem; font-size: 1.15rem; font-weight: 600; }
+.w9-frage { min-height: 2.8rem; border-color: #f2a33a; background: #fff3e0; font-weight: 700; }
+.w9-frei-kb { width: 100%; }
+.w9-frei-kb .kb-display { min-height: 2.6rem; font-size: 1.4rem; }
+.w9-frei-kb .kb-key { min-height: 48px; font-size: 1.3rem; }
+.w9-frei-kb .kb-anlaut .kb-letter { min-height: 3.2rem; }
+.w9-frei-kb .kb-letter img { width: 24px; height: 24px; }
+.w9-frei-knopf { display: flex; gap: .6rem; justify-content: center; flex-wrap: wrap; }
+.w9-frei-knopf .btn { display: inline-flex; align-items: center; gap: .5rem; min-height: 3.2rem; }
+.w9-frei-knopf .btn svg { width: 1.6rem; height: 1.6rem; }
+.w9-geschichte { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: .3rem; }
+.w9-geschichte li { display: flex; align-items: center; gap: .5rem; font-size: 1.3rem; }
+.w9-geschichte .w9-bild img { width: 52px; height: 52px; }
+.w9-anfang { font-weight: 700; }
+.w9-geschichte .w9-stelle { flex: 1; text-align: left; min-height: 2.6rem; }
+.w9-mappe { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: .8rem; width: 100%; max-width: 46rem; }
+.w9-mappe li { background: #fff; border-radius: 14px; padding: .6rem 1rem; }
+.w9-lk-mappe li { margin-bottom: .5rem; }
+
+/* breites Layout im Querformat: Aufgabe links, Antwort rechts */
+@media (orientation: landscape) {
+  .round.is-wide[data-kind] { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); grid-template-rows: auto minmax(0, 1fr); grid-template-areas: "p p" "w e"; }
+  .round.is-wide[data-kind="laute"], .round.is-wide[data-kind="tricks"] { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); }
+  .round.is-wide[data-kind] .entry { align-content: center; }
+  .round.is-wide[data-kind="laute"] .w9-wahl, .round.is-wide[data-kind="tricks"] .w9-wahl { --n: 1; max-width: 18rem; }
+}
+
+/* Schreibplatz: links Text, Wortgeländer, Fertig – rechts Tastatur (Querformat) */
+.w9-links { display: flex; flex-direction: column; gap: .5rem; align-items: center; width: 100%; min-width: 0; }
+.w9-geschichte { width: 100%; }
+.w9-geschichte li > * { min-width: 0; }
+.w9-stelle { white-space: normal; overflow-wrap: anywhere; }
+@media (orientation: landscape) {
+  .w9-frei.w9-schreibplatz { display: grid; grid-template-columns: minmax(0, 1fr) minmax(min-content, 1.1fr); grid-template-areas: "ruf ruf" "links kb"; align-items: start; column-gap: 1rem; }
+  .w9-schreibplatz > .w9-ruf { grid-area: ruf; }
+  .w9-schreibplatz > .w9-links { grid-area: links; }
+  .w9-schreibplatz > .w9-frei-kb { grid-area: kb; }
+  .w9-schreibplatz .w9-text { font-size: 1.3rem; line-height: 1.7; }
+}
+.round[data-kind="silben"] .w9-hoer { width: 3rem; height: 3rem; }
+.round[data-kind="silben"] .w9-silbe { min-height: 2.6rem; font-size: 1.5rem; }
+
+/* Merkwort: nach „gemerkt“ Wortkarte kompakt (wie Kisten) */
+.stage.is-schreiben .wordcard { width: auto; min-width: 10rem; min-height: 0; padding: .5rem 1rem; }
+.stage.is-schreiben .wordcard .wc-front > :not(.wc-wort), .stage.is-schreiben .wordcard .wc-tools { display: none; }
+.stage.is-schreiben .wordcard .wc-wort { font-size: 1.9rem; }
+@media (orientation: portrait) {
+  .round[data-kind] .w9-bild.is-gross img, .round[data-kind="silben"] .w9-bild.is-gross img { width: min(96px, 8vh); height: min(96px, 8vh); }
+  .round[data-kind] .kb-anlaut .kb-letter { min-height: 3rem; }
+  .round[data-kind] .kb-display { min-height: 2.6rem; font-size: 1.6rem; }
+  .round[data-kind] .w9-silbe { min-height: 2.4rem; }
+}
+/* nach der Antwort (gesperrt): nur die Anzeige, keine Tasten – Platz für „Weiter“ */
+.round[data-kind] .kb.is-locked .kb-keys { display: none; }
+.w9-thema .w9-bild img { width: 56px; height: 56px; }
+.w9-thema { min-height: 5.4rem; }
+@media (orientation: portrait) {
+  .w9-frei { gap: .35rem; }
+  .w9-frei .w9-text, .w9-frei .w9-mustertext { font-size: 1.3rem; line-height: 1.6; }
+  .w9-frei-kb .kb-anlaut .kb-letter { min-height: 2.9rem; }
+  .w9-frei-kb .kb-letter img { width: 20px; height: 20px; }
+  .w9-frei-kb .kb-keys, .w9-frei-kb .kb-row { gap: .3rem; }
+  .w9-frei-kb .kb { gap: .35rem; }
+  .w9-wortkarte, .w9-frage { min-height: 2.6rem; font-size: 1.05rem; }
+  .w9-frei-knopf .btn { min-height: 3rem; }
+}
