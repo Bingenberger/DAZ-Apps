@@ -6505,7 +6505,8 @@
    "gen"
   ],
   "kisten": [
-   "k6"
+   "k6",
+   "k17"
   ],
   "niveau": 1,
   "haeufigkeit": 2,
@@ -8364,7 +8365,11 @@
   "verwechselbar": [
    "geben",
    "nehmen",
-   "ausleihen"
+   "ausleihen",
+   "wechselgeld",
+   "tuete",
+   "geld",
+   "muenze"
   ]
  },
  "machen": {
@@ -11606,7 +11611,8 @@
    "schwer"
   ],
   "kisten": [
-   "k11"
+   "k11",
+   "k17"
   ],
   "niveau": 2,
   "haeufigkeit": 3,
@@ -11625,7 +11631,8 @@
    "leicht"
   ],
   "kisten": [
-   "k11"
+   "k11",
+   "k17"
   ],
   "niveau": 2,
   "haeufigkeit": 3,
@@ -13831,7 +13838,9 @@
   "verwechselbar": [
    "haus",
    "schule",
-   "supermarkt"
+   "supermarkt",
+   "laden",
+   "apotheke"
   ]
  },
  "supermarkt": {
@@ -13853,8 +13862,7 @@
    "te"
   ],
   "kisten": [
-   "k16",
-   "k17"
+   "k16"
   ],
   "niveau": 2,
   "haeufigkeit": 2,
@@ -13863,7 +13871,10 @@
   "gruppen": [],
   "merkmale": [],
   "verwechselbar": [
-   "baeckerei"
+   "baeckerei",
+   "laden",
+   "markt",
+   "apotheke"
   ]
  },
  "haltestelle": {
@@ -14028,7 +14039,9 @@
   ],
   "verwechselbar": [
    "supermarkt",
-   "markt"
+   "markt",
+   "baeckerei",
+   "apotheke"
   ]
  },
  "geld": {
@@ -14051,7 +14064,11 @@
   "merkmale": [],
   "verwechselbar": [
    "geldschein",
-   "muenze"
+   "muenze",
+   "euro",
+   "cent",
+   "wechselgeld",
+   "kaufen"
   ]
  },
  "euro": {
@@ -14079,7 +14096,9 @@
   "gruppen": [],
   "merkmale": [],
   "verwechselbar": [
-   "cent"
+   "cent",
+   "geld",
+   "muenze"
   ]
  },
  "cent": {
@@ -14105,7 +14124,9 @@
   "gruppen": [],
   "merkmale": [],
   "verwechselbar": [
-   "euro"
+   "euro",
+   "geld",
+   "muenze"
   ]
  },
  "tuete": {
@@ -14135,7 +14156,9 @@
    "tragbar"
   ],
   "verwechselbar": [
-   "korb"
+   "korb",
+   "portemonnaie",
+   "kaufen"
   ]
  },
  "korb": {
@@ -14192,7 +14215,8 @@
   "gruppen": [],
   "merkmale": [],
   "verwechselbar": [
-   "kassiererin"
+   "kassiererin",
+   "bezahlen"
   ]
  },
  "kassiererin": {
@@ -14228,7 +14252,8 @@
    "person"
   ],
   "verwechselbar": [
-   "kasse"
+   "kasse",
+   "bezahlen"
   ]
  },
  "wechselgeld": {
@@ -14252,7 +14277,9 @@
   "gruppen": [],
   "merkmale": [],
   "verwechselbar": [
-   "geld"
+   "geld",
+   "muenze",
+   "kaufen"
   ]
  },
  "angebot": {
@@ -14283,7 +14310,9 @@
   "gruppen": [],
   "merkmale": [],
   "verwechselbar": [
-   "preis"
+   "preis",
+   "teuer",
+   "billig"
   ]
  },
  "preis": {
@@ -14310,7 +14339,9 @@
   "gruppen": [],
   "merkmale": [],
   "verwechselbar": [
-   "angebot"
+   "angebot",
+   "teuer",
+   "billig"
   ]
  },
  "apotheke": {
@@ -14345,7 +14376,8 @@
   ],
   "verwechselbar": [
    "baeckerei",
-   "supermarkt"
+   "supermarkt",
+   "laden"
   ]
  },
  "einkaufszettel": {
@@ -14406,7 +14438,8 @@
   "gruppen": [],
   "merkmale": [],
   "verwechselbar": [
-   "muenze"
+   "muenze",
+   "geld"
   ]
  },
  "muenze": {
@@ -14434,7 +14467,12 @@
   "gruppen": [],
   "merkmale": [],
   "verwechselbar": [
-   "geldschein"
+   "geldschein",
+   "geld",
+   "euro",
+   "cent",
+   "wechselgeld",
+   "kaufen"
   ]
  },
  "markt": {
@@ -14527,7 +14565,8 @@
   "haeufigkeit": 2,
   "bild": "bezahlen",
   "verwechselbar": [
-   "kaufen"
+   "kasse",
+   "kassiererin"
   ]
  },
  "teuer": {
@@ -14546,7 +14585,8 @@
   "bild": "teuer",
   "komparativ": "teurer",
   "verwechselbar": [
-   "billig"
+   "preis",
+   "angebot"
   ]
  },
  "billig": {
@@ -14565,7 +14605,8 @@
   "bild": "billig",
   "komparativ": "billiger",
   "verwechselbar": [
-   "teuer"
+   "preis",
+   "angebot"
   ]
  },
  "baum": {
