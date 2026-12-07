@@ -9,7 +9,7 @@ als Signal (*der → den → dem*).
 |---|---|
 | `data.js` | `LA.w6`: Personen, Tiere, Dinge (nur Wörter mit Bild), Artikel-Drehscheibe `SCHEIBE`, Satzvorlagen `VORLAGEN`/`passend`/`satz`, Karten `karten`, Prüfung `pruefe`, `werSatz`/`werZufall`, `detektiv` |
 | `app.js` | Übungen `wer`, `wen`, `wem`, `praep`, `detektiv`; frei: `profi` (Regel-Tabelle); Drehscheibe als Hilfe 1 |
-| `manifest.json` | 45 Wörter (alle mit Bild), 6 Stufen, 6 Übungen, Fehlercodes, Kompetenzen |
+| `manifest.json` | 43 Wörter (alle mit Bild), 6 Stufen, 6 Übungen, Fehlercodes, Kompetenzen |
 | `tasks.test.js`, `app.tests.js` | Daten, Artikel je Fall, Codes, Übungen je Stufe |
 
 ## Stufen und Übungen
@@ -23,8 +23,10 @@ als Signal (*der → den → dem*).
 | 5 | gemischt | alle Lückenübungen, Wer macht was?, Fall-Detektiv |
 | 6 | Profi | Regel-Tabelle selbst füllen (Wer?/Wen?/Wem? × ●▲■) |
 
-- **Wer macht was?:** zwei Lebewesen, mindestens eines maskulin – nur dann zeigt der Artikel die Rolle (*Den Hund sieht die Katze.* → die Katze). Auch Sätze mit Objekt vorn.
-- **Karten:** richtige Form, Nominativ, Akk/Dat getauscht (fehlt eine wegen gleicher Form, eine andere). *zu* nur verschmolzen (*zum/zur*, Karte *zu den*); *bei/von* nur mit *die*-Wörtern (nie *beim/vom* nötig).
+- **Wer macht was?:** zwei Lebewesen, mindestens eines maskulin – nur dann zeigt der Artikel die Rolle (*Den Hund sieht die Katze.* → die Katze). Auch Sätze mit Objekt vorn. Ohne *Kind* (Junge und Mädchen sind auch Kinder), nie Mann/Junge oder Frau/Mädchen zusammen (Bilder zu ähnlich).
+- **n-Deklination:** *den/dem Jungen, den/dem Hasen* (eigene Tabelle `N_DEKL`; die Wortliste kennt nur die Grundform).
+- **Spec-Material:** statt Szenen mit zwei bis drei Personen zeigt *Wer macht was?* zwei Bilder; *Wer gibt wem was?* kommt als Dativ-Lückensatz (*Lea gibt dem Baby Wasser.*), nicht als eigene Rollen-Aufgabe; Satzstreifen als Lückensatz bzw. Wortknöpfe im Fall-Detektiv.
+- **Karten:** richtige Form, Nominativ, Akk/Dat getauscht (fehlt eine wegen gleicher Form, eine andere). *zu* nur verschmolzen (*zum/zur*, Karte *zu den*); *bei/von* nur mit Oma, Ärztin, Lehrerin (nie *beim/vom* nötig; *bei der Freundin* klingt ohne *meiner* falsch).
 - **Diagnose:** `KASUS_NOM_UEBER` (Nominativ gewählt), `DAT_AKK` (Akk/Dat vertauscht, *zu den*), `KASUS_AKK` / `KASUS_DAT` (sonst; Wer macht was?: Person im Akkusativ gewählt → `KASUS_AKK`). Fall-Detektiv: richtiges Wort angetippt → Code des versteckten Fehlers.
 - **Hilfen:** H1 Artikel-Drehscheibe (Fall und Genus markiert) und eine Karte weniger, bei *zu*: *zu + dem → zum*; H2 Lösung.
 - **Nichtleser:** keine Übung (alle Übungen mit Lesen); N1: keine Übung.

@@ -115,5 +115,30 @@ test('Fall-Detektiv: genau ein Wort falsch (der Artikel), Korrektur = Satz; nie 
   }
 });
 
+test('Final: n-Deklination – den Hasen, dem Jungen (nie „den Hase“, „dem Junge“), auch in Wer macht was? und im Detektiv', () => {
+  assert.strictEqual(W6.satz('sehen', 'hase').text, 'Ich sehe den Hasen.');
+  assert.strictEqual(W6.satz('sehen', 'hase').luecke, 'Ich sehe ___ Hasen.');
+  assert.strictEqual(W6.satz('helfen', 'junge').text, 'Ben hilft dem Jungen.');
+  assert.strictEqual(W6.werSatz('mann', 'hase', 'sieht', 'subj').text, 'Der Mann sieht den Hasen.');
+  assert.strictEqual(W6.werSatz('junge', 'katze', 'sieht', 'obj').text, 'Den Jungen sieht die Katze.');
+  assert.strictEqual(W6.werSatz('junge', 'katze', 'sieht', 'subj').text, 'Der Junge sieht die Katze.');
+  for (const v of Object.keys(W6.VORLAGEN)) for (const id of W6.passend(v)) assert.ok(!/\b(den|dem) (Junge|Hase)\b/.test(W6.satz(v, id).text), W6.satz(v, id).text);
+  const rng = LA.rng.mulberry32(21);
+  for (let i = 0; i < 2000; i++) { const s = W6.werZufall(rng).text, d = W6.detektiv(rng).richtig.join(' '); assert.ok(!/\b(den|dem) (Junge|Hase)\b/.test(s + ' ' + d), s + ' / ' + d); }
+});
+
+test('Final: Wer macht was? ohne Bilder, die sich in der Bedeutung decken (Kind ↔ Junge/Mädchen, Mann ↔ Junge, Frau ↔ Mädchen)', () => {
+  const rng = LA.rng.mulberry32(22), BANN = ['junge|mann', 'frau|maedchen'];
+  for (let i = 0; i < 2000; i++) {
+    const s = W6.werZufall(rng);
+    assert.ok(![s.wer, s.wen].includes('kind'), s.text);
+    assert.ok(!BANN.includes([s.wer, s.wen].sort().join('|')), s.text);
+  }
+});
+
+test('Final: bei/von nur mit Oma, Ärztin, Lehrerin (nie „bei der Freundin“)', () => {
+  for (const v of ['bei', 'von']) assert.deepStrictEqual(W6.passend(v).slice().sort(), ['aerztin', 'lehrerin', 'oma']);
+});
+
 if (fs.existsSync(path.join(__dirname, 'app.js'))) require('./app.tests.js')(test, { LA, W6, alle, manifest, CODES, assert });
 console.log(n + ' Tests bestanden (w6_faelle).');

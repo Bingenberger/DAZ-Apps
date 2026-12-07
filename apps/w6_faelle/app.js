@@ -55,16 +55,16 @@
 
   /* ---------- 1 Wer macht was? „Den Hund sieht die Katze.“ → Wer sieht? ---------- */
   const WER_POOL = (() => {
-    const alle = W6.PERSONEN.concat(W6.TIERE), out = [];
+    const alle = W6.WER_WESEN, out = [];
     for (const a of alle) for (const b of alle) for (const v of W6.WER_VERBEN) for (const r of ['subj', 'obj']) out.push([a, b, v, r].join('|'));
     return out;
   })();
-  const werGueltig = k => { const [a, b] = k.split('|'); return LA.woerter.get(a) && a !== b && W(a).bild !== W(b).bild && (W(a).genus === 'm' || W(b).genus === 'm'); };
+  const werGueltig = k => { const [a, b] = k.split('|'); return W6.werPaar(a, b); };
   const wer = {
     pool: () => WER_POOL.filter(werGueltig),
     make(keim, level, lp, rng) {
       const [a, b, v, r] = keim.split('|'), s = W6.werSatz(a, b, v, r), frage = 'Wer ' + v + '?';
-      const loesung = frage + ' ' + gross(LA.grammatik.artikel(W(s.wer).genus, 'nom', 'best')) + ' ' + W(s.wer).wort + '.';
+      const loesung = frage + ' ' + gross(LA.grammatik.artikel(W(s.wer).genus, 'nom', 'best')) + ' ' + W6.form(s.wer, 'nom') + '.';
       return { key: 'wer:' + keim, kind: 'wer', answerType: 'component', wide: true, level, prompt: t('p.wer', { frage }), say: s.text, spoken: s.text + ' ' + frage, solution: s.wer, loesung,
         data: { satz: s.text, frage, wer: s.wer, wen: s.wen, choices: rng.shuffle([s.wer, s.wen]), woerter: [s.wer, s.wen] }, meta: { competence: 'rollen' }, hints: hinweise(t('h1.wer'), loesung) };
     },
