@@ -554,6 +554,19 @@ test('Final K19: voreingestellt abgewählte Wortgruppen fehlen in Paketen und Ru
   assert.ok(K.pakete('S').flat().some(inGruppe), 'zugeschaltet: Gruppe in den Paketen');
 });
 
+test('Final K19: Wörter ohne Artikel (Weihnachten, Ostern) nie mit Artikel angesagt oder gezeigt, nie in Der/die/das? oder Was ist das?', () => {
+  setApp({ gruppenAus: [] });
+  const ohne = K.pool('S').filter(id => W[id].ohneArtikel);
+  if (!ohne.length) return;
+  for (const id of ohne) assert.strictEqual(LA.woerter.label(id), W[id].wort, id + ': Etikett ohne Artikel');
+  const rng = LA.rng.mulberry32(29);
+  for (const lp of ['F', 'S']) for (const mode of ['hoeren', 'lesen', 'wasistdas', 'artikel']) for (const level of LA.engine.levels(M, mode, lp).map(l => l.id)) for (let i = 0; i < 150; i++) {
+    const t = LA.app.modes[mode].generate(level, lp, rng);
+    if (['wasistdas', 'artikel'].includes(mode)) assert.ok(!ohne.includes(t.data.id), mode + ': ' + t.data.id);
+    for (const id of ohne) assert.ok(!new RegExp('\\b(der|die|das|ein|eine) ' + W[id].wort).test(String(t.say || '') + String(t.spoken || '')), mode + ': ' + t.say);
+  }
+});
+
 test('Final K17: Lückensatz zur Auswahl – nie ein/eine vor Wörtern nur in der Einzahl (ein Wechselgeld)', () => {
   setApp();
   for (const lp of ['F', 'S']) {

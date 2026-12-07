@@ -16,6 +16,7 @@
       if (!e) return '';
       if (e.wortart !== 'nomen') return e.wort;
       if (zahl === 'pl' || e.nurMehrzahl) return 'die ' + (e.plural || e.wort);
+      if (e.ohneArtikel) return e.wort;      // DaZ K19: Weihnachten, Ostern – nie „das Weihnachten“
       return LA.grammatik.artikel(e.genus, 'nom', 'best') + ' ' + e.wort;
     },
     /** Auswahl: {kisten, niveau (1 = nur N1-Wörter, 2 = alle), wortart, ohneGruppen, mitBild} */

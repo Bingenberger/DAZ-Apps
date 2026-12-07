@@ -969,6 +969,10 @@ test('k19: Personen und Berufe, Verben, religiöse Feste abwählbar und ohne Art
   for (const lv of ['N1', 'N2']) for (const tx of k19.texte[lv]) for (const id of religion) assert.ok(!JSON.stringify(tx).toLowerCase().includes(woerter[id].wort.toLowerCase()), tx.id + ': ' + id + ' im Lesetext');
   for (const v of k19.vorlagen) for (const t of v.teile) if (t.text) for (const id of religion) assert.ok(!t.text.toLowerCase().includes(woerter[id].wort.toLowerCase()), v.id + ': feste Karte mit ' + id);
   for (const v of k19.vorlagen) for (const t of v.teile) if (t.slot && v.slots[t.slot].nur.some(x => ['weihnachten', 'ostern'].includes(x))) assert.strictEqual(t.art, 'ohne', v.id + ': Weihnachten/Ostern ohne Artikel');
+  assert.ok(woerter.weihnachten.ohneArtikel && woerter.ostern.ohneArtikel, 'Weihnachten/Ostern ohne Artikel (nie „das Weihnachten“)');
+  assert.ok(k19.ohneMehrzahl.includes('zuckerfest'), 'nie „die Zuckerfeste“');
+  const arbeit = k19.texte.N2.find(x => x.id === 'arbeit').saetze.join(' ');
+  assert.ok(arbeit.includes('Die Ärztin'), 'Wer arbeitet wo?: Frauen und Männer gemischt (Spec: Verkäuferin)');
   for (const lv of ['N1', 'N2']) assert.deepStrictEqual(k19.aussagen[lv], ['das_ist']);
   assert.deepStrictEqual(k19.wortarten, ['nomen', 'verb']);
   assert.ok(!k19.pakete.N1.flat().some(id => woerter[id].niveau !== 1), 'N1 nur Niveau 1');

@@ -117,7 +117,7 @@
   const nichtleser = () => !!(LA.shell && LA.shell.noread);
   const mitMehrzahl = id => { const e = W(id); return !!e && e.wortart === 'nomen' && !!e.plural && !e.nurMehrzahl && !!e.bild && !(KISTE.ohneMehrzahl || []).includes(id); };      // ohneMehrzahl: Abstrakta (K1: die Angst)
   const mehrzahlBild = id => mitMehrzahl(id) && !(KISTE.bildMehrere || []).includes(id);      // DaZ K7: Bild zeigt schon mehrere (zwei Tomaten) → nicht für Eins oder viele?/Mehrzahl hören
-  const nomenEinzahl = id => W(id).wortart === 'nomen' && !W(id).nurMehrzahl;
+  const nomenEinzahl = id => W(id).wortart === 'nomen' && !W(id).nurMehrzahl && !W(id).ohneArtikel;      // DaZ K19: Weihnachten/Ostern nie in Der/die/das? oder Was ist das?
   const istLetzteStufe = (level, lp) => level > K.pakete(lp).length;
   /** Bild einmal oder dreimal (Mehrzahl). */
   function bildN(id, n) {
@@ -148,7 +148,7 @@
   }
   function leseWort(id, ctx, zahl) {
     const e = W(id), pl = zahl === 'pl';
-    const art = e.wortart === 'nomen' ? h('span', { class: 'art-' + (pl || e.nurMehrzahl ? 'pl' : e.genus), text: pl ? LA.grammatik.artikel('pl', 'nom', 'best') : artikelWort(id) }) : null;
+    const art = e.wortart === 'nomen' && !e.ohneArtikel ? h('span', { class: 'art-' + (pl || e.nurMehrzahl ? 'pl' : e.genus), text: pl ? LA.grammatik.artikel('pl', 'nom', 'best') : artikelWort(id) }) : null;
     return h('div', { class: 'lese-wort' }, art, ' ', LA.Silben.render(pl ? (e.plSilben || [e.plural]) : e.silben, silbenModus(ctx)));
   }
   const grossesBild = id => h('div', { class: 'kiste-bild' }, LA.symbol(W(id).bild, ''));

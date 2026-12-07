@@ -53,7 +53,9 @@
   ]
  },
  "klein": [],
- "ohneMehrzahl": [],
+ "ohneMehrzahl": [
+  "zuckerfest"
+ ],
  "bildMehrere": [],
  "aussagen": {
   "N1": [
@@ -844,7 +846,7 @@
      "Er hat Brot und Kuchen.",
      "Die Polizistin arbeitet auf der Straße.",
      "Sie hilft den Kindern.",
-     "Der Arzt arbeitet im Krankenhaus.",
+     "Die Ärztin arbeitet im Krankenhaus.",
      "Die Lehrerin arbeitet in der Schule.",
      "Der Bauer arbeitet auf dem Bauernhof.",
      "Die Friseurin schneidet Haare.",
@@ -932,7 +934,8 @@
      "Papa": "papa",
      "Supermarkt": "supermarkt",
      "Bäckerei": "baeckerei",
-     "Brot": "brot"
+     "Brot": "brot",
+     "Ärztin": "aerztin"
     }
    }
   ]
