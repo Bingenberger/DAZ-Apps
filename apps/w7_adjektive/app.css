@@ -1,0 +1,66 @@
+/* DaZ: neu – Adjektiv-Werkstatt W7 */
+/* Bilder */
+.w7-bild { display: inline-flex; align-items: center; justify-content: center; }
+.w7-bild img { width: 96px; height: 96px; object-fit: contain; pointer-events: none; }
+.w7-bild.is-gross img { width: min(150px, 22vh); height: min(150px, 22vh); }
+.w7-pick .w7-bild img { width: min(104px, 15vh); height: min(104px, 15vh); }
+
+/* Malen: graues Bild, Farbschicht mit dem Bild als Maske */
+.w7-mal { position: relative; display: inline-block; width: 120px; height: 120px; }
+.w7-mal.is-gross { width: min(170px, 26vh); height: min(170px, 26vh); }
+.w7-mal img { width: 100%; height: 100%; object-fit: contain; display: block; filter: grayscale(1) brightness(1.7) contrast(.9); pointer-events: none; }
+.w7-farbe { position: absolute; inset: 0; mix-blend-mode: multiply; -webkit-mask-size: contain; mask-size: contain; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; -webkit-mask-position: center; mask-position: center; pointer-events: none; }
+.w7-mal.is-bunt { animation: w7-mal .35s ease-out; }
+@keyframes w7-mal { from { transform: scale(.94); } to { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .w7-mal.is-bunt { animation: none; } }
+
+/* Satz, Hören */
+.w7-satz { font-size: 1.7rem; font-weight: 700; margin: .2rem 0 0; text-align: center; }
+.w7-satzbox { display: flex; align-items: center; justify-content: center; gap: .7rem; flex-wrap: wrap; }
+.w7-malbox, .w7-gegenbox, .w7-bildbox { display: flex; flex-direction: column; align-items: center; gap: .5rem; margin: auto; }
+.w7-hoer { width: 4rem; height: 4rem; border-radius: 50%; padding: 0; display: inline-flex; align-items: center; justify-content: center; flex: none; }
+.w7-hoer svg { width: 2rem; height: 2rem; }
+.w7-raetselbox { margin: auto; max-width: 34rem; }
+.w7-raetsel { font-size: 1.8rem; font-weight: 700; line-height: 1.35; text-align: center; margin: 0; }
+
+/* Auswahl */
+.w7-wahl { display: grid; grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr)); gap: .7rem; width: 100%; max-width: 46rem; margin: 0 auto; }
+.w7-wahl.n2 { --n: 2; max-width: 30rem; } .w7-wahl.n3 { --n: 3; } .w7-wahl.n4 { --n: 4; } .w7-wahl.n5 { --n: 5; } .w7-wahl.n6 { --n: 3; }
+.w7-pick { min-height: 4rem; display: flex; align-items: center; justify-content: center; padding: .35rem; }
+.w7-pick[hidden] { display: none; }
+.w7-pick.is-ok, .w7-pick.is-solution { box-shadow: 0 0 0 5px #cfead7; border-color: #2f8a4a; }
+.w7-pick.is-gewaehlt, .w7-wort.is-gewaehlt { box-shadow: 0 0 0 4px #cfe3f6; border-color: #2f6fb5; }
+.w7-karte { font-size: 1.5rem; font-weight: 700; }
+.w7-farbknopf { display: inline-flex; align-items: center; gap: .55rem; font-size: 1.35rem; font-weight: 700; }
+.w7-klecks { width: 2rem; height: 2rem; border-radius: 50%; border: 2px solid #5b6670; flex: none; }
+.w7-wahl.is-endungen { max-width: 38rem; }
+
+/* Wer ist größer? Dasselbe Bild in drei Größen */
+.w7-wahl.is-groessen .w7-pick { min-height: min(9rem, 20vh); align-items: flex-end; }
+.w7-groesse { display: inline-flex; align-items: flex-end; justify-content: center; height: min(7.5rem, 17vh); }
+.w7-groesse img { object-fit: contain; pointer-events: none; }
+.w7-groesse.is-s img { height: 40%; } .w7-groesse.is-m img { height: 68%; } .w7-groesse.is-l img { height: 100%; }
+
+/* Partner-Rätsel */
+.w7-pr { display: flex; flex-direction: column; gap: .5rem; align-items: center; }
+.w7-pr .free-hint { margin: 0; }
+.w7-ruf { font-size: 1.3rem; font-weight: 700; text-align: center; margin: 0; }
+.w7-pr-platz { width: 100%; max-width: 48rem; display: flex; flex-direction: column; gap: .6rem; align-items: center; }
+.w7-reihe { display: flex; flex-wrap: wrap; gap: .45rem; justify-content: center; }
+.w7-wort { min-width: 5rem; min-height: 3rem; font-size: 1.3rem; font-weight: 700; }
+.w7-pr-knopf .btn { display: inline-flex; flex-direction: row; align-items: center; gap: .5rem; min-height: 3.2rem; }
+.w7-pr-knopf .btn svg { width: 1.6rem; height: 1.6rem; }
+
+/* breites Layout, Querformat: Aufgabe links, Antwort rechts */
+.round.is-wide .entry > .w7-wahl { flex: 1 1 100%; }
+@media (orientation: landscape) {
+  .round.is-wide[data-kind="male"], .round.is-wide[data-kind="gegensatz"], .round.is-wide[data-kind="satz"], .round.is-wide[data-kind="endung"], .round.is-wide[data-kind="steigern"][data-sub="form"] {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); grid-template-areas: "p p" "w e"; }
+  .round.is-wide[data-kind] .entry { align-content: center; }
+  .round.is-wide[data-kind="male"] .w7-wahl, .round.is-wide[data-kind="endung"] .w7-wahl, .round.is-wide[data-kind="gegensatz"] .w7-wahl { --n: 2; }
+  .round.is-wide[data-kind="satz"] .w7-wahl, .round.is-wide[data-kind="steigern"] .w7-wahl.is-karten { --n: 1; max-width: 22rem; }
+}
+@media (orientation: portrait) {
+  .w7-wahl.is-groessen .w7-pick { min-height: min(15rem, 26vh); }
+  .w7-groesse { height: min(13rem, 23vh); }
+}

@@ -1,0 +1,276 @@
+{
+ "index": true,
+ "id": "w7",
+ "file": "w7_adjektive.html",
+ "title": "Wie ist es?",
+ "subtitle": "Farben · Gegensätze · größer · der rote Ball",
+ "klassen": [
+  1,
+  2,
+  3,
+  4
+ ],
+ "regal": "sprache",
+ "bereich": "Sprache und Sprachgebrauch untersuchen · Adjektive",
+ "components": [],
+ "woerter": [
+  "rot",
+  "blau",
+  "gelb",
+  "gruen",
+  "schwarz",
+  "weiss",
+  "braun",
+  "lila",
+  "rosa",
+  "grau",
+  "gross",
+  "klein",
+  "lang",
+  "kurz",
+  "dick",
+  "duenn",
+  "schwer",
+  "leicht",
+  "schnell",
+  "langsam",
+  "laut",
+  "leise",
+  "alt",
+  "neu",
+  "warm",
+  "kalt",
+  "froh",
+  "traurig",
+  "satt",
+  "hungrig",
+  "frueh",
+  "spaet",
+  "suess",
+  "sauer",
+  "rund",
+  "apfel",
+  "banane",
+  "sonne",
+  "ball",
+  "schnee",
+  "eis",
+  "elefant",
+  "maus",
+  "tomate",
+  "gurke",
+  "zitrone",
+  "erdbeere",
+  "kaese",
+  "moehre",
+  "schwein",
+  "schaf",
+  "kuh",
+  "feuerwehr",
+  "fisch",
+  "stift",
+  "becher",
+  "pullover",
+  "tasse",
+  "jacke",
+  "muetze",
+  "auto",
+  "heft",
+  "buch",
+  "kleid"
+ ],
+ "modes": [
+  {
+   "id": "male",
+   "title": "Lies und male",
+   "icon": "lesen",
+   "profiles": [
+    "F",
+    "S"
+   ],
+   "nichtleser": "stimme",
+   "levels": [
+    1
+   ],
+   "rp": "R"
+  },
+  {
+   "id": "gegensatz",
+   "title": "Gegensatz-Paare",
+   "icon": "zeigen",
+   "profiles": [
+    "F",
+    "S"
+   ],
+   "nichtleser": "stimme",
+   "levels": [
+    2,
+    3
+   ],
+   "rp": "R"
+  },
+  {
+   "id": "satz",
+   "title": "Wie ist es?",
+   "icon": "sprechen",
+   "profiles": [
+    "F",
+    "S"
+   ],
+   "nichtleser": false,
+   "levels": [
+    3
+   ],
+   "rp": "P"
+  },
+  {
+   "id": "raetsel",
+   "title": "Rätsel",
+   "icon": "lesen",
+   "profiles": [
+    "S"
+   ],
+   "nichtleser": false,
+   "levels": [
+    3
+   ],
+   "rp": "R"
+  },
+  {
+   "id": "steigern",
+   "title": "Wer ist größer?",
+   "icon": "eye",
+   "profiles": [
+    "S"
+   ],
+   "nichtleser": false,
+   "levels": [
+    4
+   ],
+   "rp": "P"
+  },
+  {
+   "id": "endung",
+   "title": "Der rote Ball",
+   "icon": "schreiben",
+   "profiles": [
+    "S"
+   ],
+   "nichtleser": false,
+   "levels": [
+    5,
+    6
+   ],
+   "rp": "P"
+  },
+  {
+   "id": "profi",
+   "title": "Rätsel für Partner (Profi)",
+   "icon": "partner",
+   "profiles": [
+    "S"
+   ],
+   "nichtleser": false,
+   "levels": [
+    7
+   ],
+   "free": true,
+   "partner": true,
+   "rp": "P"
+  }
+ ],
+ "levels": [
+  {
+   "id": 1,
+   "title": "Farben"
+  },
+  {
+   "id": 2,
+   "title": "Gegensätze"
+  },
+  {
+   "id": 3,
+   "title": "Wie ist es? (im Satz)"
+  },
+  {
+   "id": 4,
+   "title": "größer, am größten",
+   "profiles": [
+    "S"
+   ]
+  },
+  {
+   "id": 5,
+   "title": "der rote Ball",
+   "profiles": [
+    "S"
+   ]
+  },
+  {
+   "id": 6,
+   "title": "ein roter Ball",
+   "profiles": [
+    "S"
+   ]
+  },
+  {
+   "id": 7,
+   "title": "Rätsel für Partner (Profi)",
+   "profiles": [
+    "S"
+   ]
+  }
+ ],
+ "settings": {},
+ "errorCodes": {
+  "ADJ_GEGENSATZ": "Gegenteil verwechselt",
+  "ADJ_STEIG": "Steigerungsform falsch (größer / am größten)",
+  "ADJ_ENDUNG": "Adjektivendung falsch",
+  "ADJ_ART_KONGR": "Endung passt nicht zu Artikel/Genus",
+  "WORT_VERWECHSELT": "andere Farbe / anderes Wort gewählt"
+ },
+ "competences": [
+  {
+   "id": "benennen",
+   "title": "Farben und Eigenschaften benennen",
+   "modes": [
+    "male",
+    "satz",
+    "raetsel"
+   ],
+   "weiter": [
+    "w8"
+   ]
+  },
+  {
+   "id": "gegensatz",
+   "title": "Gegensätze kennen",
+   "modes": [
+    "gegensatz"
+   ],
+   "weiter": [
+    "w1"
+   ]
+  },
+  {
+   "id": "vergleichen",
+   "title": "Vergleichen (größer, am größten)",
+   "modes": [
+    "steigern"
+   ],
+   "weiter": [
+    "w5"
+   ]
+  },
+  {
+   "id": "endung",
+   "title": "Adjektivendungen (der rote Ball, ein roter Ball)",
+   "modes": [
+    "endung"
+   ],
+   "weiter": [
+    "w1"
+   ]
+  }
+ ]
+}
