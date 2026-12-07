@@ -245,3 +245,12 @@ und werden in *Was ist das?* gewählt statt getippt (sonst wäre auch „die Tom
 - `node apps/_kiste/tasks.test.js k15_wetter`: alle Übungen N1/N2; Der/die/das? fragt bei Wörtern nur in der Einzahl (Schnee, Eis, Jahreszeiten) nie nach ein/eine – gilt für alle Kisten (auch K3 Fächer, K13 Fieber).
 - `./test.sh k15_wetter --shots --webkit`: alle Übungen, nur Nomen- und Adjektiv-Bildkarten, Lückensatz „Ich mag ___.“, „Im Winter schneit es in den Bergen.“ (Umstellung), kein Lies und mach, Lesetexte, Nichtleser, Layout in vier Formaten.
 - [ ] Gegenlesen der Kindertexte durch eine Lehrkraft.
+
+## Abnahme K16 Stadt, Verkehr, Wege (2026-12-07)
+
+- 10 neue Nomen, 3 Richtungswörter, 13 neue Bilder (links/rechts/geradeaus als Pfeile; Kontaktbogen, freigegeben 2026-12-07); Auto, Haus, Schule, Fahrrad, Spielplatz gab es schon. Fahrrad und Spielplatz kommen erst in N2 (Niveau 2 der Wortliste). Polizei nur in der Einzahl.
+- `wortarten: ["nomen", "funktion"]`: links/rechts/geradeaus als Bildkarten, gegenseitig Ablenker – Hör genau/Lies genau mit Richtungswort zeigt die drei Pfeile; keine Szene.
+- `node tests/kisten.test.js`: Satzmuster (*Die Ampel ist rot. Ich sehe den Zug. Ich gehe zur Schule. Die Straße ist lang. Das Haus ist groß.* → *An der Ampel bleibe ich stehen. Bei Grün gehe ich über den Zebrastreifen. An der Ampel gehe ich links. Mit dem Bus fahre ich zur Schule. Im Supermarkt kaufe ich Brot. Bei Feuer rufen wir die Feuerwehr. Nach der Schule gehe ich zum Spielplatz.* …; Stimmt das? nur „Das ist der Bus.“), keine Adverb-Karte, jede Vorlage erscheint, ähnliche Bilder gegenseitig verwechselbar.
+- `node apps/_kiste/tasks.test.js k16_stadt`: alle Übungen N1/N2.
+- `./test.sh k16_stadt --shots --webkit`: alle Übungen, Bildkarten, Hör genau mit drei Pfeilen, Lückensatz „Ich sehe ___.“, „An der Ampel gehe ich links.“ (Umstellung), kein Lies und mach, Lesetexte, Nichtleser, Layout in vier Formaten.
+- [ ] Gegenlesen der Kindertexte durch eine Lehrkraft.
