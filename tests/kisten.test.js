@@ -887,7 +887,10 @@ test('k18: Mehrzahl ohne Artikel, Mehrzahl-Subjekt, Verben, jede Vorlage erschei
   const ref = (id, n) => referenz(V(id), { n });
   assert.strictEqual(ref('das_ist', 'laubblatt'), 'Das ist das Blatt.');
   assert.strictEqual(ref('das_ist', 'wasser'), 'Das ist das Wasser.');
-  assert.strictEqual(ref('ist_gelb', 'blume'), 'Die Blume ist gelb.');
+  assert.strictEqual(ref('ist_rot', 'blume'), 'Die Blume ist rot.');      // Review: das Blumenbild ist rot
+  assert.ok(k18.texte.N1[0].saetze.includes('Die Blume ist rot.'), 'Review: Text passt zum roten Blumenbild');
+  assert.deepStrictEqual(k18.bildMehrere.slice().sort(), ['bohne', 'pilz', 'samen'], 'Review: Bilder mit mehreren Dingen');
+  assert.ok(k18.ohneMehrzahl.includes('sonne'), 'Review: nie „die Sonnen“');
   assert.strictEqual(ref('ist_gruen', 'gras'), 'Das Gras ist grün.');
   assert.strictEqual(ref('ist_gruen', 'laubblatt'), 'Das Blatt ist grün.');
   assert.strictEqual(ref('ich_sehe', 'fluss'), 'Ich sehe den Fluss.');
@@ -921,7 +924,7 @@ test('k18: Mehrzahl ohne Artikel, Mehrzahl-Subjekt, Verben, jede Vorlage erschei
     assert.ok(V(id).teile.every(t => !t.slot || (t.art !== 'ohne' && !t.praep)), id + ': Lücke ohne Artikel oder mit Verschmelzung');
   const PAARE = [['baum', 'wald'], ['baum', 'stamm'], ['wiese', 'gras'], ['wiese', 'fluss'], ['wiese', 'blume'], ['fluss', 'wasser'], ['blume', 'pflanze'],
     ['pflanze', 'wurzel'], ['pflanze', 'wachsen'], ['pflanze', 'giessen'], ['wurzel', 'wachsen'], ['wurzel', 'stamm'], ['ast', 'stamm'], ['ast', 'laubblatt'],
-    ['samen', 'bohne'], ['samen', 'kastanie'], ['blume', 'riechen']];
+    ['samen', 'bohne'], ['samen', 'kastanie'], ['blume', 'riechen'], ['pflanze', 'baum'], ['pflanze', 'gras'], ['wachsen', 'giessen']];      // Review: Oberbegriff, Keimlinge
   for (const [x, y] of PAARE) assert.ok((woerter[x].verwechselbar || []).includes(y) && (woerter[y].verwechselbar || []).includes(x), x + '/' + y);
   const n2 = k18.pakete.N2.flat();
   for (const id of n2) {

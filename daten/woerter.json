@@ -14651,7 +14651,8 @@
   "verwechselbar": [
    "wald",
    "laubblatt",
-   "stamm"
+   "stamm",
+   "pflanze"
   ]
  },
  "blume": {
@@ -14738,7 +14739,8 @@
   "merkmale": [],
   "verwechselbar": [
    "wiese",
-   "blume"
+   "blume",
+   "pflanze"
   ]
  },
  "wald": {
@@ -15063,7 +15065,9 @@
    "blume",
    "wurzel",
    "wachsen",
-   "giessen"
+   "giessen",
+   "baum",
+   "gras"
   ]
  },
  "bohne": {
@@ -15122,7 +15126,8 @@
   "bild": "wachsen",
   "verwechselbar": [
    "pflanze",
-   "wurzel"
+   "wurzel",
+   "giessen"
   ]
  },
  "giessen": {
@@ -15150,7 +15155,8 @@
   "haeufigkeit": 2,
   "bild": "giessen",
   "verwechselbar": [
-   "pflanze"
+   "pflanze",
+   "wachsen"
   ]
  },
  "kuchen": {

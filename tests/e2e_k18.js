@@ -238,8 +238,8 @@ async function run(browser, name, tmp) {
     if (full) await shotAll(page, 'saetze_kastanien');
   }
   await amStart(page, '?profil=n1&modus=saetze&stufe=1');
-  t = await suche(page, x => x.data.satz === 'Die Blume ist gelb.', 300);
-  eq(t && t.data.satz, 'Die Blume ist gelb.', 'N1: Die Blume ist gelb.');
+  t = await suche(page, x => x.data.satz === 'Die Blume ist rot.', 300);
+  eq(t && t.data.satz, 'Die Blume ist rot.', 'N1: Die Blume ist rot.');
   if (t) eq(t.data.karten.length, 3, 'N1: 3 Karten');
   ok(!(await page.evaluate(() => LA.shell.modes().some(m => m.id === 'liesmach'))), 'kein Lies und mach');
 

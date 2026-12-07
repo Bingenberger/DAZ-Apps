@@ -58,8 +58,14 @@
   ]
  },
  "klein": [],
- "ohneMehrzahl": [],
- "bildMehrere": [],
+ "ohneMehrzahl": [
+  "sonne"
+ ],
+ "bildMehrere": [
+  "bohne",
+  "samen",
+  "pilz"
+ ],
  "aussagen": {
   "N1": [
    "das_ist"
@@ -79,7 +85,7 @@
  },
  "satzbau": {
   "N1": [
-   "ist_gelb",
+   "ist_rot",
    "ist_gruen",
    "ich_sehe",
    "rieche",
@@ -252,7 +258,7 @@
    }
   },
   {
-   "id": "ist_gelb",
+   "id": "ist_rot",
    "typ": "aussage",
    "teile": [
     {
@@ -267,7 +273,7 @@
     },
     {
      "rolle": "obj",
-     "text": "gelb"
+     "text": "rot"
     }
    ],
    "slots": {
@@ -740,7 +746,7 @@
      "Mira geht mit Papa in den Wald.",
      "Im Wald sind viele Bäume.",
      "Mira sieht eine Blume.",
-     "Die Blume ist gelb.",
+     "Die Blume ist rot.",
      "Am Fluss liegt ein Stein.",
      "Mira nimmt den Stein mit."
     ],
@@ -760,7 +766,7 @@
       "ebene": "lokal"
      },
      {
-      "frage": "Was ist gelb?",
+      "frage": "Was ist rot?",
       "art": "bild",
       "antworten": [
        "blume",
@@ -794,7 +800,7 @@
      "sieht": "sehen",
      "liegt": "liegen",
      "nimmt": "nehmen",
-     "gelb": "gelb"
+     "rot": "rot"
     }
    }
   ],
