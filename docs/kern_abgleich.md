@@ -83,6 +83,7 @@ Diese Datei wird aus den Dateiköpfen erzeugt: `python3 tools/kern_abgleich.py`.
 | `tests/e2e_k16.js` | E2E-Test der Themenkiste K16 Stadt, Verkehr, Wege: node tests/e2e_k16.js [--shots] [--webkit] |
 | `tests/e2e_k17.js` | E2E-Test der Themenkiste K17 Einkaufen und Geld: node tests/e2e_k17.js [--shots] [--webkit] |
 | `tests/e2e_k18.js` | E2E-Test der Themenkiste K18 Natur und Pflanzen: node tests/e2e_k18.js [--shots] [--webkit] |
+| `tests/e2e_k19.js` | E2E-Test der Themenkiste K19 Feste, Feiern und Berufe: node tests/e2e_k19.js [--shots] [--webkit] |
 | `tests/e2e_k2.js` | E2E-Test der Themenkiste K2 Schulsachen: node tests/e2e_k2.js [--shots] [--webkit] |
 | `tests/e2e_k3.js` | E2E-Test der Themenkiste K3 Schulhaus und Schultag: node tests/e2e_k3.js [--shots] [--webkit] |
 | `tests/e2e_k4.js` | E2E-Test der Themenkiste K4 Familie: node tests/e2e_k4.js [--shots] [--webkit] |

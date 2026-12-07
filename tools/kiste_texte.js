@@ -15,6 +15,7 @@ function label(e, zahl) {
   if (!e) return '';
   if (e.wortart !== 'nomen') return e.wort;
   if (zahl === 'pl' || e.nurMehrzahl) return 'die ' + (e.plural || e.wort);
+  if (e.ohneArtikel) return e.wort;      // DaZ K19: Vorleseliste ohne „das Weihnachten“
   return G.artikel(e.genus, 'nom', 'best') + ' ' + e.wort;
 }
 

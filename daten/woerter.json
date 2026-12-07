@@ -4850,7 +4850,9 @@
   "gruppen": [],
   "merkmale": [],
   "verwechselbar": [
-   "feier"
+   "feier",
+   "kuchen",
+   "kerze"
   ]
  },
  "feier": {
@@ -15186,7 +15188,8 @@
    "essbar"
   ],
   "verwechselbar": [
-   "geschenk"
+   "geschenk",
+   "geburtstag"
   ]
  },
  "geschenk": {
@@ -15217,7 +15220,8 @@
    "tragbar"
   ],
   "verwechselbar": [
-   "kuchen"
+   "kuchen",
+   "zuckerfest"
   ]
  },
  "kerze": {
@@ -15244,7 +15248,9 @@
   "sprich": null,
   "gruppen": [],
   "merkmale": [],
-  "verwechselbar": []
+  "verwechselbar": [
+   "geburtstag"
+  ]
  },
  "party": {
   "wort": "Party",
@@ -15271,7 +15277,9 @@
   "gruppen": [],
   "merkmale": [],
   "verwechselbar": [
-   "fest"
+   "fest",
+   "feiern",
+   "zuckerfest"
   ]
  },
  "polizistin": {
@@ -15338,7 +15346,8 @@
    "person"
   ],
   "verwechselbar": [
-   "bauer"
+   "bauer",
+   "verkaeufer"
   ]
  },
  "fest": {
@@ -15365,7 +15374,8 @@
   "gruppen": [],
   "merkmale": [],
   "verwechselbar": [
-   "party"
+   "party",
+   "feiern"
   ]
  },
  "feuerwehrmann": {
@@ -15492,7 +15502,11 @@
   "niveau": 2,
   "haeufigkeit": 2,
   "bild": "feiern",
-  "verwechselbar": []
+  "verwechselbar": [
+   "party",
+   "fest",
+   "zuckerfest"
+  ]
  },
  "einladen": {
   "wort": "einladen",
@@ -15600,7 +15614,8 @@
   "merkmale": [],
   "verwechselbar": [
    "ostern"
-  ]
+  ],
+  "ohneArtikel": true
  },
  "ostern": {
   "wort": "Ostern",
@@ -15625,7 +15640,8 @@
   "merkmale": [],
   "verwechselbar": [
    "weihnachten"
-  ]
+  ],
+  "ohneArtikel": true
  },
  "zuckerfest": {
   "wort": "Zuckerfest",
@@ -15657,7 +15673,10 @@
   ],
   "merkmale": [],
   "verwechselbar": [
-   "fest"
+   "fest",
+   "geschenk",
+   "party",
+   "feiern"
   ]
  },
  "friseurin": {

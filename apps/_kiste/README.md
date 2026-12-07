@@ -272,3 +272,16 @@ und werden in *Was ist das?* gewählt statt getippt (sonst wäre auch „die Tom
 - `node tests/kisten.test.js`: Satzmuster (*Die Blume ist rot. Das Gras ist grün. Ich sehe den Fluss. Ich rieche an der Blume. Ich suche einen Stein.* → *Die Pflanze braucht jeden Tag Wasser und Licht. Jeden Tag gieße ich die Blume. Die Wurzeln trinken Wasser aus der Erde. Im Herbst wächst ein Pilz am Stamm. Im Herbst sammeln wir Kastanien. Im Herbst fallen die Blätter vom Baum.* …), Referenz kennt am/ans, jede Vorlage erscheint, mindestens zwei Ablenker je Wort.
 - `./test.sh k18_natur --shots --webkit`: alle Übungen, Bildkarten Nomen/Verben, Hör genau mit Verb-Bildern, Lückensatz „Ich sehe ___.“, „Im Herbst sammeln wir Kastanien.“ (Mehrzahl ohne Artikel, Umstellung), kein Lies und mach, Lesetexte, Nichtleser, Layout in vier Formaten (fünf lange Karten brechen auf der Tafel um – N2-Sätze mit höchstens vier langen Karten).
 - [ ] Gegenlesen der Kindertexte durch eine Lehrkraft.
+
+## Voreinstellungen je Kiste, abwählbare Gruppe ab Werk aus (seit K19)
+
+- `settings` im Kisten-Manifest ergänzt die Einstellungen aus `manifest.base.json` (vorher ersetzt): K19 setzt `gruppenAus: ["religion"]`, alles andere bleibt.
+- Abgewählte Gruppen fehlen in Paketen, Runden, Ablenkern und Sätzen; die Lehrkraft schaltet sie unter Einstellungen → Wortgruppen zu (Test „Final K19“).
+
+## Abnahme K19 Feste, Feiern und Berufe (2026-12-07)
+
+- 12 neue Nomen, 4 Verben, 17 neue Bilder (freigegeben 2026-12-07); Geburtstag, Arzt, Lehrerin aus der Wortliste. Weihnachten, Ostern, Zuckerfest als Wortgruppe „Religiöse Feste“, voreingestellt aus; nie in Lesetexten, festen Karten oder Lückensätzen; Weihnachten/Ostern im Satz ohne Artikel („Viele Familien feiern im Winter Weihnachten.“).
+- Ähnliche Bilder gegenseitig verwechselbar: Geburtstag/Kuchen/Kerze, Party/feiern/Fest, Zuckerfest/Geschenk/Party/feiern, Polizistin/Feuerwehrmann, Bäcker/Verkäufer/Bauer.
+- `node tests/kisten.test.js`: Satzmuster (*Ich bekomme ein Geschenk. Der Arzt hilft mir. Der Bäcker backt Brot. Wir machen eine Party.* → *Heute habe ich Geburtstag. Ich lade Mira ein. Alle Kinder gratulieren Ben zum Geburtstag. Mit Wasser löscht der Feuerwehrmann das Feuer. Im Sommer feiert die Schule ein Fest.* …), jede Vorlage erscheint, mindestens zwei Ablenker je Wort auch ohne die Feste.
+- `./test.sh k19_feste --shots --webkit`: alle Übungen, Hör genau mit Verb-Bildern, Feste aus und zuschaltbar, Lückensatz „Ich bekomme ___.“, „Ich lade Mira ein.“ (Präfix am Ende), kein Lies und mach, Lesetexte, Nichtleser, Layout in vier Formaten.
+- [ ] Gegenlesen der Kindertexte durch eine Lehrkraft.
