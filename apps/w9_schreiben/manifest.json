@@ -1,0 +1,324 @@
+{
+ "index": true,
+ "id": "w9",
+ "file": "w9_schreiben.html",
+ "title": "Schreib-Werkstatt",
+ "subtitle": "Laute · Silben · Merkwörter · Sätze · Texte nach Muster",
+ "klassen": [
+  1,
+  2,
+  3,
+  4
+ ],
+ "regal": "sprache",
+ "bereich": "Schreiben · Richtig schreiben · Texte verfassen",
+ "components": [
+  "keyboard",
+  "wordcard",
+  "cover"
+ ],
+ "settings": {},
+ "woerter": [
+  "ball",
+  "hund",
+  "katze",
+  "maus",
+  "fisch",
+  "pferd",
+  "kuh",
+  "schaf",
+  "hase",
+  "vogel",
+  "affe",
+  "apfel",
+  "banane",
+  "tomate",
+  "birne",
+  "erdbeere",
+  "moehre",
+  "brot",
+  "kaese",
+  "stift",
+  "heft",
+  "buch",
+  "schere",
+  "spitzer",
+  "papier",
+  "mappe",
+  "tisch",
+  "stuhl",
+  "bett",
+  "lampe",
+  "sofa",
+  "kissen",
+  "zimmer",
+  "tasse",
+  "teller",
+  "messer",
+  "gabel",
+  "loeffel",
+  "suppe",
+  "wasser",
+  "sonne",
+  "auto",
+  "puppe",
+  "teddy",
+  "hose",
+  "jacke",
+  "muetze",
+  "schuh",
+  "socke",
+  "kleid",
+  "hemd",
+  "stiefel",
+  "brille",
+  "hand",
+  "mund",
+  "nase",
+  "auge",
+  "ohr",
+  "stirn",
+  "kind",
+  "mutter",
+  "freund",
+  "bild",
+  "zug",
+  "wind",
+  "fahrrad",
+  "spiegel",
+  "viereck",
+  "sport",
+  "strasse",
+  "lieben",
+  "spielen",
+  "liegen",
+  "fliegen",
+  "riechen",
+  "springen",
+  "stehen",
+  "sprechen",
+  "schwimmen",
+  "kommen",
+  "singen",
+  "tanzen",
+  "laufen",
+  "lesen",
+  "malen",
+  "kochen",
+  "aufstehen",
+  "waschen",
+  "anziehen",
+  "fruehstuecken",
+  "kaufen",
+  "schneiden",
+  "essen",
+  "decken",
+  "einschenken",
+  "aufraeumen",
+  "duschen",
+  "schlafen",
+  "verstecken",
+  "suchen",
+  "finden",
+  "lachen",
+  "kleben",
+  "zeigen"
+ ],
+ "modes": [
+  {
+   "id": "laute",
+   "title": "Laute hören",
+   "icon": "hoeren",
+   "profiles": [
+    "F",
+    "S"
+   ],
+   "nichtleser": "stimme",
+   "levels": [
+    1
+   ],
+   "rp": "R"
+  },
+  {
+   "id": "silben",
+   "title": "Silben schreiben",
+   "icon": "schreiben",
+   "profiles": [
+    "F",
+    "S"
+   ],
+   "nichtleser": false,
+   "levels": [
+    2
+   ],
+   "rp": "P"
+  },
+  {
+   "id": "merkwort",
+   "title": "Merkwort",
+   "icon": "schreiben",
+   "profiles": [
+    "F",
+    "S"
+   ],
+   "nichtleser": false,
+   "levels": [
+    3
+   ],
+   "rp": "P"
+  },
+  {
+   "id": "muster",
+   "title": "Sätze nach Muster",
+   "icon": "schreiben",
+   "profiles": [
+    "F",
+    "S"
+   ],
+   "nichtleser": false,
+   "levels": [
+    4
+   ],
+   "rp": "P"
+  },
+  {
+   "id": "tricks",
+   "title": "Rechtschreib-Tricks",
+   "icon": "lesen",
+   "profiles": [
+    "S"
+   ],
+   "nichtleser": false,
+   "levels": [
+    5
+   ],
+   "rp": "R"
+  },
+  {
+   "id": "mustertext",
+   "title": "Text nach Mustertext",
+   "icon": "schreiben",
+   "profiles": [
+    "F",
+    "S"
+   ],
+   "nichtleser": false,
+   "levels": [
+    6
+   ],
+   "free": true,
+   "rp": "P"
+  },
+  {
+   "id": "geschichte",
+   "title": "Bildergeschichte",
+   "icon": "schreiben",
+   "profiles": [
+    "S"
+   ],
+   "nichtleser": false,
+   "levels": [
+    7
+   ],
+   "free": true,
+   "rp": "P"
+  },
+  {
+   "id": "mappe",
+   "title": "Meine Mappe",
+   "icon": "lesen",
+   "profiles": [
+    "F",
+    "S"
+   ],
+   "nichtleser": false,
+   "levels": [
+    6,
+    7
+   ],
+   "free": true,
+   "rp": "R"
+  }
+ ],
+ "levels": [
+  {
+   "id": 1,
+   "title": "Laute"
+  },
+  {
+   "id": 2,
+   "title": "Silben"
+  },
+  {
+   "id": 3,
+   "title": "Merkwörter"
+  },
+  {
+   "id": 4,
+   "title": "Sätze nach Muster"
+  },
+  {
+   "id": 5,
+   "title": "Rechtschreib-Tricks",
+   "profiles": [
+    "S"
+   ]
+  },
+  {
+   "id": 6,
+   "title": "Texte nach Muster"
+  },
+  {
+   "id": 7,
+   "title": "Bildergeschichten",
+   "profiles": [
+    "S"
+   ]
+  }
+ ],
+ "errorCodes": {
+  "RS_GROSS": "Groß-/Kleinschreibung",
+  "RS_LAUT_FEHLT": "Laut fehlt / falscher Buchstabe",
+  "RS_UMLAUT": "Umlaut",
+  "RS_DEHNUNG": "Dehnung (ie, h)",
+  "RS_DOPPEL": "Doppelkonsonant",
+  "RS_AUSLAUT": "Auslaut (d/t, b/p, g/k)",
+  "RS_SP_ST": "sp/st",
+  "RS_DREHER": "Buchstabendreher",
+  "RS_LAUTGETREU": "lautgetreu richtig, orthografisch falsch"
+ },
+ "competences": [
+  {
+   "id": "laute",
+   "title": "Laute hören und Buchstaben finden",
+   "modes": [
+    "laute",
+    "silben"
+   ],
+   "weiter": [
+    "w8"
+   ]
+  },
+  {
+   "id": "woerter",
+   "title": "Wörter richtig schreiben",
+   "modes": [
+    "merkwort",
+    "tricks"
+   ],
+   "weiter": [
+    "w2"
+   ]
+  },
+  {
+   "id": "saetze",
+   "title": "Sätze nach Muster schreiben",
+   "modes": [
+    "muster"
+   ],
+   "weiter": [
+    "w5"
+   ]
+  }
+ ]
+}

@@ -1,5 +1,6 @@
 /* DaZ: neu – Bildschirmtastatur (DAZ-LERNAPPS.md D3 Schreiben, T4).
-   const kb = new LA.Keyboard(host, { layout: 'anlaut'|'abc'|'vorgabe', buchstaben, ablenker, gross: 'auto'|'immer', ersterGross, maxLen: 20, onInput(text), onOk(text) });
+   const kb = new LA.Keyboard(host, { layout: 'anlaut'|'abc'|'vorgabe', buchstaben, ablenker, gross: 'auto'|'immer', ersterGross, maxLen: 20, leertaste, satzzeichen, onInput(text), onOk(text) });
+   DaZ W9: leertaste (Taste ␣) und satzzeichen (. ! ? ,) für freie Sätze; ohne diese Optionen tippt auch die physische Tastatur nur Buchstaben.
    anlaut: Buchstaben mit kleinem Bild aus LA_DATA.anlaute (dazu Sch, Ch, Ei, Au, Eu); abc: QWERTZ und Zeile ä ö ü ß; vorgabe: nur die Buchstaben
    des Zielworts und `ablenker` weitere, gemischt. ⇧ schaltet für einen Buchstaben auf groß; ersterGross belegt den ersten Buchstaben groß vor.
    Kein input/textarea: auf dem Tablet öffnet sich keine Systemtastatur, nichts wird automatisch korrigiert. Physische Tastatur tippt mit. */
@@ -11,6 +12,7 @@
   const ABC = ['qwertzuiop', 'asdfghjkl', 'yxcvbnm', 'äöüß'];
   const ALLE = 'abcdefghijklmnopqrstuvwxyzäöüß';
   const BUCHSTABE = /^[a-zäöüß]$/i;
+  const SATZZEICHEN = ['.', '!', '?', ','];      // DaZ W9
 
   class Keyboard {
     constructor(host, opts) {
@@ -70,12 +72,19 @@
         LA.h('button', { type: 'button', class: 'kb-key kb-back', 'aria-label': 'Löschen', text: '⌫', onclick: () => this.back() }),
         LA.h('button', { type: 'button', class: 'kb-key kb-ok', 'aria-label': 'Fertig', text: '✓', onclick: () => this.ok() }));
       if (this.opts.gross === 'immer') this.shiftBtn.hidden = true;
+      // DaZ W9: Leertaste und Satzzeichen
+      if (this.opts.satzzeichen || this.opts.leertaste) {
+        const zr = LA.h('div', { class: 'kb-row kb-zeichen' });
+        if (this.opts.leertaste) zr.append(LA.h('button', { type: 'button', class: 'kb-key kb-space', 'aria-label': 'Leerzeichen', text: '␣', onclick: () => this.type(' ', true) }));
+        if (this.opts.satzzeichen) for (const z of SATZZEICHEN) zr.append(LA.h('button', { type: 'button', class: 'kb-key kb-punkt', data: { k: z }, 'aria-label': z, text: z, onclick: () => this.type(z, true) }));
+        this.keys.append(zr);
+      }
       this.keys.append(ctl);
     }
     _upper() { return this.opts.gross === 'immer' || this.shift || (this.opts.ersterGross && this.text === ''); }
     _render() {
       const up = this._upper();
-      this.display.replaceChildren(LA.h('span', { class: 'kb-text' }, [...this.text].map((c, i) => LA.h('span', { class: 'kb-ch' + (this.stellen.includes(i) ? ' is-stelle' : ''), text: c }))),
+      this.display.replaceChildren(LA.h('span', { class: 'kb-text' }, [...this.text].map((c, i) => LA.h('span', { class: 'kb-ch' + (this.stellen.includes(i) ? ' is-stelle' : '') + (c === ' ' ? ' is-leer' : ''), text: c }))),      // DaZ W9: Leerzeichen sichtbar
         LA.h('span', { class: 'kb-caret', 'aria-hidden': 'true' }));
       for (const b of this.keys.querySelectorAll('.kb-letter')) {
         const k = b.dataset.k;
@@ -122,6 +131,8 @@
       if (this.locked || !this.el.isConnected || e.ctrlKey || e.metaKey || e.altKey) return;
       if (e.target && e.target.closest && e.target.closest('input, textarea, select, .dialog')) return;
       if (BUCHSTABE.test(e.key)) { e.preventDefault(); this.type(this.opts.gross === 'immer' ? e.key.toUpperCase() : e.key, true); }
+      else if (e.key === ' ' && this.opts.leertaste) { e.preventDefault(); this.type(' ', true); }      // DaZ W9
+      else if (SATZZEICHEN.includes(e.key) && this.opts.satzzeichen) { e.preventDefault(); this.type(e.key, true); }
       else if (e.key === 'Backspace') { e.preventDefault(); this.back(); }
       else if (e.key === 'Enter' && !(e.target && e.target.closest && e.target.closest('button'))) { e.preventDefault(); this.ok(); }
     }

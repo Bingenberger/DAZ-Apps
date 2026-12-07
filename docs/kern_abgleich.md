@@ -108,6 +108,7 @@ Diese Datei wird aus den Dateiköpfen erzeugt: `python3 tools/kern_abgleich.py`.
 | `tools/kern_abgleich.py` | schreibt docs/kern_abgleich.md aus den Dateiköpfen. |
 | `tools/kiste_pruefen.js` | Prüfung der Inhaltsdatei einer Themenkiste (DAZ-LERNAPPS.md B1, B2, T13.5) – genutzt von tests/kisten.test.js und build.py (über node). |
 | `tools/kiste_texte.js` | Text- und Vorlese-Liste einer Themenkiste (DAZ-LERNAPPS.md T13.6), aufgerufen von build.py. |
+| `tools/w9_lexikon.py` | erzeugt den Wortschatz-Block der Schreib-Werkstatt W9 (apps/w9_schreiben/data.js) aus daten/woerter.json. |
 | `tools/woerter_pruefen.js` | Prüfung eines Wortlisten-Eintrags (DAZ-LERNAPPS.md B4, T13.1) – genutzt von tests/woerter.test.js und build.py (über node). |
 
 ## Für den Mathe-Kern interessant

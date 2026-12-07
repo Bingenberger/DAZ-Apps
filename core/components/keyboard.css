@@ -22,3 +22,6 @@
 .kb-ok { background: #2f8a4a; border-color: #2f8a4a; color: #fff; }
 .kb-shift.is-on { background: #fff3c4; border-color: #f2a33a; }
 @media (prefers-reduced-motion: reduce) { .kb-caret { animation: none; } }
+.kb-space { flex: 1 1 14rem; max-width: 22rem; }      /* DaZ W9 */
+.kb-punkt { flex-basis: 3.4rem; }
+.kb-ch.is-leer { white-space: pre; }
