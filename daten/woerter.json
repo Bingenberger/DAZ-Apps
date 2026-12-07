@@ -2203,7 +2203,7 @@
   ],
   "niveau": 1,
   "haeufigkeit": 2,
-  "bild": "blatt",
+  "bild": "blatt-papier",
   "sprich": null,
   "gruppen": [],
   "merkmale": [
@@ -2982,7 +2982,8 @@
    "nen"
   ],
   "kisten": [
-   "k3"
+   "k3",
+   "k19"
   ],
   "niveau": 1,
   "haeufigkeit": 2,
@@ -4839,7 +4840,8 @@
    "ge"
   ],
   "kisten": [
-   "k4"
+   "k4",
+   "k19"
   ],
   "niveau": 2,
   "haeufigkeit": 3,
@@ -7162,7 +7164,8 @@
   "anlaut": "W",
   "nurEinzahl": true,
   "kisten": [
-   "k7"
+   "k7",
+   "k18"
   ],
   "niveau": 1,
   "haeufigkeit": 1,
@@ -12204,7 +12207,8 @@
    "te"
   ],
   "kisten": [
-   "k13"
+   "k13",
+   "k19"
   ],
   "niveau": 1,
   "haeufigkeit": 2,
@@ -13129,7 +13133,8 @@
    "nen"
   ],
   "kisten": [
-   "k15"
+   "k15",
+   "k18"
   ],
   "niveau": 1,
   "haeufigkeit": 2,
@@ -14562,5 +14567,1043 @@
   "verwechselbar": [
    "teuer"
   ]
+ },
+ "baum": {
+  "wort": "Baum",
+  "wortart": "nomen",
+  "genus": "m",
+  "silben": [
+   "Baum"
+  ],
+  "anlaut": "B",
+  "plural": "Bäume",
+  "plMuster": "¨e",
+  "plSilben": [
+   "Bäu",
+   "me"
+  ],
+  "kisten": [
+   "k18"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "baum",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [],
+  "verwechselbar": [
+   "wald",
+   "laubblatt"
+  ]
+ },
+ "blume": {
+  "wort": "Blume",
+  "wortart": "nomen",
+  "genus": "f",
+  "silben": [
+   "Blu",
+   "me"
+  ],
+  "anlaut": "B",
+  "plural": "Blumen",
+  "plMuster": "n",
+  "plSilben": [
+   "Blu",
+   "men"
+  ],
+  "kisten": [
+   "k18"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "blume",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [],
+  "verwechselbar": [
+   "pflanze",
+   "gras"
+  ]
+ },
+ "laubblatt": {
+  "wort": "Blatt",
+  "wortart": "nomen",
+  "genus": "n",
+  "silben": [
+   "Blatt"
+  ],
+  "anlaut": "B",
+  "plural": "Blätter",
+  "plMuster": "¨er",
+  "plSilben": [
+   "Blät",
+   "ter"
+  ],
+  "kisten": [
+   "k18"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "blatt",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [],
+  "verwechselbar": [
+   "baum",
+   "ast"
+  ]
+ },
+ "gras": {
+  "wort": "Gras",
+  "wortart": "nomen",
+  "genus": "n",
+  "silben": [
+   "Gras"
+  ],
+  "anlaut": "G",
+  "plural": "Gräser",
+  "plMuster": "¨er",
+  "plSilben": [
+   "Grä",
+   "ser"
+  ],
+  "kisten": [
+   "k18"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "gras",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [],
+  "verwechselbar": [
+   "wiese"
+  ]
+ },
+ "wald": {
+  "wort": "Wald",
+  "wortart": "nomen",
+  "genus": "m",
+  "silben": [
+   "Wald"
+  ],
+  "anlaut": "W",
+  "plural": "Wälder",
+  "plMuster": "¨er",
+  "plSilben": [
+   "Wäl",
+   "der"
+  ],
+  "kisten": [
+   "k18"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "wald",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "ort"
+  ],
+  "verwechselbar": [
+   "baum",
+   "wiese"
+  ]
+ },
+ "wiese": {
+  "wort": "Wiese",
+  "wortart": "nomen",
+  "genus": "f",
+  "silben": [
+   "Wie",
+   "se"
+  ],
+  "anlaut": "W",
+  "plural": "Wiesen",
+  "plMuster": "n",
+  "plSilben": [
+   "Wie",
+   "sen"
+  ],
+  "kisten": [
+   "k18"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "wiese",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "ort"
+  ],
+  "verwechselbar": [
+   "gras",
+   "wald"
+  ]
+ },
+ "stein": {
+  "wort": "Stein",
+  "wortart": "nomen",
+  "genus": "m",
+  "silben": [
+   "Stein"
+  ],
+  "anlaut": "S",
+  "plural": "Steine",
+  "plMuster": "e",
+  "plSilben": [
+   "Stei",
+   "ne"
+  ],
+  "kisten": [
+   "k18"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "stein",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "tragbar"
+  ],
+  "verwechselbar": []
+ },
+ "fluss": {
+  "wort": "Fluss",
+  "wortart": "nomen",
+  "genus": "m",
+  "silben": [
+   "Fluss"
+  ],
+  "anlaut": "F",
+  "plural": "Flüsse",
+  "plMuster": "¨e",
+  "plSilben": [
+   "Flüs",
+   "se"
+  ],
+  "kisten": [
+   "k18"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "fluss",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "ort"
+  ],
+  "verwechselbar": []
+ },
+ "wurzel": {
+  "wort": "Wurzel",
+  "wortart": "nomen",
+  "genus": "f",
+  "silben": [
+   "Wur",
+   "zel"
+  ],
+  "anlaut": "W",
+  "plural": "Wurzeln",
+  "plMuster": "n",
+  "plSilben": [
+   "Wur",
+   "zeln"
+  ],
+  "kisten": [
+   "k18"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 2,
+  "bild": "wurzel",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [],
+  "verwechselbar": [
+   "stamm"
+  ]
+ },
+ "stamm": {
+  "wort": "Stamm",
+  "wortart": "nomen",
+  "genus": "m",
+  "silben": [
+   "Stamm"
+  ],
+  "anlaut": "S",
+  "plural": "Stämme",
+  "plMuster": "¨e",
+  "plSilben": [
+   "Stäm",
+   "me"
+  ],
+  "kisten": [
+   "k18"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 2,
+  "bild": "stamm",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [],
+  "verwechselbar": [
+   "ast",
+   "wurzel"
+  ]
+ },
+ "ast": {
+  "wort": "Ast",
+  "wortart": "nomen",
+  "genus": "m",
+  "silben": [
+   "Ast"
+  ],
+  "anlaut": "A",
+  "plural": "Äste",
+  "plMuster": "¨e",
+  "plSilben": [
+   "Äs",
+   "te"
+  ],
+  "kisten": [
+   "k18"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 2,
+  "bild": "ast",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [],
+  "verwechselbar": [
+   "stamm",
+   "laubblatt"
+  ]
+ },
+ "samen": {
+  "wort": "Samen",
+  "wortart": "nomen",
+  "genus": "m",
+  "silben": [
+   "Sa",
+   "men"
+  ],
+  "anlaut": "S",
+  "plural": "Samen",
+  "plMuster": "0",
+  "plSilben": [
+   "Sa",
+   "men"
+  ],
+  "kisten": [
+   "k18"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 2,
+  "bild": "samen",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [],
+  "verwechselbar": [
+   "bohne"
+  ]
+ },
+ "pilz": {
+  "wort": "Pilz",
+  "wortart": "nomen",
+  "genus": "m",
+  "silben": [
+   "Pilz"
+  ],
+  "anlaut": "P",
+  "plural": "Pilze",
+  "plMuster": "e",
+  "plSilben": [
+   "Pil",
+   "ze"
+  ],
+  "kisten": [
+   "k18"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 2,
+  "bild": "pilz",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [],
+  "verwechselbar": []
+ },
+ "kastanie": {
+  "wort": "Kastanie",
+  "wortart": "nomen",
+  "genus": "f",
+  "silben": [
+   "Kas",
+   "ta",
+   "nie"
+  ],
+  "anlaut": "K",
+  "plural": "Kastanien",
+  "plMuster": "n",
+  "plSilben": [
+   "Kas",
+   "ta",
+   "ni",
+   "en"
+  ],
+  "kisten": [
+   "k18"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 2,
+  "bild": "kastanie",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "tragbar"
+  ],
+  "verwechselbar": []
+ },
+ "pflanze": {
+  "wort": "Pflanze",
+  "wortart": "nomen",
+  "genus": "f",
+  "silben": [
+   "Pflan",
+   "ze"
+  ],
+  "anlaut": "P",
+  "plural": "Pflanzen",
+  "plMuster": "n",
+  "plSilben": [
+   "Pflan",
+   "zen"
+  ],
+  "kisten": [
+   "k18"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 2,
+  "bild": "pflanze",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [],
+  "verwechselbar": [
+   "blume"
+  ]
+ },
+ "bohne": {
+  "wort": "Bohne",
+  "wortart": "nomen",
+  "genus": "f",
+  "silben": [
+   "Boh",
+   "ne"
+  ],
+  "anlaut": "B",
+  "plural": "Bohnen",
+  "plMuster": "n",
+  "plSilben": [
+   "Boh",
+   "nen"
+  ],
+  "kisten": [
+   "k18"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 2,
+  "bild": "bohnen",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "essbar"
+  ],
+  "verwechselbar": [
+   "samen"
+  ]
+ },
+ "wachsen": {
+  "wort": "wachsen",
+  "wortart": "verb",
+  "praesens": [
+   "wachse",
+   "wächst",
+   "wächst",
+   "wachsen",
+   "wachst",
+   "wachsen"
+  ],
+  "partizip": "gewachsen",
+  "hilfsverb": "sein",
+  "trennbar": false,
+  "silben": [
+   "wach",
+   "sen"
+  ],
+  "kisten": [
+   "k18"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 2,
+  "bild": "wachsen",
+  "verwechselbar": []
+ },
+ "giessen": {
+  "wort": "gießen",
+  "wortart": "verb",
+  "praesens": [
+   "gieße",
+   "gießt",
+   "gießt",
+   "gießen",
+   "gießt",
+   "gießen"
+  ],
+  "partizip": "gegossen",
+  "hilfsverb": "haben",
+  "trennbar": false,
+  "silben": [
+   "gie",
+   "ßen"
+  ],
+  "kisten": [
+   "k18"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 2,
+  "bild": "giessen",
+  "verwechselbar": []
+ },
+ "kuchen": {
+  "wort": "Kuchen",
+  "wortart": "nomen",
+  "genus": "m",
+  "silben": [
+   "Ku",
+   "chen"
+  ],
+  "anlaut": "K",
+  "plural": "Kuchen",
+  "plMuster": "0",
+  "plSilben": [
+   "Ku",
+   "chen"
+  ],
+  "kisten": [
+   "k19"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "kuchen",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "essbar"
+  ],
+  "verwechselbar": [
+   "geschenk"
+  ]
+ },
+ "geschenk": {
+  "wort": "Geschenk",
+  "wortart": "nomen",
+  "genus": "n",
+  "silben": [
+   "Ge",
+   "schenk"
+  ],
+  "anlaut": "G",
+  "plural": "Geschenke",
+  "plMuster": "e",
+  "plSilben": [
+   "Ge",
+   "schen",
+   "ke"
+  ],
+  "kisten": [
+   "k19"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "geschenk",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "tragbar"
+  ],
+  "verwechselbar": [
+   "kuchen"
+  ]
+ },
+ "kerze": {
+  "wort": "Kerze",
+  "wortart": "nomen",
+  "genus": "f",
+  "silben": [
+   "Ker",
+   "ze"
+  ],
+  "anlaut": "K",
+  "plural": "Kerzen",
+  "plMuster": "n",
+  "plSilben": [
+   "Ker",
+   "zen"
+  ],
+  "kisten": [
+   "k19"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "kerze",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [],
+  "verwechselbar": []
+ },
+ "party": {
+  "wort": "Party",
+  "wortart": "nomen",
+  "genus": "f",
+  "silben": [
+   "Par",
+   "ty"
+  ],
+  "anlaut": "P",
+  "plural": "Partys",
+  "plMuster": "s",
+  "plSilben": [
+   "Par",
+   "tys"
+  ],
+  "kisten": [
+   "k19"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "party",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [],
+  "verwechselbar": [
+   "fest"
+  ]
+ },
+ "polizistin": {
+  "wort": "Polizistin",
+  "wortart": "nomen",
+  "genus": "f",
+  "silben": [
+   "Po",
+   "li",
+   "zis",
+   "tin"
+  ],
+  "anlaut": "P",
+  "plural": "Polizistinnen",
+  "plMuster": "x",
+  "plSilben": [
+   "Po",
+   "li",
+   "zis",
+   "tin",
+   "nen"
+  ],
+  "kisten": [
+   "k19"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "polizistin-auswahl-kurze-haare",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "belebt",
+   "person"
+  ],
+  "verwechselbar": [
+   "feuerwehrmann"
+  ]
+ },
+ "baecker": {
+  "wort": "Bäcker",
+  "wortart": "nomen",
+  "genus": "m",
+  "silben": [
+   "Bä",
+   "cker"
+  ],
+  "anlaut": "B",
+  "plural": "Bäcker",
+  "plMuster": "0",
+  "plSilben": [
+   "Bä",
+   "cker"
+  ],
+  "kisten": [
+   "k19"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": "baecker",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "belebt",
+   "person"
+  ],
+  "verwechselbar": [
+   "bauer"
+  ]
+ },
+ "fest": {
+  "wort": "Fest",
+  "wortart": "nomen",
+  "genus": "n",
+  "silben": [
+   "Fest"
+  ],
+  "anlaut": "F",
+  "plural": "Feste",
+  "plMuster": "e",
+  "plSilben": [
+   "Fes",
+   "te"
+  ],
+  "kisten": [
+   "k19"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 2,
+  "bild": "fest",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [],
+  "verwechselbar": [
+   "party"
+  ]
+ },
+ "feuerwehrmann": {
+  "wort": "Feuerwehrmann",
+  "wortart": "nomen",
+  "genus": "m",
+  "silben": [
+   "Feu",
+   "er",
+   "wehr",
+   "mann"
+  ],
+  "anlaut": "F",
+  "plural": "Feuerwehrmänner",
+  "plMuster": "¨er",
+  "plSilben": [
+   "Feu",
+   "er",
+   "wehr",
+   "män",
+   "ner"
+  ],
+  "kisten": [
+   "k19"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 2,
+  "bild": "feuerwehrmann",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "belebt",
+   "person"
+  ],
+  "verwechselbar": [
+   "polizistin"
+  ]
+ },
+ "verkaeufer": {
+  "wort": "Verkäufer",
+  "wortart": "nomen",
+  "genus": "m",
+  "silben": [
+   "Ver",
+   "käu",
+   "fer"
+  ],
+  "anlaut": "V",
+  "plural": "Verkäufer",
+  "plMuster": "0",
+  "plSilben": [
+   "Ver",
+   "käu",
+   "fer"
+  ],
+  "kisten": [
+   "k19"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 2,
+  "bild": "verkaeufer",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "belebt",
+   "person"
+  ],
+  "verwechselbar": [
+   "baecker"
+  ]
+ },
+ "bauer": {
+  "wort": "Bauer",
+  "wortart": "nomen",
+  "genus": "m",
+  "silben": [
+   "Bau",
+   "er"
+  ],
+  "anlaut": "B",
+  "plural": "Bauern",
+  "plMuster": "n",
+  "plSilben": [
+   "Bau",
+   "ern"
+  ],
+  "kisten": [
+   "k19"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 2,
+  "bild": "bauer",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "belebt",
+   "person"
+  ],
+  "verwechselbar": [
+   "baecker"
+  ]
+ },
+ "feiern": {
+  "wort": "feiern",
+  "wortart": "verb",
+  "praesens": [
+   "feiere",
+   "feierst",
+   "feiert",
+   "feiern",
+   "feiert",
+   "feiern"
+  ],
+  "partizip": "gefeiert",
+  "hilfsverb": "haben",
+  "trennbar": false,
+  "silben": [
+   "fei",
+   "ern"
+  ],
+  "kisten": [
+   "k19"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 2,
+  "bild": "feiern",
+  "verwechselbar": []
+ },
+ "einladen": {
+  "wort": "einladen",
+  "wortart": "verb",
+  "praesens": [
+   "lade",
+   "lädst",
+   "lädt",
+   "laden",
+   "ladet",
+   "laden"
+  ],
+  "partizip": "eingeladen",
+  "hilfsverb": "haben",
+  "trennbar": "ein",
+  "silben": [
+   "ein",
+   "la",
+   "den"
+  ],
+  "kisten": [
+   "k19"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 2,
+  "bild": "einladen",
+  "verwechselbar": []
+ },
+ "gratulieren": {
+  "wort": "gratulieren",
+  "wortart": "verb",
+  "praesens": [
+   "gratuliere",
+   "gratulierst",
+   "gratuliert",
+   "gratulieren",
+   "gratuliert",
+   "gratulieren"
+  ],
+  "partizip": "gratuliert",
+  "hilfsverb": "haben",
+  "trennbar": false,
+  "silben": [
+   "gra",
+   "tu",
+   "lie",
+   "ren"
+  ],
+  "kisten": [
+   "k19"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 2,
+  "bild": "gratulieren",
+  "verwechselbar": []
+ },
+ "arbeiten": {
+  "wort": "arbeiten",
+  "wortart": "verb",
+  "praesens": [
+   "arbeite",
+   "arbeitest",
+   "arbeitet",
+   "arbeiten",
+   "arbeitet",
+   "arbeiten"
+  ],
+  "partizip": "gearbeitet",
+  "hilfsverb": "haben",
+  "trennbar": false,
+  "silben": [
+   "ar",
+   "bei",
+   "ten"
+  ],
+  "kisten": [
+   "k19"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 2,
+  "bild": "arbeiten",
+  "verwechselbar": []
+ },
+ "weihnachten": {
+  "wort": "Weihnachten",
+  "wortart": "nomen",
+  "genus": "n",
+  "silben": [
+   "Weih",
+   "nach",
+   "ten"
+  ],
+  "anlaut": "W",
+  "nurEinzahl": true,
+  "kisten": [
+   "k19"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 2,
+  "bild": "weihnachten",
+  "sprich": null,
+  "gruppen": [
+   "religion"
+  ],
+  "merkmale": [],
+  "verwechselbar": [
+   "ostern"
+  ]
+ },
+ "ostern": {
+  "wort": "Ostern",
+  "wortart": "nomen",
+  "genus": "n",
+  "silben": [
+   "Os",
+   "tern"
+  ],
+  "anlaut": "O",
+  "nurEinzahl": true,
+  "kisten": [
+   "k19"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 2,
+  "bild": "ostern",
+  "sprich": null,
+  "gruppen": [
+   "religion"
+  ],
+  "merkmale": [],
+  "verwechselbar": [
+   "weihnachten"
+  ]
+ },
+ "zuckerfest": {
+  "wort": "Zuckerfest",
+  "wortart": "nomen",
+  "genus": "n",
+  "silben": [
+   "Zu",
+   "cker",
+   "fest"
+  ],
+  "anlaut": "Z",
+  "plural": "Zuckerfeste",
+  "plMuster": "e",
+  "plSilben": [
+   "Zu",
+   "cker",
+   "fes",
+   "te"
+  ],
+  "kisten": [
+   "k19"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 2,
+  "bild": "zuckerfest",
+  "sprich": null,
+  "gruppen": [
+   "religion"
+  ],
+  "merkmale": [],
+  "verwechselbar": [
+   "fest"
+  ]
+ },
+ "friseurin": {
+  "wort": "Friseurin",
+  "wortart": "nomen",
+  "genus": "f",
+  "silben": [
+   "Fri",
+   "seu",
+   "rin"
+  ],
+  "anlaut": "F",
+  "plural": "Friseurinnen",
+  "plMuster": "x",
+  "plSilben": [
+   "Fri",
+   "seu",
+   "rin",
+   "nen"
+  ],
+  "kisten": [
+   "k19"
+  ],
+  "niveau": 2,
+  "haeufigkeit": 2,
+  "bild": "friseur",
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [
+   "belebt",
+   "person"
+  ],
+  "verwechselbar": []
  }
 }

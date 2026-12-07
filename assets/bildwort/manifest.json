@@ -286,6 +286,22 @@
   ],
   "approved": false
  },
+ "arbeiten": {
+  "id": "arbeiten",
+  "revision": "arbeiten-grund-01",
+  "word": "arbeiten",
+  "label": "arbeiten",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/a10d023f95fc1b347a23978fb312e264886383814a0625b438c11edbcacb1675.png",
+  "file": "arbeiten.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
  "arbeitsblatt": {
   "id": "arbeitsblatt",
   "revision": "arbeitsblatt-grund-01",
@@ -336,6 +352,22 @@
   ],
   "approved": true,
   "freigabe": "2026-12-06 (Kontaktbogen)"
+ },
+ "ast": {
+  "id": "ast",
+  "revision": "ast-grund-01",
+  "word": "Ast",
+  "label": "Ast",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/8279c24a48b8395f3e53e28206215e99a1641f04cab7b5421be6af3437c0ff5a.png",
+  "file": "ast.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
  },
  "auf": {
   "id": "auf",
@@ -609,6 +641,22 @@
   "approved": true,
   "freigabe": "2026-12-06 (Kontaktbogen)"
  },
+ "baecker": {
+  "id": "baecker",
+  "revision": "baecker-grund-01",
+  "word": "Bäcker",
+  "label": "Bäcker",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/e70aed029acc9f1ba0f00b40ce90a4387178546b51669d272cd74e1b2aa84d34.png",
+  "file": "baecker.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
  "baeckerei": {
   "id": "baeckerei",
   "revision": "baeckerei-grund-01",
@@ -711,6 +759,22 @@
   "approved": true,
   "freigabe": "2026-12-06 (Kontaktbogen)"
  },
+ "bauer": {
+  "id": "bauer",
+  "revision": "bauer-grund-01",
+  "word": "Bauer",
+  "label": "Landwirt (Beruf)",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/f2588640d0931419529be55c6afc170398beffe544a52e7fbf7616f81dc21f36.svg",
+  "file": "bauer.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
  "bauernhof": {
   "id": "bauernhof",
   "revision": "bauernhof-grund-01",
@@ -727,6 +791,22 @@
   ],
   "approved": true,
   "freigabe": "2026-12-06 (Kontaktbogen)"
+ },
+ "baum": {
+  "id": "baum",
+  "revision": "baum-grund-01",
+  "word": "Baum",
+  "label": "Baum",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/ff482124736d1013298d4c31c6746c6b6f622a5e230060c47b21df01aa4dc1de.png",
+  "file": "baum.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
  },
  "becher": {
   "id": "becher",
@@ -964,6 +1044,22 @@
   "approved": true,
   "freigabe": "2026-12-05 (Kontaktbogen)"
  },
+ "blatt-papier": {
+  "id": "blatt-papier",
+  "revision": "blatt-papier-grund-01",
+  "word": "Blatt",
+  "label": "Blatt (Papier)",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/b10bb9e569ffec9e3866537728ac0c779df73b5c608c8d98c2230559407eb04a.png",
+  "file": "blatt-papier.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
  "blau": {
   "id": "blau",
   "revision": "blau-grund-01",
@@ -1014,6 +1110,38 @@
   ],
   "approved": true,
   "freigabe": "2026-12-06 (Kontaktbogen)"
+ },
+ "blume": {
+  "id": "blume",
+  "revision": "blume-grund-01",
+  "word": "Blume",
+  "label": "Blume",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/15cd629e2fac0c1f7b7cda26550d9708b962ff20f42c90fdf31e847c1720978b.png",
+  "file": "blume.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "bohnen": {
+  "id": "bohnen",
+  "revision": "bohnen-kueche-01",
+  "word": "Bohne",
+  "label": "Bohnen",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/aa25f8cafcebf5de709933d3a43445f913633b44801a01f1dff99520e00b8ab6.png",
+  "file": "bohnen.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
  },
  "brauchen": {
   "id": "brauchen",
@@ -1556,6 +1684,22 @@
   "approved": true,
   "freigabe": "2026-12-05 (Kontaktbogen)"
  },
+ "einladen": {
+  "id": "einladen",
+  "revision": "einladen-grund-01",
+  "word": "einladen",
+  "label": "einladen",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/ec18cafe27b8de29b3aadcce46b76ae61476b9f1917ca3731051616723a055f0.png",
+  "file": "einladen.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
  "einschenken": {
   "id": "einschenken",
   "revision": "einschenken-01",
@@ -1878,6 +2022,22 @@
   "approved": true,
   "freigabe": "2026-12-05 (Kontaktbogen)"
  },
+ "feiern": {
+  "id": "feiern",
+  "revision": "feiern-grund-01",
+  "word": "feiern",
+  "label": "feiern",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/b378b545685c75dc66e060574ade841540286a8fa8472c6d39d3e32f4e409a93.png",
+  "file": "feiern.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
  "fell": {
   "id": "fell",
   "revision": "fell-grund-01",
@@ -1945,6 +2105,22 @@
   ],
   "approved": true,
   "freigabe": "2026-12-07 (Kontaktbogen)"
+ },
+ "feuerwehrmann": {
+  "id": "feuerwehrmann",
+  "revision": "feuerwehrmann-grund-01",
+  "word": "Feuerwehrmann",
+  "label": "Feuerwehrmann",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/94a4fa66e686dba261872dae597b2df8c1c73aa0d6651c20e6a24bb0b9bfdb9d.png",
+  "file": "feuerwehrmann.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
  },
  "fieber": {
   "id": "fieber",
@@ -2065,6 +2241,22 @@
   "approved": true,
   "freigabe": "2026-12-05 (Kontaktbogen)"
  },
+ "fluss": {
+  "id": "fluss",
+  "revision": "fluss-grund-01",
+  "word": "Fluss",
+  "label": "Fluss",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/7fcff12d54ca3c17ed62d4d19fc5d45bdcb559746bb7d93cde51ed9c703abc3a.png",
+  "file": "fluss.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
  "frage": {
   "id": "frage",
   "revision": "frage-grund-01",
@@ -2183,6 +2375,22 @@
   ],
   "approved": true,
   "freigabe": "2026-12-05 (Kontaktbogen)"
+ },
+ "friseur": {
+  "id": "friseur",
+  "revision": "friseur-grund-01",
+  "word": "Friseur",
+  "label": "Friseur",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/ca8db6115b7e5287dfe91ae93ca7c226228c9bd03bfd5bdc7b3fe666a7e69627.png",
+  "file": "friseur.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
  },
  "froh": {
   "id": "froh",
@@ -2537,6 +2745,22 @@
   ],
   "approved": false
  },
+ "geschenk": {
+  "id": "geschenk",
+  "revision": "geschenk-grund-01",
+  "word": "Geschenk",
+  "label": "Geschenk",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/9eb2600d39a494e69c3784777c8e85f4cd20d4b500a9a8c027e82e951cce68a6.png",
+  "file": "geschenk.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
  "geschwister": {
   "id": "geschwister",
   "revision": "geschwister-grund-01",
@@ -2605,6 +2829,22 @@
   "approved": true,
   "freigabe": "2026-12-06 (Kontaktbogen)"
  },
+ "giessen": {
+  "id": "giessen",
+  "revision": "giessen-grund-01",
+  "word": "gießen",
+  "label": "gießen (Pflanzen)",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/4c499f20c3f860e47d719593d7538f12d1c7e5ff8b8e31256ed78954bf147369.svg",
+  "file": "giessen.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
  "glas": {
   "id": "glas",
   "revision": "glas-kueche-01",
@@ -2638,6 +2878,38 @@
   ],
   "approved": true,
   "freigabe": "2026-12-05 (Kontaktbogen)"
+ },
+ "gras": {
+  "id": "gras",
+  "revision": "gras-grund-01",
+  "word": "Gras",
+  "label": "Gras",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/40caa16f2da2acd5df7093c4f10ed8877a4fd045d2afb7dfe13a3831e8723593.png",
+  "file": "gras.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "gratulieren": {
+  "id": "gratulieren",
+  "revision": "gratulieren-grund-01",
+  "word": "gratulieren",
+  "label": "gratulieren",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/5bf4648b095050d4808250ea7ba50d199db4ec0701ee281ec268368a84738ed9.png",
+  "file": "gratulieren.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
  },
  "grau": {
   "id": "grau",
@@ -3572,6 +3844,22 @@
   ],
   "approved": false
  },
+ "kastanie": {
+  "id": "kastanie",
+  "revision": "kastanie-grund-01",
+  "word": "Kastanie",
+  "label": "Kastanie",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/20f0ed925276ea38290b4075a6416f7cb9edb2a84218baad4a33550dc2218397.png",
+  "file": "kastanie.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
  "katze": {
   "id": "katze",
   "revision": "katze-grund-01",
@@ -3605,6 +3893,22 @@
   ],
   "approved": true,
   "freigabe": "2026-12-05 (Kontaktbogen)"
+ },
+ "kerze": {
+  "id": "kerze",
+  "revision": "kerze-grund-01",
+  "word": "Kerze",
+  "label": "Kerze",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/50a8eb128bb16e9ec8a6c37438e93f342c262c5b0095d16f18308bae19cdf90c.png",
+  "file": "kerze.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
  },
  "kind": {
   "id": "kind",
@@ -4012,6 +4316,22 @@
   ],
   "approved": true,
   "freigabe": "2026-12-06 (Kontaktbogen)"
+ },
+ "kuchen": {
+  "id": "kuchen",
+  "revision": "kuchen-kueche-01",
+  "word": "Kuchen",
+  "label": "Kuchen",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/70d1e77f71d07ea9041bc983321ed0be7505cc7d4c0780af5752335d6a0507c9.png",
+  "file": "kuchen.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
  },
  "kueche": {
   "id": "kueche",
@@ -5424,6 +5744,22 @@
   "approved": true,
   "freigabe": "2026-12-05 (Kontaktbogen)"
  },
+ "ostern": {
+  "id": "ostern",
+  "revision": "ostern-grund-01",
+  "word": "Ostern",
+  "label": "Ostern",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/8b5a3eb59dc6bf16b6d55ea765e54ff8013c7ecce7143b4682c6a2e927441ac3.png",
+  "file": "ostern.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
  "papier": {
   "id": "papier",
   "revision": "papier-grund-01",
@@ -5440,6 +5776,22 @@
   ],
   "approved": true,
   "freigabe": "2026-12-05 (Kontaktbogen)"
+ },
+ "party": {
+  "id": "party",
+  "revision": "party-grund-01",
+  "word": "Party",
+  "label": "Party",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/7395e58ae6994cd9ddb2c3d763bcc5350cc86654e279102f38c617c5cb4475d4.png",
+  "file": "party.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
  },
  "passen": {
   "id": "passen",
@@ -5526,6 +5878,22 @@
   "approved": true,
   "freigabe": "2026-12-06 (Kontaktbogen)"
  },
+ "pflanze": {
+  "id": "pflanze",
+  "revision": "pflanze-grund-01",
+  "word": "Pflanze",
+  "label": "Pflanze",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/bd9709c07a1c85baeec6e2e018821c8163faa72d2f882f9c254dcda6dfdeaed3.png",
+  "file": "pflanze.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
  "pflaster": {
   "id": "pflaster",
   "revision": "pflaster-grund-01",
@@ -5542,6 +5910,22 @@
   ],
   "approved": true,
   "freigabe": "2026-12-06 (Kontaktbogen)"
+ },
+ "pilz": {
+  "id": "pilz",
+  "revision": "pilz-kueche-01",
+  "word": "Pilz",
+  "label": "Champignon",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/18cbdfc9e3ccc6bbe98b583e477e8ecff698fdb07fd0a3235f59ac52b5e5f002.png",
+  "file": "pilz.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
  },
  "pinsel": {
   "id": "pinsel",
@@ -5576,6 +5960,22 @@
   ],
   "approved": true,
   "freigabe": "2026-12-07 (Kontaktbogen)"
+ },
+ "polizistin-auswahl-kurze-haare": {
+  "id": "polizistin-auswahl-kurze-haare",
+  "revision": "polizistin-auswahl-kurze-haare-grund-01",
+  "word": "Polizistin",
+  "label": "Polizistin (kurze Haare)",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/21a5147f64da603a5d71af1e65b5c5105674879215edcd98b5bbac43256986fd.png",
+  "file": "polizistin-auswahl-kurze-haare.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
  },
  "portmonee": {
   "id": "portmonee",
@@ -6018,6 +6418,22 @@
   ],
   "approved": true,
   "freigabe": "2026-12-05 (Kontaktbogen)"
+ },
+ "samen": {
+  "id": "samen",
+  "revision": "samen-grund-01",
+  "word": "Samen",
+  "label": "Samen",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/ce357186d07a4d36b5a2df1ebf8a5d0d2a49b4346071f7966a5f153c449ee980.png",
+  "file": "samen.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
  },
  "samstag": {
   "id": "samstag",
@@ -7039,6 +7455,22 @@
   "approved": true,
   "freigabe": "2026-12-05 (Kontaktbogen)"
  },
+ "stamm": {
+  "id": "stamm",
+  "revision": "stamm-grund-01",
+  "word": "Stamm",
+  "label": "Stamm (Baum)",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/424afdd3f10f1eb86264e09f052ffa0bc84369e62f2d4e7b94c86f453729d93e.png",
+  "file": "stamm.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
  "stehen": {
   "id": "stehen",
   "revision": "stehen-grund-01",
@@ -7055,6 +7487,22 @@
   ],
   "approved": true,
   "freigabe": "2026-12-05 (Kontaktbogen)"
+ },
+ "stein": {
+  "id": "stein",
+  "revision": "stein-grund-01",
+  "word": "Stein",
+  "label": "Stein",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/b5a8a4e53ec90eea0d714c6f5233b71ee7c553515f392877880aae083a995f41.png",
+  "file": "stein.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
  },
  "stiefel": {
   "id": "stiefel",
@@ -7870,6 +8318,22 @@
   "approved": true,
   "freigabe": "2026-12-05 (Kontaktbogen)"
  },
+ "verkaeufer": {
+  "id": "verkaeufer",
+  "revision": "verkaeufer-grund-01",
+  "word": "Verkäufer",
+  "label": "Verkäufer",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/a7c1d4a7b864a1e7901d19091c43f697f7ee2d99662292e74359dfc849a4ac41.png",
+  "file": "verkaeufer.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
  "verlieren": {
   "id": "verlieren",
   "revision": "verlieren-grund-01",
@@ -7972,6 +8436,38 @@
   "approved": true,
   "freigabe": "2026-12-05 (Kontaktbogen)"
  },
+ "wachsen": {
+  "id": "wachsen",
+  "revision": "wachsen-grund-01",
+  "word": "wachsen",
+  "label": "wachsen",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/94c2dfb6e76877057b2d401a2fad481effb52c0adcd823d611ae54a7920e6729.png",
+  "file": "wachsen.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
+ "wald": {
+  "id": "wald",
+  "revision": "wald-grund-01",
+  "word": "Wald",
+  "label": "Wald",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/213fdc7d94b8e6823d9462ea6cb59fd0142eb0b57ff883cd3b80a32de3fa1542.png",
+  "file": "wald.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
  "wange": {
   "id": "wange",
   "revision": "wange-grund-01",
@@ -8073,6 +8569,22 @@
   ],
   "approved": false
  },
+ "weihnachten": {
+  "id": "weihnachten",
+  "revision": "weihnachten-grund-01",
+  "word": "Weihnachten",
+  "label": "Weihnachten",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/f5a6aea3efdec60162d12dcd7b0253f5c21c77b3cc3b8c2c6a937a78c184f4ae.png",
+  "file": "weihnachten.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
+ },
  "weinen": {
   "id": "weinen",
   "revision": "weinen-grund-01",
@@ -8123,6 +8635,22 @@
   ],
   "approved": true,
   "freigabe": "2026-12-05 (Kontaktbogen)"
+ },
+ "wiese": {
+  "id": "wiese",
+  "revision": "wiese-grund-01",
+  "word": "Wiese",
+  "label": "Wiese",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://bilder.bildwort.app/images/a0f6d284f85d746dfadae1f5568ee0c9e3117bb991319d89dee1302dbe720adf.png",
+  "file": "wiese.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
  },
  "wind": {
   "id": "wind",
@@ -8310,6 +8838,22 @@
   ],
   "approved": true,
   "freigabe": "2026-12-05 (Kontaktbogen)"
+ },
+ "wurzel": {
+  "id": "wurzel",
+  "revision": "wurzel-grund-01",
+  "word": "Wurzel",
+  "label": "Wurzel",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/6fc67d73bf7e8210487e4ca4a83b4f9effb0529b650229a948324792349512f9.png",
+  "file": "wurzel.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
  },
  "xylophon": {
   "id": "xylophon",
@@ -8531,6 +9075,22 @@
   ],
   "approved": true,
   "freigabe": "2026-12-06 (Kontaktbogen)"
+ },
+ "zuckerfest": {
+  "id": "zuckerfest",
+  "revision": "zuckerfest-grund-01",
+  "word": "Zuckerfest",
+  "label": "Zuckerfest",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "symbole.urff.app",
+  "source": "https://symbole.urff.app",
+  "imageUrl": "https://symbole.urff.app/images/899617f20b50b272bbab73592f04100902fc40001d55e4904f4c83902e7db659.png",
+  "file": "zuckerfest.webp",
+  "changes": [
+   "in WebP 128 px umgewandelt"
+  ],
+  "approved": false
  },
  "zug": {
   "id": "zug",
