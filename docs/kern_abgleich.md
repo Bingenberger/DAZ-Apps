@@ -52,6 +52,8 @@ Diese Datei wird aus den Dateiköpfen erzeugt: `python3 tools/kern_abgleich.py`.
 
 | Datei | Zweck |
 |---|---|
+| `core/components/dialog.css` | Bildergespräch |
+| `core/components/dialog.js` | Bildergespräch (DAZ-LERNAPPS.md B3 W10, D3.11, T4): zwei Figuren (BildWort) mit Sprechblasen, „du“ links, Gegenüber rechts. |
 | `core/components/dropzones.css` | Ziehen und Ablegen |
 | `core/components/dropzones.js` | Ziehen und Ablegen mit Antippen- und Tastatur-Alternative (DAZ-LERNAPPS.md T4, Grundsatz „Ziehen ist nie die einzige Bedienung“). |
 | `core/components/keyboard.css` | Bildschirmtastatur |
