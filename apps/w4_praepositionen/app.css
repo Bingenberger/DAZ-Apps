@@ -9,7 +9,7 @@
 
 /* Ablagen (Szene zum Ziehen) */
 .w4-sz { margin: 0 auto; }
-.round[data-kind="legen"] .w4-sz { width: min(100%, calc((100vh - 33rem) * 4 / 3)); }
+.round[data-kind="legen"] .w4-sz { width: min(100%, calc((100vh - 35rem) * 4 / 3)); }
 .round[data-kind="plan"] .w4-sz { width: min(100%, calc((100vh - 42rem) * 4 / 3)); }
 .w4-vs .w4-sz { width: min(100%, calc((100vh - 22rem) * 4 / 3)); }
 .round[data-kind="legen"] .w4-satz { font-size: 1.45rem; }

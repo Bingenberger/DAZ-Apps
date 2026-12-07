@@ -8,6 +8,7 @@ module.exports = function (test, { LA, W4, alle, manifest, CODES, assert }) {
   const texts = Object.assign({}, require(path.join(__dirname, '..', '..', 'core', 'texts.json')), require('./texts.json'));
   const praepVon = pid => String(pid).split(':')[0];
   const plaetzeVon = tk => W4.plaetze(W4.szene(tk.data.szene));
+  const konflikt = (a, b) => { const x = [a, b].sort().join('|'); return x === 'neben|zwischen' || x === 'an|ueber'; };
 
   test('Manifest: sechs Übungen; N1 S1–S3; Wo? oder Wohin? N2 S4–S6; Zimmer nach Plan N2 S7; Versteckspiel frei zu zweit; Nichtleser Wo ist die Katze? und Leg es hin! mit Stimme; Codes aus Anhang 1', () => {
     assert.deepStrictEqual(manifest.modes.map(m => m.id), ['wo', 'legen', 'sagen', 'wowohin', 'verstecken', 'plan']);
@@ -54,7 +55,7 @@ module.exports = function (test, { LA, W4, alle, manifest, CODES, assert }) {
       const tk = M.wo.generate(2, 'S', rng), k = tk.data.k, pl = plaetzeVon(tk);
       assert.strictEqual(tk.say, W4.satzWo(k));
       assert.strictEqual(tk.data.choices.length, 3);
-      assert.strictEqual(new Set(tk.data.choices.map(praepVon)).size, 3, tk.key);
+      assert.strictEqual(new Set(tk.data.choices).size, 3, tk.key);
       const sp = W4.SPIEGEL[k.praep];
       if (sp && pl.some(p => p.praep === sp && p.ort === k.ort)) {
         const c = tk.data.choices.find(x => praepVon(x) === sp);
@@ -70,7 +71,7 @@ module.exports = function (test, { LA, W4, alle, manifest, CODES, assert }) {
       for (let i = 0; i < 100; i++) {
         const tk = M.legen.generate(level, 'S', rng);
         assert.strictEqual(tk.say, W4.satzWohin(tk.data.k));
-        assert.deepStrictEqual(tk.data.choices.slice().sort(), plaetzeVon(tk).map(p => p.id).sort());
+        assert.deepStrictEqual(tk.data.choices.slice().sort(), plaetzeVon(tk).filter(p => !konflikt(p.praep, tk.data.k.praep) || p.id === tk.solution).map(p => p.id).sort());
       }
     }
     const tk = M.legen.make('ball|vor|schrank', 2, 'S', LA.rng.mulberry32(1));
@@ -137,6 +138,32 @@ module.exports = function (test, { LA, W4, alle, manifest, CODES, assert }) {
     assert.strictEqual(LA.app.W4.frage('ball', { praep: 'unter', ort: 'tisch' }), 'Ist der Ball unter dem Tisch?');
     assert.strictEqual(LA.app.W4.frage('teddy', { praep: 'in', ort: 'regal' }), 'Ist der Teddy im Regal?');
     assert.strictEqual(LA.app.W4.frage('katze', { praep: 'zwischen', ort: 'tisch', ort2: 'stuhl' }), 'Ist die Katze zwischen dem Tisch und dem Stuhl?');
+  });
+
+  test('Final W4: nie zwei richtige Lesarten – zwischen/neben und an der Wand/über dem … nie gegeneinander (Wahl, Karten, Ablagen, Plan, Versteckspiel)', () => {
+    for (const id of ['wo', 'sagen', 'legen']) for (const level of [1, 2, 3]) {
+      const rng = LA.rng.mulberry32(level + 70);
+      for (let i = 0; i < 300; i++) {
+        const tk = M[id].generate(level, 'S', rng);
+        for (const c of tk.data.choices || []) if (c !== tk.solution) assert.ok(!konflikt(praepVon(c), tk.data.k.praep), id + ' ' + tk.key + ': ' + c);
+      }
+    }
+    const rng = LA.rng.mulberry32(8);
+    for (let i = 0; i < 200; i++) {
+      const tk = M.plan.generate(7, 'S', rng), pr = tk.data.ks.map(k => k.praep);
+      for (const z of tk.data.zonen) for (const k of tk.data.ks) if (z !== tk.solution[k.ding]) assert.ok(!konflikt(praepVon(z), k.praep), tk.key + ': Ablage ' + z);
+      if (!pr.includes('zwischen')) assert.ok(!tk.data.zonen.some(z => praepVon(z) === 'zwischen'), tk.key);
+    }
+    for (const sz of W4.PAARE) assert.ok(LA.app.W4.vsPlaetze(sz).every(p => !['zwischen', 'an', 'ueber'].includes(p.praep)), String(sz));
+  });
+  test('Final W4: Stufe 1/2 nicht durch Raten lösbar – Wo ist die Katze? und Sag, wo es ist zeigen mindestens zwei Lagen mit Präpositionen der Stufe', () => {
+    for (const id of ['wo', 'sagen']) for (const level of [1, 2]) {
+      const rng = LA.rng.mulberry32(level * 3);
+      for (let i = 0; i < 300; i++) {
+        const tk = M[id].generate(level, 'F', rng);
+        assert.ok(tk.data.choices.filter(c => W4.praepDer(level).includes(praepVon(c))).length >= 2, id + ' S' + level + ' ' + tk.key + ': ' + tk.data.choices);
+      }
+    }
   });
 
   test('Texte: alle Schlüssel aus app.js vorhanden', () => {

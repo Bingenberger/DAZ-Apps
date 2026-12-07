@@ -23,10 +23,16 @@
     if (!s || s.sig !== sig || !s.q.length) { s = { sig, q: rng.shuffle(ids.slice()) }; stapel.set(rng, s); }
     return s.q.shift();
   }
-  /** Szene zur Aufgabe: zwischen → beide Möbel; Bild → Möbel + Wand (an der Wand: Bett, Sofa oder Tisch dazu); sonst das Möbel allein. */
-  function szeneFuer(k, rng) {
+  /** Zwei Lagen, die beide stimmen können (Final W4): die Lücke zwischen zwei Möbeln ist auch neben jedem; über dem Bett ist auch an der Wand. */
+  const konflikt = (a, b) => { const x = [a, b].sort().join('|'); return x === 'neben|zwischen' || x === 'an|ueber'; };
+  const paareMit = ort => W4.PAARE.filter(p => p.includes(ort));
+  /** Bildwahl in Stufe 1/2: zwei Möbel, damit mehrere Lagen mit Präpositionen der Stufe zur Wahl stehen (Final W4: sonst durch Raten lösbar). */
+  const paarSzene = (k, level) => level <= 2 && k.ding !== 'bild' && k.praep !== 'zwischen' && paareMit(k.ort).length > 0;
+  /** Szene zur Aufgabe: zwischen → beide Möbel; Bild → Möbel + Wand (an der Wand: Bett, Sofa oder Tisch dazu); Wahl in Stufe 1/2 → Paar; sonst das Möbel allein. */
+  function szeneFuer(k, rng, level, wahl) {
     if (k.praep === 'zwischen') return [k.ort, k.ort2];
     if (k.ding === 'bild') return [k.ort === 'wand' ? rng.pick(['bett', 'sofa', 'tisch']) : k.ort, 'wand'];
+    if (wahl && paarSzene(k, level)) return rng.pick(paareMit(k.ort)).slice();
     return [k.ort];
   }
   /** Platz prüfen: gleicher Platz richtig; gleiche Präposition an anderem Möbel → PRAEP_FALSCH; sonst Spiegel/falsch. */
@@ -35,12 +41,19 @@
     if (!gegeben || praepVon(gegeben) === praepVon(loesung)) return { ok: false, errorCode: 'PRAEP_FALSCH' };
     return W4.pruefePraep(praepVon(gegeben), praepVon(loesung));
   }
-  /** Drei Lagen derselben Szene mit verschiedenen Präpositionen; die Spiegel-Lage am selben Möbel, wenn es sie gibt. */
-  function lagen(k, pl, rng) {
-    const out = [platzId(k)], benutzt = new Set([k.praep]);
-    const sp = pl.find(p => p.praep === W4.SPIEGEL[k.praep] && p.ort === k.ort);
-    if (sp) { out.push(sp.id); benutzt.add(sp.praep); }
-    for (const p of rng.shuffle(pl.slice())) if (out.length < 3 && !benutzt.has(p.praep)) { out.push(p.id); benutzt.add(p.praep); }
+  /** Drei Lagen derselben Szene: die Spiegel-Lage am selben Möbel, wenn es sie gibt; sonst zuerst Präpositionen der Stufe, verschiedene Präpositionen vor
+      gleicher Präposition am anderen Möbel; nie eine zweite richtige Lesart (konflikt). */
+  function lagen(k, pl, rng, level) {
+    const sol = platzId(k), pr = W4.praepDer(level), out = [sol];
+    const frei = rng.shuffle(pl.filter(p => p.id !== sol && !konflikt(p.praep, k.praep)));
+    const sp = frei.find(p => p.praep === W4.SPIEGEL[k.praep] && p.ort === k.ort);
+    if (sp) out.push(sp.id);
+    const rang = p => (pr.includes(p.praep) ? 0 : 2) + (out.some(id => praepVon(id) === p.praep) ? 1 : 0);
+    while (out.length < 3) {
+      const rest = frei.filter(p => !out.includes(p.id));
+      if (!rest.length) break;
+      out.push(rest.reduce((a, b) => (rang(b) < rang(a) ? b : a)).id);
+    }
     return rng.shuffle(out);
   }
 
@@ -102,11 +115,11 @@
 
   /* ---------- 1 Wo ist die Katze? (🔇): Satz hören → Bild mit der richtigen Lage ---------- */
   const wo = {
-    pool: level => W4.kombis(level).map(keimVon),
+    pool: level => W4.kombis(level).filter(k => level > 2 || paarSzene(k, level) || k.ding === 'bild' || k.praep === 'zwischen').map(keimVon),
     make(keim, level, lp, rng) {
-      const k = ausKeim(keim), szene = szeneFuer(k, rng), pl = W4.plaetze(W4.szene(szene)), say = W4.satzWo(k);
+      const k = ausKeim(keim), szene = szeneFuer(k, rng, level, true), pl = W4.plaetze(W4.szene(szene)), say = W4.satzWo(k);
       return { key: 'wo:' + keim, kind: 'wo', answerType: 'component', wide: true, level, prompt: t('p.wo'), say, spoken: t('p.wo') + ' ' + say,
-        solution: platzId(k), loesung: say, data: { k, szene, platz: { [k.ding]: platzId(k) }, choices: lagen(k, pl, rng) }, meta: { competence: 'verstehen' },
+        solution: platzId(k), loesung: say, data: { k, szene, platz: { [k.ding]: platzId(k) }, choices: lagen(k, pl, rng, level) }, meta: { competence: 'verstehen' },
         hints: hinweise(t('h1.wo'), say) };
     },
     check: (task, a) => pruefePlatz(a, task.solution),
@@ -128,7 +141,7 @@
   const legen = {
     pool: level => W4.kombis(level).map(keimVon),
     make(keim, level, lp, rng) {
-      const k = ausKeim(keim), szene = szeneFuer(k, rng), pl = W4.plaetze(W4.szene(szene)), say = W4.satzWohin(k);
+      const k = ausKeim(keim), szene = szeneFuer(k, rng, level), pl = W4.plaetze(W4.szene(szene)).filter(p => !konflikt(p.praep, k.praep)), say = W4.satzWohin(k);
       return { key: 'legen:' + keim, kind: 'legen', answerType: 'component', wide: true, level, prompt: t('p.legen'), say, spoken: t('p.legen') + ' ' + say,
         solution: platzId(k), loesung: W4.satzWo(k), data: { k, szene, platz: { [k.ding]: platzId(k) }, choices: pl.map(p => p.id) }, meta: { competence: 'verstehen' },
         hints: hinweise(t('h1.legen', { praep: W4.WORT[k.praep] }), W4.satzWo(k)) };
@@ -143,7 +156,7 @@
     },
     input(entry, task, submit) {
       const ding = task.data.k.ding;
-      cur.sz = szeneAktiv(entry, task.data.szene, [ding], v => { if (v[ding]) submit(v[ding]); });
+      cur.sz = szeneAktiv(entry, task.data.szene, [ding], v => { if (v[ding]) submit(v[ding]); }, p => !task.data.choices.includes(p.id));
       return {
         retry: () => cur.sz.setValue({}),
         solution: tk => { cur.sz.setValue({ [ding]: tk.solution }); cur.sz.highlight(tk.solution); },
@@ -162,13 +175,13 @@
     return rng.shuffle(out);
   };
   const sagen = {
-    pool: level => W4.kombis(level).filter(k => level <= 3 || mitArtikel(k, 'dat')).map(keimVon),
+    pool: level => W4.kombis(level).filter(k => level <= 3 ? level > 2 || paarSzene(k, level) || k.ding === 'bild' || k.praep === 'zwischen' : mitArtikel(k, 'dat')).map(keimVon),
     make(keim, level, lp, rng) {
-      const k = ausKeim(keim), szene = szeneFuer(k, rng), pl = W4.plaetze(W4.szene(szene)), satz = W4.satzWo(k);
+      const k = ausKeim(keim), szene = szeneFuer(k, rng, level, level <= 3), pl = W4.plaetze(W4.szene(szene)), satz = W4.satzWo(k);
       const base = { key: 'sagen:' + keim, kind: 'sagen', answerType: 'component', wide: true, level, say: satz, loesung: satz, meta: { competence: 'sagen' } };
       const vorne = satz.slice(0, satz.length - W4.ort(k, 'dat').length - 1).trimEnd();
       if (level <= 3) {
-        const choices = lagen(k, pl, rng);
+        const choices = lagen(k, pl, rng, level);
         return Object.assign(base, { prompt: t('p.sagen'), spoken: t('p.sagen'), solution: platzId(k), hints: hinweise(t('h1.sagen', { ding: label(k.ding) }), satz),
           data: { k, szene, sub: 'karte', platz: { [k.ding]: platzId(k) }, choices, karten: choices.map(c => W4.ort(pl.find(p => p.id === c), 'dat')), luecke: vorne + ' ___.' } });
       }
@@ -222,7 +235,7 @@
   const wowohin = {
     pool: level => FALL_STUFE[level].flatMap(f => W4.kombis(level).filter(k => mitArtikel(k, f)).map(k => f + '|' + keimVon(k))),
     make(keim, level, lp, rng) {
-      const [fall, ...rest] = keim.split('|'), k = ausKeim(rest.join('|')), szene = szeneFuer(k, rng), ge = W(k.ort).genus;
+      const [fall, ...rest] = keim.split('|'), k = ausKeim(rest.join('|')), szene = szeneFuer(k, rng, level), ge = W(k.ort).genus;
       const satz = fall === 'dat' ? W4.satzWo(k) : W4.satzWohin(k), frage = fall === 'dat' ? 'Wo?' : 'Wohin?';
       const luecke = frage + ' ' + satz.replace(W4.ort(k, fall), W4.WORT[k.praep] + ' ___ ' + W(k.ort).wort);
       const sol = W4.ART[fall][ge], anders = W4.ART[fall === 'dat' ? 'akk' : 'dat'][ge], dritt = ['der', 'die', 'das', 'dem', 'den'].find(x => x !== sol && x !== anders);
@@ -239,7 +252,10 @@
     },
     input(entry, task, submit) {
       cur.k = knoepfe(entry, task.data.choices, a => { cur.zeile.textContent = task.data.luecke.replace('___', a); submit(a); }, c => h('span', { class: 'w4-karte', text: c }), { cls: 'is-karten' });
-      return cur.k;
+      return Object.assign({}, cur.k, {      // Final W4: falscher Artikel bleibt nicht im Satz stehen
+        retry: () => { cur.zeile.textContent = task.data.luecke; },
+        solution: tk => { cur.k.solution(tk); cur.zeile.textContent = tk.data.luecke.replace('___', tk.solution); }
+      });
     },
     applyHint(hint, task) { if (hint.action === 'h1') cur.k.zwei(task); }
   };
@@ -253,14 +269,17 @@
       if (rng.next() < 0.5) dinge[2] = 'bild';
       const frei = pl.slice(), ks = [];
       for (const ding of dinge) {
-        const passt = frei.filter(p => (ding === 'bild') === (p.praep === 'an' || p.praep === 'ueber') && !ks.some(k => k.praep === p.praep));
-        const p = rng.pick(passt.length ? passt : frei.filter(x => (ding === 'bild') === (x.praep === 'an' || x.praep === 'ueber')));
+        const fuer = x => (ding === 'bild') === (x.praep === 'an' || x.praep === 'ueber') && !ks.some(k => konflikt(k.praep, x.praep));
+        const passt = frei.filter(p => fuer(p) && !ks.some(k => k.praep === p.praep));
+        const p = rng.pick(passt.length ? passt : frei.filter(fuer));
         frei.splice(frei.indexOf(p), 1);
         ks.push(Object.assign({ ding, praep: p.praep, ort: p.ort }, p.ort2 ? { ort2: p.ort2 } : {}));
       }
-      const solution = Object.fromEntries(ks.map(k => [k.ding, platzId(k)])), saetze = ks.map(W4.satzWo);
+      const solution = Object.fromEntries(ks.map(k => [k.ding, platzId(k)])), saetze = ks.map(W4.satzWo), ziele = Object.values(solution);
+      /* Ablagen: keine zweite richtige Lesart; die Lücke zwischen den Möbeln nur, wenn ein Satz sie braucht (Final W4). */
+      const zonen = pl.filter(p => ziele.includes(p.id) || (ks.every(k => !konflikt(p.praep, k.praep)) && p.praep !== 'zwischen')).map(p => p.id);
       return { key: 'plan:' + ks.map(keimVon).join('/'), kind: 'plan', answerType: 'component', wide: true, level, prompt: t('p.plan'), say: saetze.join(' '), spoken: t('p.plan'),
-        solution, loesung: saetze.join(' '), data: { ks, szene, saetze, platz: solution }, meta: { competence: 'plan' },
+        solution, loesung: saetze.join(' '), data: { ks, szene, saetze, platz: solution, zonen }, meta: { competence: 'plan' },
         hints: [{ stage: 1, text: t('h1.plan'), action: 'h1' }, { stage: 2, text: t('h2.plan'), action: 'h2' }] };      // Lösung zeigt das Bild (drei Sätze wären zu lang für die Sprechblase)
     },
     check(task, a) {
@@ -274,7 +293,7 @@
     },
     input(entry, task, submit) {
       const dinge = task.data.ks.map(k => k.ding);
-      cur.sz = szeneAktiv(entry, task.data.szene, dinge, v => { if (dinge.every(d => v[d])) submit(v); });
+      cur.sz = szeneAktiv(entry, task.data.szene, dinge, v => { if (dinge.every(d => v[d])) submit(v); }, p => !task.data.zonen.includes(p.id));
       return {
         retry: () => { const v = cur.sz.getValue(), keep = {}; for (const d of dinge) if (v[d] === task.solution[d]) keep[d] = v[d]; cur.sz.setValue(keep); },
         solution: tk => cur.sz.setValue(tk.solution),
@@ -291,13 +310,15 @@
 
   /* ---------- 5 Versteckspiel (zu zweit, frei): A versteckt, B fragt mit Karten ---------- */
   const frage = (ding, p) => 'Ist ' + W4.dingNp(ding, 'nom') + ' ' + W4.ort(p, 'dat') + '?';
+  /** Verstecke: ohne zwischen (wäre auch „neben“), ohne an/über (nur für das Bild). */
+  const vsPlaetze = szene => W4.plaetze(W4.szene(szene)).filter(p => !['zwischen', 'an', 'ueber'].includes(p.praep));
   function verstecken(box) {
     const rng = LA.rng.mulberry32(Date.now() % 100000);
     const ruf = h('p', { class: 'w4-ruf', role: 'status' }), platz = h('div', { class: 'w4-vs-platz' }), knopf = h('div', { class: 'w4-vs-knopf' });
     const sag = text => { ruf.textContent = text; sprich(text); };
     const knopfMit = (icon, cls, text, onclick) => { const b = h('button', { type: 'button', class: 'btn ' + cls, onclick }); b.innerHTML = LA.icon(icon); b.append(h('span', { text })); return b; };
     let szene, ding, versteck;
-    const ohne = p => p.praep === 'an' || p.praep === 'ueber';
+    const ohne = p => !vsPlaetze(szene).some(x => x.id === p.id);
     function kindA() {
       versteck = null;
       sag(t('vs.a', { ding: W4.dingNp(ding, 'akk') }));
@@ -308,7 +329,7 @@
     }
     function kindB() {
       sag(t('vs.b'));
-      const pl = W4.plaetze(W4.szene(szene)).filter(p => !ohne(p));
+      const pl = vsPlaetze(szene);
       platz.replaceChildren(bildSzene(szene, {}, 'is-vs'), h('div', { class: 'w4-fragen' }, pl.map(p => h('button', { type: 'button', class: 'btn w4-frage', 'data-platz': p.id, text: frage(ding, p),
         onclick: ev => {
           const b = ev.currentTarget;
@@ -345,5 +366,5 @@
   for (const m of LA.data.manifest.modes || []) if (FORMEN[m.id]) modes[m.id] = modus(m.id, FORMEN[m.id]);
   modes.verstecken = { free: verstecken };
 
-  LA.app = { modes, W4: { FORMEN, frage, pruefePlatz, bildSzene } };
+  LA.app = { modes, W4: { FORMEN, frage, vsPlaetze, pruefePlatz, bildSzene } };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

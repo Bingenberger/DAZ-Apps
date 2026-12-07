@@ -142,6 +142,14 @@ async function run(browser, name) {
   eq(await page.locator('.bubble').getAttribute('data-kind'), 'ok', 'Tab, Enter, Pfeiltasten, Enter legt an den richtigen Platz');
   if (full) await shotAll(page, 'legen_hinter');
 
+  section('Wo? oder Wohin?: falscher Artikel bleibt nicht im Satz, Lösung setzt den richtigen ein');
+  await amStart(page, '?profil=n2&modus=wowohin&stufe=5');
+  t = await task(page);
+  await answer(page, t, false);
+  eq(await page.locator('.w4-bildbox .w4-satz').innerText(), t.data.luecke, 'nach dem Fehler wieder Lücke');
+  await answer(page, t, false); await answer(page, t, false);
+  eq(await page.locator('.w4-bildbox .w4-satz').innerText(), t.data.luecke.replace('___', t.solution), 'Lösung im Satz');
+
   section('Szene: hinter verdeckt, vor überdeckt (Betrachtersicht)');
   await amStart(page, '?profil=n2&modus=wo&stufe=2');
   const z = await page.evaluate(() => {
