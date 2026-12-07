@@ -25,6 +25,8 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: 24
+      - name: ImageMagick für tests/kiste_build_test.py (Testbilder mit convert; auf ubuntu-latest nicht vorinstalliert)
+        run: command -v convert || (sudo apt-get update -q && sudo apt-get install -y -q imagemagick)
       - name: Alle Apps bauen (mit SCORM-Paketen)
         run: python3 build.py --all --scorm
       - name: Tests ohne Browser
