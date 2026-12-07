@@ -43,6 +43,9 @@ Lesetexte „Das Wetter heute“ und „Im Winter“. Tests: `./test.sh k15_wett
 Themenkiste **K16 Stadt, Verkehr, Wege** (`dist/k16_stadt.html`, Inhalt `daten/kisten/k16.json`): *Die Ampel ist rot.* → *An der Ampel gehe ich links.*,
 Lesetexte „Mein Schulweg“ und „Wege beschreiben“. Tests: `./test.sh k16_stadt --shots --webkit`.
 
+Werkstatt **W2 Mehrzahl-Werkstatt** (`dist/w2_mehrzahl.html`, siehe `apps/w2_mehrzahl/README.md`): Eins oder viele?, Mehrzahl hören und wählen, Mehrzahl bauen,
+Muster-Häuser, Mehrzahl schreiben, Zählen und sprechen, Muster-Forscher. Tests: `./test.sh w2_mehrzahl --shots --webkit`.
+
 ## Stand Auftrag 14 (2026-12-06)
 
 Themenkiste **K9 Wohnen** (`dist/k9_wohnen.html`, Inhalt `daten/kisten/k9.json`): *Das ist mein Bett.* → *Heute räume ich mein Zimmer auf.*,

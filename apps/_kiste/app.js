@@ -304,36 +304,7 @@
   };
 
   /* 6 Eins oder viele? – N1: hören/lesen (der Stift / die Stifte) → Einzel- oder Dreifachbild; N2: Mehrzahl bilden (Auswahl, Stufe „Alle Wörter“: Tastatur). */
-  const OHNE_UML = s => s.replace(/[äöü]/g, c => ({ ä: 'a', ö: 'o', ü: 'u' }[c])).replace(/[ÄÖÜ]/g, c => ({ Ä: 'A', Ö: 'O', Ü: 'U' }[c]));
-  /** Fehlercode einer Mehrzahlform (Anhang 1: PL_*). */
-  function pluralFehler(a, e) {
-    const z = e.plural;
-    if (a === z) return null;
-    if (a.toLowerCase() === z.toLowerCase()) return 'RS_GROSS';
-    if (OHNE_UML(a) === OHNE_UML(z)) return 'PL_UMLAUT';
-    const endung = e.plMuster.replace('¨', '').replace('0', '').replace('x', '');
-    if (z !== e.wort && a.startsWith(z) && a.length > z.length) { const rest = a.slice(z.length); if (rest === 's' || (endung && rest === endung)) return 'PL_DOPPELT'; }
-    if (/s$/.test(a) && !/s$/.test(z)) return 'PL_S_UEBER';
-    return 'PL_ENDUNG';
-  }
-  /** Endungen, die an diesem Wort lautlich möglich sind (keine „Schereen“, kein „Stiftn“). */
-  function moeglicheEndungen(w) {
-    if (/e$/.test(w)) return ['s', 'n'];
-    if (/en$/.test(w)) return ['s', 'e'];
-    if (/(er|el)$/.test(w)) return ['s', 'n'];
-    if (/[aiouy]$/.test(w)) return ['s', 'e', 'en'];
-    return ['e', 'en', 'er', 's'];
-  }
-  /** Zwei typische Fehlformen: fehlender Umlaut, -s, falsche Endung, unveränderte Einzahl – nie die richtige Form, jede mit PL_*-Code. */
-  function fehlformen(e, rng) {
-    const z = e.plural, out = [];
-    const add = f => { if (f && f !== z && !out.includes(f) && /^PL_/.test(pluralFehler(f, e) || '')) out.push(f); };
-    if (e.plMuster.includes('¨')) add(OHNE_UML(z));
-    else if (/en$/.test(e.wort)) add(LA.grammatik.umlaut(e.wort));             // Schulränzen statt Schulranzen
-    rng.shuffle(moeglicheEndungen(e.wort)).forEach(x => add(e.wort + x));
-    add(e.wort);
-    return out.slice(0, 2);
-  }
+  const pluralFehler = (a, e) => LA.grammatik.pluralFehler(a, e), fehlformen = (e, rng) => LA.grammatik.pluralFehlformen(e, rng);      // DaZ W2: Mehrzahl-Diagnose im Kern (grammatik.js), gemeinsam mit der Mehrzahl-Werkstatt
   FORMEN.einsviele = {
     passt: mehrzahlBild,
     make(id, lp, rng, level, opt) {

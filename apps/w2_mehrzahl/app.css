@@ -1,0 +1,89 @@
+/* DaZ: neu – Mehrzahl-Werkstatt W2 */
+/* Bilder: Einzelbild, Dreifach-Bild, Zählbild */
+.w2-bilder { display: inline-flex; flex-wrap: wrap; justify-content: center; gap: .25rem; }
+.w2-bilder img { width: 112px; height: 112px; object-fit: contain; pointer-events: none; }
+.w2-bilder.n2 img, .w2-bilder.n3 img { width: 76px; height: 76px; }
+.w2-bilder.n4 img, .w2-bilder.n5 img { width: 72px; height: 72px; }
+.w2-bilder.is-zaehl { max-width: 26rem; }
+.w2-pick .w2-bilder img { width: 72px; height: 72px; }
+.w2-pick .w2-bilder.n3 img { width: 52px; height: 52px; }
+.w2-wort { font-size: 1.9rem; font-weight: 700; }
+.w2-zeile { display: flex; align-items: baseline; justify-content: center; gap: .35em; font-size: 1.9rem; font-weight: 700; }
+.w2-satz { font-size: 1.9rem; font-weight: 700; margin: .4rem 0 0; text-align: center; }
+
+/* Hören */
+.w2-hoerbox, .w2-bildbox { display: flex; flex-direction: column; align-items: center; gap: .5rem; margin: auto; }
+.w2-hoer { width: 6.5rem; height: 6.5rem; border-radius: 50%; padding: 0; display: inline-flex; align-items: center; justify-content: center; }
+.w2-hoer svg { width: 3rem; height: 3rem; }
+.w2-wahl { display: grid; grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr)); gap: .7rem; width: 100%; max-width: 46rem; margin: 0 auto; }
+.w2-wahl.n2 { --n: 2; } .w2-wahl.n3 { --n: 3; } .w2-wahl.n4 { --n: 4; }
+.w2-wahl.is-bilder.n4 { --n: 2; max-width: 32rem; }
+.w2-pick { min-height: 4.4rem; display: flex; align-items: center; justify-content: center; padding: .4rem; }
+.w2-pick[hidden] { display: none; }
+.w2-form { font-size: 1.6rem; font-weight: 700; }
+.w2-nl { display: inline-flex; align-items: center; gap: .5rem; font-size: 1.6rem; font-weight: 700; }
+.w2-nl-icon svg { width: 2rem; height: 2rem; }
+.w2-pick.is-markiert { box-shadow: 0 0 0 5px #cfe3f6; border-color: #2f6fb5; }
+.w2-pick.is-ok, .w2-pick.is-solution { box-shadow: 0 0 0 5px #cfead7; border-color: #2f8a4a; }
+
+/* Mehrzahl bauen */
+.w2-paar { display: flex; align-items: center; justify-content: center; gap: 1rem; margin: auto; flex-wrap: wrap; }
+.w2-eins, .w2-viele { display: flex; flex-direction: column; align-items: center; gap: .3rem; padding: .5rem .8rem; background: #fff; border: 2px solid #d9dde0; border-radius: 16px; }
+.w2-pfeil { font-size: 2.2rem; color: #5b6670; }
+.w2-vorschau { min-width: 3em; padding: 0 .2em; border-bottom: 3px solid #5b6670; text-align: center; }
+.w2-endungen { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; width: 100%; }
+.w2-endung, .w2-umlaut { min-width: 5.4rem; min-height: 3.6rem; font-size: 1.6rem; font-weight: 700; }
+.w2-endung[hidden] { display: none; }
+.w2-umlaut { font-size: 2.4rem; line-height: 1; border-style: dashed; }
+.w2-umlaut.is-an { background: #fff3c4; border-style: solid; border-color: #b08800; }
+.w2-umlaut.is-blink { animation: w2-blink 1.1s ease-in-out 2; }
+.w2-endung.is-ok, .w2-endung.is-solution { box-shadow: 0 0 0 5px #cfead7; border-color: #2f8a4a; }
+
+/* Muster-Häuser: Endung auf dem Dach */
+.w2-chippool { display: flex; justify-content: center; min-height: 4.6rem; }
+.w2-chip { display: inline-flex; align-items: center; gap: .4rem; padding: .3rem .8rem .3rem .4rem; background: #fff; border: 2px solid #c9cfd3; border-radius: 14px; font-size: 1.5rem; font-weight: 600; }
+.w2-chip .w2-bilder img { width: 2.4rem; height: 2.4rem; }
+.w2-haeuser { display: grid; grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr)); gap: .5rem; width: 100%; max-width: 50rem; margin: .5rem auto 0; }
+.w2-haeuser.n2 { --n: 2; } .w2-haeuser.n4 { --n: 4; } .w2-haeuser.n5 { --n: 5; }
+.w2-haus { position: relative; min-height: 7rem; padding: 3rem .3rem .4rem; border: 4px solid #5b6670; border-top: 0; border-radius: 0 0 10px 10px; background: #fff; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: .3rem; cursor: pointer; color: #2f3437; }
+.w2-dach { position: absolute; left: -10px; right: -10px; top: 0; height: 2.6rem; background: #7a8791; clip-path: polygon(0 100%, 50% 0, 100% 100%); display: flex; align-items: flex-end; justify-content: center; color: #fff; font-size: 1.35rem; font-weight: 700; padding-bottom: .1rem; }
+.w2-tuer { width: 1.6rem; height: 2.2rem; border: 3px solid #5b6670; border-bottom: 0; border-radius: 8px 8px 0 0; }
+.w2-haus .w2-chip { font-size: 1.1rem; padding: .15rem .4rem; } .w2-haus .w2-chip .w2-bilder { display: none; }
+.w2-haus.is-ok, .w2-haus.is-solution { box-shadow: 0 0 0 5px #cfead7; }
+.w2-haus.is-blink { animation: w2-blink 1.1s ease-in-out 2; }
+@keyframes w2-blink { 50% { box-shadow: 0 0 0 8px #ffe9a8; transform: translateY(-3px); } }
+@media (prefers-reduced-motion: reduce) { .w2-haus.is-blink, .w2-umlaut.is-blink { animation: none; box-shadow: 0 0 0 6px #ffe9a8; } }
+
+/* Schreiben */
+.w2-tasten { display: flex; flex-direction: column; align-items: center; width: 100%; }
+.round.is-wide .entry > .w2-tasten { flex: 1 1 100%; max-width: 46rem; }
+
+/* Forscher */
+.w2-fbox { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; margin: auto; }
+.w2-fkarte { display: flex; flex-direction: column; align-items: center; gap: .2rem; padding: .4rem .7rem; background: #fff; border: 2px solid #d9dde0; border-radius: 14px; }
+.w2-fkarte img { width: 72px; height: 72px; object-fit: contain; }
+.w2-fzeile { font-size: 1.3rem; font-weight: 600; }
+.round[data-kind="forscher"] .prompt-text { font-size: 1.15rem; }
+
+/* breites Layout */
+.round.is-wide .entry > .w2-wahl, .round.is-wide .entry > .w2-endungen, .round.is-wide .entry > .w2-haeuser, .round.is-wide .entry > .w2-chippool { flex: 1 1 100%; }
+@media (orientation: landscape) {
+  .round.is-wide[data-kind="haeuser"] { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); grid-template-rows: auto minmax(0, 1fr); grid-template-areas: "p p" "w e"; }
+  .round.is-wide[data-kind="haeuser"] .entry { align-content: center; }
+}
+/* Schreiben: im Querformat Aufgabe links, Tastatur rechts (wie W3 „tippen“); im Hochformat Einzahl und Mehrzahl in einer Zeile mit kleinen Bildern */
+@media (orientation: landscape) {
+  .round.is-wide[data-kind="schreiben"] { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); grid-template-rows: auto minmax(0, 1fr); grid-template-areas: "p p" "w e"; }
+  .round.is-wide[data-kind="schreiben"] .entry { align-content: center; }
+  .w2-paar.is-schreiben { flex-direction: column; gap: .4rem; }
+  .w2-paar.is-schreiben .w2-pfeil { transform: rotate(90deg); line-height: 1; }
+  .w2-paar.is-schreiben .w2-bilder img { width: min(84px, 11vh); height: min(84px, 11vh); }
+  .w2-paar.is-schreiben .w2-bilder.n3 img { width: min(56px, 8vh); height: min(56px, 8vh); }
+}
+@media (orientation: portrait) {
+  .w2-paar.is-schreiben { gap: .5rem; flex-wrap: nowrap; }
+  .w2-paar.is-schreiben .w2-eins, .w2-paar.is-schreiben .w2-viele { padding: .25rem .5rem; }
+  .w2-paar.is-schreiben .w2-bilder img { width: 56px; height: 56px; }
+  .w2-paar.is-schreiben .w2-bilder.n3 img { width: 40px; height: 40px; }
+  .w2-paar.is-schreiben .w2-zeile, .w2-paar.is-schreiben .w2-wort { font-size: 1.5rem; }
+}

@@ -25,6 +25,39 @@
     return stamm + (end === '0' ? '' : end);
   }
 
+  /* DaZ W2: Mehrzahl-Diagnose (vorher in apps/_kiste/app.js), gemeinsam für Themenkisten und Mehrzahl-Werkstatt. */
+  const OHNE_UML = s => s.replace(/[äöü]/g, c => ({ ä: 'a', ö: 'o', ü: 'u' }[c])).replace(/[ÄÖÜ]/g, c => ({ Ä: 'A', Ö: 'O', Ü: 'U' }[c]));
+  /** Fehlercode einer Mehrzahlform (Anhang 1: PL_*). */
+  function pluralFehler(a, e) {
+    const z = e.plural;
+    if (a === z) return null;
+    if (a.toLowerCase() === z.toLowerCase()) return 'RS_GROSS';
+    if (OHNE_UML(a) === OHNE_UML(z)) return 'PL_UMLAUT';
+    const END = ['e', 'en', 'n', 'er', 's'], eineEndung = [e.wort, umlaut(e.wort)].some(st => a.startsWith(st) && END.includes(a.slice(st.length)));      // „Hunden“, „Bällen“: eine falsche Endung, nicht doppelt (Final W2)
+    if (z !== e.wort && a.startsWith(z) && END.includes(a.slice(z.length)) && !eineEndung) return 'PL_DOPPELT';      // DaZ W2: Endung an die Mehrzahl („Kinderen“, Spec B3 W2)
+    if (/s$/.test(a) && !/s$/.test(z)) return 'PL_S_UEBER';
+    return 'PL_ENDUNG';
+  }
+  /** Endungen, die an diesem Wort lautlich möglich sind (keine „Schereen“, kein „Stiftn“). */
+  function moeglicheEndungen(w) {
+    if (/e$/.test(w)) return ['s', 'n'];
+    if (/en$/.test(w)) return ['s', 'e'];
+    if (/(er|el)$/.test(w)) return ['s', 'n'];
+    if (/[aiouy]$/.test(w)) return ['s', 'e', 'en'];
+    return ['e', 'en', 'er', 's'];
+  }
+  /** Fehlformen, die echte Wörter mit anderer Bedeutung sind, nie anbieten (Final W2: „Busen“, „Cousine“, „Schale“). */
+  const ECHTE_WOERTER = new Set(['Busen', 'Cousine', 'Schale']);
+  /** Zwei typische Fehlformen: fehlender Umlaut, -s, falsche Endung, unveränderte Einzahl – nie die richtige Form, jede mit PL_*-Code. */
+  function pluralFehlformen(e, rng) {
+    const z = e.plural, out = [];
+    const add = f => { if (f && f !== z && !out.includes(f) && !ECHTE_WOERTER.has(f) && /^PL_/.test(pluralFehler(f, e) || '')) out.push(f); };
+    if (e.plMuster.includes('¨')) add(OHNE_UML(z));
+    else if (/en$/.test(e.wort)) add(umlaut(e.wort));             // Schulränzen statt Schulranzen
+    rng.shuffle(moeglicheEndungen(e.wort)).forEach(x => add(e.wort + x));
+    add(e.wort);
+    return out.slice(0, 2);
+  }
   const ART = {
     best: { nom: { m: 'der', f: 'die', n: 'das', pl: 'die' }, akk: { m: 'den', f: 'die', n: 'das', pl: 'die' }, dat: { m: 'dem', f: 'der', n: 'dem', pl: 'den' } },
     unbest: { nom: { m: 'ein', f: 'eine', n: 'ein', pl: '' }, akk: { m: 'einen', f: 'eine', n: 'ein', pl: '' }, dat: { m: 'einem', f: 'einer', n: 'einem', pl: '' } },
@@ -207,6 +240,6 @@
     return out;
   }
 
-  LA.grammatik = { umlaut, bildePlural, artikel, adjEndung, np, konj, perfekt, HILFS, stellungen, pruefeStellung, satz, belegungen };
+  LA.grammatik = { umlaut, bildePlural, pluralFehler, pluralFehlformen, ohneUmlaut: OHNE_UML, artikel, adjEndung, np, konj, perfekt, HILFS, stellungen, pruefeStellung, satz, belegungen };
   if (typeof module !== 'undefined' && module.exports) module.exports = LA.grammatik;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

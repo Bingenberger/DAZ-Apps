@@ -246,4 +246,27 @@ test('grammatik: festes Adjektiv in der Nominalgruppe (K11)', () => {
   const pl = { id: 'p', typ: 'aussage', teile: [{ rolle: 'subj', text: 'hier' }, { rolle: 'verb', text: 'liegen' }, { rolle: 'obj', slot: 'n', art: 'ohne', zahl: 'pl', adj: 'rot' }], slots: { n: { wortart: 'nomen' } } };
   assert.strictEqual(G.satz(pl, { n: 'ball' }, W).text, 'Hier liegen rote Bälle.');
 });
+test('pluralFehler / pluralFehlformen (DaZ W2: gemeinsam für Kisten und Mehrzahl-Werkstatt)', () => {
+  assert.strictEqual(G.pluralFehler('Bälle', BALL), null);
+  assert.strictEqual(G.pluralFehler('Balle', BALL), 'PL_UMLAUT');
+  assert.strictEqual(G.pluralFehler('Balls', BALL), 'PL_S_UEBER');
+  assert.strictEqual(G.pluralFehler('Kinderen', KIND), 'PL_DOPPELT');
+  assert.strictEqual(G.pluralFehler('Kindern', KIND), 'PL_DOPPELT');
+  assert.strictEqual(G.pluralFehler('Scheres', SCHERE), 'PL_S_UEBER');
+  assert.strictEqual(G.pluralFehler('Kinde', KIND), 'PL_ENDUNG');
+  assert.strictEqual(G.pluralFehler('Heften', HEFT), 'PL_ENDUNG', 'Heft + -en: eine falsche Endung');
+  assert.strictEqual(G.pluralFehler('Autoss', AUTO), 'PL_DOPPELT');
+  assert.strictEqual(G.pluralFehler('Bällen', BALL), 'PL_ENDUNG', 'Final W2: Umlaut + eine Endung ist nicht doppelt');
+  assert.strictEqual(G.pluralFehler('Äpfeln', { wort: 'Apfel', genus: 'm', plural: 'Äpfel', plMuster: '¨0' }), 'PL_ENDUNG');
+  assert.strictEqual(G.pluralFehler('Mäusen', { wort: 'Maus', genus: 'f', plural: 'Mäuse', plMuster: '¨e' }), 'PL_ENDUNG');
+  const BUS = { wort: 'Bus', genus: 'm', plural: 'Busse', plMuster: 'x' };
+  for (let i = 0; i < 20; i++) assert.ok(!G.pluralFehlformen(BUS, { shuffle: a => a.slice().sort(() => (i % 3) - 1) }).includes('Busen'), 'Final W2: nie „Busen“');
+  assert.strictEqual(G.pluralFehler('bälle', BALL), 'RS_GROSS');
+  const rng = { shuffle: a => a.slice() };
+  for (const e of [BALL, SCHERE, KIND, AUTO, HEFT, { wort: 'Lehrer', genus: 'm', plural: 'Lehrer', plMuster: '0' }, { wort: 'Knie', genus: 'n', plural: 'Knie', plMuster: '0' }]) {
+    const f = G.pluralFehlformen(e, rng);
+    assert.strictEqual(f.length, 2, e.wort + ': zwei Fehlformen ' + f);
+    assert.ok(f.every(x => x !== e.plural && /^PL_/.test(G.pluralFehler(x, e))), e.wort + ': ' + f);
+  }
+});
 console.log(n + ' Tests bestanden (Grammatik).');
