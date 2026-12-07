@@ -345,7 +345,8 @@
    "der"
   ],
   "kisten": [
-   "k0"
+   "k0",
+   "w4"
   ],
   "niveau": 1,
   "haeufigkeit": 2,
@@ -1761,7 +1762,8 @@
    "te"
   ],
   "kisten": [
-   "k2"
+   "k2",
+   "w4"
   ],
   "niveau": 1,
   "haeufigkeit": 1,
@@ -1789,7 +1791,8 @@
    "cher"
   ],
   "kisten": [
-   "k2"
+   "k2",
+   "w4"
   ],
   "niveau": 1,
   "haeufigkeit": 1,
@@ -2002,7 +2005,8 @@
   "kisten": [
    "k2",
    "k8",
-   "k9"
+   "k9",
+   "w4"
   ],
   "niveau": 1,
   "haeufigkeit": 2,
@@ -2030,7 +2034,8 @@
   ],
   "kisten": [
    "k2",
-   "k9"
+   "k9",
+   "w4"
   ],
   "niveau": 1,
   "haeufigkeit": 2,
@@ -2554,7 +2559,8 @@
   ],
   "kisten": [
    "k2",
-   "k9"
+   "k9",
+   "w4"
   ],
   "niveau": 2,
   "haeufigkeit": 3,
@@ -2702,7 +2708,8 @@
    "schen"
   ],
   "kisten": [
-   "k2"
+   "k2",
+   "w4"
   ],
   "niveau": 2,
   "haeufigkeit": 3,
@@ -7012,7 +7019,8 @@
    "fel"
   ],
   "kisten": [
-   "k7"
+   "k7",
+   "w4"
   ],
   "niveau": 1,
   "haeufigkeit": 1,
@@ -10292,7 +10300,8 @@
    "ten"
   ],
   "kisten": [
-   "k9"
+   "k9",
+   "w4"
   ],
   "niveau": 1,
   "haeufigkeit": 1,
@@ -10325,7 +10334,8 @@
    "fas"
   ],
   "kisten": [
-   "k9"
+   "k9",
+   "w4"
   ],
   "niveau": 1,
   "haeufigkeit": 1,
@@ -10388,7 +10398,8 @@
   ],
   "kisten": [
    "k9",
-   "k12"
+   "k12",
+   "w4"
   ],
   "niveau": 1,
   "haeufigkeit": 1,
@@ -10485,7 +10496,8 @@
    "ke"
   ],
   "kisten": [
-   "k9"
+   "k9",
+   "w4"
   ],
   "niveau": 2,
   "haeufigkeit": 2,
@@ -10705,7 +10717,8 @@
    "de"
   ],
   "kisten": [
-   "k10"
+   "k10",
+   "w4"
   ],
   "niveau": 1,
   "haeufigkeit": 1,
@@ -10736,7 +10749,8 @@
    "zen"
   ],
   "kisten": [
-   "k10"
+   "k10",
+   "w4"
   ],
   "niveau": 1,
   "haeufigkeit": 1,
@@ -11672,7 +11686,8 @@
    "pen"
   ],
   "kisten": [
-   "k12"
+   "k12",
+   "w4"
   ],
   "niveau": 1,
   "haeufigkeit": 2,
@@ -11725,7 +11740,8 @@
    "dys"
   ],
   "kisten": [
-   "k12"
+   "k12",
+   "w4"
   ],
   "niveau": 1,
   "haeufigkeit": 2,
@@ -13947,5 +13963,30 @@
   "verwechselbar": [
    "strasse"
   ]
+ },
+ "wand": {
+  "wort": "Wand",
+  "wortart": "nomen",
+  "genus": "f",
+  "silben": [
+   "Wand"
+  ],
+  "anlaut": "W",
+  "plural": "Wände",
+  "plMuster": "¨e",
+  "plSilben": [
+   "Wän",
+   "de"
+  ],
+  "kisten": [
+   "w4"
+  ],
+  "niveau": 1,
+  "haeufigkeit": 2,
+  "bild": null,
+  "sprich": null,
+  "gruppen": [],
+  "merkmale": [],
+  "verwechselbar": []
  }
 }

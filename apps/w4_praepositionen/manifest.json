@@ -1,0 +1,238 @@
+{
+ "index": true,
+ "id": "w4",
+ "file": "w4_praepositionen.html",
+ "title": "Wo ist die Katze?",
+ "subtitle": "auf, unter, in, neben … · Wo? Wohin?",
+ "klassen": [
+  1,
+  2,
+  3,
+  4
+ ],
+ "regal": "sprache",
+ "bereich": "Sprache und Sprachgebrauch untersuchen · Präpositionen, Wo?/Wohin?",
+ "components": [
+  "dropzones",
+  "scene"
+ ],
+ "woerter": [
+  "tisch",
+  "stuhl",
+  "bett",
+  "sofa",
+  "schrank",
+  "regal",
+  "tasche",
+  "wand",
+  "katze",
+  "hund",
+  "teddy",
+  "puppe",
+  "ball",
+  "buch",
+  "apfel",
+  "heft",
+  "bild",
+  "in",
+  "auf",
+  "unter",
+  "neben",
+  "hinter",
+  "vor",
+  "zwischen",
+  "ueber",
+  "an"
+ ],
+ "modes": [
+  {
+   "id": "wo",
+   "title": "Wo ist die Katze?",
+   "icon": "hoeren",
+   "profiles": [
+    "F",
+    "S"
+   ],
+   "nichtleser": "stimme",
+   "levels": [
+    1,
+    2,
+    3
+   ],
+   "rp": "R"
+  },
+  {
+   "id": "legen",
+   "title": "Leg es hin!",
+   "icon": "ziehen",
+   "profiles": [
+    "F",
+    "S"
+   ],
+   "nichtleser": "stimme",
+   "levels": [
+    1,
+    2,
+    3,
+    5
+   ],
+   "rp": "R"
+  },
+  {
+   "id": "sagen",
+   "title": "Sag, wo es ist",
+   "icon": "sprechen",
+   "profiles": [
+    "F",
+    "S"
+   ],
+   "nichtleser": false,
+   "levels": [
+    1,
+    2,
+    3,
+    4,
+    6
+   ],
+   "rp": "P"
+  },
+  {
+   "id": "wowohin",
+   "title": "Wo? oder Wohin?",
+   "icon": "schreiben",
+   "profiles": [
+    "S"
+   ],
+   "nichtleser": false,
+   "levels": [
+    4,
+    5,
+    6
+   ],
+   "rp": "P"
+  },
+  {
+   "id": "verstecken",
+   "title": "Versteckspiel",
+   "icon": "partner",
+   "profiles": [
+    "F",
+    "S"
+   ],
+   "nichtleser": false,
+   "levels": [
+    1
+   ],
+   "free": true,
+   "partner": true,
+   "rp": "P"
+  },
+  {
+   "id": "plan",
+   "title": "Zimmer nach Plan (Profi)",
+   "icon": "lesen",
+   "profiles": [
+    "S"
+   ],
+   "nichtleser": false,
+   "levels": [
+    7
+   ],
+   "rp": "P"
+  }
+ ],
+ "levels": [
+  {
+   "id": 1,
+   "title": "auf, unter, in"
+  },
+  {
+   "id": 2,
+   "title": "+ neben, hinter, vor"
+  },
+  {
+   "id": 3,
+   "title": "+ zwischen, über, an"
+  },
+  {
+   "id": 4,
+   "title": "Wo? – dem, der",
+   "profiles": [
+    "S"
+   ]
+  },
+  {
+   "id": 5,
+   "title": "Wohin? – den, die, das",
+   "profiles": [
+    "S"
+   ]
+  },
+  {
+   "id": 6,
+   "title": "Wo? und Wohin? gemischt",
+   "profiles": [
+    "S"
+   ]
+  },
+  {
+   "id": 7,
+   "title": "Zimmer nach Plan (Profi)",
+   "profiles": [
+    "S"
+   ]
+  }
+ ],
+ "settings": {},
+ "errorCodes": {
+  "PRAEP_FALSCH": "falsche Präposition",
+  "PRAEP_SPIEGEL": "Gegenteil gewählt (vor/hinter, über/unter)",
+  "WO_WOHIN": "Wo?/Wohin? verwechselt (Dativ statt Akkusativ oder umgekehrt)",
+  "KASUS_DAT": "falscher Artikel nach Wo? (Dativ)",
+  "KASUS_AKK": "falscher Artikel nach Wohin? (Akkusativ)"
+ },
+ "competences": [
+  {
+   "id": "verstehen",
+   "title": "Ortsangaben verstehen und ausführen",
+   "modes": [
+    "wo",
+    "legen"
+   ],
+   "weiter": [
+    "w1"
+   ]
+  },
+  {
+   "id": "sagen",
+   "title": "Sagen, wo etwas ist (auf dem Tisch)",
+   "modes": [
+    "sagen",
+    "verstecken"
+   ],
+   "weiter": [
+    "w1"
+   ]
+  },
+  {
+   "id": "fall",
+   "title": "Wo? (Dativ) und Wohin? (Akkusativ) unterscheiden",
+   "modes": [
+    "wowohin"
+   ],
+   "weiter": [
+    "w5"
+   ]
+  },
+  {
+   "id": "plan",
+   "title": "Ein Zimmer nach Text einrichten",
+   "modes": [
+    "plan"
+   ],
+   "weiter": [
+    "w8"
+   ]
+  }
+ ]
+}

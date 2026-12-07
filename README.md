@@ -46,6 +46,9 @@ Lesetexte „Mein Schulweg“ und „Wege beschreiben“. Tests: `./test.sh k16_
 Werkstatt **W2 Mehrzahl-Werkstatt** (`dist/w2_mehrzahl.html`, siehe `apps/w2_mehrzahl/README.md`): Eins oder viele?, Mehrzahl hören und wählen, Mehrzahl bauen,
 Muster-Häuser, Mehrzahl schreiben, Zählen und sprechen, Muster-Forscher. Tests: `./test.sh w2_mehrzahl --shots --webkit`.
 
+Werkstatt **W4 Wo ist die Katze?** (`dist/w4_praepositionen.html`, siehe `apps/w4_praepositionen/README.md`): Wo ist die Katze?, Leg es hin!, Sag, wo es ist,
+Wo? oder Wohin?, Versteckspiel (zu zweit), Zimmer nach Plan. Tests: `./test.sh w4_praepositionen --shots --webkit`.
+
 ## Stand Auftrag 14 (2026-12-06)
 
 Themenkiste **K9 Wohnen** (`dist/k9_wohnen.html`, Inhalt `daten/kisten/k9.json`): *Das ist mein Bett.* → *Heute räume ich mein Zimmer auf.*,
