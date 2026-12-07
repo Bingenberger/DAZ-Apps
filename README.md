@@ -49,6 +49,9 @@ Muster-Häuser, Mehrzahl schreiben, Zählen und sprechen, Muster-Forscher. Tests
 Werkstatt **W4 Wo ist die Katze?** (`dist/w4_praepositionen.html`, siehe `apps/w4_praepositionen/README.md`): Wo ist die Katze?, Leg es hin!, Sag, wo es ist,
 Wo? oder Wohin?, Versteckspiel (zu zweit), Zimmer nach Plan. Tests: `./test.sh w4_praepositionen --shots --webkit`.
 
+Werkstatt **W7 Wie ist es?** (`dist/w7_adjektive.html`, siehe `apps/w7_adjektive/README.md`): Lies und male, Gegensatz-Paare, Wie ist es?,
+Rätsel, Wer ist größer?, Der rote Ball, Rätsel für Partner (zu zweit). Tests: `./test.sh w7_adjektive --shots --webkit`.
+
 ## Stand Auftrag 14 (2026-12-06)
 
 Themenkiste **K9 Wohnen** (`dist/k9_wohnen.html`, Inhalt `daten/kisten/k9.json`): *Das ist mein Bett.* → *Heute räume ich mein Zimmer auf.*,
