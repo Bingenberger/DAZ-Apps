@@ -96,6 +96,7 @@ Diese Datei wird aus den Dateiköpfen erzeugt: `python3 tools/kern_abgleich.py`.
 | `tests/e2e_w5.js` | E2E-Test der Satzbau-Werkstatt W5: node tests/e2e_w5.js [--shots] [--webkit] |
 | `tests/e2e_w7.js` | E2E-Test der Adjektiv-Werkstatt W7: node tests/e2e_w7.js [--shots] [--webkit] |
 | `tests/e2e_w8.js` | E2E-Test der Lese-Werkstatt W8: node tests/e2e_w8.js [--shots] [--webkit] |
+| `tests/e2e_w9.js` | E2E-Test der Schreib-Werkstatt W9: node tests/e2e_w9.js [--shots] [--webkit] |
 | `tests/e2e_z0_demo.js` | E2E-Test der Demo-App z0 (Hör genau, Der/die/das, Merkwort): node tests/e2e_z0_demo.js [--shots] [--webkit] |
 | `tests/grammatik.test.js` | Tests des Grammatik-Moduls (DAZ-LERNAPPS.md T3.2, T13.2): node tests/grammatik.test.js |
 | `tests/kiste_build_test.py` | Build der Themenkisten aus gemeinsamer Logik und Inhaltsdatei (DAZ-LERNAPPS.md T2, B1): python3 tests/kiste_build_test.py |
@@ -108,6 +109,7 @@ Diese Datei wird aus den Dateiköpfen erzeugt: `python3 tools/kern_abgleich.py`.
 | `tools/kern_abgleich.py` | schreibt docs/kern_abgleich.md aus den Dateiköpfen. |
 | `tools/kiste_pruefen.js` | Prüfung der Inhaltsdatei einer Themenkiste (DAZ-LERNAPPS.md B1, B2, T13.5) – genutzt von tests/kisten.test.js und build.py (über node). |
 | `tools/kiste_texte.js` | Text- und Vorlese-Liste einer Themenkiste (DAZ-LERNAPPS.md T13.6), aufgerufen von build.py. |
+| `tools/w9_lexikon.py` | erzeugt den Wortschatz-Block der Schreib-Werkstatt W9 (apps/w9_schreiben/data.js) aus daten/woerter.json. |
 | `tools/woerter_pruefen.js` | Prüfung eines Wortlisten-Eintrags (DAZ-LERNAPPS.md B4, T13.1) – genutzt von tests/woerter.test.js und build.py (über node). |
 
 ## Für den Mathe-Kern interessant

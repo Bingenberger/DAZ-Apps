@@ -191,6 +191,28 @@ async function tastatur(page) {
   const m = await page.evaluate(() => { kb.mark('again'); kb.markStellen([1]); const r = { again: document.querySelector('.kb-display').classList.contains('is-again'),
     st: [...document.querySelectorAll('.kb-ch')].map(e => e.classList.contains('is-stelle')) }; kb.lock(); document.querySelector('.kb-letter[data-k="a"]').click(); r.t = kb.text; return r; });
   eq(m, { again: true, st: [false, true, false], t: 'HUN' }, 'mark, markStellen, lock');
+  // DaZ W9: Leertaste und Satzzeichen (freie Sätze)
+  await neu({ layout: 'abc', leertaste: true, satzzeichen: true, ersterGross: true });
+  for (const k of ['i', 'c', 'h']) await page.locator('.kb-letter[data-k="' + k + '"]').click();
+  await page.locator('.kb-space').click();
+  for (const k of ['b', 'i', 'n']) await page.locator('.kb-letter[data-k="' + k + '"]').click();
+  await page.locator('.kb-punkt[data-k="."]').click();
+  eq(await page.evaluate(() => kb.text), 'Ich bin.', 'Leertaste und Punkt');
+  ok(await page.evaluate(() => ['.', '!', '?', ','].every(k => document.querySelector('.kb-punkt[data-k="' + k + '"]'))), 'Satzzeichen . ! ? ,');
+  await page.keyboard.type(' Da!'); 
+  eq(await page.evaluate(() => kb.text), 'Ich bin. Da!', 'physische Leertaste und Satzzeichen');
+  await page.evaluate(() => { kb.clear(); kb.type('Der Ball', true); });
+  eq(await page.locator('.kb-display').innerText(), 'Der Ball', 'Leerzeichen in der Anzeige');
+  await page.evaluate(() => { const b = document.createElement('button'); b.id = 'aussen'; b.textContent = 'Fertig'; window.geklickt = 0; b.onclick = () => window.geklickt++; document.getElementById('app').append(b); kb.clear(); });
+  await page.locator('#aussen').focus(); await page.keyboard.press(' ');
+  eq(await page.evaluate(() => [kb.text, window.geklickt]), ['', 1], 'Leertaste auf einem Knopf außerhalb der Tastatur bedient den Knopf');
+  await page.evaluate(() => { window.leer = 0; kb.opts.onBackLeer = () => window.leer++; kb.clear(); });
+  await page.locator('.kb-back').click();
+  eq(await page.evaluate(() => window.leer), 1, 'onBackLeer bei ⌫ ohne Text');
+  await neu({ layout: 'abc' });
+  eq(await page.locator('.kb-space, .kb-punkt').count(), 0, 'ohne Optionen keine Leertaste, keine Satzzeichen');
+  await page.keyboard.type('a b.');
+  eq(await page.evaluate(() => kb.text), 'ab', 'ohne Optionen tippt die physische Tastatur nur Buchstaben');
   for (const layout of ['anlaut', 'abc']) {
     await neu({ layout });
     const small = await page.evaluate(() => [...document.querySelectorAll('.kb-key')].map(e => e.getBoundingClientRect()).filter(r => r.width < 47.5 || r.height < 47.5).length);
