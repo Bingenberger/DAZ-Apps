@@ -20,7 +20,7 @@ const KISTEN = fs.readdirSync(path.join(ROOT, 'daten', 'kisten')).filter(f => f.
 const REF_ART = { nom: { best: { m: 'der', f: 'die', n: 'das', pl: 'die' }, unbest: { m: 'ein', f: 'eine', n: 'ein' }, mein: { m: 'mein', f: 'meine', n: 'mein', pl: 'meine' }, kein: { m: 'kein', f: 'keine', n: 'kein', pl: 'keine' } },
   akk: { best: { m: 'den', f: 'die', n: 'das', pl: 'die' }, unbest: { m: 'einen', f: 'eine', n: 'ein' }, mein: { m: 'meinen', f: 'meine', n: 'mein', pl: 'meine' }, kein: { m: 'keinen', f: 'keine', n: 'kein', pl: 'keine' } },
   dat: { best: { m: 'dem', f: 'der', n: 'dem', pl: 'den' }, unbest: { m: 'einem', f: 'einer', n: 'einem' }, mein: { m: 'meinem', f: 'meiner', n: 'meinem', pl: 'meinen' } } };
-const REF_PRAEP = { 'in dem': 'im', 'in das': 'ins', 'zu dem': 'zum', 'zu der': 'zur', 'bei dem': 'beim' };
+const REF_PRAEP = { 'in dem': 'im', 'in das': 'ins', 'zu dem': 'zum', 'zu der': 'zur', 'bei dem': 'beim', 'an dem': 'am', 'an das': 'ans' };      // K18: am Stamm
 const REF_ADJ = {      // K11: Adjektivendungen – best schwach, ohne stark, sonst gemischt (Mehrzahl nach mein/kein schwach)
   best: { nom: { m: 'e', f: 'e', n: 'e', pl: 'en' }, akk: { m: 'en', f: 'e', n: 'e', pl: 'en' }, dat: { m: 'en', f: 'en', n: 'en', pl: 'en' } },
   ohne: { nom: { m: 'er', f: 'e', n: 'es', pl: 'e' }, akk: { m: 'en', f: 'e', n: 'es', pl: 'e' }, dat: { m: 'em', f: 'er', n: 'em', pl: 'en' } },
@@ -878,6 +878,57 @@ test('k17: Ware mit unbestimmtem Artikel, W-Frage, Geld ohne Mehrzahl, jede Vorl
   }
   assert.strictEqual(ref('ich_verb', 'tragen'), 'Ich trage das Brot.');
   assert.strictEqual(ref('tuete_schwer', 'schwer'), 'Mit den Äpfeln ist die Tüte schwer.');
+});
+
+test('k18: Mehrzahl ohne Artikel, Mehrzahl-Subjekt, Verben, jede Vorlage erscheint, ähnliche Bilder, Ablenker, Kartenzahl', () => {
+  const k18 = KISTEN.find(k => k.id === 'k18');
+  assert.ok(k18, 'daten/kisten/k18.json fehlt');
+  const V = id => k18.vorlagen.find(x => x.id === id);
+  const ref = (id, n) => referenz(V(id), { n });
+  assert.strictEqual(ref('das_ist', 'laubblatt'), 'Das ist das Blatt.');
+  assert.strictEqual(ref('das_ist', 'wasser'), 'Das ist das Wasser.');
+  assert.strictEqual(ref('ist_gelb', 'blume'), 'Die Blume ist gelb.');
+  assert.strictEqual(ref('ist_gruen', 'gras'), 'Das Gras ist grün.');
+  assert.strictEqual(ref('ist_gruen', 'laubblatt'), 'Das Blatt ist grün.');
+  assert.strictEqual(ref('ich_sehe', 'fluss'), 'Ich sehe den Fluss.');
+  assert.strictEqual(ref('ich_sehe', 'wiese'), 'Ich sehe die Wiese.');
+  assert.strictEqual(ref('rieche', 'riechen'), 'Ich rieche an der Blume.');
+  assert.strictEqual(ref('suche', 'stein'), 'Ich suche einen Stein.');
+  assert.strictEqual(ref('braucht', 'pflanze'), 'Die Pflanze braucht jeden Tag Wasser und Licht.');
+  assert.strictEqual(ref('giesse', 'giessen'), 'Jeden Tag gieße ich die Blume.');
+  assert.strictEqual(ref('waechst', 'wachsen'), 'Im Frühling wächst eine Pflanze aus dem Samen.');
+  assert.strictEqual(ref('wurzeln', 'wurzel'), 'Die Wurzeln trinken Wasser aus der Erde.');
+  assert.strictEqual(ref('ast_vogel', 'ast'), 'Heute sitzt ein Vogel auf dem Ast.');
+  assert.strictEqual(ref('stamm_pilz', 'stamm'), 'Im Herbst wächst ein Pilz am Stamm.');
+  assert.strictEqual(ref('kastanien', 'kastanie'), 'Im Herbst sammeln wir Kastanien im Wald.');
+  assert.strictEqual(ref('finden', 'pilz'), 'Im Wald finden wir einen Pilz.');
+  assert.strictEqual(ref('pflanzen', 'bohne'), 'In der Schule pflanzen wir eine Bohne.');
+  assert.strictEqual(ref('pflanzen', 'samen'), 'In der Schule pflanzen wir einen Samen.');
+  assert.strictEqual(ref('blaetter', 'laubblatt'), 'Im Herbst fallen die Blätter vom Baum.');
+  for (const lv of ['N1', 'N2']) assert.deepStrictEqual(k18.aussagen[lv], ['das_ist'], 'Stimmt das? nur über das Bild (Final K14)');
+  assert.deepStrictEqual(k18.wortarten, ['nomen', 'verb']);
+  assert.ok(!k18.pakete.N1.flat().some(id => woerter[id].niveau !== 1), 'N1 nur Niveau 1');
+  assert.ok(!k18.pakete.N1.flat().concat(k18.pakete.N2.flat()).includes('blatt'), 'Blatt (Papier, K2) nie in K18');
+  const karten = id => { const v = KI.vorlage(V(id), k18, woerter); return G.satz(v, G.belegungen(v, Object.keys(woerter), woerter)[0], woerter).karten.length; };
+  assert.ok(k18.satzbau.N1.every(id => karten(id) === 3), 'Satzbau N1: 3 Karten');
+  assert.ok(k18.satzbau.N2.every(id => karten(id) >= 4 && karten(id) <= 6), 'Satzbau N2: 4–6 Karten');
+  for (const lv of ['N1', 'N2']) for (const id of k18.satzbau[lv]) assert.ok(!V(id).teile.some(t => ['sehr', 'immer', 'oft', 'schnell', 'langsam'].includes(t.text)), id + ': Adverb-Karte (Final K14)');
+  for (const feld of ['aussagen', 'luecken', 'satzbau']) for (const lv of ['N1', 'N2']) for (const id of k18[feld][lv]) {
+    const d = V(id).slots.n, pool = k18.pakete[lv].flat();
+    assert.ok(d.nur.some(x => pool.includes(x)), feld + ' ' + lv + ': ' + id + ' erscheint nie');
+  }
+  for (const lv of ['N1', 'N2']) for (const id of k18.luecken[lv])
+    assert.ok(V(id).teile.every(t => !t.slot || (t.art !== 'ohne' && !t.praep)), id + ': Lücke ohne Artikel oder mit Verschmelzung');
+  const PAARE = [['baum', 'wald'], ['baum', 'stamm'], ['wiese', 'gras'], ['wiese', 'fluss'], ['wiese', 'blume'], ['fluss', 'wasser'], ['blume', 'pflanze'],
+    ['pflanze', 'wurzel'], ['pflanze', 'wachsen'], ['pflanze', 'giessen'], ['wurzel', 'wachsen'], ['wurzel', 'stamm'], ['ast', 'stamm'], ['ast', 'laubblatt'],
+    ['samen', 'bohne'], ['samen', 'kastanie'], ['blume', 'riechen']];
+  for (const [x, y] of PAARE) assert.ok((woerter[x].verwechselbar || []).includes(y) && (woerter[y].verwechselbar || []).includes(x), x + '/' + y);
+  const n2 = k18.pakete.N2.flat();
+  for (const id of n2) {
+    const e = woerter[id], partner = n2.filter(x => x !== id && woerter[x].wortart === e.wortart && woerter[x].bild !== e.bild
+      && !(e.verwechselbar || []).includes(x) && !(woerter[x].verwechselbar || []).includes(id));
+    assert.ok(partner.length >= 2, id + ': nur ' + partner.length + ' Ablenker');
+  }
 });
 
 test('Final K4: Wort-Hilfe zeigt nie das Bild von alt/jung (alter Schuh, Pflanze)', () => {

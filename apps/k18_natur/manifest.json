@@ -1,0 +1,13 @@
+{
+  "index": true,
+  "id": "k18",
+  "file": "k18_natur.html",
+  "title": "Natur und Pflanzen",
+  "subtitle": "Themenkiste: Natur und Pflanzen",
+  "logik": "_kiste",
+  "inhalt": "kisten/k18.json",
+  "regal": "themen",
+  "ohneModes": [
+    "liesmach"
+  ]
+}

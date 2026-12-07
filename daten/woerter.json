@@ -5397,11 +5397,15 @@
    "chen"
   ],
   "kisten": [
-   "k5"
+   "k5",
+   "k18"
   ],
   "niveau": 1,
   "haeufigkeit": 2,
-  "bild": "riechen"
+  "bild": "riechen",
+  "verwechselbar": [
+   "blume"
+  ]
  },
  "schmecken": {
   "wort": "schmecken",
@@ -7178,7 +7182,8 @@
   ],
   "verwechselbar": [
    "durst",
-   "trinken"
+   "trinken",
+   "fluss"
   ]
  },
  "saft": {
@@ -8416,7 +8421,8 @@
    "chen"
   ],
   "kisten": [
-   "w3"
+   "w3",
+   "k18"
   ],
   "niveau": 1,
   "haeufigkeit": 2,
@@ -14644,7 +14650,8 @@
   "merkmale": [],
   "verwechselbar": [
    "wald",
-   "laubblatt"
+   "laubblatt",
+   "stamm"
   ]
  },
  "blume": {
@@ -14673,7 +14680,9 @@
   "merkmale": [],
   "verwechselbar": [
    "pflanze",
-   "gras"
+   "gras",
+   "wiese",
+   "riechen"
   ]
  },
  "laubblatt": {
@@ -14728,7 +14737,8 @@
   "gruppen": [],
   "merkmale": [],
   "verwechselbar": [
-   "wiese"
+   "wiese",
+   "blume"
   ]
  },
  "wald": {
@@ -14789,7 +14799,9 @@
   ],
   "verwechselbar": [
    "gras",
-   "wald"
+   "wald",
+   "fluss",
+   "blume"
   ]
  },
  "stein": {
@@ -14844,7 +14856,10 @@
   "merkmale": [
    "ort"
   ],
-  "verwechselbar": []
+  "verwechselbar": [
+   "wiese",
+   "wasser"
+  ]
  },
  "wurzel": {
   "wort": "Wurzel",
@@ -14871,7 +14886,9 @@
   "gruppen": [],
   "merkmale": [],
   "verwechselbar": [
-   "stamm"
+   "stamm",
+   "pflanze",
+   "wachsen"
   ]
  },
  "stamm": {
@@ -14899,7 +14916,8 @@
   "merkmale": [],
   "verwechselbar": [
    "ast",
-   "wurzel"
+   "wurzel",
+   "baum"
   ]
  },
  "ast": {
@@ -14955,7 +14973,8 @@
   "gruppen": [],
   "merkmale": [],
   "verwechselbar": [
-   "bohne"
+   "bohne",
+   "kastanie"
   ]
  },
  "pilz": {
@@ -15012,7 +15031,9 @@
   "merkmale": [
    "tragbar"
   ],
-  "verwechselbar": []
+  "verwechselbar": [
+   "samen"
+  ]
  },
  "pflanze": {
   "wort": "Pflanze",
@@ -15039,7 +15060,10 @@
   "gruppen": [],
   "merkmale": [],
   "verwechselbar": [
-   "blume"
+   "blume",
+   "wurzel",
+   "wachsen",
+   "giessen"
   ]
  },
  "bohne": {
@@ -15096,7 +15120,10 @@
   "niveau": 2,
   "haeufigkeit": 2,
   "bild": "wachsen",
-  "verwechselbar": []
+  "verwechselbar": [
+   "pflanze",
+   "wurzel"
+  ]
  },
  "giessen": {
   "wort": "gießen",
@@ -15122,7 +15149,9 @@
   "niveau": 2,
   "haeufigkeit": 2,
   "bild": "giessen",
-  "verwechselbar": []
+  "verwechselbar": [
+   "pflanze"
+  ]
  },
  "kuchen": {
   "wort": "Kuchen",

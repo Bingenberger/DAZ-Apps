@@ -1,0 +1,905 @@
+{
+ "id": "k18",
+ "titel": "Natur und Pflanzen",
+ "gruppe": "Natur",
+ "grundFremd": "Das hat nichts mit der Natur zu tun.",
+ "wortarten": [
+  "nomen",
+  "verb"
+ ],
+ "pakete": {
+  "N1": [
+   [
+    "baum",
+    "blume",
+    "gras",
+    "wald",
+    "wiese",
+    "sonne"
+   ],
+   [
+    "laubblatt",
+    "stein",
+    "fluss",
+    "wasser",
+    "riechen",
+    "suchen"
+   ]
+  ],
+  "N2": [
+   [
+    "baum",
+    "blume",
+    "laubblatt",
+    "gras",
+    "wald",
+    "wiese",
+    "stein",
+    "fluss",
+    "sonne",
+    "wasser",
+    "riechen",
+    "suchen"
+   ],
+   [
+    "pflanze",
+    "samen",
+    "bohne",
+    "wurzel",
+    "wachsen",
+    "giessen"
+   ],
+   [
+    "stamm",
+    "ast",
+    "pilz",
+    "kastanie"
+   ]
+  ]
+ },
+ "klein": [],
+ "ohneMehrzahl": [],
+ "bildMehrere": [],
+ "aussagen": {
+  "N1": [
+   "das_ist"
+  ],
+  "N2": [
+   "das_ist"
+  ]
+ },
+ "luecken": {
+  "N1": [
+   "ich_sehe"
+  ],
+  "N2": [
+   "ich_sehe",
+   "finden"
+  ]
+ },
+ "satzbau": {
+  "N1": [
+   "ist_gelb",
+   "ist_gruen",
+   "ich_sehe",
+   "rieche",
+   "suche"
+  ],
+  "N2": [
+   "braucht",
+   "giesse",
+   "waechst",
+   "wurzeln",
+   "ast_vogel",
+   "stamm_pilz",
+   "kastanien",
+   "finden",
+   "pflanzen",
+   "blaetter"
+  ]
+ },
+ "anweisungen": {
+  "N1": [],
+  "N2": []
+ },
+ "szene": {
+  "orte": [],
+  "dinge": []
+ },
+ "passtNicht": [
+  {
+   "woerter": [
+    "baum",
+    "blume",
+    "gras",
+    "auto"
+   ],
+   "aus": "auto",
+   "grund": "fremd",
+   "niveau": [
+    1,
+    2
+   ]
+  },
+  {
+   "woerter": [
+    "wald",
+    "wiese",
+    "fluss",
+    "tisch"
+   ],
+   "aus": "tisch",
+   "grund": "fremd",
+   "niveau": [
+    1,
+    2
+   ]
+  },
+  {
+   "woerter": [
+    "stein",
+    "laubblatt",
+    "blume",
+    "hose"
+   ],
+   "aus": "hose",
+   "grund": "fremd",
+   "niveau": [
+    1,
+    2
+   ]
+  },
+  {
+   "woerter": [
+    "sonne",
+    "baum",
+    "wiese",
+    "bett"
+   ],
+   "aus": "bett",
+   "grund": "fremd",
+   "niveau": [
+    1,
+    2
+   ]
+  },
+  {
+   "woerter": [
+    "blume",
+    "gras",
+    "baum",
+    "ball"
+   ],
+   "aus": "ball",
+   "grund": "fremd",
+   "niveau": [
+    1,
+    2
+   ]
+  },
+  {
+   "woerter": [
+    "wurzel",
+    "stamm",
+    "ast",
+    "schere"
+   ],
+   "aus": "schere",
+   "grund": "fremd",
+   "niveau": [
+    2
+   ]
+  },
+  {
+   "woerter": [
+    "pilz",
+    "kastanie",
+    "bohne",
+    "stuhl"
+   ],
+   "aus": "stuhl",
+   "grund": "fremd",
+   "niveau": [
+    2
+   ]
+  }
+ ],
+ "gruppen": {},
+ "vorlagen": [
+  {
+   "id": "das_ist",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "subj",
+     "text": "das"
+    },
+    {
+     "rolle": "verb",
+     "text": "ist"
+    },
+    {
+     "rolle": "obj",
+     "slot": "n",
+     "kasus": "nom",
+     "art": "best"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "baum",
+      "blume",
+      "laubblatt",
+      "gras",
+      "wald",
+      "wiese",
+      "stein",
+      "fluss",
+      "sonne",
+      "wasser",
+      "wurzel",
+      "stamm",
+      "ast",
+      "samen",
+      "pilz",
+      "kastanie",
+      "pflanze",
+      "bohne"
+     ]
+    }
+   }
+  },
+  {
+   "id": "ist_gelb",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "subj",
+     "slot": "n",
+     "kasus": "nom",
+     "art": "best"
+    },
+    {
+     "rolle": "verb",
+     "text": "ist"
+    },
+    {
+     "rolle": "obj",
+     "text": "gelb"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "blume"
+     ]
+    }
+   }
+  },
+  {
+   "id": "ist_gruen",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "subj",
+     "slot": "n",
+     "kasus": "nom",
+     "art": "best"
+    },
+    {
+     "rolle": "verb",
+     "text": "ist"
+    },
+    {
+     "rolle": "obj",
+     "text": "grün"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "gras",
+      "laubblatt",
+      "baum",
+      "wiese"
+     ]
+    }
+   }
+  },
+  {
+   "id": "ich_sehe",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "subj",
+     "text": "ich"
+    },
+    {
+     "rolle": "verb",
+     "text": "sehe"
+    },
+    {
+     "rolle": "obj",
+     "slot": "n",
+     "kasus": "akk",
+     "art": "best"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "baum",
+      "blume",
+      "wald",
+      "wiese",
+      "stein",
+      "fluss",
+      "pilz",
+      "kastanie",
+      "pflanze"
+     ]
+    }
+   }
+  },
+  {
+   "id": "rieche",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "subj",
+     "text": "ich"
+    },
+    {
+     "rolle": "verb",
+     "slot": "n",
+     "form": "ich"
+    },
+    {
+     "rolle": "ort",
+     "text": "an der Blume"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "verb",
+     "nur": [
+      "riechen"
+     ]
+    }
+   }
+  },
+  {
+   "id": "suche",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "subj",
+     "text": "ich"
+    },
+    {
+     "rolle": "verb",
+     "text": "suche"
+    },
+    {
+     "rolle": "obj",
+     "slot": "n",
+     "kasus": "akk",
+     "art": "unbest"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "stein",
+      "kastanie",
+      "pilz"
+     ]
+    }
+   }
+  },
+  {
+   "id": "braucht",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "subj",
+     "slot": "n",
+     "kasus": "nom",
+     "art": "best"
+    },
+    {
+     "rolle": "verb",
+     "text": "braucht"
+    },
+    {
+     "rolle": "zeit",
+     "text": "jeden Tag"
+    },
+    {
+     "rolle": "obj",
+     "text": "Wasser und Licht"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "pflanze",
+      "blume"
+     ]
+    }
+   }
+  },
+  {
+   "id": "giesse",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "zeit",
+     "text": "jeden Tag"
+    },
+    {
+     "rolle": "verb",
+     "slot": "n",
+     "form": "ich"
+    },
+    {
+     "rolle": "subj",
+     "text": "ich"
+    },
+    {
+     "rolle": "obj",
+     "text": "die Blume"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "verb",
+     "nur": [
+      "giessen"
+     ]
+    }
+   }
+  },
+  {
+   "id": "waechst",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "zeit",
+     "text": "im Frühling"
+    },
+    {
+     "rolle": "verb",
+     "slot": "n",
+     "form": "3"
+    },
+    {
+     "rolle": "subj",
+     "text": "eine Pflanze"
+    },
+    {
+     "rolle": "ort",
+     "text": "aus dem Samen"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "verb",
+     "nur": [
+      "wachsen"
+     ]
+    }
+   }
+  },
+  {
+   "id": "wurzeln",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "subj",
+     "slot": "n",
+     "kasus": "nom",
+     "art": "best",
+     "zahl": "pl"
+    },
+    {
+     "rolle": "verb",
+     "text": "trinken"
+    },
+    {
+     "rolle": "obj",
+     "text": "Wasser"
+    },
+    {
+     "rolle": "ort",
+     "text": "aus der Erde"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "wurzel"
+     ]
+    }
+   }
+  },
+  {
+   "id": "ast_vogel",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "zeit",
+     "text": "heute"
+    },
+    {
+     "rolle": "verb",
+     "text": "sitzt"
+    },
+    {
+     "rolle": "subj",
+     "text": "ein Vogel"
+    },
+    {
+     "rolle": "ort",
+     "slot": "n",
+     "kasus": "dat",
+     "art": "best",
+     "praep": "auf"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "ast"
+     ]
+    }
+   }
+  },
+  {
+   "id": "stamm_pilz",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "zeit",
+     "text": "im Herbst"
+    },
+    {
+     "rolle": "verb",
+     "text": "wächst"
+    },
+    {
+     "rolle": "subj",
+     "text": "ein Pilz"
+    },
+    {
+     "rolle": "ort",
+     "slot": "n",
+     "kasus": "dat",
+     "art": "best",
+     "praep": "an"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "stamm"
+     ]
+    }
+   }
+  },
+  {
+   "id": "kastanien",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "zeit",
+     "text": "im Herbst"
+    },
+    {
+     "rolle": "verb",
+     "text": "sammeln"
+    },
+    {
+     "rolle": "subj",
+     "text": "wir"
+    },
+    {
+     "rolle": "obj",
+     "slot": "n",
+     "kasus": "akk",
+     "art": "ohne",
+     "zahl": "pl"
+    },
+    {
+     "rolle": "ort",
+     "text": "im Wald"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "kastanie"
+     ]
+    }
+   }
+  },
+  {
+   "id": "finden",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "ort",
+     "text": "im Wald"
+    },
+    {
+     "rolle": "verb",
+     "text": "finden"
+    },
+    {
+     "rolle": "subj",
+     "text": "wir"
+    },
+    {
+     "rolle": "obj",
+     "slot": "n",
+     "kasus": "akk",
+     "art": "unbest"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "pilz",
+      "kastanie",
+      "stein"
+     ]
+    }
+   }
+  },
+  {
+   "id": "pflanzen",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "ort",
+     "text": "in der Schule"
+    },
+    {
+     "rolle": "verb",
+     "text": "pflanzen"
+    },
+    {
+     "rolle": "subj",
+     "text": "wir"
+    },
+    {
+     "rolle": "obj",
+     "slot": "n",
+     "kasus": "akk",
+     "art": "unbest"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "bohne",
+      "samen"
+     ]
+    }
+   }
+  },
+  {
+   "id": "blaetter",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "zeit",
+     "text": "im Herbst"
+    },
+    {
+     "rolle": "verb",
+     "text": "fallen"
+    },
+    {
+     "rolle": "subj",
+     "slot": "n",
+     "kasus": "nom",
+     "art": "best",
+     "zahl": "pl"
+    },
+    {
+     "rolle": "ort",
+     "text": "vom Baum"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "laubblatt"
+     ]
+    }
+   }
+  }
+ ],
+ "texte": {
+  "N1": [
+   {
+    "id": "wald",
+    "titel": "Im Wald",
+    "saetze": [
+     "Mira geht mit Papa in den Wald.",
+     "Im Wald sind viele Bäume.",
+     "Mira sieht eine Blume.",
+     "Die Blume ist gelb.",
+     "Am Fluss liegt ein Stein.",
+     "Mira nimmt den Stein mit."
+    ],
+    "fragen": [
+     {
+      "frage": "Wohin geht Mira?",
+      "art": "bild",
+      "antworten": [
+       "wald",
+       "stein",
+       "sonne"
+      ],
+      "richtig": "wald",
+      "stelle": [
+       0
+      ],
+      "ebene": "lokal"
+     },
+     {
+      "frage": "Was ist gelb?",
+      "art": "bild",
+      "antworten": [
+       "blume",
+       "stein",
+       "fluss"
+      ],
+      "richtig": "blume",
+      "stelle": [
+       3
+      ],
+      "ebene": "lokal"
+     },
+     {
+      "frage": "Was nimmt Mira mit?",
+      "art": "bild",
+      "antworten": [
+       "stein",
+       "blume",
+       "gras"
+      ],
+      "richtig": "stein",
+      "stelle": [
+       5
+      ],
+      "ebene": "lokal"
+     }
+    ],
+    "neu": {
+     "geht": "gehen",
+     "Papa": "papa",
+     "sieht": "sehen",
+     "liegt": "liegen",
+     "nimmt": "nehmen",
+     "gelb": "gelb"
+    }
+   }
+  ],
+  "N2": [
+   {
+    "id": "bohne",
+    "titel": "Eine Bohne wächst",
+    "saetze": [
+     "Lea hat eine Bohne.",
+     "Sie legt die Bohne in einen Topf.",
+     "Der Topf steht am Fenster in der Sonne.",
+     "Lea gießt die Bohne mit Wasser.",
+     "Nach einer Woche wächst eine Wurzel.",
+     "Dann wächst die Pflanze aus dem Topf.",
+     "Dann hat die Pflanze zwei Blätter.",
+     "Die Pflanze wächst und wächst.",
+     "Nach vier Wochen ist die Pflanze groß.",
+     "Lea ist stolz."
+    ],
+    "fragen": [
+     {
+      "frage": "Worum geht es?",
+      "art": "auswahl",
+      "antworten": [
+       "Eine Bohne wächst.",
+       "Lea geht in den Wald.",
+       "Lea kauft Bohnen."
+      ],
+      "richtig": 0,
+      "stelle": [
+       0,
+       9
+      ],
+      "ebene": "global"
+     },
+     {
+      "frage": "Was macht Lea mit dem Wasser?",
+      "art": "bild",
+      "antworten": [
+       "giessen",
+       "suchen",
+       "riechen"
+      ],
+      "richtig": "giessen",
+      "stelle": [
+       3
+      ],
+      "ebene": "lokal"
+     },
+     {
+      "frage": "Was wächst zuerst?",
+      "art": "bild",
+      "antworten": [
+       "wurzel",
+       "laubblatt",
+       "kastanie"
+      ],
+      "richtig": "wurzel",
+      "stelle": [
+       4
+      ],
+      "ebene": "lokal"
+     },
+     {
+      "frage": "Der Topf steht im Wald.",
+      "art": "rf",
+      "antworten": [],
+      "richtig": false,
+      "stelle": [
+       2
+      ],
+      "ebene": "lokal"
+     },
+     {
+      "frage": "Warum wächst die Bohne?",
+      "art": "auswahl",
+      "antworten": [
+       "Sie hat Wasser und Sonne.",
+       "Lea singt ein Lied.",
+       "Sie steht im Wald."
+      ],
+      "richtig": 0,
+      "stelle": [
+       2,
+       3
+      ],
+      "ebene": "schluss"
+     }
+    ],
+    "neu": {
+     "legt": "legen",
+     "Topf": "topf",
+     "Fenster": "fenster",
+     "Woche": "woche",
+     "Wochen": "woche",
+     "Buch": "buch",
+     "stolz": "stolz",
+     "groß": "gross",
+     "steht": "stehen"
+    }
+   }
+  ]
+ }
+}
