@@ -16,8 +16,8 @@
   "aria.umlaut": "Umlautpunkte",
   "p.haeuser": "Welche Endung hat das Wort? Zieh es in das Haus.",
   "h1.haeuser": "Hör genau: {einzahl} – {mehrzahl}. Was kommt am Ende dazu?",
-  "h2.haeuser": "{loesung} wohnt im Haus {dach}.",
-  "ok.haus": "Richtig! {loesung} wohnt im Haus {dach}.",
+  "h2.haeuser": "{Loesung} wohnen im Haus {haus}.",
+  "ok.haus": "Richtig! {Loesung} wohnen im Haus {haus}.",
   "aria.haus.e": "Haus mit Endung -e",
   "aria.haus.n": "Haus mit Endung -n oder -en",
   "aria.haus.er": "Haus mit Endung -er",
@@ -32,12 +32,6 @@
   "regel.e_die": "Die-Wörter mit -e am Ende bekommen in der Mehrzahl meist -n.",
   "regel.er_el_en": "Der- und das-Wörter mit -er, -el oder -en am Ende bekommen in der Mehrzahl meist keine Endung.",
   "regel.vokal": "Wörter mit a, i, o, u oder y am Ende bekommen in der Mehrzahl meist -s.",
-  "forscher.und": "Und {label}?",
-  "forscher.ist.regel": "{paar}: Das passt zur Regel.",
-  "forscher.ist.ausnahme": "{paar}: Das ist eine Ausnahme.",
-  "h1.forscher.ausnahme": "Sag es laut: {paar}. Passt das zur Regel?",
-  "btn.regel": "passt zur Regel",
-  "btn.ausnahme": "Ausnahme",
   "ok.satz": "Richtig! {satz}.",
   "res.3": "Super! Du kennst die Mehrzahl.",
   "res.2": "Gut gemacht!",
@@ -45,5 +39,7 @@
   "res.0": "Üb noch einmal. Du schaffst das.",
   "btn.nochmal": "Hör noch einmal.",
   "h1.bauen.0": "Das Wort wohnt im Haus ohne Endung. Brauchst du die Punkte?",
-  "h1.einzahl": "Ein Ding heißt: {einzahl}. Hör genau hin."
+  "h1.einzahl": "Ein Ding heißt: {einzahl}. Hör genau hin.",
+  "haus.ohne": "ohne Endung",
+  "p.forscher.anwenden": "Denk an die Regel. Was kommt in der Mehrzahl dazu?"
 }

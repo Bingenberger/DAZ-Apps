@@ -256,6 +256,11 @@ test('pluralFehler / pluralFehlformen (DaZ W2: gemeinsam für Kisten und Mehrzah
   assert.strictEqual(G.pluralFehler('Kinde', KIND), 'PL_ENDUNG');
   assert.strictEqual(G.pluralFehler('Heften', HEFT), 'PL_ENDUNG', 'Heft + -en: eine falsche Endung');
   assert.strictEqual(G.pluralFehler('Autoss', AUTO), 'PL_DOPPELT');
+  assert.strictEqual(G.pluralFehler('Bällen', BALL), 'PL_ENDUNG', 'Final W2: Umlaut + eine Endung ist nicht doppelt');
+  assert.strictEqual(G.pluralFehler('Äpfeln', { wort: 'Apfel', genus: 'm', plural: 'Äpfel', plMuster: '¨0' }), 'PL_ENDUNG');
+  assert.strictEqual(G.pluralFehler('Mäusen', { wort: 'Maus', genus: 'f', plural: 'Mäuse', plMuster: '¨e' }), 'PL_ENDUNG');
+  const BUS = { wort: 'Bus', genus: 'm', plural: 'Busse', plMuster: 'x' };
+  for (let i = 0; i < 20; i++) assert.ok(!G.pluralFehlformen(BUS, { shuffle: a => a.slice().sort(() => (i % 3) - 1) }).includes('Busen'), 'Final W2: nie „Busen“');
   assert.strictEqual(G.pluralFehler('bälle', BALL), 'RS_GROSS');
   const rng = { shuffle: a => a.slice() };
   for (const e of [BALL, SCHERE, KIND, AUTO, HEFT, { wort: 'Lehrer', genus: 'm', plural: 'Lehrer', plMuster: '0' }, { wort: 'Knie', genus: 'n', plural: 'Knie', plMuster: '0' }]) {

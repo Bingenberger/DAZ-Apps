@@ -15,8 +15,10 @@
   /* ---------- Einstellungen, Wortvorrat, Reihenfolge ---------- */
   const einst = () => Object.assign({ kiste: 'alle', silben: 'boegen' }, (LA.profiles && LA.profiles.root && LA.profiles.settings.app) || {});
   /** Wörter der Stufe; N1 nur Niveau 1; mitAusnahme: Muster x (Busse) in S5 erlaubt. */
-  function pool(level, lp, mitAusnahme) {
-    const alle = (LA.data.manifest.woerter || []).filter(id => W(id) && W2.stufePasst(level, id, mitAusnahme) && (lp !== 'F' || W(id).niveau === 1));
+  const MEHR = () => LA.data.manifest.bildMehrere || [];
+  /** ohneMehr: Bilder mit mehreren Personen/Dingen weglassen (Eins oder viele, Hören, Zählen – Final W2). */
+  function pool(level, lp, mitAusnahme, ohneMehr) {
+    const alle = (LA.data.manifest.woerter || []).filter(id => W(id) && W2.stufePasst(level, id, mitAusnahme) && (lp !== 'F' || W(id).niveau === 1) && !(ohneMehr && MEHR().includes(id)));
     const k = einst().kiste;
     if (k && k !== 'alle') { const nurKiste = alle.filter(id => (W(id).kisten || []).includes(k)); if (nurKiste.length >= RUNDE[lp]) return nurKiste; }
     return alle;
@@ -44,6 +46,8 @@
   const sprich = s => { if (stimme()) LA.speech.speak(s); };
   const silben = (arr, ctx) => { const el = LA.Silben.render(arr, (ctx && ctx.settings && ctx.settings.silben) || einst().silben); el.classList.add('w2-wort'); return el; };
   const plDie = id => 'die ' + W(id).plural;
+  const gross = x => x.charAt(0).toUpperCase() + x.slice(1);
+  const hausName = hs => hs === '0' ? t('haus.ohne') : DACH[hs];
   /** n Bilder eines Worts (Einzelbild, Dreifach-Bild, Zählbild). */
   function bilder(id, n, cls) {
     const box = h('span', { class: 'w2-bilder n' + n + (cls ? ' ' + cls : '') });
@@ -84,7 +88,7 @@
   const zahlWahl = c => { const [id, n] = String(c).split('*'); return { id, n: Number(n) }; };
   const einsviele = {
     make(id, level, lp, rng) {
-      const zahl = rng.next() < 0.5 ? 3 : 1, anderes = LA.woerter.ablenker(id, 1, rng, { pool: pool(level, lp, true).concat(pool(1, lp, true)) })[0];
+      const zahl = rng.next() < 0.5 ? 3 : 1, anderes = LA.woerter.ablenker(id, 1, rng, { pool: pool(level, lp, true, true).concat(pool(1, lp, true, true)) })[0];
       const say = zahl === 3 ? label(id, 'pl') : label(id);
       return { key: 'einsviele:' + id + ':' + zahl, kind: 'einsviele', answerType: 'component', wide: true, level, prompt: t('p.einsviele'), say, spoken: t('p.einsviele') + ' ' + say,
         solution: id + '*' + zahl, loesung: say, data: { id, zahl, choices: rng.shuffle([id + '*1', id + '*3', anderes + '*1', anderes + '*3']) }, meta: { competence: 'erkennen' },
@@ -106,7 +110,7 @@
       return cur.k;
     },
     applyHint(hint, task) { if (hint.action === 'h1') { cur.k.zwei(task); if (!autoSpricht()) sprich(task.say); } },
-    pool: (level, lp) => pool(level, lp, true)
+    pool: (level, lp) => pool(level, lp, true, true)
   };
 
   /* ---------- 2 Mehrzahl hören und wählen (🔇) ---------- */
@@ -135,7 +139,7 @@
       return cur.k;
     },
     applyHint(hint, task) { if (hint.action === 'h1') { cur.k.zwei(task); sprich(label(task.data.id)); } },
-    pool: (level, lp) => pool(level, lp, true)
+    pool: (level, lp) => pool(level, lp, true, true)
   };
 
   /* ---------- 3 Mehrzahl bauen: Wortkarte + Endungskarte (+ Umlautpunkte ab S4) ---------- */
@@ -201,10 +205,10 @@
       const loesung = plDie(id), hs = W2.haus(id);
       return { key: 'haeuser:' + id, kind: 'haeuser', answerType: 'component', wide: true, level, prompt: t('p.haeuser'), say: loesung, spoken: t('p.haeuser') + ' ' + loesung,
         solution: hs, loesung, data: { id, haeuser: W2.HAEUSER_STUFE[level].slice() }, meta: { competence: 'muster' },
-        hints: [{ stage: 1, text: t('h1.haeuser', { einzahl: label(id), mehrzahl: loesung }), action: 'h1' }, { stage: 2, text: t('h2.haeuser', { loesung, dach: DACH[hs] }), action: 'h2' }] };
+        hints: [{ stage: 1, text: t('h1.haeuser', { einzahl: label(id), mehrzahl: loesung }), action: 'h1' }, { stage: 2, text: t('h2.haeuser', { Loesung: gross(loesung), haus: hausName(hs) }), action: 'h2' }] };
     },
     check(task, a) { return a === task.solution ? { ok: true } : { ok: false, errorCode: a === 's' ? 'PL_S_UEBER' : 'PL_ENDUNG' }; },
-    praise: task => t('ok.haus', { loesung: task.loesung, dach: DACH[task.solution] }),
+    praise: task => t('ok.haus', { Loesung: gross(task.loesung), haus: hausName(task.solution) }),
     render(stage, task, ctx) {
       rahmen(stage, task);
       const e = W(task.data.id);
@@ -279,40 +283,48 @@
       return cur.k;
     },
     applyHint(hint, task) { if (hint.action === 'h1') { cur.k.zwei(task); sprich(W2.zaehl(1, task.data.id)); } },
-    pool: (level, lp) => pool(level, lp, true)
+    pool: (level, lp) => pool(level, lp, true, true)
   };
 
-  /* ---------- 7 Muster-Forscher (Profi): Regel vermuten, Ausnahme prüfen ---------- */
-  const regelWoerter = (rid, aus) => (LA.data.manifest.woerter || []).filter(id => { const v = W2.regelVon(id); return v && v.regel === rid && (aus === undefined || v.ausnahme === aus); });
+  /* ---------- 7 Muster-Forscher (Profi): Regel vermuten (Beispiele), Regel anwenden (neues Wort) ---------- */
+  /* Feste Rundenfolge (Final W2): jede dritte Aufgabe eine Regel-Frage, die Regeln reihum – Lösungen -n, keine Endung, -s gleich verteilt.
+     Echte Ausnahmen gibt es im freigegebenen Wortschatz nicht (Frau, Bäckerei: Doppellaut; Tier, Papier: -ier), daher keine Ausnahme-Frage. */
+  const regelWoerter = rid => (LA.data.manifest.woerter || []).filter(id => { const v = W2.regelVon(id); return v && v.regel === rid && !v.ausnahme; });
   const paarText = id => label(id) + ' – ' + plDie(id);
+  const forscherZaehler = new WeakMap();
   const forscher = {
+    gen(level, lp, rng) {
+      const i = forscherZaehler.get(rng) || 0; forscherZaehler.set(rng, i + 1);
+      const r = W2.REGELN[i % W2.REGELN.length];
+      return forscher.make(i % 3 === 0 ? 'regel|' + r.id : 'anwenden|' + rng.pick(regelWoerter(r.id)), level, lp, rng);
+    },
     make(keim, level, lp, rng) {
       const [sub, x] = keim.split('|');
       const base = { kind: 'forscher', answerType: 'component', wide: true, level, meta: { competence: 'muster' } };
       if (sub === 'regel') {
-        const r = W2.REGELN.find(y => y.id === x), bsp = rng.shuffle(regelWoerter(x, false)).slice(0, 3), loesung = t('regel.' + x);
-        return Object.assign(base, { key: 'forscher:regel:' + x, prompt: t('p.forscher.regel'), say: t('p.forscher.regel'), spoken: t('p.forscher.regel'), solution: r.haus, loesung: loesung.replace(/\.$/, ''),
-          data: { id: bsp[0], sub, regel: x, beispiele: bsp, choices: ['n', 's', '0'] }, hints: hinweise(t('h1.forscher.regel'), loesung.replace(/\.$/, '')) });
+        const r = W2.REGELN.find(y => y.id === x), bsp = rng.shuffle(regelWoerter(x)).slice(0, 3), loesung = t('regel.' + x).replace(/\.$/, '');
+        return Object.assign(base, { key: 'forscher:regel:' + x, prompt: t('p.forscher.regel'), say: t('p.forscher.regel'), spoken: t('p.forscher.regel'), solution: r.haus, loesung,
+          data: { id: bsp[0], sub, regel: x, beispiele: bsp, choices: ['n', 's', '0'] }, hints: hinweise(t('h1.forscher.regel'), loesung) });
       }
-      const v = W2.regelVon(x), sol = v.ausnahme ? 'ausnahme' : 'regel', antwort = t(v.ausnahme ? 'forscher.ist.ausnahme' : 'forscher.ist.regel', { paar: paarText(x) });
-      const frage = t('regel.' + v.regel) + ' ' + t('forscher.und', { label: label(x) });
-      return Object.assign(base, { key: 'forscher:ausnahme:' + x, prompt: frage, say: frage, spoken: frage, solution: sol, loesung: antwort.replace(/\.$/, ''),
-        data: { id: x, sub: 'ausnahme', regel: v.regel, choices: ['regel', 'ausnahme'] }, hints: hinweise(t('h1.forscher.ausnahme', { paar: paarText(x) }), antwort.replace(/\.$/, '')) });
+      const v = W2.regelVon(x), r = W2.REGELN.find(y => y.id === v.regel), loesung = paarText(x);
+      return Object.assign(base, { key: 'forscher:anwenden:' + x, prompt: t('p.forscher.anwenden'), say: label(x), spoken: t('p.forscher.anwenden') + ' ' + label(x), solution: r.haus, loesung,
+        data: { id: x, sub: 'anwenden', regel: v.regel, choices: ['n', 's', '0'] }, hints: hinweise(t('regel.' + v.regel), loesung) });
     },
-    check(task, a) { return a === task.solution ? { ok: true } : { ok: false, errorCode: 'PL_ENDUNG' }; },
+    check(task, a) { return a === task.solution ? { ok: true } : { ok: false, errorCode: a === 's' ? 'PL_S_UEBER' : 'PL_ENDUNG' }; },
     praise: task => t('ok.satz', { satz: task.loesung }),
     render(stage, task) {
       rahmen(stage, task);
       const karte = id => h('div', { class: 'w2-fkarte' }, LA.symbol(W(id).bild, ''), h('span', { class: 'w2-fzeile', text: paarText(id) }));
-      stage.append(h('div', { class: 'w2-fbox' }, (task.data.sub === 'regel' ? task.data.beispiele : [task.data.id]).map(karte)));
+      if (task.data.sub === 'regel') stage.append(h('div', { class: 'w2-fbox' }, task.data.beispiele.map(karte)));
+      else stage.append(h('div', { class: 'w2-fbox' }, h('div', { class: 'w2-fkarte' }, LA.symbol(W(task.data.id).bild, ''), h('span', { class: 'w2-fzeile', text: label(task.data.id) + ' – die ?' }))));
     },
     input(entry, task, submit) {
-      const txt = c => task.data.sub === 'regel' ? (c === '0' ? t('endung.keine') : '-' + c) : t('btn.' + c);
+      const txt = c => c === '0' ? t('endung.keine') : '-' + c;
       cur.k = knoepfe(entry, task.data.choices, submit, c => h('span', { class: 'w2-form', text: txt(c) }), { aria: txt, cls: 'is-formen' });
       return cur.k;
     },
-    applyHint(hint, task) { if (hint.action === 'h1' && task.data.sub === 'regel') cur.k.zwei(task); },
-    pool: () => W2.REGELN.map(r => 'regel|' + r.id).concat((LA.data.manifest.woerter || []).filter(id => W2.regelVon(id)).map(id => 'ausnahme|' + id))
+    applyHint(hint, task) { if (hint.action === 'h1') cur.k.zwei(task); },
+    pool: () => W2.REGELN.map(r => 'regel|' + r.id)
   };
 
   /* ---------- Rahmen: Modus aus einer Form ---------- */
@@ -326,7 +338,7 @@
     LA.shell.save();
   }
   function modus(id, f) {
-    const gen = (level, lp, rng) => f.make(naechstes(id + '|' + level + '|' + lp, f.pool(level, lp), rng), level, lp, rng);
+    const gen = f.gen || ((level, lp, rng) => f.make(naechstes(id + '|' + level + '|' + lp, f.pool(level, lp), rng), level, lp, rng));
     return {
       make: f.make, check: f.check, render: f.render, input: f.input, applyHint: f.applyHint, praise: f.praise, onResult,
       generate: gen,

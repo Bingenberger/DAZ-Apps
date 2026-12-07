@@ -49,8 +49,8 @@
   /** Muster-Regeln (Forscher): Bedingung und erwartetes Haus. */
   const REGELN = [
     { id: 'e_die', haus: 'n', passt: e => e.genus === 'f' && /e$/.test(e.wort) },
-    { id: 'er_el_en', haus: '0', passt: e => e.genus !== 'f' && /(er|el|en)$/.test(e.wort) },
-    { id: 'vokal', haus: 's', passt: e => /[aiouy]$/.test(e.wort) }
+    { id: 'er_el_en', haus: '0', passt: e => e.genus !== 'f' && /(er|el|en)$/.test(e.wort) && !/i(er|el|en)$/.test(e.wort) },      // Final W2: nicht Tier, Papier, Beispiel
+    { id: 'vokal', haus: 's', passt: e => /[aiouy]$/.test(e.wort) && !/(au|ei|eu|ie)$/i.test(e.wort) }      // Final W2: nicht Frau, Bäckerei, Ei (Doppellaut)
   ];
   /** Regel eines Worts: { regel, ausnahme } oder null (keine Regel passt). */
   function regelVon(id) {

@@ -33,7 +33,7 @@
     if (a === z) return null;
     if (a.toLowerCase() === z.toLowerCase()) return 'RS_GROSS';
     if (OHNE_UML(a) === OHNE_UML(z)) return 'PL_UMLAUT';
-    const END = ['e', 'en', 'n', 'er', 's'], eineEndung = a.startsWith(e.wort) && END.includes(a.slice(e.wort.length));      // „Hunden“: eine falsche Endung, nicht doppelt
+    const END = ['e', 'en', 'n', 'er', 's'], eineEndung = [e.wort, umlaut(e.wort)].some(st => a.startsWith(st) && END.includes(a.slice(st.length)));      // „Hunden“, „Bällen“: eine falsche Endung, nicht doppelt (Final W2)
     if (z !== e.wort && a.startsWith(z) && END.includes(a.slice(z.length)) && !eineEndung) return 'PL_DOPPELT';      // DaZ W2: Endung an die Mehrzahl („Kinderen“, Spec B3 W2)
     if (/s$/.test(a) && !/s$/.test(z)) return 'PL_S_UEBER';
     return 'PL_ENDUNG';
@@ -46,10 +46,12 @@
     if (/[aiouy]$/.test(w)) return ['s', 'e', 'en'];
     return ['e', 'en', 'er', 's'];
   }
+  /** Fehlformen, die echte Wörter mit anderer Bedeutung sind, nie anbieten (Final W2: „Busen“, „Cousine“, „Schale“). */
+  const ECHTE_WOERTER = new Set(['Busen', 'Cousine', 'Schale']);
   /** Zwei typische Fehlformen: fehlender Umlaut, -s, falsche Endung, unveränderte Einzahl – nie die richtige Form, jede mit PL_*-Code. */
   function pluralFehlformen(e, rng) {
     const z = e.plural, out = [];
-    const add = f => { if (f && f !== z && !out.includes(f) && /^PL_/.test(pluralFehler(f, e) || '')) out.push(f); };
+    const add = f => { if (f && f !== z && !out.includes(f) && !ECHTE_WOERTER.has(f) && /^PL_/.test(pluralFehler(f, e) || '')) out.push(f); };
     if (e.plMuster.includes('¨')) add(OHNE_UML(z));
     else if (/en$/.test(e.wort)) add(umlaut(e.wort));             // Schulränzen statt Schulranzen
     rng.shuffle(moeglicheEndungen(e.wort)).forEach(x => add(e.wort + x));

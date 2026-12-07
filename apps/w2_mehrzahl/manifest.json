@@ -333,7 +333,6 @@
   "lehrer",
   "maedchen",
   "pflaster",
-  "brot",
   "dreieck",
   "fisch",
   "heft",
@@ -367,7 +366,6 @@
   "hose",
   "jacke",
   "katze",
-  "klasse",
   "lampe",
   "muetze",
   "name",
@@ -375,7 +373,6 @@
   "pause",
   "bett",
   "ohr",
-  "antwort",
   "frau",
   "hemd",
   "tuer",
@@ -402,7 +399,6 @@
   "opa",
   "radiergummi",
   "teddy",
-  "cousin",
   "joghurt",
   "schal",
   "apfel",
@@ -415,5 +411,13 @@
   "aerztin",
   "bus",
   "freundin"
+ ],
+ "bildMehrere": [
+  "bruder",
+  "mutter",
+  "vater",
+  "tochter",
+  "freundin",
+  "kleber"
  ]
 }

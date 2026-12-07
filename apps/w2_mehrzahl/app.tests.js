@@ -118,16 +118,43 @@ module.exports = function (test, { LA, W2, alle, manifest, CODES, assert }) {
     }
   });
 
-  test('Muster-Forscher: Regel-Frage (Endung aus den Häusern) und Ausnahme-Frage (passt / Ausnahme) aus den Daten', () => {
+  test('Final W2: Häuser-Rückmeldung in richtigem Deutsch („Die Hunde wohnen im Haus -e.“, „… im Haus ohne Endung.“)', () => {
+    const a = M.haeuser.make('hund', 3, 'S'), b = M.haeuser.make('loeffel', 5, 'S');
+    assert.strictEqual(M.haeuser.praise(a), 'Richtig! Die Hunde wohnen im Haus -e.');
+    assert.strictEqual(M.haeuser.praise(b), 'Richtig! Die Löffel wohnen im Haus ohne Endung.');
+    assert.strictEqual(b.hints[1].text, 'Die Löffel wohnen im Haus ohne Endung.');
+  });
+  test('Final W2: Bilder mit mehreren Personen/Dingen nie in Eins oder viele, Hören, Zählen; Klasse, Antwort, Brot, Cousin nicht im Vorrat', () => {
+    const mehr = manifest.bildMehrere || [];
+    assert.ok(['bruder', 'mutter', 'vater', 'tochter', 'freundin', 'kleber'].every(x => mehr.includes(x)), 'bildMehrere: ' + mehr);
+    for (const x of ['klasse', 'antwort', 'brot', 'cousin']) assert.ok(!manifest.woerter.includes(x), x);
+    for (const id of ['einsviele', 'hoeren', 'zaehlen']) for (const lp of ['F', 'S']) for (const level of levelsOf(id, lp)) {
+      const rng = LA.rng.mulberry32(level);
+      for (let i = 0; i < 300; i++) { const tk = M[id].generate(level, lp, rng); assert.ok(!mehr.includes(tk.data.id), id + ': ' + tk.data.id); for (const c of tk.data.choices || []) assert.ok(!mehr.includes(String(c).split('*')[0]), id + ' Wahl ' + c); }
+    }
+  });
+  test('Final W2: Forscher-Runde gemischt – je 8 Aufgaben ≥ 2 Regel-Fragen, Lösungen über -n/-s/keine verteilt (kein Dauerdrücken)', () => {
+    const rng = LA.rng.mulberry32(11), sol = {};
+    for (let r = 0; r < 20; r++) {
+      let regel = 0;
+      for (let i = 0; i < 8; i++) { const tk = M.forscher.generate(6, 'S', rng); if (tk.data.sub === 'regel') regel++; sol[tk.solution] = (sol[tk.solution] || 0) + 1; }
+      assert.ok(regel >= 2, 'Regel-Fragen: ' + regel);
+    }
+    const n = Object.values(sol).reduce((a, b) => a + b, 0);
+    for (const k of ['n', 's', '0']) assert.ok(sol[k] / n >= 0.2 && sol[k] / n <= 0.5, k + ': ' + sol[k] + '/' + n);
+    for (const id of ['frau', 'baeckerei']) assert.strictEqual(W2.regelVon(id), null, id + ': keine Regel (Doppellaut)');
+    for (const id of ['papier', 'beispiel', 'haustier', 'ei']) assert.ok(W2.REGELN.every(r => !r.passt(alle[id])), id + ': keine Regel (-ier/-iel, Doppellaut)');
+  });
+
+  test('Muster-Forscher: Regel-Frage (Beispiele, Endung vermuten) und Regel anwenden (neues Wort, Endung vorhersagen) – Lösung = Haus der Regel', () => {
     const rng = LA.rng.mulberry32(9), subs = new Set();
     for (let i = 0; i < 200; i++) {
       const tk = M.forscher.generate(6, 'S', rng); subs.add(tk.data.sub);
       const r = W2.REGELN.find(x => x.id === tk.data.regel);
-      if (tk.data.sub === 'regel') {
-        assert.strictEqual(tk.solution, r.haus);
-        assert.ok(tk.data.beispiele.length === 3 && tk.data.beispiele.every(id => W2.regelVon(id).regel === r.id && !W2.regelVon(id).ausnahme));
-      } else assert.strictEqual(tk.solution, W2.regelVon(tk.data.id).ausnahme ? 'ausnahme' : 'regel');
+      assert.strictEqual(tk.solution, r.haus);
+      if (tk.data.sub === 'regel') assert.ok(tk.data.beispiele.length === 3 && tk.data.beispiele.every(id => W2.regelVon(id).regel === r.id && !W2.regelVon(id).ausnahme));
+      else assert.ok(W2.regelVon(tk.data.id).regel === r.id && W2.haus(tk.data.id) === r.haus, tk.key);
     }
-    assert.deepStrictEqual([...subs].sort(), ['ausnahme', 'regel']);
+    assert.deepStrictEqual([...subs].sort(), ['anwenden', 'regel']);
   });
 };
