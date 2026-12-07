@@ -801,6 +801,9 @@ test('k16: Verschmelzung, Richtungswort, jede Vorlage erscheint, ähnliche Bilde
     for (const id of k16.luecken[lv]) assert.ok(V(id).teile.every(t => !t.slot || (t.art !== 'ohne' && !t.praep)), id + ': Lücke ohne Artikel oder mit Verschmelzung');
   }
   assert.ok(woerter.polizei.nurEinzahl, 'Polizei nur Einzahl – nie „eine Polizei“');
+  const ROTE_BILDER = ['haus', 'auto', 'zug', 'feuerwehr'];      // Final K16: rotes Dach, rote Fahrzeuge
+  for (const tx of k16.texte.N1.concat(k16.texte.N2)) for (const f of tx.fragen.filter(f => f.art === 'bild' && /\brot\b/.test(f.frage)))
+    assert.ok(!f.antworten.some(x => x !== f.richtig && ROTE_BILDER.includes(x)), tx.id + ': „' + f.frage + '“ – Ablenker mit rotem Bild: ' + f.antworten.join(', '));
   for (const [x, y] of [['bus', 'haltestelle'], ['strasse', 'geradeaus'], ['strasse', 'zebrastreifen'], ['baeckerei', 'haus'], ['baeckerei', 'schule'], ['baeckerei', 'supermarkt'], ['haus', 'schule']])
     assert.ok((woerter[x].verwechselbar || []).includes(y) && (woerter[y].verwechselbar || []).includes(x), x + '/' + y);
 });
