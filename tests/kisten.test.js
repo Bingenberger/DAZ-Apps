@@ -759,6 +759,52 @@ test('k15: unpersönliches es, ohne Artikel, jede Vorlage erscheint, ähnliche B
     assert.ok((woerter[x].verwechselbar || []).includes(y) && (woerter[y].verwechselbar || []).includes(x), x + '/' + y);
 });
 
+test('k16: Verschmelzung, Richtungswort, jede Vorlage erscheint, ähnliche Bilder, Kartenzahl', () => {
+  const k16 = KISTEN.find(k => k.id === 'k16');
+  assert.ok(k16, 'daten/kisten/k16.json fehlt');
+  const V = id => k16.vorlagen.find(x => x.id === id);
+  const ref = (id, n) => referenz(V(id), { n });
+  assert.strictEqual(ref('das_ist', 'bus'), 'Das ist der Bus.');
+  assert.strictEqual(ref('das_ist', 'polizei'), 'Das ist die Polizei.');
+  assert.strictEqual(ref('ampel_rot', 'ampel'), 'Die Ampel ist rot.');
+  assert.strictEqual(ref('ich_sehe', 'zug'), 'Ich sehe den Zug.');
+  assert.strictEqual(ref('gehe_zur', 'schule'), 'Ich gehe zur Schule.');
+  assert.strictEqual(ref('ist_lang', 'strasse'), 'Die Straße ist lang.');
+  assert.strictEqual(ref('ist_gross', 'haus'), 'Das Haus ist groß.');
+  assert.strictEqual(ref('ampel_bleibe', 'ampel'), 'An der Ampel bleibe ich stehen.');
+  assert.strictEqual(ref('ueber_strasse', 'strasse'), 'Bei Grün gehe ich über die Straße.');
+  assert.strictEqual(ref('ueber_strasse', 'zebrastreifen'), 'Bei Grün gehe ich über den Zebrastreifen.');
+  assert.strictEqual(ref('gehe_richtung', 'links'), 'An der Ampel gehe ich links.');
+  assert.strictEqual(ref('gehe_richtung', 'geradeaus'), 'An der Ampel gehe ich geradeaus.');
+  assert.strictEqual(ref('mit_fahre', 'bus'), 'Mit dem Bus fahre ich zur Schule.');
+  assert.strictEqual(ref('mit_fahre', 'fahrrad'), 'Mit dem Fahrrad fahre ich zur Schule.');
+  assert.strictEqual(ref('haltestelle_warte', 'haltestelle'), 'An der Haltestelle warte ich auf den Bus.');
+  assert.strictEqual(ref('kaufe_brot', 'baeckerei'), 'In der Bäckerei kaufe ich Brot.');
+  assert.strictEqual(ref('kaufe_brot', 'supermarkt'), 'Im Supermarkt kaufe ich Brot.');
+  assert.strictEqual(ref('polizei_hilft', 'polizei'), 'Die Polizei hilft den Kindern auf der Straße.');
+  assert.strictEqual(ref('feuer_rufen', 'feuerwehr'), 'Bei Feuer rufen wir die Feuerwehr.');
+  assert.strictEqual(ref('zum_spielplatz', 'spielplatz'), 'Nach der Schule gehe ich zum Spielplatz.');
+  for (const lv of ['N1', 'N2']) assert.deepStrictEqual(k16.aussagen[lv], ['das_ist'], 'Stimmt das? nur über das Bild (Final K14)');
+  for (const lv of ['N1', 'N2']) for (const id of k16.satzbau[lv]) assert.ok(!V(id).teile.some(t => ['sehr', 'immer', 'oft', 'schnell'].includes(t.text)), id + ': Adverb-Karte (Final K14)');
+  assert.deepStrictEqual(k16.wortarten, ['nomen', 'funktion'], 'links/rechts/geradeaus als Bildkarten');
+  assert.ok(!k16.pakete.N1.flat().some(id => ['fahrrad', 'spielplatz'].includes(id)), 'Fahrrad/Spielplatz erst in N2 (Niveau 2)');
+  assert.deepStrictEqual(k16.pakete.N2.flat().filter(id => woerter[id].wortart === 'funktion').sort(), ['geradeaus', 'links', 'rechts'], 'drei Richtungen – Hör genau mit drei Bildern');
+  const karten = id => { const v = KI.vorlage(V(id), k16, woerter); return G.satz(v, G.belegungen(v, Object.keys(woerter), woerter)[0], woerter).karten.length; };
+  assert.ok(k16.satzbau.N1.every(id => karten(id) === 3), 'Satzbau N1: 3 Karten');
+  assert.ok(k16.satzbau.N2.every(id => karten(id) >= 4 && karten(id) <= 6), 'Satzbau N2: 4–6 Karten');
+  for (const feld of ['aussagen', 'luecken', 'satzbau']) for (const lv of ['N1', 'N2']) for (const id of k16[feld][lv]) {
+    const d = V(id).slots.n, pool = k16.pakete[lv].flat();
+    assert.ok(d.nur.some(x => pool.includes(x)), feld + ' ' + lv + ': ' + id + ' erscheint nie');
+  }
+  for (const lv of ['N1', 'N2']) {
+    for (const id of k16.aussagen[lv]) { const d = V(id).slots.n; assert.ok(d.nur.some(a => d.nur.some(b => a !== b && !(woerter[a].verwechselbar || []).includes(b))), id + ': immer „ja“'); }
+    for (const id of k16.luecken[lv]) assert.ok(V(id).teile.every(t => !t.slot || (t.art !== 'ohne' && !t.praep)), id + ': Lücke ohne Artikel oder mit Verschmelzung');
+  }
+  assert.ok(woerter.polizei.nurEinzahl, 'Polizei nur Einzahl – nie „eine Polizei“');
+  for (const [x, y] of [['bus', 'haltestelle'], ['strasse', 'geradeaus'], ['strasse', 'zebrastreifen'], ['baeckerei', 'haus'], ['baeckerei', 'schule'], ['baeckerei', 'supermarkt'], ['haus', 'schule']])
+    assert.ok((woerter[x].verwechselbar || []).includes(y) && (woerter[y].verwechselbar || []).includes(x), x + '/' + y);
+});
+
 test('Final K4: Wort-Hilfe zeigt nie das Bild von alt/jung (alter Schuh, Pflanze)', () => {
   const k = KISTEN.find(x => x.id === 'k4');
   for (const niv of ['N1', 'N2']) for (const tx of k.texte[niv]) for (const [w, id] of Object.entries(tx.neu)) assert.ok(!['alt', 'jung'].includes(id), tx.id + ': ' + w + ' → ' + id);

@@ -1,0 +1,13 @@
+{
+  "index": true,
+  "id": "k16",
+  "file": "k16_stadt.html",
+  "title": "Stadt, Verkehr, Wege",
+  "subtitle": "Themenkiste: Stadt, Verkehr, Wege",
+  "logik": "_kiste",
+  "inhalt": "kisten/k16.json",
+  "regal": "themen",
+  "ohneModes": [
+    "liesmach"
+  ]
+}
