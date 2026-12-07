@@ -264,3 +264,11 @@ und werden in *Was ist das?* gewählt statt getippt (sonst wäre auch „die Tom
 - `node apps/_kiste/tasks.test.js k17_einkaufen`: alle Übungen N1/N2.
 - `./test.sh k17_einkaufen --shots --webkit`: alle Übungen, Bildkarten aller drei Wortarten, Hör genau mit drei Bildern (teuer/billig, kaufen/bezahlen), Lückensatz „Ich möchte ___.“, W-Frage (Subjekt nach dem Verb, sonst FRAGE_STELLUNG), kein Lies und mach, Lesetexte, Nichtleser, Layout in vier Formaten.
 - [ ] Gegenlesen der Kindertexte durch eine Lehrkraft.
+
+## Abnahme K18 Natur und Pflanzen (2026-12-07)
+
+- 16 neue Nomen, wachsen, gießen, 18 neue Bilder (freigegeben 2026-12-07); Sonne, Wasser, riechen, suchen mit vorhandenen Bildern – ohne riechen/suchen hätte Hör genau bei Verben zu wenige Bilder. Die Blüte fehlt (kein Bild). Das Blatt (Baum, `laubblatt`) ist ein eigenes Wort neben dem Blatt Papier (K2).
+- `wortarten: ["nomen", "verb"]`, keine Szene. Ähnliche Bilder gegenseitig verwechselbar: Baum/Wald/Stamm/Blatt, Wiese/Gras/Fluss/Blume, Fluss/Wasser, Pflanze/Blume/Wurzel/wachsen/gießen, Ast/Stamm/Blatt, Samen/Bohne/Kastanie, Blume/riechen.
+- `node tests/kisten.test.js`: Satzmuster (*Die Blume ist rot. Das Gras ist grün. Ich sehe den Fluss. Ich rieche an der Blume. Ich suche einen Stein.* → *Die Pflanze braucht jeden Tag Wasser und Licht. Jeden Tag gieße ich die Blume. Die Wurzeln trinken Wasser aus der Erde. Im Herbst wächst ein Pilz am Stamm. Im Herbst sammeln wir Kastanien. Im Herbst fallen die Blätter vom Baum.* …), Referenz kennt am/ans, jede Vorlage erscheint, mindestens zwei Ablenker je Wort.
+- `./test.sh k18_natur --shots --webkit`: alle Übungen, Bildkarten Nomen/Verben, Hör genau mit Verb-Bildern, Lückensatz „Ich sehe ___.“, „Im Herbst sammeln wir Kastanien.“ (Mehrzahl ohne Artikel, Umstellung), kein Lies und mach, Lesetexte, Nichtleser, Layout in vier Formaten (fünf lange Karten brechen auf der Tafel um – N2-Sätze mit höchstens vier langen Karten).
+- [ ] Gegenlesen der Kindertexte durch eine Lehrkraft.

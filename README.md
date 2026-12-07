@@ -49,6 +49,9 @@ Lesetexte „Mein Schulweg“ und „Wege beschreiben“. Tests: `./test.sh k16_
 Themenkiste **K17 Einkaufen und Geld** (`dist/k17_einkaufen.html`, Inhalt `daten/kisten/k17.json`): *Ich möchte ein Brot.* → *Wie viel kostet die Banane im Laden?*,
 Lesetexte „Einkaufen mit Mama“ und „Der Einkaufszettel“. Tests: `./test.sh k17_einkaufen --shots --webkit`.
 
+Themenkiste **K18 Natur und Pflanzen** (`dist/k18_natur.html`, Inhalt `daten/kisten/k18.json`): *Die Blume ist rot.* → *Die Pflanze braucht jeden Tag Wasser und Licht.*,
+Lesetexte „Im Wald“ und „Eine Bohne wächst“. Tests: `./test.sh k18_natur --shots --webkit`.
+
 Werkstatt **W2 Mehrzahl-Werkstatt** (`dist/w2_mehrzahl.html`, siehe `apps/w2_mehrzahl/README.md`): Eins oder viele?, Mehrzahl hören und wählen, Mehrzahl bauen,
 Muster-Häuser, Mehrzahl schreiben, Zählen und sprechen, Muster-Forscher. Tests: `./test.sh w2_mehrzahl --shots --webkit`.
 
