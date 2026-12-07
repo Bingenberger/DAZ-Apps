@@ -94,6 +94,7 @@ Diese Datei wird aus den Dateiköpfen erzeugt: `python3 tools/kern_abgleich.py`.
 | `tests/e2e_w3.js` | E2E-Test der Verben-Werkstatt W3: node tests/e2e_w3.js [--shots] [--webkit] |
 | `tests/e2e_w4.js` | E2E-Test der Präpositionen-Werkstatt W4: node tests/e2e_w4.js [--shots] [--webkit] |
 | `tests/e2e_w5.js` | E2E-Test der Satzbau-Werkstatt W5: node tests/e2e_w5.js [--shots] [--webkit] |
+| `tests/e2e_w7.js` | E2E-Test der Adjektiv-Werkstatt W7: node tests/e2e_w7.js [--shots] [--webkit] |
 | `tests/e2e_w8.js` | E2E-Test der Lese-Werkstatt W8: node tests/e2e_w8.js [--shots] [--webkit] |
 | `tests/e2e_z0_demo.js` | E2E-Test der Demo-App z0 (Hör genau, Der/die/das, Merkwort): node tests/e2e_z0_demo.js [--shots] [--webkit] |
 | `tests/grammatik.test.js` | Tests des Grammatik-Moduls (DAZ-LERNAPPS.md T3.2, T13.2): node tests/grammatik.test.js |

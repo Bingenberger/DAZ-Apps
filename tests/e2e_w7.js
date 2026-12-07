@@ -1,4 +1,4 @@
-/* DaZ: neu – E2E-Test der Adjektiv-Werkstatt W7: node tests/e2e_w4.js [--shots] [--webkit]
+/* DaZ: neu – E2E-Test der Adjektiv-Werkstatt W7: node tests/e2e_w7.js [--shots] [--webkit]
    Geprüft: file://, keine Netzzugriffe, nachgebildete Sprachausgabe; je Übung und Stufe eine Runde N1 (Stufen 1–3) und N2
    (richtig / falsch / Hilfe 1 / Hilfe 2, Rest richtig; Codes aus Anhang 1); Malen färbt das Bild; Wer ist größer? (Bildgrößen);
    Rätsel für Partner zu zweit; Nichtleser mit / ohne Stimme; Layout in vier Formaten (mit --shots); Dateigröße. */
