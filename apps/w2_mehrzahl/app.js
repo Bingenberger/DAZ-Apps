@@ -50,7 +50,7 @@
     for (let i = 0; i < n; i++) box.append(LA.symbol(W(id).bild, ''));
     return box;
   }
-  const hoerKnopf = say => LA.iconBtn('speaker', t('btn.nochmal'), () => sprich(say), 'speak w2-hoer');
+  const hoerKnopf = say => { const b = h('button', { type: 'button', class: 'btn w2-hoer', 'aria-label': t('btn.nochmal'), onclick: () => sprich(say) }); b.innerHTML = LA.icon('speaker'); return b; };
   /** Auswahlknöpfe; inhalt(c) baut den Knopf. Nichtleser (sprich gesetzt): erster Tipp spricht und markiert, zweiter Tipp wählt. */
   function knoepfe(entry, choices, submit, inhalt, opts) {
     const grid = h('div', { class: 'w2-wahl n' + choices.length + (opts && opts.cls ? ' ' + opts.cls : '') });
@@ -139,13 +139,15 @@
   };
 
   /* ---------- 3 Mehrzahl bauen: Wortkarte + Endungskarte (+ Umlautpunkte ab S4) ---------- */
+  /** Hilfe 1: Haus des Worts; keine Endung und Ausnahme-Muster (Busse) eigens. */
+  const hausHinweis = id => { const hs = W2.haus(id); return hs === null ? t('h1.einzahl', { einzahl: label(id) }) : hs === '0' ? t('h1.bauen.0') : t('h1.bauen', { dach: DACH[hs] }); };
   const endKarte = en => en ? '-' + en : t('endung.keine');
   const bauen = {
     make(id, level) {
       const loesung = plDie(id);
       return { key: 'bauen:' + id, kind: 'bauen', answerType: 'component', wide: true, level, prompt: t(level >= 4 ? 'p.bauen.um' : 'p.bauen'), say: label(id), spoken: t(level >= 4 ? 'p.bauen.um' : 'p.bauen') + ' ' + label(id),
         solution: { endung: W2.endung(id), umlaut: W2.mitUmlaut(id) }, loesung, data: { id, endungen: W2.ENDUNGEN_STUFE[level].slice(), umlaut: level >= 4 }, meta: { competence: 'bilden' },
-        hints: hinweise(t('h1.bauen', { dach: DACH[W2.haus(id)] }), loesung) };
+        hints: hinweise(hausHinweis(id), loesung) };
     },
     check(task, a) { return W2.pruefeForm(W2.bau(task.data.id, a && a.endung, a && a.umlaut), task.data.id); },
     praise: task => t('ok.pl', { loesung: task.loesung }),
@@ -154,9 +156,9 @@
       const id = task.data.id;
       cur.vorschau = h('span', { class: 'w2-vorschau', text: W(id).wort });
       stage.append(h('div', { class: 'w2-paar' },
-        h('div', { class: 'w2-eins' }, bilder(id, 1), h('div', { class: 'w2-zeile' }, h('span', { class: 'art-' + W(id).genus, text: LA.grammatik.artikel(W(id).genus, 'nom', 'best') + ' ' }), silben(W(id).silben, ctx))),
+        h('div', { class: 'w2-eins' }, bilder(id, 1), h('div', { class: 'w2-zeile' }, h('span', { class: 'art-' + W(id).genus, text: LA.grammatik.artikel(W(id).genus, 'nom', 'best') }), silben(W(id).silben, ctx))),
         h('span', { class: 'w2-pfeil', 'aria-hidden': 'true', text: '→' }),
-        h('div', { class: 'w2-viele' }, bilder(id, 3), h('div', { class: 'w2-zeile' }, h('span', { class: 'art-pl', text: 'die ' }), cur.vorschau))));
+        h('div', { class: 'w2-viele' }, bilder(id, 3), h('div', { class: 'w2-zeile' }, h('span', { class: 'art-pl', text: 'die' }), cur.vorschau))));
       if (!autoSpricht()) sprich(label(id));
     },
     input(entry, task, submit) {
@@ -206,7 +208,7 @@
     render(stage, task, ctx) {
       rahmen(stage, task);
       const e = W(task.data.id);
-      stage.append(h('div', { class: 'w2-bildbox' }, bilder(task.data.id, 3), h('div', { class: 'w2-zeile' }, h('span', { class: 'art-pl', text: 'die ' }), silben(e.plSilben || [e.plural], ctx))));
+      stage.append(h('div', { class: 'w2-bildbox' }, bilder(task.data.id, 3), h('div', { class: 'w2-zeile' }, h('span', { class: 'art-pl', text: 'die' }), silben(e.plSilben || [e.plural], ctx))));
     },
     input(entry, task, submit) {
       const e = W(task.data.id), chip = h('div', { class: 'w2-chip', 'aria-label': plDie(task.data.id) }, bilder(task.data.id, 2), h('span', { text: e.plural }));
@@ -237,11 +239,11 @@
     make(id, level) {
       const loesung = plDie(id);
       return { key: 'schreiben:' + id, kind: 'schreiben', answerType: 'component', wide: true, level, prompt: t('p.schreiben'), say: label(id), spoken: t('p.schreiben') + ' ' + label(id),
-        solution: W(id).plural, loesung, data: { id }, meta: { competence: 'bilden' }, hints: hinweise(t('h1.bauen', { dach: DACH[W2.haus(id)] || '' }).replace(' ()', ''), loesung) };
+        solution: W(id).plural, loesung, data: { id }, meta: { competence: 'bilden' }, hints: hinweise(hausHinweis(id), loesung) };
     },
     check(task, a) { return W2.pruefeForm(a, task.data.id); },
     praise: task => t('ok.pl', { loesung: task.loesung }),
-    render(stage, task, ctx) { bauen.render(stage, task, ctx); cur.vorschau.textContent = '?'; },
+    render(stage, task, ctx) { bauen.render(stage, task, ctx); cur.vorschau.textContent = '?'; stage.querySelector('.w2-paar').classList.add('is-schreiben'); },
     input(entry, task, submit) {
       const box = h('div', { class: 'w2-tasten' });
       cur.kb = new LA.Keyboard(box, { layout: 'abc', ersterGross: true, maxLen: W(task.data.id).plural.length + 6, onOk: tx => { if (tx) { cur.vorschau.textContent = tx; submit(tx); } } });

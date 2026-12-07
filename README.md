@@ -80,6 +80,9 @@ Tests: `./test.sh k6_kleidung --shots --webkit`.
 
 ## Stand Auftrag 8 (2026-12-05)
 
+Werkstatt **W2 Mehrzahl-Werkstatt** (`dist/w2_mehrzahl.html`, siehe `apps/w2_mehrzahl/README.md`): Eins oder viele?, Mehrzahl hören und wählen, Mehrzahl bauen,
+Muster-Häuser, Mehrzahl schreiben, Zählen und sprechen, Muster-Forscher. Tests: `./test.sh w2_mehrzahl --shots --webkit`.
+
 Werkstatt **W3 Verben-Werkstatt** (`dist/w3_verben.html`, siehe `apps/w3_verben/README.md`): Was tut sie?, Tu es! (Pantomime zu zweit), Ich, du, er
 (Personen-Kärtchen + Stamm + Endung), Verb im Satz, trennbare Verben, Modalverben, Perfekt (*hat/ist* + Partizip), Verb-Forscher – 9 Stufen, N1: Stufen 1–2.
 Tests: `./test.sh w3_verben --shots --webkit`.

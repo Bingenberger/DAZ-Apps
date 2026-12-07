@@ -8,12 +8,13 @@
 .w2-pick .w2-bilder img { width: 72px; height: 72px; }
 .w2-pick .w2-bilder.n3 img { width: 52px; height: 52px; }
 .w2-wort { font-size: 1.9rem; font-weight: 700; }
-.w2-zeile { display: flex; align-items: baseline; justify-content: center; gap: .1rem; font-size: 1.9rem; font-weight: 700; }
+.w2-zeile { display: flex; align-items: baseline; justify-content: center; gap: .35em; font-size: 1.9rem; font-weight: 700; }
 .w2-satz { font-size: 1.9rem; font-weight: 700; margin: .4rem 0 0; text-align: center; }
 
 /* Hören */
 .w2-hoerbox, .w2-bildbox { display: flex; flex-direction: column; align-items: center; gap: .5rem; margin: auto; }
-.w2-hoerbox .w2-hoer { width: 5.5rem; height: 5.5rem; }
+.w2-hoer { width: 6.5rem; height: 6.5rem; border-radius: 50%; padding: 0; display: inline-flex; align-items: center; justify-content: center; }
+.w2-hoer svg { width: 3rem; height: 3rem; }
 .w2-wahl { display: grid; grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr)); gap: .7rem; width: 100%; max-width: 46rem; margin: 0 auto; }
 .w2-wahl.n2 { --n: 2; } .w2-wahl.n3 { --n: 3; } .w2-wahl.n4 { --n: 4; }
 .w2-wahl.is-bilder.n4 { --n: 2; max-width: 32rem; }
@@ -54,7 +55,8 @@
 @media (prefers-reduced-motion: reduce) { .w2-haus.is-blink, .w2-umlaut.is-blink { animation: none; box-shadow: 0 0 0 6px #ffe9a8; } }
 
 /* Schreiben */
-.w2-tasten { width: 100%; display: flex; justify-content: center; }
+.w2-tasten { display: flex; flex-direction: column; align-items: center; width: 100%; }
+.round.is-wide .entry > .w2-tasten { flex: 1 1 100%; max-width: 46rem; }
 
 /* Forscher */
 .w2-fbox { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; margin: auto; }
@@ -65,3 +67,23 @@
 
 /* breites Layout */
 .round.is-wide .entry > .w2-wahl, .round.is-wide .entry > .w2-endungen, .round.is-wide .entry > .w2-haeuser, .round.is-wide .entry > .w2-chippool { flex: 1 1 100%; }
+@media (orientation: landscape) {
+  .round.is-wide[data-kind="haeuser"] { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); grid-template-rows: auto minmax(0, 1fr); grid-template-areas: "p p" "w e"; }
+  .round.is-wide[data-kind="haeuser"] .entry { align-content: center; }
+}
+/* Schreiben: im Querformat Aufgabe links, Tastatur rechts (wie W3 „tippen“); im Hochformat Einzahl und Mehrzahl in einer Zeile mit kleinen Bildern */
+@media (orientation: landscape) {
+  .round.is-wide[data-kind="schreiben"] { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); grid-template-rows: auto minmax(0, 1fr); grid-template-areas: "p p" "w e"; }
+  .round.is-wide[data-kind="schreiben"] .entry { align-content: center; }
+  .w2-paar.is-schreiben { flex-direction: column; gap: .4rem; }
+  .w2-paar.is-schreiben .w2-pfeil { transform: rotate(90deg); line-height: 1; }
+  .w2-paar.is-schreiben .w2-bilder img { width: min(84px, 11vh); height: min(84px, 11vh); }
+  .w2-paar.is-schreiben .w2-bilder.n3 img { width: min(56px, 8vh); height: min(56px, 8vh); }
+}
+@media (orientation: portrait) {
+  .w2-paar.is-schreiben { gap: .5rem; flex-wrap: nowrap; }
+  .w2-paar.is-schreiben .w2-eins, .w2-paar.is-schreiben .w2-viele { padding: .25rem .5rem; }
+  .w2-paar.is-schreiben .w2-bilder img { width: 56px; height: 56px; }
+  .w2-paar.is-schreiben .w2-bilder.n3 img { width: 40px; height: 40px; }
+  .w2-paar.is-schreiben .w2-zeile, .w2-paar.is-schreiben .w2-wort { font-size: 1.5rem; }
+}

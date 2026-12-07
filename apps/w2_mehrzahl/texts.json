@@ -43,5 +43,7 @@
   "res.2": "Gut gemacht!",
   "res.1": "Du hast schon viel geschafft.",
   "res.0": "Üb noch einmal. Du schaffst das.",
-  "btn.nochmal": "Hör noch einmal."
+  "btn.nochmal": "Hör noch einmal.",
+  "h1.bauen.0": "Das Wort wohnt im Haus ohne Endung. Brauchst du die Punkte?",
+  "h1.einzahl": "Ein Ding heißt: {einzahl}. Hör genau hin."
 }
