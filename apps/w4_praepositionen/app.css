@@ -1,0 +1,92 @@
+/* DaZ: neu – Präpositionen-Werkstatt W4 */
+/* Szene: Wand oben, Boden unten (Boden bei 82 %), Möbel und Dinge in Prozent */
+.w4-szene, .w4-sz .sz-flaeche { position: relative; width: 100%; aspect-ratio: 4 / 3; background: linear-gradient(#f3efe6 0 82%, #e3d6bf 82%); border: 2px solid #d9d2c3; border-radius: 16px; overflow: hidden; box-sizing: border-box; }
+.w4-moebel, .w4-ding { position: absolute; display: block; pointer-events: none; }
+.w4-moebel img { position: absolute; max-width: none; display: block; }
+.w4-ding img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.w4-szene.is-wohin .w4-ding { opacity: .55; outline: 3px dashed #5b3f8c; outline-offset: 2px; border-radius: 10px; }
+.w4-szene.is-klein { border-radius: 10px; }
+
+/* Ablagen (Szene zum Ziehen) */
+.w4-sz { margin: 0 auto; }
+.round[data-kind="legen"] .w4-sz { width: min(100%, calc((100vh - 33rem) * 4 / 3)); }
+.round[data-kind="plan"] .w4-sz { width: min(100%, calc((100vh - 42rem) * 4 / 3)); }
+.w4-vs .w4-sz { width: min(100%, calc((100vh - 22rem) * 4 / 3)); }
+.round[data-kind="legen"] .w4-satz { font-size: 1.45rem; }
+.w4-bildbox .w4-szene { width: min(100%, calc((100vh - 34rem) * 4 / 3)); }
+.round.is-wide .entry > .w4-sz, .round.is-wide .entry > .w4-wahl, .round.is-wide .entry > .w4-reihen { flex: 0 1 auto; }
+.round.is-wide .entry > .w4-wahl, .round.is-wide .entry > .w4-reihen { flex-basis: 100%; }
+.w4-sz .sz-ort { min-width: 0; min-height: 0; padding: 0; border: 2px dashed rgba(91, 63, 140, .45); border-radius: 50%; background: rgba(255, 255, 255, .25); align-content: center; }
+.w4-sz .sz-ort .sz-ding { width: 100%; height: 100%; border: none; background: transparent; padding: 0; }
+.w4-sz .sz-ort:has(.sz-ding) { border-color: transparent; background: transparent; }
+.w4-sz .sz-ort.dz-over, .w4-sz .sz-ort.is-target, .w4-sz .sz-ort.is-highlight { border-color: var(--accent-d, #5b3f8c); border-style: solid; background: rgba(255, 255, 255, .55); }
+.w4-sz .sz-vorrat { min-height: 72px; }
+.w4-sz .sz-vorrat .sz-ding { width: 64px; height: 64px; }
+.w4-sz.is-locked .sz-ort { border-color: transparent; }
+
+/* Satz, Hören */
+.w4-satz { font-size: 1.7rem; font-weight: 700; margin: .3rem 0 0; text-align: center; }
+.w4-hoerbox, .w4-bildbox { display: flex; flex-direction: column; align-items: center; gap: .5rem; margin: 0 auto; width: 100%; }
+.w4-hoerbox.is-zeile { flex-direction: row; justify-content: center; flex-wrap: wrap; }
+.w4-hoer { width: 5.5rem; height: 5.5rem; border-radius: 50%; padding: 0; display: inline-flex; align-items: center; justify-content: center; flex: none; }
+.w4-hoer svg { width: 2.6rem; height: 2.6rem; }
+.w4-hoerbox.is-zeile .w4-hoer { width: 4rem; height: 4rem; }
+.w4-hoerbox.is-zeile .w4-hoer svg { width: 2rem; height: 2rem; }
+
+/* Auswahl */
+.w4-wahl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .7rem; width: 100%; max-width: 50rem; margin: 0 auto; }
+.w4-pick { min-height: 4.2rem; display: flex; align-items: center; justify-content: center; padding: .35rem; }
+.w4-pick[hidden] { display: none; }
+.w4-pick.is-ok, .w4-pick.is-solution { box-shadow: 0 0 0 5px #cfead7; border-color: #2f8a4a; }
+.w4-karte { font-size: 1.45rem; font-weight: 700; }
+.w4-wahl.is-karten { grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); }
+
+/* Präposition + Artikel */
+.w4-reihen { display: flex; flex-direction: column; gap: .6rem; align-items: center; }
+.w4-reihe { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: center; }
+.w4-wort { min-width: 5.5rem; min-height: 3.4rem; font-size: 1.45rem; font-weight: 700; }
+.w4-wort.is-gewaehlt { box-shadow: 0 0 0 4px #cfe3f6; border-color: #2f6fb5; }
+.w4-wort.is-solution { box-shadow: 0 0 0 5px #cfead7; border-color: #2f8a4a; }
+.w4-wort[hidden] { display: none; }
+
+/* Zimmer nach Plan */
+.w4-plan { margin: 0 auto; padding-left: 1.6rem; font-size: 1.35rem; font-weight: 600; line-height: 1.5; max-width: 34rem; }
+
+/* Versteckspiel */
+.w4-vs { display: flex; flex-direction: column; gap: .5rem; align-items: center; }
+.w4-vs .free-hint { margin: 0; }
+.w4-ruf { font-size: 1.4rem; font-weight: 700; text-align: center; margin: 0; }
+.w4-vs-platz { width: 100%; max-width: 44rem; display: flex; flex-direction: column; gap: .7rem; align-items: center; }
+.w4-vs-platz .w4-szene { max-width: 32rem; }
+.w4-fragen { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: .5rem; width: 100%; }
+.w4-frage { font-size: 1.1rem; min-height: 3.2rem; }
+.w4-frage.is-nein { opacity: .45; text-decoration: line-through; }
+
+/* Querformat: Aufgabe links, Antwort rechts (wie W2/W3) */
+@media (orientation: landscape) {
+  .round.is-wide[data-kind="legen"], .round.is-wide[data-kind="plan"], .round.is-wide[data-kind="sagen"], .round.is-wide[data-kind="wowohin"] {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); grid-template-rows: auto minmax(0, 1fr); grid-template-areas: "p p" "w e"; }
+  .round.is-wide[data-kind="sagen"], .round.is-wide[data-kind="wowohin"] { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); }
+  .round.is-wide[data-kind] .entry { align-content: center; }
+  .w4-hoerbox.is-zeile { flex-direction: column; }
+  .round[data-kind="legen"] .w4-sz { width: min(100%, calc((100vh - 17rem) * 4 / 3)); }
+  .round[data-kind="plan"] .w4-sz { width: min(100%, calc((100vh - 20rem) * 4 / 3)); }
+  .round.is-wide[data-kind="plan"] { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.5fr); }
+  .w4-bildbox .w4-szene { width: min(100%, calc((100vh - 25rem) * 4 / 3)); }
+  .round[data-kind="sagen"] .w4-satz, .round[data-kind="wowohin"] .w4-satz { font-size: 1.5rem; }
+  .w4-plan { font-size: 1.1rem; padding-left: 1.3rem; line-height: 1.4; }
+  .round[data-kind="wo"] .w4-szene.is-klein { width: min(100%, calc((100vh - 22rem) * 4 / 3), calc(23vh * 4 / 3)); margin: 0 auto; }
+  .round[data-kind="wo"] .w4-hoer { width: 4.2rem; height: 4.2rem; }
+  .round[data-kind="wo"] .w4-hoer svg { width: 2rem; height: 2rem; }
+  .w4-vs-platz { flex-direction: row; align-items: center; max-width: none; }
+  .w4-vs-platz .w4-szene { width: min(58%, calc((100vh - 15rem) * 4 / 3)); flex: none; }
+  .w4-fragen { grid-template-columns: 1fr; flex: 1; gap: .35rem; }
+  .w4-frage { min-height: 2.6rem; font-size: 1rem; padding: .3rem .6rem; }
+}
+
+/* Startseite mit vier Übungen und drei Stufen: passt auf 1366×768 */
+@media (max-height: 800px) { .home:not(.is-many) .home-pick { padding: .85rem 1.2rem; gap: .8rem; } }
+/* Versteckspiel: kleiner Knopf, Szene im Querformat kleiner */
+.w4-vs-knopf .btn { display: inline-flex; flex-direction: row; align-items: center; gap: .5rem; min-height: 3.2rem; }
+.w4-vs-knopf .btn svg { width: 1.6rem; height: 1.6rem; }
+@media (orientation: landscape) { .w4-vs .w4-sz { width: min(100%, calc((100vh - 25rem) * 4 / 3)); } }

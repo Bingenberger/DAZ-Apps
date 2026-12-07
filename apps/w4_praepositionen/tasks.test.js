@@ -62,6 +62,7 @@ test('Andockpunkte eindeutig: je Szene überlappen sich keine zwei Plätze um me
     for (let i = 0; i < pl.length; i++) for (let j = i + 1; j < pl.length; j++) assert.ok(flaeche(pl[i], pl[j]) <= 0.25 * Math.min(pl[i].w * pl[i].h, pl[j].w * pl[j].h), orte + ': ' + pl[i].id + '/' + pl[j].id);
     assert.strictEqual(new Set(pl.map(p => p.id)).size, pl.length);
   }
+  for (const o of Object.keys(W4.ORTE)) assert.strictEqual(W4.ORTE[o].praep.includes('hinter'), ['bett', 'sofa', 'schrank'].includes(o), o + ': hinter nur bei geschlossenen Möbeln');
   const zw = W4.plaetze(W4.szene(['tisch', 'stuhl']));
   assert.ok(zw.some(p => p.praep === 'zwischen' && p.ort === 'tisch' && p.ort2 === 'stuhl'));
 });
