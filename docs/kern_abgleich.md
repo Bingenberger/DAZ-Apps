@@ -52,6 +52,8 @@ Diese Datei wird aus den Dateiköpfen erzeugt: `python3 tools/kern_abgleich.py`.
 
 | Datei | Zweck |
 |---|---|
+| `core/components/dialog.css` | Bildergespräch |
+| `core/components/dialog.js` | Bildergespräch (DAZ-LERNAPPS.md B3 W10, D3.11, T4): zwei Figuren (BildWort) mit Sprechblasen, „du“ links, Gegenüber rechts. |
 | `core/components/dropzones.css` | Ziehen und Ablegen |
 | `core/components/dropzones.js` | Ziehen und Ablegen mit Antippen- und Tastatur-Alternative (DAZ-LERNAPPS.md T4, Grundsatz „Ziehen ist nie die einzige Bedienung“). |
 | `core/components/keyboard.css` | Bildschirmtastatur |
@@ -90,6 +92,7 @@ Diese Datei wird aus den Dateiköpfen erzeugt: `python3 tools/kern_abgleich.py`.
 | `tests/e2e_komponenten.js` | E2E-Tests der DaZ-Komponenten auf der Testseite tests/lib/komponenten.html: node tests/e2e_komponenten.js [--shots] [--webkit] |
 | `tests/e2e_regal.js` | E2E-Test des DaZ-Regals (dist/index.html): Niveauwahl N1/N2, Bereiche Themen/Sprache, ausgegraute Apps, Lehrkraft-Tabelle ohne Heftspalte, |
 | `tests/e2e_w1.js` | E2E-Test der Artikel-Werkstatt W1: node tests/e2e_w1.js [--shots] [--webkit] |
+| `tests/e2e_w10.js` | E2E-Test der Werkstatt W10 Sprechen im Alltag: node tests/e2e_w10.js [--shots] [--webkit] |
 | `tests/e2e_w2.js` | E2E-Test der Mehrzahl-Werkstatt W2: node tests/e2e_w2.js [--shots] [--webkit] |
 | `tests/e2e_w3.js` | E2E-Test der Verben-Werkstatt W3: node tests/e2e_w3.js [--shots] [--webkit] |
 | `tests/e2e_w4.js` | E2E-Test der Präpositionen-Werkstatt W4: node tests/e2e_w4.js [--shots] [--webkit] |

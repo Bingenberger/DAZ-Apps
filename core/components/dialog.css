@@ -1,0 +1,14 @@
+/* DaZ: neu – Bildergespräch */
+.dl { display: flex; flex-direction: column; gap: .45rem; width: 100%; max-width: 40rem; }
+.dl-zeile { display: flex; align-items: flex-end; gap: .5rem; }
+.dl-zeile.is-rechts { flex-direction: row-reverse; }
+.dl-figur { flex: none; width: 56px; height: 56px; border-radius: 50%; background: #fff; border: 2px solid #d9dde0; display: inline-flex; align-items: center; justify-content: center; overflow: hidden; }
+.dl-figur img { width: 48px; height: 48px; object-fit: contain; }
+.dl-blase { position: relative; font: inherit; font-size: 1.35rem; font-weight: 600; text-align: left; color: var(--ink, #2f3437); min-height: 48px; max-width: 80%;
+  padding: .45rem .8rem; border-radius: 18px; border: 2px solid #c9cfd3; background: #fff; cursor: pointer; }
+.dl-zeile.is-links .dl-blase { border-bottom-left-radius: 4px; background: #eef5fc; border-color: #b9d3ee; }
+.dl-zeile.is-rechts .dl-blase { border-bottom-right-radius: 4px; background: #fff8e6; border-color: #ecd9a4; }
+.dl-zeile.is-luecke .dl-blase { border-style: dashed; color: #8a9399; min-width: 6rem; text-align: center; }
+.dl-zeile.is-aktiv .dl-blase { box-shadow: 0 0 0 4px #ffe27a; }
+.dl-zeile.is-ok .dl-blase { box-shadow: 0 0 0 4px #cfead7; border-color: #2f8a4a; }
+.dl-blase:focus-visible { outline: 3px solid var(--accent-d, #5b3f8c); outline-offset: 2px; }

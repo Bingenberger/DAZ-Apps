@@ -1,0 +1,274 @@
+{
+ "index": true,
+ "id": "w10",
+ "file": "w10_sprechen.html",
+ "title": "Sprechen im Alltag",
+ "subtitle": "Was sagst du? · Gespräche · höflich fragen · Rollenspiel",
+ "klassen": [
+  1,
+  2,
+  3,
+  4
+ ],
+ "regal": "sprache",
+ "bereich": "Sprechen und Zuhören · Redemittel für Schule und Alltag",
+ "components": [
+  "dialog"
+ ],
+ "woerter": [
+  "ampel",
+  "angst",
+  "apfel",
+  "arzt",
+  "baeckerei",
+  "ball",
+  "bauchschmerzen",
+  "brot",
+  "buch",
+  "bus",
+  "entschuldigen",
+  "fenster",
+  "frau",
+  "freund",
+  "freundin",
+  "fussball",
+  "geburtstag",
+  "haltestelle",
+  "hausaufgabe",
+  "heft",
+  "helfen",
+  "kind",
+  "kleber",
+  "kopf",
+  "lehrerin",
+  "lineal",
+  "mann",
+  "melden",
+  "mutter",
+  "ohr",
+  "oma",
+  "pflaster",
+  "polizei",
+  "radiergummi",
+  "rutsche",
+  "schaukel",
+  "schere",
+  "schule",
+  "schulhof",
+  "sekretariat",
+  "spielplatz",
+  "spitzer",
+  "stift",
+  "stolz",
+  "streiten",
+  "stuhl",
+  "supermarkt",
+  "toilette",
+  "traurig",
+  "turnschuh",
+  "uhr",
+  "vater",
+  "verstecken",
+  "wasser",
+  "wuerfel",
+  "wuetend"
+ ],
+ "modes": [
+  {
+   "id": "sagen",
+   "title": "Was sagst du?",
+   "icon": "sprechen",
+   "profiles": [
+    "F",
+    "S"
+   ],
+   "nichtleser": "stimme",
+   "levels": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "rp": "P"
+  },
+  {
+   "id": "ordnen",
+   "title": "Gespräch ordnen",
+   "icon": "lesen",
+   "profiles": [
+    "F",
+    "S"
+   ],
+   "nichtleser": false,
+   "levels": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "rp": "R"
+  },
+  {
+   "id": "luecke",
+   "title": "Lücke im Gespräch",
+   "icon": "lesen",
+   "profiles": [
+    "F",
+    "S"
+   ],
+   "nichtleser": false,
+   "levels": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "rp": "R"
+  },
+  {
+   "id": "hoeflich",
+   "title": "Höflich oder nicht?",
+   "icon": "zeigen",
+   "profiles": [
+    "S"
+   ],
+   "nichtleser": false,
+   "levels": [
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "rp": "R"
+  },
+  {
+   "id": "nachfragen",
+   "title": "Ich verstehe nicht",
+   "icon": "hoeren",
+   "profiles": [
+    "F",
+    "S"
+   ],
+   "nichtleser": false,
+   "levels": [
+    2
+   ],
+   "rp": "P"
+  },
+  {
+   "id": "rollenspiel",
+   "title": "Rollenspiel (zu zweit)",
+   "icon": "partner",
+   "profiles": [
+    "F",
+    "S"
+   ],
+   "nichtleser": false,
+   "levels": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "free": true,
+   "partner": true,
+   "rp": "P"
+  }
+ ],
+ "levels": [
+  {
+   "id": 1,
+   "title": "Toilette, Durst, Hilfe, krank"
+  },
+  {
+   "id": 2,
+   "title": "Ausleihen und Fragen im Unterricht"
+  },
+  {
+   "id": 3,
+   "title": "Spielen und Pause"
+  },
+  {
+   "id": 4,
+   "title": "Gefühle und Streit lösen"
+  },
+  {
+   "id": 5,
+   "title": "Einkaufen und Weg",
+   "profiles": [
+    "S"
+   ]
+  },
+  {
+   "id": 6,
+   "title": "Telefon und Termine",
+   "profiles": [
+    "S"
+   ]
+  }
+ ],
+ "settings": {
+  "aufnahme": false
+ },
+ "settingsInfo": {
+  "aufnahme": {
+   "label": "Aufnahme: Kinder sprechen Sätze und Rollenspiele selbst auf (bleibt auf dem Gerät)"
+  }
+ },
+ "errorCodes": {
+  "SITUATION": "Redemittel passt nicht zur Situation (oder Gespräch falsch geordnet)",
+  "HOEFLICH": "unhöfliche Variante gewählt"
+ },
+ "competences": [
+  {
+   "id": "redemittel",
+   "title": "Passende Redemittel wählen",
+   "modes": [
+    "sagen",
+    "luecke"
+   ],
+   "weiter": [
+    "w5"
+   ]
+  },
+  {
+   "id": "gespraech",
+   "title": "Gesprächsabläufe verstehen",
+   "modes": [
+    "ordnen"
+   ],
+   "weiter": [
+    "w8"
+   ]
+  },
+  {
+   "id": "hoeflich",
+   "title": "Höflich bitten und fragen",
+   "modes": [
+    "hoeflich"
+   ],
+   "weiter": [
+    "w5"
+   ]
+  },
+  {
+   "id": "nachfragen",
+   "title": "Nachfragen, wenn man etwas nicht versteht",
+   "modes": [
+    "nachfragen"
+   ],
+   "weiter": [
+    "k0"
+   ]
+  }
+ ]
+}

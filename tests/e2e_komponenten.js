@@ -359,6 +359,54 @@ async function leseansicht(page) {
   eq(await page.locator('.rd').count(), 0, 'destroy');
 }
 
+async function gespraech(page) {
+  section('Bildergespräch');
+  const neu = o => page.evaluate(o => {
+    LA.speech.init(); window.spoken = [];
+    const app = document.getElementById('app'); app.replaceChildren();
+    window.zeilen = [];
+    window.dl = new LA.Dialog(app, Object.assign({ figuren: { du: { bild: 'kind', name: 'Du' }, p: { bild: 'lehrkraft', name: 'Lehrerin' } },
+      zeilen: [{ wer: 'du', text: 'Darf ich bitte auf die Toilette gehen?' }, { wer: 'p', text: 'Ja, die Toilette ist im Flur.' }, { wer: 'du', text: null }],
+      onZeile: i => zeilen.push(i) }, o));
+  }, o || {});
+  await neu();
+  eq(await page.locator('.dl-zeile').count(), 3, 'drei Sprechblasen');
+  eq(await page.locator('.dl-zeile').evaluateAll(z => z.map(e => e.dataset.wer)), ['du', 'p', 'du'], 'Sprecher je Zeile');
+  ok(await page.locator('.dl-zeile').nth(0).evaluate(e => e.classList.contains('is-links')) && await page.locator('.dl-zeile').nth(1).evaluate(e => e.classList.contains('is-rechts')), 'du links, Gegenüber rechts');
+  eq(await page.locator('.dl-zeile .dl-figur img').count(), 3, 'jede Zeile mit Figurenbild');
+  eq(await page.locator('.dl-zeile').nth(0).locator('.dl-figur').getAttribute('aria-label'), 'Du', 'Figur benannt');
+  ok(await page.locator('.dl-zeile').nth(2).evaluate(e => e.classList.contains('is-luecke')), 'Zeile ohne Text ist eine Lücke');
+  eq((await page.locator('.dl-zeile').nth(2).locator('.dl-blase').innerText()).trim(), '…', 'Lücke zeigt …');
+  await page.locator('.dl-zeile').nth(1).locator('.dl-blase').click();
+  eq(await page.evaluate(() => [window.spoken.slice(-1)[0], zeilen.slice(-1)[0]]), ['Ja, die Toilette ist im Flur.', 1], 'Blase antippen liest sie vor, onZeile(1)');
+  await page.evaluate(() => dl.setText(2, 'Danke!'));
+  ok(!(await page.locator('.dl-zeile').nth(2).evaluate(e => e.classList.contains('is-luecke'))), 'setText füllt die Lücke');
+  eq(await page.locator('.dl-zeile').nth(2).locator('.dl-blase').innerText(), 'Danke!', 'Text in der Blase');
+  // Vorlesen Zeile für Zeile mit Hervorhebung
+  await page.evaluate(() => { window.spoken = []; window.fertig = 0; dl.vorlesen(0, () => fertig++); });
+  ok(await page.locator('.dl-zeile').nth(0).evaluate(e => e.classList.contains('is-aktiv')), 'erste Zeile hervorgehoben');
+  await page.evaluate(() => window.endeSprechen());
+  ok(await page.locator('.dl-zeile').nth(1).evaluate(e => e.classList.contains('is-aktiv')), 'dann die zweite');
+  await page.evaluate(() => { window.endeSprechen(); window.endeSprechen(); });
+  eq(await page.evaluate(() => [window.spoken.length, window.fertig]), [3, 1], 'alle drei Zeilen, dann onend');
+  eq(await page.locator('.dl-zeile.is-aktiv').count(), 0, 'am Ende keine Hervorhebung');
+  await page.evaluate(() => { dl.setText(2, null); window.spoken = []; dl.vorlesen(0); window.endeSprechen(); window.endeSprechen(); });
+  eq(await page.evaluate(() => window.spoken), ['Darf ich bitte auf die Toilette gehen?', 'Ja, die Toilette ist im Flur.'], 'Lücke wird übersprungen');
+  await page.evaluate(() => dl.stop());
+  // aufbauen (Gespräch ordnen): add, truncate, aktiv
+  await neu({ zeilen: [] });
+  eq(await page.locator('.dl-zeile').count(), 0, 'leeres Gespräch');
+  eq(await page.evaluate(() => [dl.add({ wer: 'p', text: 'Hallo!' }), dl.add({ wer: 'du', text: 'Hallo!' })]), [0, 1], 'add liefert den Index');
+  ok(await page.locator('.dl-zeile').nth(0).evaluate(e => e.classList.contains('is-rechts')), 'neue Zeile auf der Seite des Sprechers');
+  await page.evaluate(() => dl.aktiv(1));
+  eq(await page.locator('.dl-zeile.is-aktiv').evaluate(e => e.dataset.i), '1', 'aktiv(1)');
+  await page.evaluate(() => dl.truncate(1));
+  eq(await page.locator('.dl-zeile').count(), 1, 'truncate(1)');
+  eq(await page.evaluate(() => dl.length), 1, 'length');
+  await page.evaluate(() => dl.destroy());
+  eq(await page.locator('.dl').count(), 0, 'destroy');
+}
+
 main('komponenten', async (browser, name) => {
   for (const [w, h] of [[1024, 768], [768, 1024]]) {
     const ctx = await newContext(browser, { viewport: { width: w, height: h } });
@@ -378,6 +426,7 @@ main('komponenten', async (browser, name) => {
     await tastatur(page);
     for (const layout of ['anlaut', 'abc']) { await page.evaluate(l => { kb.destroy(); const a = document.getElementById('app'); a.replaceChildren(); window.kb = new LA.Keyboard(a, { layout: l, ersterGross: true, onOk() {} }); }, layout); await shot('tastatur_' + layout); }
     await szene(page); await shot('szene');
+    await gespraech(page); await page.evaluate(() => { const a = document.getElementById('app'); a.replaceChildren(); window.dl = new LA.Dialog(a, { figuren: { du: { bild: 'kind', name: 'Du' }, p: { bild: 'lehrkraft', name: 'Lehrerin' } }, zeilen: [{ wer: 'du', text: 'Darf ich bitte auf die Toilette gehen?' }, { wer: 'p', text: 'Ja, die Toilette ist im Flur.' }, { wer: 'du', text: null }] }); dl.aktiv(1); }); await shot('gespraech');
     await leseansicht(page); await page.evaluate(() => { const a = document.getElementById('app'); a.replaceChildren(); window.rd = new LA.Reader(a, { saetze: ['Mira sucht den Kleber.', 'Der Kleber ist nicht auf dem Tisch.'], neu: { sucht: 'suchen' }, silben: 'boegen' }); rd.markStelle([1]); }); await shot('leseansicht');
     await satzstreifen(page); await page.evaluate(() => { ss.destroy(); const a = document.getElementById('app'); a.replaceChildren(); window.ss = new LA.SentenceStrip(a, { karten: [{ text: 'Ali', rolle: 'subj' }, { text: 'spielt', rolle: 'verb' }, { text: 'heute', rolle: 'zeit' }, { text: 'Fußball', rolle: 'obj' }, { text: 'Warum', rolle: 'frage' }, { text: 'weil', rolle: 'konj' }], satzzeichen: '.', ende: true, seed: 1 }); ss.setValue([2, 1, 0]); }); await shot('satzstreifen');
     eq(page.errors, [], 'keine Fehler im Browser');
