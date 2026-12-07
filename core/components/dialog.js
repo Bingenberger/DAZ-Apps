@@ -44,6 +44,7 @@
     sprich(i) {
       const z = this.zeilen[i];
       if (!z) return;
+      this.lauf++; this.aktiv(null);      // DaZ W10: laufendes Vorlesen endet (onend nach cancel() liest nicht weiter)
       if (z.text && LA.speech) LA.speech.speak(z.text);
       if (this.opts.onZeile) this.opts.onZeile(i);
     }

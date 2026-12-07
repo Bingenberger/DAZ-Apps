@@ -13,9 +13,9 @@
   "ok.hoeflich": "Richtig! Das ist höflich: {satz}",
   "p.nachfragen": "Du verstehst etwas nicht. Was sagst du? Tipp auf den Satz.",
   "h1.nachfragen.wort": "Du kennst ein Wort nicht. Frag nach dem Wort.",
-  "h1.nachfragen.leise": "Du hörst es nicht gut. Bitte um lauter.",
-  "h1.nachfragen.schnell": "Es ist zu schnell. Bitte um langsamer.",
-  "h1.nachfragen.gehoert": "Du hast es nicht gehört. Bitte um noch einmal.",
+  "h1.nachfragen.leise": "Du hörst es nicht gut. Sag: Bitte lauter.",
+  "h1.nachfragen.schnell": "Es ist zu schnell. Sag: Bitte langsamer.",
+  "h1.nachfragen.gehoert": "Du hast es nicht gehört. Sag: Bitte noch einmal.",
   "h1.nachfragen.aufgabe": "Sag, dass du die Aufgabe nicht verstehst.",
   "ok.satz": "Richtig! {satz}",
   "h2": "Richtig ist: {loesung}",
@@ -40,5 +40,6 @@
   "res.2": "Gut gemacht!",
   "res.1": "Du hast schon viel geschafft.",
   "res.0": "Üb noch einmal. Du schaffst das.",
-  "h2.ordnen": "Schau: So geht das Gespräch."
+  "h2.ordnen": "Schau: So geht das Gespräch.",
+  "partner": "Du sprichst mit: {name}"
 }

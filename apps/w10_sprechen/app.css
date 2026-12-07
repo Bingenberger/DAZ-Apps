@@ -70,3 +70,8 @@
   .round.is-wide[data-kind="ordnen"], .round.is-wide[data-kind="luecke"], .round.is-wide[data-kind="nachfragen"] { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); }
   .w10-rs-wahl { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
+
+.w10-partner { display: inline-flex; flex-direction: column; align-items: center; gap: .1rem; }
+.w10-partner-bild img { width: 52px; height: 52px; object-fit: contain; border-radius: 50%; background: #fff8e6; border: 2px solid #ecd9a4; }
+.w10-partner-name { font-size: 1.05rem; font-weight: 700; color: #6b5a2a; }
+@media (orientation: portrait) { .round[data-kind] .w10-partner-bild img { width: 44px; height: 44px; } }

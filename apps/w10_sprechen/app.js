@@ -50,7 +50,9 @@
   let cur = {};
   const rahmen = (stage, task) => { cur = { task, stage }; const rd = stage.closest('.round'); if (rd) rd.dataset.kind = task.kind; };
   /** Situation: Bild, Beschreibung (für Nichtleser nur vorgelesen), Vorlese-Knopf. */
-  const situationsBox = (task, text, klein) => h('div', { class: 'w10-situation' + (klein ? ' is-klein' : '') }, bild(task.data.bild, klein ? '' : 'is-gross'),
+  /** Gegenüber (Bild und Name), damit Anrede (Sie/du) und Person erkennbar sind. */
+  const partnerBox = p => { const name = W10.FIGUREN[p].name; return h('span', { class: 'w10-partner', role: 'img', 'aria-label': t('partner', { name }) }, h('span', { class: 'w10-partner-bild', 'aria-hidden': 'true' }, LA.symbol(W(p).bild, '')), h('span', { class: 'w10-partner-name', 'aria-hidden': 'true', text: name })); };
+  const situationsBox = (task, text, klein, mitPartner) => h('div', { class: 'w10-situation' + (klein ? ' is-klein' : '') }, bild(task.data.bild, klein ? '' : 'is-gross'), mitPartner ? partnerBox(task.data.partner) : null,
     h('div', { class: 'w10-situation-text' }, stimme() ? hoerKnopf(task.say) : null, nichtleser() && stimme() ? null : h('p', { class: 'w10-satz', text })));
   /** Nach „richtig“: Satz in die Lücke, vorlesen; mit Aufnahme ein Knopf zum Selbersprechen. */
   function richtigGesagt(task, i, text) {
@@ -73,7 +75,7 @@
     praise: task => t('ok.satz', { satz: task.loesung }),
     render(stage, task) {
       rahmen(stage, task);
-      stage.append(situationsBox(task, task.say));
+      stage.append(situationsBox(task, task.say, false, true));
       const box = h('div', { class: 'w10-gespraech' }); stage.append(box);
       cur.dl = new LA.Dialog(box, { figuren: figuren(task.data.partner), zeilen: [{ wer: 'du', text: null }] });
     },
@@ -156,7 +158,8 @@
       stage.append(h('div', { class: 'w10-kopf' }, bild(task.data.bild, 'is-mini'), leiste), box);
       cur.dl = new LA.Dialog(box, { figuren: figuren(task.data.partner), zeilen: s.gespraech.map((z, i) => (i === task.data.luecke ? { wer: z.wer, text: null } : z)) });
     },
-    input(entry, task, submit) {
+    input(entry, task, submit, ctx) {
+      if (ctx && ctx.onLeave) { const dl = cur.dl; ctx.onLeave(() => dl.stop()); }      // Gespräch nicht über die nächste Aufgabe weiterlesen
       const i = task.data.luecke;
       cur.k = karten(entry, task.data.choices, submit, { onpick: c => cur.dl.setText(i, c), retry: () => cur.dl.setText(i, null), mark: k => { if (k === 'ok') richtigGesagt(task, i, task.solution); }, solution: tk => cur.dl.setText(i, tk.solution) });
       return cur.k;
@@ -216,6 +219,8 @@
     const level = ctx.level || 1, lp = ctx.lp || 'S';
     const liste = W10.situationen(level, lp).length ? W10.situationen(level, lp) : W10.situationen(1, lp);
     const ruf = h('p', { class: 'w10-ruf', role: 'status' }), platz = h('div', { class: 'w10-rs-platz' });
+    let laufend = () => {};
+    if (ctx.onLeave) ctx.onLeave(() => laufend());      // beim Verlassen nicht weiter vorlesen
     box.classList.add('w10-rs');
     box.append(h('p', { class: 'free-hint', text: t('rs.hinweis') }), ruf, platz);
     const knopfMit = (icon, cls, text, onclick) => { const b = h('button', { type: 'button', class: 'btn ' + cls, onclick }); b.innerHTML = LA.icon(icon); b.append(h('span', { text })); return b; };
@@ -228,15 +233,16 @@
     function spiel(s, getauscht) {
       const rolle = wer => (wer === 'du') !== getauscht ? 'A' : 'B';
       const name = wer => W10.FIGUREN[wer === 'du' ? 'du' : s.partner].name;
-      let i = 0, appLiest = false;
+      let i = 0, appLiest = false, lauf = 0;
+      laufend = () => { appLiest = false; lauf++; };
       const box2 = h('div', { class: 'w10-gespraech' });
       const dl = new LA.Dialog(box2, { figuren: figuren(s.partner), zeilen: s.gespraech });
       const rollen = h('p', { class: 'w10-rollen', text: t('rs.rollen', { a: name(getauscht ? 'p' : 'du'), b: name(getauscht ? 'du' : 'p') }) });
       const wer = h('p', { class: 'w10-wer-jetzt', role: 'status' });
-      const modus = h('label', { class: 'w10-rs-modus' }, h('input', { type: 'checkbox', onchange: ev => { appLiest = ev.target.checked; if (appLiest) lies(); } }), h('span', { text: t('rs.applies') }));
-      const lies = () => sprich(s.gespraech[i].text, { onend: () => { if (appLiest && i < s.gespraech.length - 1) { i++; zeige(); lies(); } else if (appLiest) ende(); } });
-      const weiter = knopfMit('play', 'btn-primary w10-rs-weiter', t('rs.weiter'), () => { if (i < s.gespraech.length - 1) { i++; zeige(); if (appLiest) lies(); } else ende(); });
-      const hoer = knopfMit('speaker', 'w10-rs-hoer', t('rs.hoer'), () => sprich(s.gespraech[i].text));
+      const modus = h('label', { class: 'w10-rs-modus' }, h('input', { type: 'checkbox', onchange: ev => { appLiest = ev.target.checked; if (appLiest) lies(); else lauf++; } }), h('span', { text: t('rs.applies') }));
+      const lies = () => { const mein = ++lauf; sprich(s.gespraech[i].text, { onend: () => { if (mein !== lauf || !appLiest) return; if (i < s.gespraech.length - 1) { i++; zeige(); lies(); } else ende(); } }); };
+      const weiter = knopfMit('play', 'btn-primary w10-rs-weiter', t('rs.weiter'), () => { lauf++; if (i < s.gespraech.length - 1) { i++; zeige(); if (appLiest) lies(); } else ende(); });
+      const hoer = knopfMit('speaker', 'w10-rs-hoer', t('rs.hoer'), () => { if (appLiest) lies(); else { lauf++; sprich(s.gespraech[i].text); } });
       const leiste = h('div', { class: 'w10-leiste' }, stimme() ? hoer : null, weiter);
       const auf = aufnahmeAn() ? LA.recorder.button({ mode: 'rollenspiel', task: 'rollenspiel:' + s.id, q: s.situation, label: t('btn.aufnahme.rs') }) : null;
       function zeige() {
@@ -245,6 +251,7 @@
         wer.textContent = t('rs.jetzt', { kind: rolle(z.wer), name: name(z.wer) });
       }
       function ende() {
+        lauf++;
         dl.aktiv(null);
         if (LA.speech && LA.speech.stop) LA.speech.stop();
         appLiest = false;

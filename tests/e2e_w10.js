@@ -188,6 +188,52 @@ async function run(browser, name) {
   eq(page.errors, [], 'keine Fehler im Browser');
   await ctx.close();
 
+  section('Review: Gegenüber sichtbar bei „Was sagst du?“ und „Höflich oder nicht?“');
+  ctx = await newContext(browser);
+  await ctx.addInitScript(MOCK);
+  page = await newPage(ctx);
+  await amStart(page, '?profil=n2&modus=sagen&stufe=1');
+  t = await task(page);
+  eq(await page.locator('.w10-situation .w10-partner').getAttribute('aria-label'), await page.evaluate(p => 'Du sprichst mit: ' + LA.w10.FIGUREN[p].name, t.data.partner), 'Gegenüber mit Bild und Namen');
+  await amStart(page, '?profil=n2&modus=hoeflich&stufe=2');
+  eq(await page.locator('.w10-situation .w10-partner').count(), 1, 'auch bei Höflich oder nicht?');
+  await ctx.close();
+
+  section('Review: Vorlesen hört auf, wenn die Aufgabe wechselt oder das Rollenspiel verlassen wird (cancel() löst onend aus)');
+  ctx = await newContext(browser);
+  await ctx.addInitScript(() => {
+    window.spoken = []; let offen = [];
+    window.SpeechSynthesisUtterance = function (text) { this.text = text; };
+    window.endeSprechen = () => { const u = offen.shift(); if (u && u.onend) u.onend(); };
+    Object.defineProperty(window, 'speechSynthesis', { value: { getVoices: () => [{ lang: 'de-DE', localService: true, name: 'Deutsch' }],
+      speak: u => { window.spoken.push(u.text); offen.push(u); }, cancel() { const l = offen; offen = []; for (const u of l) if (u.onend) u.onend(); }, addEventListener() {} } });
+  });
+  page = await newPage(ctx);
+  await amStart(page, '?profil=n2&modus=luecke&stufe=4');
+  t = await task(page);
+  const alt = await page.evaluate(id => LA.w10.situation(id).gespraech.map(z => z.text), t.data.id);
+  await page.locator('.w10-vorlesen').click();
+  await page.evaluate(() => { window.spoken = []; LA.shell.nextTask(); window.speechSynthesis.cancel(); window.spoken = window.spoken.filter(x => x !== LA.shell.task.spoken && x !== LA.shell.task.prompt); });
+  await page.waitForTimeout(100);
+  const danach = await page.evaluate(() => window.spoken.slice());
+  ok(!danach.some(x => alt.includes(x)), 'altes Gespräch wird nach dem Aufgabenwechsel nicht weiter vorgelesen (' + danach.join(' | ') + ')');
+  await page.goto(URL0 + '?profil=n2');
+  if (await page.locator('.profile-tile').count()) await page.locator('.profile-tile').first().click();
+  await waehle(page, 'rollenspiel', 1);
+  if (await page.locator('.btn-go').count()) await page.locator('.btn-go').click();
+  await page.locator('.w10-rs-thema').first().click();
+  await page.locator('.w10-rs-modus input').check();
+  const n0 = await page.evaluate(() => window.spoken.length);
+  await page.locator('.w10-rs-hoer').click();
+  await page.evaluate(() => window.endeSprechen());
+  eq(await page.locator('.dl-zeile.is-aktiv').evaluate(e => e.dataset.i), '1', 'Vorlesen-Knopf während des Vorlesens überspringt keine Zeile');
+  await page.evaluate(() => { window.spoken = []; LA.shell.showHome(); window.speechSynthesis.cancel(); });
+  await page.waitForTimeout(100);
+  eq(await page.evaluate(() => window.spoken.filter(x => x !== LA.t('rs.fertig')).length), 0, 'nach dem Verlassen wird nicht weiter vorgelesen');
+  void n0;
+  eq(page.errors, [], 'keine Fehler im Browser');
+  await ctx.close();
+
   section('Aufnahme nur mit Einstellung');
   ctx = await newContext(browser);
   await ctx.addInitScript(MOCK);

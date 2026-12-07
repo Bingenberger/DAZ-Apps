@@ -93,5 +93,13 @@ test('Pools: N1 nur S1–S4; S5/S6 nur N2', () => {
   assert.ok(W10.situationen(1, 'F').every(s => s.stufe === 1));
 });
 
+test('Review: Redemittel, die auch passen würden, sind nie Ablenker (Pflaster/Hilfe, Bauchweh/Toilette, krank melden/Arzt, Oma …); „Stopp!“ nicht in Höflich', () => {
+  const paare = [['pflaster', 'hilfe'], ['bauchweh', 'toilette'], ['bauchweh', 'hilfe'], ['fenster', 'durst'], ['spitzer', 'stift'], ['krankmelden', 'arzt'], ['omageburtstag', 'treffen'], ['oma', 'treffen'], ['oma', 'absagen']];
+  for (const [a, b] of paare) assert.ok(W10.situation(a).nicht.includes(b) && W10.situation(b).nicht.includes(a), a + '↔' + b);
+  assert.ok(!W10.hoeflichPool(6).some(s => s.id === 'stopp'));
+  const texte = require('./texts.json');
+  for (const [k, v] of Object.entries(texte)) assert.ok(!/Bitte um (lauter|langsamer|noch)/.test(v), k + ': ' + v);
+});
+
 if (fs.existsSync(path.join(__dirname, 'app.js'))) require('./app.tests.js')(test, { LA, W10, alle, manifest, CODES, assert });
 console.log(n + ' Tests bestanden (w10_sprechen).');
