@@ -19,7 +19,7 @@ const round = (mode, level, lp, seed, size) => new LA.engine.Round({ appId: M.id
 
 /* ---------- Task 3: Grundgerüst ---------- */
 test('Pakete und Stufen kommen aus der Inhaltsdatei; letzte Stufe = alle Wörter', () => {
-  setApp();
+  setApp({ gruppenAus: [] });      // DaZ K19: ohne die voreingestellte Abwahl (religiöse Feste)
   for (const lp of ['F', 'S']) {
     assert.deepStrictEqual(K.pakete(lp), KISTE.pakete[NIV[lp]]);
     const ls = levelsOf(lp);
@@ -535,6 +535,23 @@ test('Final K8: Was ist das? – bei Mehrfach-Bild (bildMehrere) nie die Mehrzah
       if (W[id].plural === W[id].wort && W[id].genus !== 'f') assert.ok(!t.data.choices.includes(id + '|f'), id + ': „die ' + W[id].wort + '“ ist die richtige Mehrzahl ' + t.data.choices);
     }
   }
+});
+
+test('Final K19: voreingestellt abgewählte Wortgruppen fehlen in Paketen und Runden, zugeschaltet sind sie da', () => {
+  const aus = M.settings.gruppenAus || [];
+  if (!aus.length) return;
+  setApp();
+  const inGruppe = id => (W[id].gruppen || []).some(g => aus.includes(g));
+  for (const lp of ['F', 'S']) {
+    assert.ok(!K.pakete(lp).flat().some(inGruppe), lp + ': abgewählte Gruppe in den Paketen');
+    const rng = LA.rng.mulberry32(19);
+    for (const mode of ['hoeren', 'lesen', 'wasistdas', 'artikel']) for (const level of LA.engine.levels(M, mode, lp).map(l => l.id)) for (let i = 0; i < 100; i++) {
+      const t = LA.app.modes[mode].generate(level, lp, rng);
+      assert.ok(!inGruppe(t.data.id) && !(t.data.choices || []).some(c => W[c] && inGruppe(c)), mode + ': ' + t.data.id);
+    }
+  }
+  setApp({ gruppenAus: [] });
+  assert.ok(K.pakete('S').flat().some(inGruppe), 'zugeschaltet: Gruppe in den Paketen');
 });
 
 test('Final K17: Lückensatz zur Auswahl – nie ein/eine vor Wörtern nur in der Einzahl (ein Wechselgeld)', () => {

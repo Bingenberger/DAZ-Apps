@@ -1,0 +1,18 @@
+{
+  "index": true,
+  "id": "k19",
+  "file": "k19_feste.html",
+  "title": "Feste, Feiern und Berufe",
+  "subtitle": "Themenkiste: Feste, Feiern und Berufe",
+  "logik": "_kiste",
+  "inhalt": "kisten/k19.json",
+  "regal": "themen",
+  "ohneModes": [
+    "liesmach"
+  ],
+  "settings": {
+    "gruppenAus": [
+      "religion"
+    ]
+  }
+}

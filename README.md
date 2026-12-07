@@ -52,6 +52,9 @@ Lesetexte „Einkaufen mit Mama“ und „Der Einkaufszettel“. Tests: `./test.
 Themenkiste **K18 Natur und Pflanzen** (`dist/k18_natur.html`, Inhalt `daten/kisten/k18.json`): *Die Blume ist rot.* → *Die Pflanze braucht jeden Tag Wasser und Licht.*,
 Lesetexte „Im Wald“ und „Eine Bohne wächst“. Tests: `./test.sh k18_natur --shots --webkit`.
 
+Themenkiste **K19 Feste, Feiern und Berufe** (`dist/k19_feste.html`, Inhalt `daten/kisten/k19.json`): *Der Bäcker backt Brot.* → *Heute habe ich Geburtstag. Ich lade Mira ein.*,
+Lesetexte „Die Einladung“ und „Wer arbeitet wo?“; religiöse Feste als Wortgruppe, voreingestellt aus. Tests: `./test.sh k19_feste --shots --webkit`.
+
 Werkstatt **W2 Mehrzahl-Werkstatt** (`dist/w2_mehrzahl.html`, siehe `apps/w2_mehrzahl/README.md`): Eins oder viele?, Mehrzahl hören und wählen, Mehrzahl bauen,
 Muster-Häuser, Mehrzahl schreiben, Zählen und sprechen, Muster-Forscher. Tests: `./test.sh w2_mehrzahl --shots --webkit`.
 
@@ -159,7 +162,6 @@ Wörter abwählen. Text- und Vorlese-Liste: `dist/texte/k2_textliste.txt`, `dist
 Tests: `./test.sh k2_schulsachen --shots --webkit`.
 
 Offen:
-- Kisten K0, K1, K3–K19 und Werkstätten W2–W10 (Aufträge 3 ff.); die Wortliste deckt K0–K19 ab (K18/K19-Bilder freigegeben 2026-12-07).
 - „Weiter üben in“ nennt noch nicht gebaute Apps mit ihrem Kürzel (z. B. W1, W9) – der Build meldet das als HINWEIS.
 - Vorschaubilder für das Regal (`tests/vorschau.js` aus lernapps noch nicht übernommen) und `handbuch/grundlagen.md`.
 - Die Sprachausgabe hängt an der deutschen Gerätestimme; ohne Stimme zeigen die Apps das Wort geschrieben (Hör-Übungen werden zu Lese-Übungen).

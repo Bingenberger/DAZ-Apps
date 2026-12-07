@@ -1,0 +1,940 @@
+{
+ "id": "k19",
+ "titel": "Feste, Feiern und Berufe",
+ "gruppe": "Feste und Berufe",
+ "grundFremd": "Das hat nichts mit Festen oder Berufen zu tun.",
+ "wortarten": [
+  "nomen",
+  "verb"
+ ],
+ "pakete": {
+  "N1": [
+   [
+    "kuchen",
+    "geschenk",
+    "kerze",
+    "party"
+   ],
+   [
+    "polizistin",
+    "baecker",
+    "arzt",
+    "lehrerin"
+   ]
+  ],
+  "N2": [
+   [
+    "kuchen",
+    "geschenk",
+    "kerze",
+    "party",
+    "polizistin",
+    "baecker",
+    "arzt",
+    "lehrerin"
+   ],
+   [
+    "geburtstag",
+    "fest",
+    "feiern",
+    "einladen",
+    "gratulieren",
+    "weihnachten",
+    "ostern",
+    "zuckerfest"
+   ],
+   [
+    "feuerwehrmann",
+    "verkaeufer",
+    "bauer",
+    "friseurin",
+    "arbeiten"
+   ]
+  ]
+ },
+ "klein": [],
+ "ohneMehrzahl": [],
+ "bildMehrere": [],
+ "aussagen": {
+  "N1": [
+   "das_ist"
+  ],
+  "N2": [
+   "das_ist"
+  ]
+ },
+ "luecken": {
+  "N1": [
+   "bekomme"
+  ],
+  "N2": [
+   "bekomme",
+   "feiern"
+  ]
+ },
+ "satzbau": {
+  "N1": [
+   "bekomme",
+   "hilft",
+   "backt",
+   "party"
+  ],
+  "N2": [
+   "geburtstag",
+   "einladen",
+   "gratulieren",
+   "feiern",
+   "arbeitet",
+   "bauer",
+   "friseurin",
+   "feuerwehr",
+   "baecker_morgen",
+   "schulfest",
+   "weihnachten",
+   "ostern",
+   "zuckerfest"
+  ]
+ },
+ "anweisungen": {
+  "N1": [],
+  "N2": []
+ },
+ "szene": {
+  "orte": [],
+  "dinge": []
+ },
+ "passtNicht": [
+  {
+   "woerter": [
+    "kuchen",
+    "kerze",
+    "geschenk",
+    "hose"
+   ],
+   "aus": "hose",
+   "grund": "fremd",
+   "niveau": [
+    1,
+    2
+   ]
+  },
+  {
+   "woerter": [
+    "arzt",
+    "polizistin",
+    "lehrerin",
+    "ball"
+   ],
+   "aus": "ball",
+   "grund": "fremd",
+   "niveau": [
+    1,
+    2
+   ]
+  },
+  {
+   "woerter": [
+    "party",
+    "kuchen",
+    "geschenk",
+    "stuhl"
+   ],
+   "aus": "stuhl",
+   "grund": "fremd",
+   "niveau": [
+    1,
+    2
+   ]
+  },
+  {
+   "woerter": [
+    "baecker",
+    "arzt",
+    "polizistin",
+    "tisch"
+   ],
+   "aus": "tisch",
+   "grund": "fremd",
+   "niveau": [
+    1,
+    2
+   ]
+  },
+  {
+   "woerter": [
+    "kerze",
+    "geschenk",
+    "party",
+    "katze"
+   ],
+   "aus": "katze",
+   "grund": "fremd",
+   "niveau": [
+    1,
+    2
+   ]
+  },
+  {
+   "woerter": [
+    "bauer",
+    "friseurin",
+    "feuerwehrmann",
+    "stein"
+   ],
+   "aus": "stein",
+   "grund": "fremd",
+   "niveau": [
+    2
+   ]
+  },
+  {
+   "woerter": [
+    "fest",
+    "geburtstag",
+    "party",
+    "schere"
+   ],
+   "aus": "schere",
+   "grund": "fremd",
+   "niveau": [
+    2
+   ]
+  }
+ ],
+ "gruppen": {
+  "religion": "Religiöse Feste (Weihnachten, Ostern, Zuckerfest)"
+ },
+ "vorlagen": [
+  {
+   "id": "das_ist",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "subj",
+     "text": "das"
+    },
+    {
+     "rolle": "verb",
+     "text": "ist"
+    },
+    {
+     "rolle": "obj",
+     "slot": "n",
+     "kasus": "nom",
+     "art": "best"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "kuchen",
+      "geschenk",
+      "kerze",
+      "party",
+      "polizistin",
+      "baecker",
+      "arzt",
+      "lehrerin",
+      "geburtstag",
+      "fest",
+      "feuerwehrmann",
+      "verkaeufer",
+      "bauer",
+      "friseurin",
+      "zuckerfest"
+     ]
+    }
+   }
+  },
+  {
+   "id": "bekomme",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "subj",
+     "text": "ich"
+    },
+    {
+     "rolle": "verb",
+     "text": "bekomme"
+    },
+    {
+     "rolle": "obj",
+     "slot": "n",
+     "kasus": "akk",
+     "art": "unbest"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "geschenk",
+      "kuchen",
+      "kerze"
+     ]
+    }
+   }
+  },
+  {
+   "id": "hilft",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "subj",
+     "slot": "n",
+     "kasus": "nom",
+     "art": "best"
+    },
+    {
+     "rolle": "verb",
+     "text": "hilft"
+    },
+    {
+     "rolle": "obj",
+     "text": "mir"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "arzt",
+      "polizistin",
+      "lehrerin"
+     ]
+    }
+   }
+  },
+  {
+   "id": "backt",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "subj",
+     "slot": "n",
+     "kasus": "nom",
+     "art": "best"
+    },
+    {
+     "rolle": "verb",
+     "text": "backt"
+    },
+    {
+     "rolle": "obj",
+     "text": "Brot"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "baecker"
+     ]
+    }
+   }
+  },
+  {
+   "id": "party",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "subj",
+     "text": "wir"
+    },
+    {
+     "rolle": "verb",
+     "text": "machen"
+    },
+    {
+     "rolle": "obj",
+     "slot": "n",
+     "kasus": "akk",
+     "art": "unbest"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "party"
+     ]
+    }
+   }
+  },
+  {
+   "id": "geburtstag",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "zeit",
+     "text": "heute"
+    },
+    {
+     "rolle": "verb",
+     "text": "habe"
+    },
+    {
+     "rolle": "subj",
+     "text": "ich"
+    },
+    {
+     "rolle": "obj",
+     "slot": "n",
+     "kasus": "akk",
+     "art": "ohne"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "geburtstag"
+     ]
+    }
+   }
+  },
+  {
+   "id": "einladen",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "subj",
+     "text": "ich"
+    },
+    {
+     "rolle": "verb",
+     "slot": "n",
+     "form": "ich"
+    },
+    {
+     "rolle": "obj",
+     "text": "Mira"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "verb",
+     "nur": [
+      "einladen"
+     ]
+    }
+   }
+  },
+  {
+   "id": "gratulieren",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "subj",
+     "text": "alle Kinder"
+    },
+    {
+     "rolle": "verb",
+     "slot": "n",
+     "form": "3pl"
+    },
+    {
+     "rolle": "obj",
+     "text": "Ben"
+    },
+    {
+     "rolle": "adv",
+     "text": "zum Geburtstag"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "verb",
+     "nur": [
+      "gratulieren"
+     ]
+    }
+   }
+  },
+  {
+   "id": "feiern",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "zeit",
+     "text": "am Samstag"
+    },
+    {
+     "rolle": "verb",
+     "slot": "n",
+     "form": "3pl"
+    },
+    {
+     "rolle": "subj",
+     "text": "die Kinder"
+    },
+    {
+     "rolle": "obj",
+     "text": "eine Party"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "verb",
+     "nur": [
+      "feiern"
+     ]
+    }
+   }
+  },
+  {
+   "id": "arbeitet",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "subj",
+     "text": "der Verkäufer"
+    },
+    {
+     "rolle": "verb",
+     "slot": "n",
+     "form": "3"
+    },
+    {
+     "rolle": "zeit",
+     "text": "heute"
+    },
+    {
+     "rolle": "ort",
+     "text": "im Laden"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "verb",
+     "nur": [
+      "arbeiten"
+     ]
+    }
+   }
+  },
+  {
+   "id": "bauer",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "subj",
+     "slot": "n",
+     "kasus": "nom",
+     "art": "best"
+    },
+    {
+     "rolle": "verb",
+     "text": "arbeitet"
+    },
+    {
+     "rolle": "zeit",
+     "text": "jeden Tag"
+    },
+    {
+     "rolle": "ort",
+     "text": "auf dem Bauernhof"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "bauer"
+     ]
+    }
+   }
+  },
+  {
+   "id": "friseurin",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "ort",
+     "text": "im Salon"
+    },
+    {
+     "rolle": "verb",
+     "text": "schneidet"
+    },
+    {
+     "rolle": "subj",
+     "slot": "n",
+     "kasus": "nom",
+     "art": "best"
+    },
+    {
+     "rolle": "obj",
+     "text": "Haare"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "friseurin"
+     ]
+    }
+   }
+  },
+  {
+   "id": "feuerwehr",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "adv",
+     "text": "mit Wasser"
+    },
+    {
+     "rolle": "verb",
+     "text": "löscht"
+    },
+    {
+     "rolle": "subj",
+     "slot": "n",
+     "kasus": "nom",
+     "art": "best"
+    },
+    {
+     "rolle": "obj",
+     "text": "das Feuer"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "feuerwehrmann"
+     ]
+    }
+   }
+  },
+  {
+   "id": "baecker_morgen",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "subj",
+     "slot": "n",
+     "kasus": "nom",
+     "art": "best"
+    },
+    {
+     "rolle": "verb",
+     "text": "backt"
+    },
+    {
+     "rolle": "zeit",
+     "text": "am Morgen"
+    },
+    {
+     "rolle": "obj",
+     "text": "Brot"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "baecker"
+     ]
+    }
+   }
+  },
+  {
+   "id": "schulfest",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "zeit",
+     "text": "im Sommer"
+    },
+    {
+     "rolle": "verb",
+     "text": "feiert"
+    },
+    {
+     "rolle": "subj",
+     "text": "die Schule"
+    },
+    {
+     "rolle": "obj",
+     "slot": "n",
+     "kasus": "akk",
+     "art": "unbest"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "fest"
+     ]
+    }
+   }
+  },
+  {
+   "id": "weihnachten",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "subj",
+     "text": "viele Familien"
+    },
+    {
+     "rolle": "verb",
+     "text": "feiern"
+    },
+    {
+     "rolle": "zeit",
+     "text": "im Winter"
+    },
+    {
+     "rolle": "obj",
+     "slot": "n",
+     "kasus": "akk",
+     "art": "ohne"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "weihnachten"
+     ]
+    }
+   }
+  },
+  {
+   "id": "ostern",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "subj",
+     "text": "viele Familien"
+    },
+    {
+     "rolle": "verb",
+     "text": "feiern"
+    },
+    {
+     "rolle": "zeit",
+     "text": "im Frühling"
+    },
+    {
+     "rolle": "obj",
+     "slot": "n",
+     "kasus": "akk",
+     "art": "ohne"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "ostern"
+     ]
+    }
+   }
+  },
+  {
+   "id": "zuckerfest",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "subj",
+     "text": "viele Familien"
+    },
+    {
+     "rolle": "verb",
+     "text": "feiern"
+    },
+    {
+     "rolle": "zeit",
+     "text": "nach dem Ramadan"
+    },
+    {
+     "rolle": "obj",
+     "slot": "n",
+     "kasus": "akk",
+     "art": "best"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "zuckerfest"
+     ]
+    }
+   }
+  }
+ ],
+ "texte": {
+  "N1": [
+   {
+    "id": "einladung",
+    "titel": "Die Einladung",
+    "saetze": [
+     "Ben hat Geburtstag.",
+     "Er feiert eine Party.",
+     "Ben lädt Lea ein.",
+     "Lea kauft ein Geschenk.",
+     "Auf dem Kuchen sind Kerzen.",
+     "Alle singen."
+    ],
+    "fragen": [
+     {
+      "frage": "Was feiert Ben?",
+      "art": "bild",
+      "antworten": [
+       "party",
+       "arzt",
+       "kerze"
+      ],
+      "richtig": "party",
+      "stelle": [
+       1
+      ],
+      "ebene": "lokal"
+     },
+     {
+      "frage": "Was kauft Lea?",
+      "art": "bild",
+      "antworten": [
+       "geschenk",
+       "polizistin",
+       "kerze"
+      ],
+      "richtig": "geschenk",
+      "stelle": [
+       3
+      ],
+      "ebene": "lokal"
+     },
+     {
+      "frage": "Wo sind die Kerzen?",
+      "art": "bild",
+      "antworten": [
+       "kuchen",
+       "polizistin",
+       "lehrerin"
+      ],
+      "richtig": "kuchen",
+      "stelle": [
+       4
+      ],
+      "ebene": "lokal"
+     }
+    ],
+    "neu": {
+     "kauft": "kaufen",
+     "singen": "singen"
+    }
+   }
+  ],
+  "N2": [
+   {
+    "id": "arbeit",
+    "titel": "Wer arbeitet wo?",
+    "saetze": [
+     "Der Bäcker arbeitet in der Bäckerei.",
+     "Er hat Brot und Kuchen.",
+     "Die Polizistin arbeitet auf der Straße.",
+     "Sie hilft den Kindern.",
+     "Der Arzt arbeitet im Krankenhaus.",
+     "Die Lehrerin arbeitet in der Schule.",
+     "Der Bauer arbeitet auf dem Bauernhof.",
+     "Die Friseurin schneidet Haare.",
+     "Papa arbeitet im Supermarkt.",
+     "Er ist Verkäufer."
+    ],
+    "fragen": [
+     {
+      "frage": "Worum geht es?",
+      "art": "auswahl",
+      "antworten": [
+       "Viele Leute arbeiten an vielen Orten.",
+       "Ben hat Geburtstag.",
+       "Die Kinder spielen."
+      ],
+      "richtig": 0,
+      "stelle": [
+       0,
+       2,
+       5
+      ],
+      "ebene": "global"
+     },
+     {
+      "frage": "Wer arbeitet in der Schule?",
+      "art": "bild",
+      "antworten": [
+       "lehrerin",
+       "bauer",
+       "baecker"
+      ],
+      "richtig": "lehrerin",
+      "stelle": [
+       5
+      ],
+      "ebene": "lokal"
+     },
+     {
+      "frage": "Der Bauer arbeitet in der Bäckerei.",
+      "art": "rf",
+      "antworten": [],
+      "richtig": false,
+      "stelle": [
+       0,
+       6
+      ],
+      "ebene": "lokal"
+     },
+     {
+      "frage": "Wer hat Brot und Kuchen?",
+      "art": "bild",
+      "antworten": [
+       "baecker",
+       "polizistin",
+       "friseurin"
+      ],
+      "richtig": "baecker",
+      "stelle": [
+       0,
+       1
+      ],
+      "ebene": "lokal"
+     },
+     {
+      "frage": "Wo arbeitet Papa?",
+      "art": "auswahl",
+      "antworten": [
+       "Papa arbeitet im Supermarkt.",
+       "Papa arbeitet in der Schule.",
+       "Papa arbeitet auf dem Bauernhof."
+      ],
+      "richtig": 0,
+      "stelle": [
+       8
+      ],
+      "ebene": "lokal"
+     }
+    ],
+    "neu": {
+     "Straße": "strasse",
+     "Krankenhaus": "krankenhaus",
+     "Schule": "schule",
+     "Bauernhof": "bauernhof",
+     "Haare": "haar",
+     "Papa": "papa",
+     "Supermarkt": "supermarkt",
+     "Bäckerei": "baeckerei",
+     "Brot": "brot"
+    }
+   }
+  ]
+ }
+}

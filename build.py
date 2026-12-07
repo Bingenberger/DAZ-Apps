@@ -124,6 +124,7 @@ def load_manifest(app: str) -> tuple[dict, Path, dict | None]:
     if fehler:
         raise SystemExit(f"{app}: Inhalt ungültig ({m['inhalt']}): " + "; ".join(fehler))
     merged = {**base, **m}
+    merged["settings"] = {**base.get("settings", {}), **m.get("settings", {})}      # DaZ K19: Kiste ändert einzelne Voreinstellungen (religiöse Feste aus)
     ohne = set(m.get("ohneModes", []))                       # Kiste ohne / mit eigenen Übungen (K0: keine Szene, Mini-Aufgaben)
     merged["modes"] = [mo for mo in base["modes"] if mo["id"] not in ohne] + m.get("zusatzModes", [])
     merged["competences"] = [{**c, "modes": [x for x in c.get("modes", []) if x not in ohne]} for c in m.get("competences", base["competences"])]

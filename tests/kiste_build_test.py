@@ -122,6 +122,17 @@ class KisteBuild(unittest.TestCase):
         self.assertIn("der Hund", vl)                                                                       # Wort-Hilfe des Lesetexts
         self.assertIn("Das ist ein Stift.", vl)
 
+    def test_kiste_aendert_einzelne_voreinstellungen(self):      # DaZ K19: religiöse Feste standardmäßig aus, Rest der Basis bleibt
+        km = json.loads((self.tmp / "apps" / "kx_test" / "manifest.json").read_text(encoding="utf-8"))
+        km["settings"] = {"gruppenAus": ["religion"]}
+        (self.tmp / "apps" / "kx_test" / "manifest.json").write_text(json.dumps(km), encoding="utf-8")
+        r = self.build("kx_test")
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        s = self.data()[0]["manifest"]["settings"]
+        self.assertEqual(s["gruppenAus"], ["religion"])
+        self.assertEqual(s["silben"], "boegen")
+        self.assertIn("hoerenN1", s)
+
     def test_ohne_und_zusatz_modes(self):
         km = json.loads((self.tmp / "apps" / "kx_test" / "manifest.json").read_text(encoding="utf-8"))
         km["ohneModes"] = ["hoeren"]

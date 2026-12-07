@@ -934,6 +934,67 @@ test('k18: Mehrzahl ohne Artikel, Mehrzahl-Subjekt, Verben, jede Vorlage erschei
   }
 });
 
+test('k19: Personen und Berufe, Verben, religiöse Feste abwählbar und ohne Artikel, jede Vorlage erscheint, ähnliche Bilder, Ablenker, Kartenzahl', () => {
+  const k19 = KISTEN.find(k => k.id === 'k19');
+  assert.ok(k19, 'daten/kisten/k19.json fehlt');
+  const V = id => k19.vorlagen.find(x => x.id === id);
+  const ref = (id, n) => referenz(V(id), { n });
+  assert.strictEqual(ref('das_ist', 'polizistin'), 'Das ist die Polizistin.');
+  assert.strictEqual(ref('das_ist', 'zuckerfest'), 'Das ist das Zuckerfest.');
+  assert.ok(!V('das_ist').slots.n.nur.some(x => ['weihnachten', 'ostern'].includes(x)), 'nie „Das ist das Weihnachten.“');
+  assert.strictEqual(ref('bekomme', 'geschenk'), 'Ich bekomme ein Geschenk.');
+  assert.strictEqual(ref('bekomme', 'kuchen'), 'Ich bekomme einen Kuchen.');
+  assert.strictEqual(ref('hilft', 'arzt'), 'Der Arzt hilft mir.');
+  assert.strictEqual(ref('hilft', 'lehrerin'), 'Die Lehrerin hilft mir.');
+  assert.strictEqual(ref('backt', 'baecker'), 'Der Bäcker backt Brot.');
+  assert.strictEqual(ref('party', 'party'), 'Wir machen eine Party.');
+  assert.strictEqual(ref('geburtstag', 'geburtstag'), 'Heute habe ich Geburtstag.');
+  assert.strictEqual(ref('einladen', 'einladen'), 'Ich lade Mira ein.');
+  assert.strictEqual(ref('gratulieren', 'gratulieren'), 'Alle Kinder gratulieren Ben zum Geburtstag.');
+  assert.strictEqual(ref('feiern', 'feiern'), 'Am Samstag feiern die Kinder eine Party.');
+  assert.strictEqual(ref('arbeitet', 'arbeiten'), 'Der Verkäufer arbeitet heute im Laden.');
+  assert.strictEqual(ref('bauer', 'bauer'), 'Der Bauer arbeitet jeden Tag auf dem Bauernhof.');
+  assert.strictEqual(ref('friseurin', 'friseurin'), 'Im Salon schneidet die Friseurin Haare.');
+  assert.strictEqual(ref('feuerwehr', 'feuerwehrmann'), 'Mit Wasser löscht der Feuerwehrmann das Feuer.');
+  assert.strictEqual(ref('baecker_morgen', 'baecker'), 'Der Bäcker backt am Morgen Brot.');
+  assert.strictEqual(ref('schulfest', 'fest'), 'Im Sommer feiert die Schule ein Fest.');
+  assert.strictEqual(ref('weihnachten', 'weihnachten'), 'Viele Familien feiern im Winter Weihnachten.');
+  assert.strictEqual(ref('ostern', 'ostern'), 'Viele Familien feiern im Frühling Ostern.');
+  assert.strictEqual(ref('zuckerfest', 'zuckerfest'), 'Viele Familien feiern nach dem Ramadan das Zuckerfest.');
+  const m = JSON.parse(fs.readFileSync(path.join(ROOT, 'apps', 'k19_feste', 'manifest.json'), 'utf8'));
+  assert.deepStrictEqual(m.settings && m.settings.gruppenAus, ['religion'], 'religiöse Feste standardmäßig aus (Inhaltliche Regeln)');
+  assert.ok(k19.gruppen.religion, 'Wortgruppe religion');
+  const religion = Object.keys(woerter).filter(id => (woerter[id].gruppen || []).includes('religion'));
+  assert.deepStrictEqual(religion.sort(), ['ostern', 'weihnachten', 'zuckerfest']);
+  for (const lv of ['N1', 'N2']) for (const tx of k19.texte[lv]) for (const id of religion) assert.ok(!JSON.stringify(tx).toLowerCase().includes(woerter[id].wort.toLowerCase()), tx.id + ': ' + id + ' im Lesetext');
+  for (const v of k19.vorlagen) for (const t of v.teile) if (t.text) for (const id of religion) assert.ok(!t.text.toLowerCase().includes(woerter[id].wort.toLowerCase()), v.id + ': feste Karte mit ' + id);
+  for (const v of k19.vorlagen) for (const t of v.teile) if (t.slot && v.slots[t.slot].nur.some(x => ['weihnachten', 'ostern'].includes(x))) assert.strictEqual(t.art, 'ohne', v.id + ': Weihnachten/Ostern ohne Artikel');
+  for (const lv of ['N1', 'N2']) assert.deepStrictEqual(k19.aussagen[lv], ['das_ist']);
+  assert.deepStrictEqual(k19.wortarten, ['nomen', 'verb']);
+  assert.ok(!k19.pakete.N1.flat().some(id => woerter[id].niveau !== 1), 'N1 nur Niveau 1');
+  const karten = id => { const v = KI.vorlage(V(id), k19, woerter); return G.satz(v, G.belegungen(v, Object.keys(woerter), woerter)[0], woerter).karten.length; };
+  assert.ok(k19.satzbau.N1.every(id => karten(id) === 3), 'Satzbau N1: 3 Karten');
+  assert.ok(k19.satzbau.N2.every(id => karten(id) >= 4 && karten(id) <= 5), 'Satzbau N2: 4–5 Karten (Tafel, Lehre K18)');
+  for (const lv of ['N1', 'N2']) for (const id of k19.satzbau[lv]) assert.ok(!V(id).teile.some(t => ['sehr', 'immer', 'oft', 'schnell', 'langsam'].includes(t.text)), id + ': Adverb-Karte');
+  for (const feld of ['aussagen', 'luecken', 'satzbau']) for (const lv of ['N1', 'N2']) for (const id of k19[feld][lv]) {
+    const d = V(id).slots.n, pool = k19.pakete[lv].flat();
+    assert.ok(d.nur.some(x => pool.includes(x)), feld + ' ' + lv + ': ' + id + ' erscheint nie');
+  }
+  for (const lv of ['N1', 'N2']) for (const id of k19.luecken[lv]) {
+    assert.ok(V(id).teile.every(t => !t.slot || (t.art !== 'ohne' && !t.praep)), id + ': Lücke ohne Artikel oder mit Verschmelzung');
+    assert.ok(!V(id).slots.n.nur.some(x => (woerter[x].gruppen || []).includes('religion')), id + ': Lücke nie mit abwählbarem Wort');
+  }
+  const PAARE = [['geburtstag', 'kuchen'], ['geburtstag', 'kerze'], ['party', 'feiern'], ['party', 'fest'], ['fest', 'feiern'], ['zuckerfest', 'geschenk'], ['zuckerfest', 'party'],
+    ['zuckerfest', 'feiern'], ['polizistin', 'feuerwehrmann'], ['baecker', 'verkaeufer']];
+  for (const [x, y] of PAARE) assert.ok((woerter[x].verwechselbar || []).includes(y) && (woerter[y].verwechselbar || []).includes(x), x + '/' + y);
+  const n2 = k19.pakete.N2.flat().filter(id => !(woerter[id].gruppen || []).includes('religion'));      // auch ohne die (voreingestellt abgewählten) Feste genug Ablenker
+  for (const id of n2) {
+    const e = woerter[id], partner = n2.filter(x => x !== id && woerter[x].wortart === e.wortart && woerter[x].bild !== e.bild
+      && !(e.verwechselbar || []).includes(x) && !(woerter[x].verwechselbar || []).includes(id));
+    assert.ok(partner.length >= 2, id + ': nur ' + partner.length + ' Ablenker');
+  }
+});
+
 test('Final K4: Wort-Hilfe zeigt nie das Bild von alt/jung (alter Schuh, Pflanze)', () => {
   const k = KISTEN.find(x => x.id === 'k4');
   for (const niv of ['N1', 'N2']) for (const tx of k.texte[niv]) for (const [w, id] of Object.entries(tx.neu)) assert.ok(!['alt', 'jung'].includes(id), tx.id + ': ' + w + ' → ' + id);
