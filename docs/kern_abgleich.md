@@ -82,6 +82,7 @@ Diese Datei wird aus den Dateiköpfen erzeugt: `python3 tools/kern_abgleich.py`.
 | `tests/e2e_k15.js` | E2E-Test der Themenkiste K15 Wetter und Jahreszeiten: node tests/e2e_k15.js [--shots] [--webkit] |
 | `tests/e2e_k16.js` | E2E-Test der Themenkiste K16 Stadt, Verkehr, Wege: node tests/e2e_k16.js [--shots] [--webkit] |
 | `tests/e2e_k17.js` | E2E-Test der Themenkiste K17 Einkaufen und Geld: node tests/e2e_k17.js [--shots] [--webkit] |
+| `tests/e2e_k18.js` | E2E-Test der Themenkiste K18 Natur und Pflanzen: node tests/e2e_k18.js [--shots] [--webkit] |
 | `tests/e2e_k2.js` | E2E-Test der Themenkiste K2 Schulsachen: node tests/e2e_k2.js [--shots] [--webkit] |
 | `tests/e2e_k3.js` | E2E-Test der Themenkiste K3 Schulhaus und Schultag: node tests/e2e_k3.js [--shots] [--webkit] |
 | `tests/e2e_k4.js` | E2E-Test der Themenkiste K4 Familie: node tests/e2e_k4.js [--shots] [--webkit] |
@@ -105,6 +106,7 @@ Diese Datei wird aus den Dateiköpfen erzeugt: `python3 tools/kern_abgleich.py`.
 | `tests/grammatik.test.js` | Tests des Grammatik-Moduls (DAZ-LERNAPPS.md T3.2, T13.2): node tests/grammatik.test.js |
 | `tests/kiste_build_test.py` | Build der Themenkisten aus gemeinsamer Logik und Inhaltsdatei (DAZ-LERNAPPS.md T2, B1): python3 tests/kiste_build_test.py |
 | `tests/kisten.test.js` | Tests der Inhaltsdateien der Themenkisten (DAZ-LERNAPPS.md B1, B2, T3.2, T13.5): node tests/kisten.test.js |
+| `tests/ohne_browser.sh` | alle Tests ohne Browser (GitHub Actions, schneller Gesamtcheck): Kern, Wortliste, Grammatik, Kisten, Übungs-Tests jeder App, |
 | `tests/schreibcheck.test.js` | Tests der Schreibprüfung (DAZ-LERNAPPS.md D3.7, T13.3): node tests/schreibcheck.test.js |
 | `tests/woerter.test.js` | Tests der Wortliste und von core/woerter.js (DAZ-LERNAPPS.md B4, T13.1): node tests/woerter.test.js [--echt] |
 | `tools/bildwort_freigeben.py` | Freigabe der BildWort-Bilder nach Prüfung des Kontaktbogens (DAZ-LERNAPPS.md T3.3). |

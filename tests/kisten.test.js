@@ -900,7 +900,7 @@ test('k18: Mehrzahl ohne Artikel, Mehrzahl-Subjekt, Verben, jede Vorlage erschei
   assert.strictEqual(ref('wurzeln', 'wurzel'), 'Die Wurzeln trinken Wasser aus der Erde.');
   assert.strictEqual(ref('ast_vogel', 'ast'), 'Heute sitzt ein Vogel auf dem Ast.');
   assert.strictEqual(ref('stamm_pilz', 'stamm'), 'Im Herbst wächst ein Pilz am Stamm.');
-  assert.strictEqual(ref('kastanien', 'kastanie'), 'Im Herbst sammeln wir Kastanien im Wald.');
+  assert.strictEqual(ref('kastanien', 'kastanie'), 'Im Herbst sammeln wir Kastanien.');
   assert.strictEqual(ref('finden', 'pilz'), 'Im Wald finden wir einen Pilz.');
   assert.strictEqual(ref('pflanzen', 'bohne'), 'In der Schule pflanzen wir eine Bohne.');
   assert.strictEqual(ref('pflanzen', 'samen'), 'In der Schule pflanzen wir einen Samen.');

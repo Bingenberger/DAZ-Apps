@@ -619,10 +619,6 @@
      "kasus": "akk",
      "art": "ohne",
      "zahl": "pl"
-    },
-    {
-     "rolle": "ort",
-     "text": "im Wald"
     }
    ],
    "slots": {
