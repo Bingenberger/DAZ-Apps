@@ -1,0 +1,13 @@
+{
+  "index": true,
+  "id": "k17",
+  "file": "k17_einkaufen.html",
+  "title": "Einkaufen und Geld",
+  "subtitle": "Themenkiste: Einkaufen und Geld",
+  "logik": "_kiste",
+  "inhalt": "kisten/k17.json",
+  "regal": "themen",
+  "ohneModes": [
+    "liesmach"
+  ]
+}

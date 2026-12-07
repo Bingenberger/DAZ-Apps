@@ -808,6 +808,78 @@ test('k16: Verschmelzung, Richtungswort, jede Vorlage erscheint, ähnliche Bilde
     assert.ok((woerter[x].verwechselbar || []).includes(y) && (woerter[y].verwechselbar || []).includes(x), x + '/' + y);
 });
 
+test('k17: Ware mit unbestimmtem Artikel, W-Frage, Geld ohne Mehrzahl, jede Vorlage erscheint, ähnliche Bilder, Kartenzahl', () => {
+  const k17 = KISTEN.find(k => k.id === 'k17');
+  assert.ok(k17, 'daten/kisten/k17.json fehlt');
+  const V = id => k17.vorlagen.find(x => x.id === id);
+  const ref = (id, n) => referenz(V(id), { n });
+  assert.strictEqual(ref('das_ist', 'geld'), 'Das ist das Geld.');
+  assert.strictEqual(ref('das_ist', 'portemonnaie'), 'Das ist das Portemonnaie.');
+  assert.strictEqual(ref('moechte', 'brot'), 'Ich möchte ein Brot.');
+  assert.strictEqual(ref('moechte', 'apfel'), 'Ich möchte einen Apfel.');
+  assert.strictEqual(ref('moechte', 'tuete'), 'Ich möchte eine Tüte.');
+  assert.strictEqual(ref('kostet', 'euro'), 'Das kostet einen Euro.');
+  assert.strictEqual(ref('kostet', 'cent'), 'Das kostet einen Cent.');
+  assert.strictEqual(ref('ich_verb', 'bezahlen'), 'Ich bezahle das Brot.');
+  assert.strictEqual(ref('ich_verb', 'kaufen'), 'Ich kaufe das Brot.');
+  assert.strictEqual(ref('nehme', 'korb'), 'Ich nehme den Korb.');
+  assert.strictEqual(ref('ist_billig', 'billig'), 'Die Banane ist billig.');
+  assert.strictEqual(ref('ist_billig', 'teuer'), 'Die Banane ist teuer.');
+  assert.strictEqual(ref('wie_viel', 'banane'), 'Wie viel kostet die Banane im Laden?');
+  assert.strictEqual(ref('wie_viel', 'apfel'), 'Wie viel kostet der Apfel im Laden?');
+  assert.ok(!V('wie_viel').slots.n.nur.includes('korb'), 'Review: kein „Wie viel kostet der Korb?“');
+  assert.strictEqual(ref('kasse_bezahle', 'kasse'), 'An der Kasse bezahle ich das Brot.');
+  assert.strictEqual(ref('wechselgeld', 'wechselgeld'), 'An der Kasse bekomme ich das Wechselgeld.');
+  assert.strictEqual(ref('kassiererin', 'kassiererin'), 'Die Kassiererin arbeitet heute an der Kasse.');
+  assert.strictEqual(ref('angebot', 'angebot'), 'Heute sind die Äpfel im Angebot.');
+  assert.strictEqual(ref('apotheke', 'apotheke'), 'In der Apotheke kaufe ich ein Pflaster.');
+  assert.strictEqual(ref('markt', 'markt'), 'Auf dem Markt kaufen wir Äpfel.');
+  assert.strictEqual(ref('baeckerei', 'baeckerei'), 'In der Bäckerei kaufe ich ein Brot.');
+  assert.strictEqual(ref('zettel', 'einkaufszettel'), 'Heute schreibt Mama einen Einkaufszettel.');
+  assert.strictEqual(ref('portemonnaie', 'portemonnaie'), 'Ich habe das Geld im Portemonnaie.');
+  assert.strictEqual(ref('mit_geld', 'geldschein'), 'An der Kasse bezahle ich mit einem Geldschein.');
+  assert.strictEqual(ref('mit_geld', 'muenze'), 'An der Kasse bezahle ich mit einer Münze.');
+  assert.strictEqual(V('wie_viel').typ, 'w');
+  for (const lv of ['N1', 'N2']) assert.deepStrictEqual(k17.aussagen[lv], ['das_ist'], 'Stimmt das? nur über das Bild (Final K14)');
+  for (const lv of ['N1', 'N2']) for (const id of k17.satzbau[lv]) assert.ok(!V(id).teile.some(t => ['sehr', 'immer', 'oft', 'schnell'].includes(t.text)), id + ': Adverb-Karte (Final K14)');
+  assert.deepStrictEqual(k17.wortarten, ['nomen', 'verb', 'adjektiv']);
+  assert.deepStrictEqual(k17.ohneMehrzahl.slice().sort(), ['cent', 'euro'], 'zwei Euro, nicht die Euros');
+  assert.ok(woerter.geld.nurEinzahl && woerter.wechselgeld.nurEinzahl, 'nie ein Geld / ein Wechselgeld');
+  assert.ok(!k17.pakete.N1.flat().some(id => woerter[id].niveau !== 1), 'N1 nur Niveau 1');
+  const karten = id => { const v = KI.vorlage(V(id), k17, woerter); return G.satz(v, G.belegungen(v, Object.keys(woerter), woerter)[0], woerter).karten.length; };
+  assert.ok(k17.satzbau.N1.every(id => karten(id) === 3), 'Satzbau N1: 3 Karten');
+  assert.ok(k17.satzbau.N2.every(id => karten(id) >= 4 && karten(id) <= 6), 'Satzbau N2: 4–6 Karten');
+  for (const feld of ['aussagen', 'luecken', 'satzbau']) for (const lv of ['N1', 'N2']) for (const id of k17[feld][lv]) {
+    const d = V(id).slots.n, pool = k17.pakete[lv].flat();
+    assert.ok(d.nur.some(x => pool.includes(x)), feld + ' ' + lv + ': ' + id + ' erscheint nie');
+  }
+  for (const lv of ['N1', 'N2']) {
+    for (const id of k17.aussagen[lv]) { const d = V(id).slots.n; assert.ok(d.nur.some(a => d.nur.some(b => a !== b && !(woerter[a].verwechselbar || []).includes(b))), id + ': immer „ja“'); }
+    for (const id of k17.luecken[lv]) {
+      assert.ok(V(id).teile.every(t => !t.slot || (t.art !== 'ohne' && !t.praep)), id + ': Lücke ohne Artikel oder mit Verschmelzung');
+      assert.ok(!V(id).slots.n.nur.some(x => ['teuer', 'billig'].includes(x)), id + ': teuer/billig passen beide');
+    }
+  }
+  const GRUPPEN = [['geld', 'euro', 'cent', 'muenze', 'geldschein', 'wechselgeld', 'kaufen'], ['preis', 'angebot', 'teuer', 'billig'],
+    ['laden', 'markt', 'baeckerei', 'apotheke', 'supermarkt'], ['kasse', 'kassiererin', 'bezahlen'], ['tuete', 'korb', 'portemonnaie', 'kaufen']];
+  for (const [x, y] of [['euro', 'wechselgeld'], ['cent', 'wechselgeld'], ['geld', 'portemonnaie'], ['preis', 'geld'], ['preis', 'muenze']])      // Review: Münzen sehen gleich aus
+    assert.ok((woerter[x].verwechselbar || []).includes(y) && (woerter[y].verwechselbar || []).includes(x), 'Review: ' + x + '/' + y);
+  const AUSNAHMEN = [['geldschein', 'wechselgeld'], ['geldschein', 'euro'], ['geldschein', 'cent'], ['geldschein', 'kaufen'],
+    ['euro', 'kaufen'], ['cent', 'kaufen'], ['korb', 'portemonnaie'], ['korb', 'kaufen'], ['portemonnaie', 'kaufen'],
+    ['baeckerei', 'markt'], ['apotheke', 'markt'], ['teuer', 'billig']];
+  const aus = (x, y) => AUSNAHMEN.some(([a, b]) => (a === x && b === y) || (a === y && b === x));
+  for (const g of GRUPPEN) for (const x of g) for (const y of g) if (x < y && !aus(x, y))
+    assert.ok((woerter[x].verwechselbar || []).includes(y) && (woerter[y].verwechselbar || []).includes(x), x + '/' + y);
+  const n2 = k17.pakete.N2.flat();                                  // Hör genau: drei Bilder auch bei Verben und Adjektiven (kaufen/bezahlen, teuer/billig)
+  for (const id of n2) {
+    const e = woerter[id], partner = n2.filter(x => x !== id && woerter[x].wortart === e.wortart && woerter[x].bild !== e.bild
+      && !(e.verwechselbar || []).includes(x) && !(woerter[x].verwechselbar || []).includes(id));
+    assert.ok(partner.length >= 2, id + ': nur ' + partner.length + ' Ablenker');
+  }
+  assert.strictEqual(ref('ich_verb', 'tragen'), 'Ich trage das Brot.');
+  assert.strictEqual(ref('tuete_schwer', 'schwer'), 'Mit den Äpfeln ist die Tüte schwer.');
+});
+
 test('Final K4: Wort-Hilfe zeigt nie das Bild von alt/jung (alter Schuh, Pflanze)', () => {
   const k = KISTEN.find(x => x.id === 'k4');
   for (const niv of ['N1', 'N2']) for (const tx of k.texte[niv]) for (const [w, id] of Object.entries(tx.neu)) assert.ok(!['alt', 'jung'].includes(id), tx.id + ': ' + w + ' → ' + id);

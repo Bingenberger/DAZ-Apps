@@ -537,4 +537,20 @@ test('Final K8: Was ist das? – bei Mehrfach-Bild (bildMehrere) nie die Mehrzah
   }
 });
 
+test('Final K17: Lückensatz zur Auswahl – nie ein/eine vor Wörtern nur in der Einzahl (ein Wechselgeld)', () => {
+  setApp();
+  for (const lp of ['F', 'S']) {
+    const rng = LA.rng.mulberry32(17);
+    for (const level of LA.engine.levels(M, 'luecke', lp).map(l => l.id)) for (let i = 0; i < 600; i++) {
+      const t = LA.app.modes.luecke.generate(level, lp, rng);
+      for (const c of t.data.choices || []) {
+        const [art, ...rest] = String(c).split(' '), wort = rest.join(' ');
+        const id = Object.keys(W).find(x => W[x].wortart === 'nomen' && (W[x].wort === wort || W[x].plural === wort));
+        if (!id) continue;
+        if (/^ein/i.test(art)) assert.ok(!W[id].nurEinzahl, t.data.satz + ': ' + c);
+      }
+    }
+  }
+});
+
 console.log(n + ' Tests bestanden (Kisten-Logik ' + APP + ').');

@@ -1,0 +1,997 @@
+{
+ "id": "k17",
+ "titel": "Einkaufen und Geld",
+ "gruppe": "Einkaufen",
+ "grundFremd": "Das hat nichts mit Einkaufen zu tun.",
+ "wortarten": [
+  "nomen",
+  "verb",
+  "adjektiv"
+ ],
+ "pakete": {
+  "N1": [
+   [
+    "laden",
+    "geld",
+    "euro",
+    "cent",
+    "brot",
+    "banane",
+    "kaufen"
+   ],
+   [
+    "tuete",
+    "korb",
+    "apfel",
+    "bezahlen",
+    "teuer",
+    "billig",
+    "tragen"
+   ]
+  ],
+  "N2": [
+   [
+    "laden",
+    "geld",
+    "euro",
+    "cent",
+    "tuete",
+    "korb",
+    "kaufen",
+    "bezahlen",
+    "teuer",
+    "billig",
+    "tragen"
+   ],
+   [
+    "brot",
+    "apfel",
+    "banane",
+    "kasse",
+    "kassiererin",
+    "wechselgeld",
+    "preis",
+    "angebot"
+   ],
+   [
+    "baeckerei",
+    "apotheke",
+    "markt",
+    "einkaufszettel",
+    "geldschein",
+    "muenze",
+    "portemonnaie",
+    "schwer",
+    "leicht"
+   ]
+  ]
+ },
+ "klein": [],
+ "ohneMehrzahl": [
+  "euro",
+  "cent"
+ ],
+ "bildMehrere": [],
+ "aussagen": {
+  "N1": [
+   "das_ist"
+  ],
+  "N2": [
+   "das_ist"
+  ]
+ },
+ "luecken": {
+  "N1": [
+   "moechte"
+  ],
+  "N2": [
+   "moechte",
+   "wie_viel"
+  ]
+ },
+ "satzbau": {
+  "N1": [
+   "moechte",
+   "kostet",
+   "ich_verb",
+   "nehme",
+   "ist_billig"
+  ],
+  "N2": [
+   "wie_viel",
+   "kasse_bezahle",
+   "wechselgeld",
+   "kassiererin",
+   "angebot",
+   "apotheke",
+   "baeckerei",
+   "markt",
+   "zettel",
+   "portemonnaie",
+   "mit_geld",
+   "tuete_schwer"
+  ]
+ },
+ "anweisungen": {
+  "N1": [],
+  "N2": []
+ },
+ "szene": {
+  "orte": [],
+  "dinge": []
+ },
+ "passtNicht": [
+  {
+   "woerter": [
+    "geld",
+    "euro",
+    "cent",
+    "hose"
+   ],
+   "aus": "hose",
+   "grund": "fremd",
+   "niveau": [
+    1,
+    2
+   ]
+  },
+  {
+   "woerter": [
+    "tuete",
+    "korb",
+    "brot",
+    "katze"
+   ],
+   "aus": "katze",
+   "grund": "fremd",
+   "niveau": [
+    1,
+    2
+   ]
+  },
+  {
+   "woerter": [
+    "brot",
+    "banane",
+    "apfel",
+    "auto"
+   ],
+   "aus": "auto",
+   "grund": "fremd",
+   "niveau": [
+    1,
+    2
+   ]
+  },
+  {
+   "woerter": [
+    "kasse",
+    "kassiererin",
+    "wechselgeld",
+    "ball"
+   ],
+   "aus": "ball",
+   "grund": "fremd",
+   "niveau": [
+    2
+   ]
+  },
+  {
+   "woerter": [
+    "euro",
+    "cent",
+    "geld",
+    "blume"
+   ],
+   "aus": "blume",
+   "grund": "fremd",
+   "niveau": [
+    1,
+    2
+   ]
+  },
+  {
+   "woerter": [
+    "laden",
+    "tuete",
+    "korb",
+    "sonne"
+   ],
+   "aus": "sonne",
+   "grund": "fremd",
+   "niveau": [
+    1,
+    2
+   ]
+  },
+  {
+   "woerter": [
+    "laden",
+    "geld",
+    "korb",
+    "hund"
+   ],
+   "aus": "hund",
+   "grund": "fremd",
+   "niveau": [
+    1,
+    2
+   ]
+  },
+  {
+   "woerter": [
+    "apotheke",
+    "markt",
+    "geldschein",
+    "bett"
+   ],
+   "aus": "bett",
+   "grund": "fremd",
+   "niveau": [
+    2
+   ]
+  },
+  {
+   "woerter": [
+    "muenze",
+    "portemonnaie",
+    "einkaufszettel",
+    "stuhl"
+   ],
+   "aus": "stuhl",
+   "grund": "fremd",
+   "niveau": [
+    2
+   ]
+  }
+ ],
+ "gruppen": {},
+ "vorlagen": [
+  {
+   "id": "das_ist",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "subj",
+     "text": "das"
+    },
+    {
+     "rolle": "verb",
+     "text": "ist"
+    },
+    {
+     "rolle": "obj",
+     "slot": "n",
+     "kasus": "nom",
+     "art": "best"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "laden",
+      "geld",
+      "euro",
+      "cent",
+      "tuete",
+      "korb",
+      "brot",
+      "apfel",
+      "banane",
+      "kasse",
+      "kassiererin",
+      "wechselgeld",
+      "angebot",
+      "preis",
+      "baeckerei",
+      "apotheke",
+      "einkaufszettel",
+      "geldschein",
+      "muenze",
+      "markt",
+      "portemonnaie"
+     ]
+    }
+   }
+  },
+  {
+   "id": "moechte",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "subj",
+     "text": "ich"
+    },
+    {
+     "rolle": "verb",
+     "text": "möchte"
+    },
+    {
+     "rolle": "obj",
+     "slot": "n",
+     "kasus": "akk",
+     "art": "unbest"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "brot",
+      "apfel",
+      "banane",
+      "tuete"
+     ]
+    }
+   }
+  },
+  {
+   "id": "kostet",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "subj",
+     "text": "das"
+    },
+    {
+     "rolle": "verb",
+     "text": "kostet"
+    },
+    {
+     "rolle": "obj",
+     "slot": "n",
+     "kasus": "akk",
+     "art": "unbest"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "euro",
+      "cent"
+     ]
+    }
+   }
+  },
+  {
+   "id": "ich_verb",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "subj",
+     "text": "ich"
+    },
+    {
+     "rolle": "verb",
+     "slot": "n",
+     "form": "ich"
+    },
+    {
+     "rolle": "obj",
+     "text": "das Brot"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "verb",
+     "nur": [
+      "kaufen",
+      "bezahlen",
+      "tragen"
+     ]
+    }
+   }
+  },
+  {
+   "id": "nehme",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "subj",
+     "text": "ich"
+    },
+    {
+     "rolle": "verb",
+     "text": "nehme"
+    },
+    {
+     "rolle": "obj",
+     "slot": "n",
+     "kasus": "akk",
+     "art": "best"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "korb",
+      "tuete"
+     ]
+    }
+   }
+  },
+  {
+   "id": "ist_billig",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "subj",
+     "text": "die Banane"
+    },
+    {
+     "rolle": "verb",
+     "text": "ist"
+    },
+    {
+     "rolle": "obj",
+     "slot": "n"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "adjektiv",
+     "nur": [
+      "billig",
+      "teuer"
+     ]
+    }
+   }
+  },
+  {
+   "id": "wie_viel",
+   "typ": "w",
+   "teile": [
+    {
+     "rolle": "frage",
+     "text": "wie viel"
+    },
+    {
+     "rolle": "verb",
+     "text": "kostet"
+    },
+    {
+     "rolle": "subj",
+     "slot": "n",
+     "kasus": "nom",
+     "art": "best"
+    },
+    {
+     "rolle": "ort",
+     "text": "im Laden"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "banane",
+      "apfel",
+      "brot",
+      "tuete"
+     ]
+    }
+   }
+  },
+  {
+   "id": "kasse_bezahle",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "ort",
+     "slot": "n",
+     "kasus": "dat",
+     "art": "best",
+     "praep": "an"
+    },
+    {
+     "rolle": "verb",
+     "text": "bezahle"
+    },
+    {
+     "rolle": "subj",
+     "text": "ich"
+    },
+    {
+     "rolle": "obj",
+     "text": "das Brot"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "kasse"
+     ]
+    }
+   }
+  },
+  {
+   "id": "wechselgeld",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "ort",
+     "text": "an der Kasse"
+    },
+    {
+     "rolle": "verb",
+     "text": "bekomme"
+    },
+    {
+     "rolle": "subj",
+     "text": "ich"
+    },
+    {
+     "rolle": "obj",
+     "slot": "n",
+     "kasus": "akk",
+     "art": "best"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "wechselgeld"
+     ]
+    }
+   }
+  },
+  {
+   "id": "kassiererin",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "subj",
+     "slot": "n",
+     "kasus": "nom",
+     "art": "best"
+    },
+    {
+     "rolle": "verb",
+     "text": "arbeitet"
+    },
+    {
+     "rolle": "zeit",
+     "text": "heute"
+    },
+    {
+     "rolle": "ort",
+     "text": "an der Kasse"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "kassiererin"
+     ]
+    }
+   }
+  },
+  {
+   "id": "angebot",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "zeit",
+     "text": "heute"
+    },
+    {
+     "rolle": "verb",
+     "text": "sind"
+    },
+    {
+     "rolle": "subj",
+     "text": "die Äpfel"
+    },
+    {
+     "rolle": "ort",
+     "slot": "n",
+     "kasus": "dat",
+     "art": "best",
+     "praep": "in"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "angebot"
+     ]
+    }
+   }
+  },
+  {
+   "id": "apotheke",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "ort",
+     "slot": "n",
+     "kasus": "dat",
+     "art": "best",
+     "praep": "in"
+    },
+    {
+     "rolle": "verb",
+     "text": "kaufe"
+    },
+    {
+     "rolle": "subj",
+     "text": "ich"
+    },
+    {
+     "rolle": "obj",
+     "text": "ein Pflaster"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "apotheke"
+     ]
+    }
+   }
+  },
+  {
+   "id": "baeckerei",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "ort",
+     "slot": "n",
+     "kasus": "dat",
+     "art": "best",
+     "praep": "in"
+    },
+    {
+     "rolle": "verb",
+     "text": "kaufe"
+    },
+    {
+     "rolle": "subj",
+     "text": "ich"
+    },
+    {
+     "rolle": "obj",
+     "text": "ein Brot"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "baeckerei"
+     ]
+    }
+   }
+  },
+  {
+   "id": "markt",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "ort",
+     "slot": "n",
+     "kasus": "dat",
+     "art": "best",
+     "praep": "auf"
+    },
+    {
+     "rolle": "verb",
+     "text": "kaufen"
+    },
+    {
+     "rolle": "subj",
+     "text": "wir"
+    },
+    {
+     "rolle": "obj",
+     "text": "Äpfel"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "markt"
+     ]
+    }
+   }
+  },
+  {
+   "id": "zettel",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "zeit",
+     "text": "heute"
+    },
+    {
+     "rolle": "verb",
+     "text": "schreibt"
+    },
+    {
+     "rolle": "subj",
+     "text": "Mama"
+    },
+    {
+     "rolle": "obj",
+     "slot": "n",
+     "kasus": "akk",
+     "art": "unbest"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "einkaufszettel"
+     ]
+    }
+   }
+  },
+  {
+   "id": "portemonnaie",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "subj",
+     "text": "ich"
+    },
+    {
+     "rolle": "verb",
+     "text": "habe"
+    },
+    {
+     "rolle": "obj",
+     "text": "das Geld"
+    },
+    {
+     "rolle": "ort",
+     "slot": "n",
+     "kasus": "dat",
+     "art": "best",
+     "praep": "in"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "portemonnaie"
+     ]
+    }
+   }
+  },
+  {
+   "id": "mit_geld",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "ort",
+     "text": "an der Kasse"
+    },
+    {
+     "rolle": "verb",
+     "text": "bezahle"
+    },
+    {
+     "rolle": "subj",
+     "text": "ich"
+    },
+    {
+     "rolle": "adv",
+     "slot": "n",
+     "kasus": "dat",
+     "art": "unbest",
+     "praep": "mit"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "nomen",
+     "nur": [
+      "geldschein",
+      "muenze"
+     ]
+    }
+   }
+  },
+  {
+   "id": "tuete_schwer",
+   "typ": "aussage",
+   "teile": [
+    {
+     "rolle": "adv",
+     "text": "mit den Äpfeln"
+    },
+    {
+     "rolle": "verb",
+     "text": "ist"
+    },
+    {
+     "rolle": "subj",
+     "text": "die Tüte"
+    },
+    {
+     "rolle": "obj",
+     "slot": "n"
+    }
+   ],
+   "slots": {
+    "n": {
+     "wortart": "adjektiv",
+     "nur": [
+      "schwer"
+     ]
+    }
+   }
+  }
+ ],
+ "texte": {
+  "N1": [
+   {
+    "id": "mama",
+    "titel": "Einkaufen mit Mama",
+    "saetze": [
+     "Lea geht mit Mama in den Laden.",
+     "Lea nimmt einen Korb.",
+     "Sie kaufen Brot und Bananen.",
+     "Die Bananen sind billig.",
+     "Mama bezahlt mit Geld.",
+     "Lea trägt eine Tüte."
+    ],
+    "fragen": [
+     {
+      "frage": "Was nimmt Lea?",
+      "art": "bild",
+      "antworten": [
+       "korb",
+       "cent",
+       "apfel"
+      ],
+      "richtig": "korb",
+      "stelle": [
+       1
+      ],
+      "ebene": "lokal"
+     },
+     {
+      "frage": "Was ist billig?",
+      "art": "bild",
+      "antworten": [
+       "banane",
+       "brot",
+       "apfel"
+      ],
+      "richtig": "banane",
+      "stelle": [
+       3
+      ],
+      "ebene": "lokal"
+     },
+     {
+      "frage": "Was trägt Lea?",
+      "art": "bild",
+      "antworten": [
+       "tuete",
+       "euro",
+       "laden"
+      ],
+      "richtig": "tuete",
+      "stelle": [
+       5
+      ],
+      "ebene": "lokal"
+     }
+    ],
+    "neu": {
+     "geht": "gehen",
+     "Mama": "mama",
+     "nimmt": "nehmen"
+    }
+   }
+  ],
+  "N2": [
+   {
+    "id": "zettel",
+    "titel": "Der Einkaufszettel",
+    "saetze": [
+     "Ben hat einen Einkaufszettel.",
+     "Auf dem Einkaufszettel stehen Brot, Äpfel und Pflaster.",
+     "Zuerst geht Ben in die Bäckerei.",
+     "Dort kauft er ein Brot.",
+     "Dann geht er auf den Markt.",
+     "Die Äpfel sind heute im Angebot.",
+     "Danach geht Ben in die Apotheke.",
+     "Er kauft Pflaster.",
+     "An der Kasse bezahlt er mit einem Geldschein.",
+     "Die Kassiererin gibt ihm Wechselgeld."
+    ],
+    "fragen": [
+     {
+      "frage": "Worum geht es?",
+      "art": "auswahl",
+      "antworten": [
+       "Ben kauft ein.",
+       "Ben geht in die Schule.",
+       "Ben spielt Fußball."
+      ],
+      "richtig": 0,
+      "stelle": [
+       0,
+       1
+      ],
+      "ebene": "global"
+     },
+     {
+      "frage": "Wo kauft Ben das Brot?",
+      "art": "bild",
+      "antworten": [
+       "baeckerei",
+       "markt",
+       "korb"
+      ],
+      "richtig": "baeckerei",
+      "stelle": [
+       2,
+       3
+      ],
+      "ebene": "lokal"
+     },
+     {
+      "frage": "Ben geht zuerst in die Apotheke.",
+      "art": "rf",
+      "antworten": [],
+      "richtig": false,
+      "stelle": [
+       2,
+       6
+      ],
+      "ebene": "lokal"
+     },
+     {
+      "frage": "Womit bezahlt Ben?",
+      "art": "bild",
+      "antworten": [
+       "geldschein",
+       "tuete",
+       "korb"
+      ],
+      "richtig": "geldschein",
+      "stelle": [
+       8
+      ],
+      "ebene": "lokal"
+     },
+     {
+      "frage": "Warum sind die Äpfel heute billig?",
+      "art": "auswahl",
+      "antworten": [
+       "Sie sind im Angebot.",
+       "Sie sind alt.",
+       "Ben hat einen Einkaufszettel."
+      ],
+      "richtig": 0,
+      "stelle": [
+       5
+      ],
+      "ebene": "schluss"
+     }
+    ],
+    "neu": {
+     "geht": "gehen",
+     "Pflaster": "pflaster",
+     "stehen": "stehen",
+     "gibt": "geben"
+    }
+   }
+  ]
+ }
+}

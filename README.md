@@ -43,6 +43,9 @@ Lesetexte „Das Wetter heute“ und „Im Winter“. Tests: `./test.sh k15_wett
 Themenkiste **K16 Stadt, Verkehr, Wege** (`dist/k16_stadt.html`, Inhalt `daten/kisten/k16.json`): *Die Ampel ist rot.* → *An der Ampel gehe ich links.*,
 Lesetexte „Mein Schulweg“ und „Wege beschreiben“. Tests: `./test.sh k16_stadt --shots --webkit`.
 
+Themenkiste **K17 Einkaufen und Geld** (`dist/k17_einkaufen.html`, Inhalt `daten/kisten/k17.json`): *Ich möchte ein Brot.* → *Wie viel kostet die Banane im Laden?*,
+Lesetexte „Einkaufen mit Mama“ und „Der Einkaufszettel“. Tests: `./test.sh k17_einkaufen --shots --webkit`.
+
 Werkstatt **W2 Mehrzahl-Werkstatt** (`dist/w2_mehrzahl.html`, siehe `apps/w2_mehrzahl/README.md`): Eins oder viele?, Mehrzahl hören und wählen, Mehrzahl bauen,
 Muster-Häuser, Mehrzahl schreiben, Zählen und sprechen, Muster-Forscher. Tests: `./test.sh w2_mehrzahl --shots --webkit`.
 
@@ -150,7 +153,7 @@ Wörter abwählen. Text- und Vorlese-Liste: `dist/texte/k2_textliste.txt`, `dist
 Tests: `./test.sh k2_schulsachen --shots --webkit`.
 
 Offen:
-- Kisten K0, K1, K3–K19 und Werkstätten W2–W10 (Aufträge 3 ff.); die Wortliste deckt bisher K0–K16 ab, K17–K19 folgen mit den Kisten.
+- Kisten K0, K1, K3–K19 und Werkstätten W2–W10 (Aufträge 3 ff.); die Wortliste deckt K0–K19 ab (K18/K19-Bilder freigegeben 2026-12-07).
 - „Weiter üben in“ nennt noch nicht gebaute Apps mit ihrem Kürzel (z. B. W1, W9) – der Build meldet das als HINWEIS.
 - Veröffentlichung: Repository und Web-Adresse (`WEB` in `build.py` ist ein Platzhalter).
 - Vorschaubilder für das Regal (`tests/vorschau.js` aus lernapps noch nicht übernommen) und `handbuch/grundlagen.md`.
