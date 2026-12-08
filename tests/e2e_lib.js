@@ -11,7 +11,7 @@ const pw = require(process.env.PW_PATH || 'playwright');
 
 const ROOT = path.join(__dirname, '..');
 const args = process.argv.slice(2);
-const SIZES = { tablet_quer: [1024, 768], tablet_hoch: [768, 1024], laptop: [1366, 768], tafel: [1920, 1080] };
+const SIZES = { tablet_quer: [1024, 768], tablet_hoch: [768, 1024], laptop: [1366, 768], tafel: [1920, 1080], ipad_hoch: [744, 1063], ipad_quer: [1133, 674] };   // DaZ A31: iPad mini, sichtbare Safari-Fläche ohne Leiste (schmalstes Hoch-, niedrigstes Querformat)
 let SHOTS = path.join(__dirname, 'screenshots');
 const EXTRA_GROUPS = [];
 
@@ -96,6 +96,24 @@ async function layoutIssues(page) {
     for (const [a, b] of groups.concat(extra || [])) { const x = scope.querySelector(a), y = scope.querySelector(b); if (x && y && vis(x) && vis(y) && hit(x, y)) out.push('Überlappung: ' + a + ' / ' + b); }
     const btns = [...scope.querySelectorAll('button')].filter(vis);
     for (let i = 0; i < btns.length; i++) for (let j = i + 1; j < btns.length; j++) if (!btns[i].contains(btns[j]) && !btns[j].contains(btns[i]) && hit(btns[i], btns[j])) out.push('Knöpfe überlappen: ' + name(btns[i]) + ' / ' + name(btns[j]));
+    // DaZ A31: Text ragt aus seinem Knopf (lange Wörter auf schmalen Knöpfen)
+    for (const b of btns) {
+      if (adult(b)) continue;
+      const br = b.getBoundingClientRect();
+      for (const el of b.querySelectorAll('*')) { if (!vis(el) || el.closest('svg')) continue; if (![...el.childNodes].some(n => n.nodeType === 3 && n.textContent.trim())) continue; const r = el.getBoundingClientRect(); if (r.right > br.right + 2 || r.left < br.left - 2) { out.push('Text ragt aus Knopf: ' + name(b)); break; } }
+    }
+    // DaZ A31: Karten überlappen – Geschwister in Raster- und Flex-Behältern (z. B. Memory-Zeilen, Wortknöpfe)
+    for (const box of scope.querySelectorAll('*')) {
+      if (adult(box) || !vis(box)) continue;
+      const d = getComputedStyle(box).display;
+      if (!/grid|flex/.test(d)) continue;
+      const kids = [...box.children].filter(k => vis(k) && !/absolute|fixed/.test(getComputedStyle(k).position));
+      let found = false;
+      for (let i = 0; i < kids.length && !found; i++) for (let j = i + 1; j < kids.length; j++) {
+        const x = kids[i].getBoundingClientRect(), y = kids[j].getBoundingClientRect();
+        if (Math.min(x.right, y.right) - Math.max(x.left, y.left) > 2 && Math.min(x.bottom, y.bottom) - Math.max(x.top, y.top) > 2) { out.push('Karten überlappen: ' + name(kids[i]) + ' / ' + name(kids[j])); found = true; break; }
+      }
+    }
     // Inhalte ragen aus ihrer Karte
     for (const sel of ['.work', '.home-pick', '.result-card', '.tool-box', '.bubble']) for (const box of scope.querySelectorAll(sel)) {
       if (!vis(box)) continue;

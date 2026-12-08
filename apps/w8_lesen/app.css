@@ -66,7 +66,7 @@
 .w8-karte.is-gewaehlt .w8-nr { background: #6b4ca0; color: #fff; }
 
 /* Lesetheater */
-.w8-theater { display: flex; flex-direction: column; align-items: center; gap: .6rem; }
+.w8-theater { display: flex; flex-direction: column; align-items: center; justify-content: safe center; gap: .6rem; overflow: auto; }   /* DaZ A31: safe – zu hoher Inhalt schob den Hinweis unter die Kopfleiste */
 .w8-buehne { width: 100%; max-width: 46rem; }
 .w8-rollen { display: flex; gap: .6rem; justify-content: center; margin-bottom: .4rem; }
 .w8-rolle { font-size: 1.2rem; font-weight: 700; padding: .2rem .8rem; border-radius: 999px; }
@@ -82,12 +82,23 @@
   .round.is-wide[data-kind="text"], .round.is-wide[data-kind="wosteht"], .round.is-wide[data-kind="liesmach"] { grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); grid-template-areas: "p p" "w e"; }
   .round.is-wide[data-kind="text"] .entry, .round.is-wide[data-kind="wosteht"] .entry, .round.is-wide[data-kind="liesmach"] .entry { align-content: center; }
   .round.is-wide[data-kind="text"] .w8-wahl.n3 { --cols: 1; }
+  .round.is-wide[data-kind="text"] .w8-wahl.n2 { --cols: 1; }   /* DaZ A31: „✓ Richtig“ / „✗ Falsch“ untereinander – nebeneinander ragte „Richtig“ in der schmalen Antwortspalte (1024×768) aus dem Knopf */
   .round.is-wide[data-kind="wosteht"] { grid-template-columns: minmax(0, 3fr) minmax(0, 1fr); }
   .round.is-wide[data-kind="text"] .w8-pick img { max-height: 11vh; }
   .round.is-wide[data-kind="liesmach"] { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); }
   .round[data-kind="liesmach"] .sz { width: min(100%, calc((100vh - 13rem) * 4 / 3)); }
 }
 @media (orientation: portrait) {
-  .round[data-kind="liesmach"] .sz { width: min(100%, calc((100vh - 30rem) * 4 / 3)); }
+  .round[data-kind="liesmach"] .sz { width: min(100%, calc((100vh - 32rem) * 4 / 3)); }   /* DaZ A31: 32 statt 30rem – zweizeiliger Satz mit Hilfe-2-Blase (iPad hoch 744×1063) */
   .w8-karten.n4 { --cols: 2; }
+}
+@media (orientation: landscape) {   /* DaZ A31: Lesetheater im Querformat kompakt – der Text mit 7 Zeilen passte weder auf dem iPad (674 px) noch am Laptop (1366×768) */
+  .w8-theater { gap: .3rem; padding: .5rem 1rem; }
+  .w8-zeile { line-height: 1.3; padding: .1rem .6rem; }
+  .w8-zeilen { gap: .25rem; }
+  .w8-rollen { margin-bottom: .1rem; }
+}
+@media (orientation: landscape) and (max-height: 700px) {   /* DaZ A31: iPad quer mit Safari-Leiste (674 px) */
+  .round.is-wide[data-kind="text"]:not([data-sub="reihe"]) { grid-template-columns: minmax(0, 3.6fr) minmax(0, 1fr); }   /* breitere Textspalte: eine Zeile weniger */
+  .w8-titel { font-size: 1.25rem; margin: 0; }   /* der längste Text (8 Zeilen à 48 px Tippfläche) braucht die 16 px */
 }
