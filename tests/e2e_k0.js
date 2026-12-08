@@ -223,8 +223,9 @@ async function run(browser, name, tmp) {
         return Math.abs(l.right - b.left) < 3; }, t.solution.ziel);
       ok(await passt(), 'verbinden: Linie endet am Bild');
       const vp = page.viewportSize();
-      await page.setViewportSize({ width: 768, height: 1024 }); await page.waitForTimeout(200);
-      ok(await passt(), 'verbinden: nach dem Drehen endet die Linie wieder am Bild');
+      await page.setViewportSize({ width: 768, height: 1024 });
+      let gedreht = false; for (let i = 0; i < 15 && !gedreht; i++) { await page.waitForTimeout(100); gedreht = await passt(); }   // A31: bei paralleler Last braucht das Neuzeichnen länger als 200 ms
+      ok(gedreht, 'verbinden: nach dem Drehen endet die Linie wieder am Bild');
       await page.setViewportSize(vp); await page.waitForTimeout(200);
     }
     else ok(await page.locator('.blatt-seite ' + SPUR[a]).count() >= 1, a + ': Spur auf dem Blatt (' + SPUR[a] + ')');

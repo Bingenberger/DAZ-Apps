@@ -77,6 +77,7 @@
   .round.is-wide[data-kind="schreiben"] .entry { align-content: center; }
   .w2-paar.is-schreiben { flex-direction: column; gap: .4rem; }
   .w2-paar.is-schreiben .w2-pfeil { transform: rotate(90deg); line-height: 1; }
+  .w2-paar.is-schreiben .w2-eins, .w2-paar.is-schreiben .w2-viele { flex-direction: row; gap: .6rem; padding: .3rem .8rem; }   /* DaZ A31: Bild neben dem Wort – übereinander ragte die Mehrzahl mit Hilfe 1 (zweizeilige Blase) am Laptop aus dem Arbeitsbereich */
   .w2-paar.is-schreiben .w2-bilder img { width: min(84px, 11vh); height: min(84px, 11vh); }
   .w2-paar.is-schreiben .w2-bilder.n3 img { width: min(56px, 8vh); height: min(56px, 8vh); }
 }
@@ -86,4 +87,7 @@
   .w2-paar.is-schreiben .w2-bilder img { width: 56px; height: 56px; }
   .w2-paar.is-schreiben .w2-bilder.n3 img { width: 40px; height: 40px; }
   .w2-paar.is-schreiben .w2-zeile, .w2-paar.is-schreiben .w2-wort { font-size: 1.5rem; }
+}
+@media (orientation: landscape) and (max-height: 700px) {   /* DaZ A31: iPad quer mit Safari-Leiste (674 px) – Einzahlbild kleiner, sonst ragt die Karte nach Hilfe 2 aus dem Arbeitsbereich */
+  .w2-bilder img { width: 84px; height: 84px; }
 }

@@ -596,9 +596,9 @@ test('A31: Memory-Raster je Kartenzahl – alle Karten haben Platz, quer nie meh
   assert.deepStrictEqual(K.memRaster(8), { hoch: [4, 2], quer: [4, 2] });
   assert.deepStrictEqual(K.memRaster(6), { hoch: [3, 2], quer: [3, 2] });
 });
-test('A31: lange Wörter (ab 10 Buchstaben) werden erkannt – der Artikel zählt nicht', () => {
-  for (const x of ['der Einkaufszettel', 'Bauchschmerzen', 'die Hausaufgabe', 'Reißverschluss']) assert.ok(K.langesWort(x), x);
-  for (const x of ['die Ampel', 'der Supermarkt'.slice(0, 9), 'das Lineal', 'Ich lade Mira ein.']) assert.ok(!K.langesWort(x), x);
+test('A31: lange Wörter (ab 9 Buchstaben) werden erkannt – der Artikel zählt nicht', () => {
+  for (const x of ['der Einkaufszettel', 'Bauchschmerzen', 'die Hausaufgabe', 'Reißverschluss', 'der Handschuh', 'schwimmen', 'der Schnupfen']) assert.ok(K.langesWort(x), x);   // 9 Buchstaben ragten im iPad-Hochformat (744 px, 4 Spalten) aus dem Knopf
+  for (const x of ['die Ampel', 'der Rucksack', 'das Lineal', 'Ich lade Mira ein.']) assert.ok(!K.langesWort(x), x);
 });
 
 console.log(n + ' Tests bestanden (Kisten-Logik ' + APP + ').');

@@ -45,8 +45,9 @@
 .pick-grid.n4 { --cols: 2; } .round.is-wide .pick-grid.n4 { --cols: 4; }
 .pick-wort { font-size: 1.6rem; font-weight: 700; padding: .4rem .2rem; text-align: center; }
 .pick-wort.gross { font-size: 2.6rem; }
-.pick-wort.lang { font-size: 1.25rem; }     /* A31: Wörter ab 10 Buchstaben (Einkaufszettel) passen sonst nicht auf schmale Knöpfe; 1.25rem = 20 px Mindestschrift */
+.pick-grid.lang .pick-wort { font-size: 1.25rem; }     /* A31: Wörter ab 9 Buchstaben (Einkaufszettel) passen sonst nicht auf schmale Knöpfe; 1.25rem = 20 px Mindestschrift */
 .round.is-wide .entry > .pick-grid.lang { max-width: none; }     /* A31: „Bauchschmerzen“ braucht in Andika ~210 px – die volle Breite statt 46rem */
+@media (orientation: portrait) { .round.is-wide .pick-grid:is(.n4, .n5, .n6):not(.lang) .pick-wort:not(.gross) { font-size: 1.3rem; } }   /* A31: 4 Spalten im iPad-Hochformat (744 px) – „der Computer“ ragte bei 1.6rem aus dem Knopf */
 @media (orientation: portrait) { .round.is-wide .pick-grid.n4.lang { --cols: 2; } .round.is-wide .pick-grid.n5.lang, .round.is-wide .pick-grid.n6.lang { --cols: 3; } }
 .pick-wort.art-m { color: var(--art-der); } .pick-wort.art-f { color: var(--art-die); } .pick-wort.art-n { color: var(--art-das); }
 .lese-wort .art-pl { color: var(--art-pl, #6b4ca0); }
@@ -251,4 +252,13 @@
 @media (max-height: 820px) {
   .round.is-wide .entry .ss-karte { font-size: 1.35rem; padding: .45rem .8rem; }
   .round.is-wide .entry .ss-platz { min-width: 6rem; min-height: 3.8rem; }
+}
+@media (orientation: landscape) and (max-height: 700px) {   /* A31: iPad quer mit Safari-Leiste – Wahlkarten und Garagen flacher, damit Satz und Rückmeldung im Arbeitsbereich bleiben */
+  .round.is-wide .pick { min-height: 4.6rem; }
+  .round.is-wide .pick img { max-height: 4.4rem; }
+  .round.is-wide .garage { min-height: 6rem; }
+  .round.is-wide[data-kind="text"] { grid-template-columns: minmax(0, 3fr) minmax(0, 1fr); }   /* breitere Textspalte: eine Zeile (48 px Tippfläche) weniger */
+}
+@media (orientation: landscape) and (max-height: 800px) {   /* A31: Laptop 1366×768 (größere Grundschrift) – im Lückensatz ragte der Satz sonst aus dem Arbeitsbereich */
+  .round.is-wide[data-kind="luecke"] .pick { min-height: 4.6rem; }
 }

@@ -86,6 +86,7 @@
 
 /* Startseite mit vier Übungen und drei Stufen: passt auf 1366×768 */
 @media (max-height: 800px) { .home:not(.is-many) .home-pick { padding: .85rem 1.2rem; gap: .8rem; } }
+@media (orientation: landscape) and (max-height: 700px) { .home:not(.is-many) .home-pick { padding: .5rem 1.2rem; gap: .5rem; } }   /* DaZ A31: iPad quer mit Safari-Leiste (674 px) */
 /* Versteckspiel: kleiner Knopf, Szene im Querformat kleiner */
 .w4-vs-knopf .btn { display: inline-flex; flex-direction: row; align-items: center; gap: .5rem; min-height: 3.2rem; }
 .w4-vs-knopf .btn svg { width: 1.6rem; height: 1.6rem; }

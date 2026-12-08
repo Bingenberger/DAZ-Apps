@@ -386,6 +386,15 @@ body.embed .top-title{ font-size:1rem; }
   .round[data-side="right"] .numpad{ margin-left:auto; }
   .tool-box{ flex-direction:column; }
 }
+@media (orientation: landscape) and (max-height: 700px){   /* DaZ A31: iPad quer mit Safari-Leiste (674 px) – Abstände knapper, die Schrift bleibt bei 20 px */
+  .main{ padding:.45rem .8rem; }
+  .round{ row-gap:.35rem; }
+  .stage{ gap:.45rem; }
+  .tool-box{ padding:.5rem 1rem; }
+  .mode-tile{ padding-top:.25rem; padding-bottom:.25rem; }   /* Startseite mit 15 Übungen und 6 Stufen (K4) */
+  .mascot{ width:3.4rem; }   /* Eule neben Sprechblase: Hilfe-Rückmeldung braucht sonst 10–20 px zu viel */
+  .home,.home.is-many{ row-gap:.4rem; } .home .home-pick, .home.is-many .home-pick{ padding-top:.5rem; padding-bottom:.5rem; } .home .home-pick{ gap:.6rem; }
+}
 @media (max-height: 560px){
   .np-key{ height:2.6rem; min-height:48px; }
   .np-display{ height:2.8rem; font-size:1.9rem; }

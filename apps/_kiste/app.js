@@ -23,7 +23,7 @@
       return { hoch: [hoch, Math.ceil(n / hoch)], quer: [quer, Math.ceil(n / quer)] };
     },
     /** A31: Wort ab 10 Buchstaben (ohne Artikel) – Knopf bekommt kleinere Schrift, Raster im Hochformat weniger Spalten. */
-    langesWort(txt) { return String(txt || '').split(/\s+/).some(w => w.replace(/[^A-Za-zÄÖÜäöüß]/g, '').length >= 10); },
+    langesWort(txt) { return String(txt || '').split(/\s+/).some(w => w.replace(/[^A-Za-zÄÖÜäöüß]/g, '').length >= 9); },   // A31: ab 9 Buchstaben (Handschuh ragte im iPad-Hochformat aus dem Knopf)
     /** Wort darf erscheinen: nicht abgewählt, keine abgewählte Wortgruppe. */
     erlaubt(id) {
       const s = appSet(), e = W(id);
@@ -103,7 +103,7 @@
       grid.append(b);
       return b;
     });
-    if (grid.querySelector('.pick-wort.lang')) grid.classList.add('lang');      // A31: Raster mit langen Wörtern – im Hochformat weniger Spalten
+    if (grid.querySelector('.pick-wort.lang, .pn-wort.lang')) grid.classList.add('lang');      // A31: Raster mit langen Wörtern – im Hochformat weniger Spalten
     entry.append(grid);
     return {
       mark: k => { if (k === 'ok' && cur.last) cur.last.classList.add('is-ok'); },
@@ -1020,7 +1020,7 @@
         if (id !== task.data.aus) return submit({ wort: id });
         cur.picks.forEach(b => b.classList.toggle('is-gewaehlt', b.dataset.id === id));
         grundBox.hidden = false;
-      }, { inhalt: id => h('span', { class: 'pn-karte' }, W(id).bild ? LA.symbol(W(id).bild, '') : null, h('span', { class: 'pn-wort', text: label(id) })), aria: id => label(id) });
+      }, { inhalt: id => h('span', { class: 'pn-karte' }, W(id).bild ? LA.symbol(W(id).bild, '') : null, h('span', { class: 'pn-wort' + (K.langesWort(label(id)) ? ' lang' : ''), text: label(id) })), aria: id => label(id) });
       setPrompt(t('p.passtnicht'));
       cur.gruende = ['fremd', 'artikel'].map(gr => h('button', { type: 'button', class: 'btn pn-grund', 'data-grund': gr, text: gr === 'fremd' ? (KISTE.grundFremd || t('grund.fremd')) : t('grund.artikel'),
         onclick: () => submit({ wort: task.data.aus, grund: gr }) }));
