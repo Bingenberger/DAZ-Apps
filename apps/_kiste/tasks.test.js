@@ -583,4 +583,22 @@ test('Final K17: Lückensatz zur Auswahl – nie ein/eine vor Wörtern nur in de
   }
 });
 
+/* ---------- Auftrag 31: iPad-Layout ---------- */
+test('A31: Memory-Raster je Kartenzahl – alle Karten haben Platz, quer nie mehr Zeilen als hoch, höchstens 8 Spalten', () => {
+  for (let n = 4; n <= 16; n += 2) {
+    const r = K.memRaster(n);
+    for (const o of ['hoch', 'quer']) { const [c, z] = r[o]; assert.ok(c * z >= n && c * (z - 1) < n, n + ' Karten ' + o + ': ' + c + '×' + z); assert.ok(c <= 8, n + ' ' + o); }
+    assert.ok(r.quer[1] <= r.hoch[1], n + ' Karten: quer ' + r.quer + ' / hoch ' + r.hoch);
+  }
+  assert.deepStrictEqual(K.memRaster(14), { hoch: [4, 4], quer: [7, 2] });
+  assert.deepStrictEqual(K.memRaster(16), { hoch: [4, 4], quer: [8, 2] });
+  assert.deepStrictEqual(K.memRaster(12), { hoch: [4, 3], quer: [6, 2] });
+  assert.deepStrictEqual(K.memRaster(8), { hoch: [4, 2], quer: [4, 2] });
+  assert.deepStrictEqual(K.memRaster(6), { hoch: [3, 2], quer: [3, 2] });
+});
+test('A31: lange Wörter (ab 10 Buchstaben) werden erkannt – der Artikel zählt nicht', () => {
+  for (const x of ['der Einkaufszettel', 'Bauchschmerzen', 'die Hausaufgabe', 'Reißverschluss']) assert.ok(K.langesWort(x), x);
+  for (const x of ['die Ampel', 'der Supermarkt'.slice(0, 9), 'das Lineal', 'Ich lade Mira ein.']) assert.ok(!K.langesWort(x), x);
+});
+
 console.log(n + ' Tests bestanden (Kisten-Logik ' + APP + ').');

@@ -45,6 +45,9 @@
 .pick-grid.n4 { --cols: 2; } .round.is-wide .pick-grid.n4 { --cols: 4; }
 .pick-wort { font-size: 1.6rem; font-weight: 700; padding: .4rem .2rem; text-align: center; }
 .pick-wort.gross { font-size: 2.6rem; }
+.pick-wort.lang { font-size: 1.25rem; }     /* A31: Wörter ab 10 Buchstaben (Einkaufszettel) passen sonst nicht auf schmale Knöpfe; 1.25rem = 20 px Mindestschrift */
+.round.is-wide .entry > .pick-grid.lang { max-width: none; }     /* A31: „Bauchschmerzen“ braucht in Andika ~210 px – die volle Breite statt 46rem */
+@media (orientation: portrait) { .round.is-wide .pick-grid.n4.lang { --cols: 2; } .round.is-wide .pick-grid.n5.lang, .round.is-wide .pick-grid.n6.lang { --cols: 3; } }
 .pick-wort.art-m { color: var(--art-der); } .pick-wort.art-f { color: var(--art-die); } .pick-wort.art-n { color: var(--art-das); }
 .lese-wort .art-pl { color: var(--art-pl, #6b4ca0); }
 .kiste-bild { display: grid; place-items: center; margin: auto; }
@@ -162,10 +165,14 @@
 .ent-mini img { width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
 .ent-mini.is-sel { border-color: var(--accent-d, #5b3f8c); box-shadow: 0 0 0 3px var(--accent-soft, #e9e2f5); }
 .mem-kopf { display: flex; gap: 1rem; align-items: center; justify-content: center; flex-wrap: wrap; font-size: 1.2rem; font-weight: 700; }
-.mem-feld { display: grid; grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr)); gap: .5rem; width: min(100%, 44rem); }
-.mem-feld.n8 { --cols: 4; } .mem-feld.n12 { --cols: 4; } .mem-feld.n16 { --cols: 4; }
-@media (orientation: landscape) { .mem-feld.n12 { --cols: 6; } .mem-feld.n16 { --cols: 8; } }
-.mem-karte { position: relative; aspect-ratio: 1; min-height: 4.5rem; border: 3px solid #c9cfd3; border-radius: 14px; background: var(--accent-soft, #e9e2f5); padding: .3rem; cursor: pointer; }
+/* A31: Spalten/Zeilen setzt die App je Kartenzahl (K.memRaster); Kartengröße = kleiner von Breite ÷ Spalten und sichtbarer Höhe ÷ Zeilen.
+   Feste Zeilenhöhen statt aspect-ratio: WebKit (iPad) behielt beim Drehen hoch → quer die alten Zeilenhöhen, die Karten lagen übereinander. */
+.mem-feld { --cols-h: 4; --rows-h: 2; --cols-q: 4; --rows-q: 2; --cols: var(--cols-h); --rows: var(--rows-h); --mem-vh: 100vh;
+  --k: max(4.5rem, min((min(100vw - 4.5rem, 44rem) - (var(--cols) - 1) * .5rem) / var(--cols), (var(--mem-vh) - 12.5rem - (var(--rows) - 1) * .5rem) / var(--rows)));
+  display: grid; grid-template-columns: repeat(var(--cols), var(--k)); grid-auto-rows: var(--k); gap: .5rem; justify-content: center; }
+@supports (height: 100dvh) { .mem-feld { --mem-vh: 100dvh; } }
+@media (orientation: landscape) { .mem-feld { --cols: var(--cols-q); --rows: var(--rows-q); } }
+.mem-karte { position: relative; min-width: 0; min-height: 0; border: 3px solid #c9cfd3; border-radius: 14px; background: var(--accent-soft, #e9e2f5); padding: .3rem; cursor: pointer; }
 .mem-rueck { font-size: 2rem; font-weight: 700; color: var(--accent-d, #5b3f8c); }
 .mem-vorn { display: none; }
 .mem-karte.is-offen { background: #fff; } .mem-karte.is-offen .mem-rueck { display: none; } .mem-karte.is-offen .mem-vorn { display: grid; place-items: center; height: 100%; }

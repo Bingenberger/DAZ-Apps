@@ -72,6 +72,7 @@ Diese Datei wird aus den Dateiköpfen erzeugt: `python3 tools/kern_abgleich.py`.
 | `core/schreibcheck.js` | vergleicht eine Schreibung mit dem Zielwort (DAZ-LERNAPPS.md D3.7, Anhang 1): |
 | `core/woerter.js` | Zugriff auf die Wortliste (DAZ-LERNAPPS.md B4, T3): eingebettet als LA_DATA.woerter (nur die Einträge der App). |
 | `tests/bildwort_test.py` | Einbettung der BildWort-Bilder im Build (DAZ-LERNAPPS.md T1, T3.3): python3 tests/bildwort_test.py |
+| `tests/e2e_ipad.js` | iPad-Layout aller Themenkisten: node tests/e2e_ipad.js [--webkit] [kistenfilter] |
 | `tests/e2e_k0.js` | E2E-Test der Themenkiste K0 Arbeitsanweisungen: node tests/e2e_k0.js [--shots] [--webkit] |
 | `tests/e2e_k1.js` | E2E-Test der Themenkiste K1 Ich und du: node tests/e2e_k1.js [--shots] [--webkit] |
 | `tests/e2e_k10.js` | E2E-Test der Themenkiste K10 Tiere: node tests/e2e_k10.js [--shots] [--webkit] |

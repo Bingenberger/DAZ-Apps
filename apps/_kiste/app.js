@@ -17,6 +17,13 @@
   /* ---------- Wortvorrat, Pakete, Stufen ---------- */
   const RUNDE = { F: 5, S: 8 };                         // übliche Rundengröße je Lernweg
   const K = {
+    /** A31: Memory-Raster [Spalten, Zeilen] je Kartenzahl (4…16) für Hoch- und Querformat; quer höchstens zwei Zeilen ab 10 Karten. */
+    memRaster(n) {
+      const hoch = n === 6 ? 3 : Math.min(n, 4), quer = n <= 8 ? hoch : Math.ceil(n / 2);
+      return { hoch: [hoch, Math.ceil(n / hoch)], quer: [quer, Math.ceil(n / quer)] };
+    },
+    /** A31: Wort ab 10 Buchstaben (ohne Artikel) – Knopf bekommt kleinere Schrift, Raster im Hochformat weniger Spalten. */
+    langesWort(txt) { return String(txt || '').split(/\s+/).some(w => w.replace(/[^A-Za-zÄÖÜäöüß]/g, '').length >= 10); },
     /** Wort darf erscheinen: nicht abgewählt, keine abgewählte Wortgruppe. */
     erlaubt(id) {
       const s = appSet(), e = W(id);
@@ -96,6 +103,7 @@
       grid.append(b);
       return b;
     });
+    if (grid.querySelector('.pick-wort.lang')) grid.classList.add('lang');      // A31: Raster mit langen Wörtern – im Hochformat weniger Spalten
     entry.append(grid);
     return {
       mark: k => { if (k === 'ok' && cur.last) cur.last.classList.add('is-ok'); },
@@ -152,7 +160,7 @@
     return h('div', { class: 'lese-wort' }, art, ' ', LA.Silben.render(pl ? (e.plSilben || [e.plural]) : e.silben, silbenModus(ctx)));
   }
   const grossesBild = id => h('div', { class: 'kiste-bild' }, LA.symbol(W(id).bild, ''));
-  const textKnopf = (txt, cls) => h('span', { class: 'pick-wort' + (cls ? ' ' + cls : ''), text: txt });
+  const textKnopf = (txt, cls) => h('span', { class: 'pick-wort' + (cls ? ' ' + cls : '') + (!cls || /^art-/.test(cls) ? (K.langesWort(txt) ? ' lang' : '') : ''), text: txt });     // A31: lange Wörter kleiner (Sätze und Anlaute ausgenommen)
   function nimmAblenker(id, n, rng, filter) { return K.ablenker(id, n * 3, rng).filter(filter || (() => true)).slice(0, n); }
 
   /* 2 Hör genau: Wort hören → Bild aus 3 (N1) / 6 (N2); N2 zu 30 % Mehrzahl (Dreifach-Bild gegen Einzelbild). */
@@ -1086,6 +1094,8 @@
       const karten = rng.shuffle(ids.flatMap(id => [{ id, seite: 'bild' }, { id, seite: art === 'wort' ? 'wort' : 'bild' }]));
       dran = 0; punkte = [0, 0]; zuege = 0; offen = []; gefunden = 0; sperre = false;
       feld.className = 'mem-feld n' + karten.length;
+      const raster = K.memRaster(karten.length);       // A31: Spalten/Zeilen je Kartenzahl, die CSS rechnet daraus die Kartengröße (Breite und Höhe)
+      [['--cols-h', raster.hoch[0]], ['--rows-h', raster.hoch[1]], ['--cols-q', raster.quer[0]], ['--rows-q', raster.quer[1]]].forEach(([k, v]) => feld.style.setProperty(k, v));
       feld.replaceChildren(...karten.map(k => {
         const b = h('button', { type: 'button', class: 'mem-karte', 'data-id': k.id, 'aria-label': t('mem.verdeckt') }, h('span', { class: 'mem-rueck', 'aria-hidden': 'true', text: '?' }), h('span', { class: 'mem-vorn' }, karteInhalt(k.id, k.seite)));
         b.addEventListener('click', () => tippe(b));
