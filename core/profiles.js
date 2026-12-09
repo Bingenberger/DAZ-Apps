@@ -1,5 +1,5 @@
 /* übernommen aus lernapps@d87fb1d */
-/* DaZ: Speicherschlüssel, Export-, Ergebnis- und Datenbanknamen ggs-daz */
+/* DaZ: Speicherschlüssel, Export-, Ergebnis- und Datenbanknamen ggs-daz; A35: Sitzungs-Einstellung aus kiste= (session, appSettings, useLinkKiste), nie gespeichert */
 /* DaZ: Lernwege N1/N2, Fuchs → N2, Nichtleser nicht automatisch nach Klasse */
 /* profiles.js – Kinderprofile auf dem Gerät (Vorname/Spitzname + Tiersymbol + Lernprofil),
    Einstellungen der Lehrkraft und der Arbeitsstand je Kind. Datensparsam: keine Nachnamen, keine Geburtsdaten. */
@@ -61,6 +61,17 @@
     },
     save() { return LA.storage.save('profiles', profiles.root); },
     get settings() { return profiles.root.settings; },
+    /* DaZ A35: Einstellungen nur für diese Sitzung (Link-Zusatz kiste=); liegen nicht in root und werden daher nie gespeichert */
+    session: {},
+    /** App-Einstellungen, wie die Übungen sie sehen: gespeicherte Einstellungen der Lehrkraft + Sitzungs-Einstellung */
+    appSettings() { return Object.assign({}, profiles.root ? profiles.root.settings.app : {}, profiles.session); },
+    /** kiste=k4 übernehmen, wenn die App eine Einstellung „kiste“ mit dieser Option hat und keine Kursbaukasten-Vorgabe sie festlegt */
+    useLinkKiste(m, k) {
+      const opts = (((m && m.settingsInfo) || {}).kiste || {}).options || [];
+      const ok = !!k && !!m.settings && 'kiste' in m.settings && opts.some(o => String(o[0]) === k) && !(LA.preset && LA.preset.fixed('app', 'kiste'));
+      profiles.session = ok ? { kiste: k } : {};
+      return ok;
+    },
     list() { return profiles.root.profiles; },
     get(id) { return id === 'gast' ? profiles.guest() : profiles.root.profiles.find(p => p.id === id) || null; },
     guest() { const s = profiles.root.settings; return { id: 'gast', name: 'Gast', animal: 'gast', lp: profiles.root.guestLp, locked: [], guest: true, klasse: s.guestKlasse || null, noread: s.guestNoread }; },

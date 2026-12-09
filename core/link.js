@@ -1,5 +1,5 @@
 /* übernommen aus lernapps@d87fb1d */
-/* DaZ: Lernwege N1/N2, Link mit profil=n1|n2 */
+/* DaZ: Lernwege N1/N2, Link mit profil=n1|n2; A35: abweichende Kiste als kiste= statt in der Vorgabe */
 /* link.js – Direktlink und QR-Code zu einer Übungsform (Knopf in der Kopfzeile).
    Der Link führt zur Online-Fassung: läuft die App selbst im Netz, auf deren Adresse; sonst (Datei, SCORM) auf LA.data.build.web.
    Parameter wie in embed.js: modus, stufe, profil, lock. Einstellungen der App, die von der Voreinstellung abweichen,
@@ -24,14 +24,25 @@
       if (o.level != null) q.set('stufe', String(o.level));
       if (o.lp) q.set('profil', { F: 'n1', S: 'n2' }[o.lp] || o.lp);       // DaZ: profil=n1|n2
       if (o.lock) q.set('lock', '1');
-      if (o.settings && Object.keys(o.settings).length) q.set('vorgabe', LA.preset.encode({ v: 1, app: LA.data.manifest.id, app_settings: o.settings }));
+      const sets = Object.assign({}, o.settings || {});
+      if (sets.kiste && sets.kiste !== 'alle') q.set('kiste', String(sets.kiste));      // DaZ A35
+      delete sets.kiste;
+      if (Object.keys(sets).length) q.set('vorgabe', LA.preset.encode({ v: 1, app: LA.data.manifest.id, app_settings: sets }));
       return link.base() + '?' + q.toString();
     },
     /** Lesbare Beschreibung, z. B. für die Beschriftung unter dem QR-Code */
     caption(o) {
       const m = LA.data.manifest, mode = m.modes.find(x => x.id === o.modeId) || {};
       const lv = LA.engine.levels(m, o.modeId).find(l => l.id === o.level);
-      return [m.title, mode.title, lv ? 'Stufe „' + lv.title + '“' : null, o.lp ? LP_SHORT[o.lp] : 'Lernweg frei wählbar', o.settings && Object.keys(o.settings).length ? 'mit eigenen Einstellungen' : null].filter(Boolean);
+      const sets = Object.assign({}, o.settings || {}), k = sets.kiste && sets.kiste !== 'alle' ? sets.kiste : null;      // DaZ A35: Kiste ausdrücklich nennen
+      delete sets.kiste;
+      const ko = k && ((((m.settingsInfo || {}).kiste || {}).options || []).find(x => x[0] === k));
+      return [m.title, mode.title, lv ? 'Stufe „' + lv.title + '“' : null, o.lp ? LP_SHORT[o.lp] : 'Lernweg frei wählbar', k ? 'Wörter aus ' + (ko ? ko[1] : k.toUpperCase()) : null, Object.keys(sets).length ? 'mit eigenen Einstellungen' : null].filter(Boolean);
+    },
+    /** Dateiname des QR-Bildes */
+    fileName(o) {
+      const s = o.settings || {}, k = s.kiste && s.kiste !== 'alle' ? s.kiste : null;
+      return ['qr', LA.data.manifest.id, o.modeId, o.level != null ? 'stufe' + o.level : null, o.lp || null, k, Object.keys(s).some(x => x !== 'kiste') ? 'einstellungen' : null].filter(Boolean).join('_') + '.png';
     },
     /** Einstellungen, die der Link mitnimmt: alles, was von der Voreinstellung abweicht, und Pflicht-Einstellungen */
     changed(vals) {
@@ -80,11 +91,11 @@
       const levelRow = h('label', { class: 'link-row' }, h('span', { text: 'Stufe' }), levelSel);
       const warn = h('p', { class: 'link-note', hidden: link.online(), text: 'Ohne Webadresse funktioniert der Link nur auf diesem Gerät.' });
       // Einstellungen der App: Start mit den Einstellungen dieses Geräts
-      const cur = (LA.profiles && LA.profiles.settings && LA.profiles.settings.app) || {}, vals = {};
+      const cur = (LA.profiles && LA.profiles.root && LA.profiles.appSettings()) || {}, vals = {};      // DaZ A35: mit Link-Kiste
       for (const k of Object.keys(m.settings || {})) vals[k] = k in cur ? cur[k] : m.settings[k];
       const setRows = link.settingsForm(vals, () => draw());
       const setBox = setRows.length ? h('fieldset', { class: 'link-sets' }, h('legend', { text: 'Einstellungen der App' }), ...setRows,
-        h('p', { class: 'link-hint', text: 'Abweichungen von der Voreinstellung nimmt der Link mit. Der Lernstand wird dann getrennt von der normalen App gespeichert.' })) : null;
+        h('p', { class: 'link-hint', text: 'Abweichungen von der Voreinstellung nimmt der Link mit. Eine Kiste bleibt beim normalen Lernstand der Kinder; bei anderen Einstellungen wird der Lernstand getrennt gespeichert.' })) : null;
 
       function fill() {
         const mode = m.modes.find(x => x.id === st.modeId);
@@ -155,7 +166,7 @@
       lines.forEach((t, i) => { ctx.font = (i === 0 ? '700 ' : '') + '24px "Lernapps Schrift", sans-serif'; ctx.fillText(t, w / 2, (q.size + 2 * z) * cell + 30 + 34 * i, w - 20); });
       const a = document.createElement('a');
       a.href = c.toDataURL('image/png');
-      a.download = ['qr', LA.data.manifest.id, o.modeId, o.level != null ? 'stufe' + o.level : null, o.lp || null, o.settings && Object.keys(o.settings).length ? 'einstellungen' : null].filter(Boolean).join('_') + '.png';
+      a.download = link.fileName(o);      // DaZ A35: mit Kiste
       document.body.append(a); a.click(); a.remove();
     }
   };

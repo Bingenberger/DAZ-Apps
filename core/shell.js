@@ -1,5 +1,5 @@
 /* übernommen aus lernapps@d87fb1d */
-/* DaZ: Lernwege N1/N2, Vorlesetempo nach Lernweg, Nichtleser blendet Übungen mit nichtleser:false aus, Beispiel zeigt eigene Eingaben gelöst, Modus darf die Runde verkleinern, Lernzyklus sperrt Übungen der nächsten Phase (über 12 Übungen nur das Schloss); A32: Knopf Vorlesen an/aus in der Kopfleiste */
+/* DaZ: Lernwege N1/N2, Vorlesetempo nach Lernweg, Nichtleser blendet Übungen mit nichtleser:false aus, Beispiel zeigt eigene Eingaben gelöst, Modus darf die Runde verkleinern, Lernzyklus sperrt Übungen der nächsten Phase (über 12 Übungen nur das Schloss); A32: Knopf Vorlesen an/aus in der Kopfleiste; A35: Link-Zusatz kiste= (profiles.useLinkKiste), Übungen sehen profiles.appSettings() */
 /* shell.js – App-Rahmen: Kopfzeile, Profilwahl, Startbildschirm mit Modus-Kacheln, Rundenansicht, Ergebnisansicht.
    Eine App meldet sich mit LA.app = { modes: { <id>: { generate, check, render, applyHint?, praise?, label?, variant?, example? } }, tool? }
    und wird über LA.shell.start() gestartet (siehe build.py). */
@@ -24,6 +24,7 @@
       LA.storage.init(preset ? m.id + '~' + LA.preset.key(preset) : m.id, lv ? false : undefined);       // eigener Speicherbereich, die normale App bleibt unberührt
       LA.profiles.load();
       if (preset) { LA.preset.applySettings(LA.profiles.settings, preset, m); LA.preset.applyParams(shell.params, preset); }
+      LA.profiles.useLinkKiste(m, shell.params.kiste);      // DaZ A35: ?kiste=k4 – Werkstatt mit den Wörtern einer Kiste, nur für diese Sitzung
       const s = LA.profiles.settings;
       LA.feedback.soundOn = !!s.sound;
       LA.speech.enabled = !!s.speech;
@@ -101,7 +102,7 @@
       return (ls.find(l => l.id === want) || LA.engine.levelsForKlasse(ls, s.klasse)[0] || ls[0]).id;     // Q5: ohne Stand die erste Stufe der eigenen Klasse
     },
     ctx(extra) {
-      return Object.assign({ lp: shell.lp, klasse: shell.klasse, noread: shell.noread, settings: LA.profiles.settings.app, t, speech: LA.speech, coach: shell.coach, stage: shell.stage,
+      return Object.assign({ lp: shell.lp, klasse: shell.klasse, noread: shell.noread, settings: LA.profiles.appSettings(), t, speech: LA.speech, coach: shell.coach, stage: shell.stage,
         level: shell.round ? shell.round.level : null, rng: shell.round ? shell.round.rng : null, onLeave: fn => shell.cleanups.push(fn) }, extra);
     },
 

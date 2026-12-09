@@ -1,5 +1,5 @@
 /* übernommen aus lernapps@d87fb1d */
-/* DaZ: Lernwege N1/N2 */
+/* DaZ: Lernwege N1/N2; A35: Hinweis auf Link-Kiste (kiste=) */
 /* DaZ: Weiter-üben-Verweise statt Heftverweisen, Lernwege N1/N2, eigene Einstellungen der App (teacherSettings); A32: Knopf Vorlesen an/aus, Hinweis auf bessere iPad-Stimmen, gewählte Stimme */
 /* teacher.js – Lehrkraftbereich (T10).
    Zugang: Zahnrad 3 Sekunden gedrückt halten → kleine Rechenaufgabe (Kindersicherung, kein Passwortschutz).
@@ -250,6 +250,8 @@
       const keys = Object.keys(m.settings || {}).filter(k => info[k]);
       if (keys.length) {
         box.append(h('h3', { text: 'Einstellungen dieser App' }));
+        const lk = LA.profiles.session && LA.profiles.session.kiste, lo = lk && ((info.kiste || {}).options || []).find(o => o[0] === lk);      // DaZ A35
+        if (lk) box.append(h('p', { class: 't-note t-linkkiste', text: 'Über den Link gilt gerade „' + (lo ? lo[1] : lk) + '“ (nur bis zum Schließen; die Einstellung unten bleibt gespeichert).' }));
         for (const k of keys) {
           const i = info[k];
           if (i.options) box.append(lockIf(h('div', { class: 't-row' }, h('span', { text: i.label + ':' }), teacher.select(i.options.map(o => [String(o[0]), o[1]]), String(s.app[k]), v => {

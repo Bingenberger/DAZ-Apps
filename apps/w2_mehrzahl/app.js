@@ -13,7 +13,7 @@
   const DACH = { e: '-e', n: '-(e)n', er: '-er', s: '-s', 0: '–' };
 
   /* ---------- Einstellungen, Wortvorrat, Reihenfolge ---------- */
-  const einst = () => Object.assign({ kiste: 'alle', silben: 'boegen' }, (LA.profiles && LA.profiles.root && LA.profiles.settings.app) || {});
+  const einst = () => Object.assign({ kiste: 'alle', silben: 'boegen' }, (LA.profiles && LA.profiles.root && LA.profiles.appSettings()) || {});      // A35: mit Link-Zusatz kiste=
   /** Wörter der Stufe; N1 nur Niveau 1; mitAusnahme: Muster x (Busse) in S5 erlaubt. */
   const MEHR = () => LA.data.manifest.bildMehrere || [];
   /** ohneMehr: Bilder mit mehreren Personen/Dingen weglassen (Eins oder viele, Hören, Zählen – Final W2). */
