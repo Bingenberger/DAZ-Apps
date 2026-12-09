@@ -26,7 +26,9 @@ jobs:
         with:
           node-version: 24
       - name: ImageMagick für tests/kiste_build_test.py (Testbilder mit convert; auf ubuntu-latest nicht vorinstalliert)
-        run: command -v convert || (sudo apt-get update -q && sudo apt-get install -y -q imagemagick)
+        run: |      # bis zu 3 Versuche: ein Paketspiegel-Aussetzer (apt-get Exitcode 100) soll die Seite nicht blockieren
+          command -v convert && exit 0
+          for i in 1 2 3; do sudo apt-get update -q && sudo apt-get install -y -q imagemagick && exit 0; sleep 20; done; exit 1
       - name: Alle Apps bauen (mit SCORM-Paketen)
         run: python3 build.py --all --scorm
       - name: Tests ohne Browser
