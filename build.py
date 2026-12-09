@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # übernommen aus lernapps@d87fb1d
-# DaZ: WEB-Adresse (Platzhalter), Größengrenzen 700 KB / 1 MB, Themenkisten aus gemeinsamer Logik (logik/inhalt)
+# DaZ: WEB-Adresse (Platzhalter), Größengrenzen 700 KB / 1 MB, Themenkisten aus gemeinsamer Logik (logik/inhalt); A33: Vorschaugrafiken aus assets/vorschau
 """Baut die Lernapps: je App eine eigenständige HTML-Datei (dist/<datei>.html), optional ein SCORM-1.2-Paket.
 
     python3 build.py z0_demo            # eine App
@@ -15,6 +15,7 @@ Der Quelltext wird nicht minifiziert (Lesbarkeit für spätere Anpassungen ist w
 import base64
 import json
 import re
+import shutil
 import subprocess
 import sys
 import zipfile
@@ -409,7 +410,7 @@ def link_data(m: dict) -> list[dict]:
 
 def build_index() -> Path:
     """Übersichtsseite dist/index.html: alle gebauten Apps mit Filter, Start und Downloads (HTML, SCORM).
-    Vorschaubilder kommen aus dist/vorschau/ (node tests/vorschau.js); ohne Bild zeigt die Karte das Kürzel.
+    Vorschaubilder kommen aus dist/vorschau/ (DaZ: kopiert aus assets/vorschau, erzeugt mit tools/vorschau_kisten.py); ohne Bild zeigt die Karte das Kürzel.
     Die Handbuchtexte (apps/<app>/handbuch.md, handbuch/grundlagen.md) stehen bei jeder Karte zum Aufklappen."""
     import handbuch
     apps, htmls, zips = [], [], []
@@ -428,6 +429,10 @@ def build_index() -> Path:
             continue
         stem = Path(m["file"]).stem
         scorm, shot = DIST / "scorm" / f"{stem}_scorm.zip", DIST / "vorschau" / f"{stem}.jpg"
+        quelle = ASSETS / "vorschau" / f"{stem}.jpg"      # DaZ A33: freigegebene Vorschaugrafik (tools/vorschau_kisten.py) mitliefern
+        if quelle.exists():
+            shot.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(quelle, shot)
         modes = []
         for mo in m["modes"]:
             note = [n for n, on in (("Partnerspiel", mo.get("partner")), ("frei", mo.get("free") and not mo.get("partner")),
@@ -473,7 +478,7 @@ def build_index() -> Path:
     out.write_text(html, encoding="utf-8")
     missing = sum(1 for a in apps if a["present"] and not a["shot"])
     absent = [a["code"] for a in apps if not a["present"]]
-    print(f"{out.relative_to(ROOT)}  {out.stat().st_size / 1024:.0f} KB  ({len(apps) - len(absent)} Apps" + (f", ausgegraut: {', '.join(absent)}" if absent else "") + (f", {missing} ohne Vorschaubild – node tests/vorschau.js" if missing else "") + ")")
+    print(f"{out.relative_to(ROOT)}  {out.stat().st_size / 1024:.0f} KB  ({len(apps) - len(absent)} Apps" + (f", ausgegraut: {', '.join(absent)}" if absent else "") + (f", {missing} ohne Vorschaubild" if missing else "") + ")")
     return out
 
 

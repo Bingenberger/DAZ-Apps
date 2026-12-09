@@ -13,6 +13,8 @@ const TMP = fs.mkdtempSync(path.join(os.tmpdir(), 'daz-regal-'));
 for (const name of ['build.py', 'handbuch.py', 'core', 'tools', 'daten', 'assets/fonts', 'assets/svg', 'assets/bildwort']) {      // mit den freigegebenen Bildern
   fs.cpSync(path.join(ROOT, name), path.join(TMP, name), { recursive: true });
 }
+fs.mkdirSync(path.join(TMP, 'assets', 'vorschau'), { recursive: true });      // DaZ A33: Vorschaugrafik für die gebaute Attrappe
+fs.copyFileSync(path.join(ROOT, 'assets', 'vorschau', 'k1_ich_und_du.jpg'), path.join(TMP, 'assets', 'vorschau', 'k1_attrappe.jpg'));
 for (const a of ['k1', 'k2', 'w1']) fs.cpSync(path.join(__dirname, 'fixtures', 'regal', a), path.join(TMP, 'apps', a + '_attrappe'), { recursive: true });
 execFileSync('python3', ['build.py', 'k1_attrappe'], { cwd: TMP, stdio: 'pipe' });
 execFileSync('python3', ['build.py', '--index'], { cwd: TMP, stdio: 'pipe' });
@@ -40,6 +42,9 @@ main('regal', async (browser, name) => {
   ok(await page.locator('.k-sec[data-area="themen"] .k-tile[data-code="k2"].is-missing').count() === 1, 'k2 ausgegraut unter Themen');
   ok(await page.locator('.k-sec[data-area="sprache"] .k-tile[data-code="w1"].is-missing').count() === 1, 'w1 ausgegraut unter Sprache');
   eq(await page.locator('.k-sec h2').allInnerTexts(), ['Themen', 'Sprache'], 'zwei Bereiche');
+  await page.waitForFunction(() => { const i = document.querySelector('.k-tile[data-code="k1"] .k-pic img'); return i && i.complete; }, null, { timeout: 5000 }).catch(() => {});
+  eq(await page.evaluate(() => { const i = document.querySelector('.k-tile[data-code="k1"] .k-pic img'); return i ? i.naturalWidth + '×' + i.naturalHeight : null; }), '512×384', 'Kachel k1 zeigt die Vorschaugrafik');
+  ok(await page.locator('.k-tile[data-code="k2"] .k-pic img').count() === 0, 'nicht gebaute Kiste ohne Bild (Kürzel)');
   await shot('kacheln');
   await page.reload();
   ok(await page.locator('#k-main').isVisible() && await page.locator('#k-pick').isHidden(), 'Niveau bleibt auf dem Gerät gemerkt');
