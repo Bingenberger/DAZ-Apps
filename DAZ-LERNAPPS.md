@@ -630,7 +630,7 @@ Wie LERNAPPS.md T13 (Generator-Tests 10 000 Aufgaben je Modus × Stufe × Niveau
 1. Projekt `DAZ-Apps/` anlegen (Git), Kern aus `lernapps@d87fb1d` übernehmen und auf N1/N2, Speicherschlüssel `ggs-daz`, DaZ-Regal anpassen; Mathe-spezifische Teile entfernen.
 2. `daten/woerter.json` für die Kisten der Stufe 1 (K0–K7) und die Werkstätten W1, W3, W5, W8 erstellen (ca. 300 Einträge), `core/woerter.js`, `core/grammatik.js`, `core/schreibcheck.js` mit Tests.
 3. `tools/bildwort_holen.py`, WebP-Umwandlung, Kontaktbögen; **Freigabe durch die Lehrkräfte abwarten**, dann weiter.
-4. Komponenten `wordcard`, `dropzones`, `keyboard`, `syllables`, `sentencestrip` und Demo-App `z0_demo` (eine Übung „Hör genau“, eine „Der, die oder das?“, eine „Merkwort“), die Profil N1/N2, Nichtleser-Modus, Rückmeldung, Hilfen, Speichern, Lehrkraftbereich, Export, SCORM, LearningView zeigt.
+4. Komponenten `wordcard`, `dropzones`, `keyboard`, `syllables`, `sentencestrip` und Demo-App `z0_demo` (eine Übung „Hör genau“, eine „Der, die oder das?“, eine „Merkwort“), die Profil N1/N2, Nichtleser-Modus, Rückmeldung, Hilfen, Speichern, Lehrkraftbereich, Export, SCORM, LearningView zeigt. *(Mit Auftrag 36 entfernt; Kursbaukasten- und LearningView-Tests laufen seitdem an K2.)*
 
 **Aufträge 1 ff. – je eine App:**
 Reihenfolge Stufe 1: **K2 Schulsachen** (baut `apps/_kiste/` vollständig) → W1 → K0 → K1 → W5 → K3 → K5 → W3 → K6 → K7 → W8 → K4; dann Stufe 2 (K8–K16, W2, W4, W7, W9, W10) und Stufe 3 (K17–K19, W6). Vor jeder neuen Kiste: Wortliste ergänzen → Bilder holen → Kontaktbogen → Freigabe.

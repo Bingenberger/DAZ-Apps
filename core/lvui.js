@@ -1,5 +1,5 @@
 /* übernommen aus lernapps@d87fb1d */
-/* DaZ: kein Forscher-Hinweis, „Kind wählt“ bei allen Lernwegen (2 statt 3) */
+/* DaZ: kein Forscher-Hinweis, „Kind wählt“ bei allen Lernwegen (2 statt 3); A36: Lernweg-Liste ohne gemeinsamen Lernweg der Übungen (sonst Absturz der Einstellungen) */
 /* lvui.js – Ansichten für LearningView (Protokoll und Speicherstand: core/learningview.js).
    student: Stand laden, dann normal üben (ein Kind je Aufgabe, ohne Profilwahl) · preview: üben ohne Speichern
    studentReview: Auswertung des gewählten Kindes, nur lesen · class: Klassenübersicht aus den Speicherständen
@@ -164,7 +164,9 @@
         fill(stufe, [['', 'frei (wie das Kind steht)']].concat(lv.commonLevels(m, basis).map(l => [String(l.id), 'Stufe ' + l.id + ': ' + l.title])), first ? String(cur.stufe != null ? cur.stufe : '') : stufe.value);
         fest.disabled = stufe.value === '';
         if (fest.disabled) fest.checked = false;
-        const lps = lv.commonProfiles(m, basis, as), all = lps.length === Object.keys(LA.profiles.LP).length;     // DaZ: alle Lernwege (N1/N2) statt fest 3
+        let lps = lv.commonProfiles(m, basis, as);
+        if (!lps.length) lps = Object.keys(LA.profiles.LP).filter(p => basis.some(id => lv.commonProfiles(m, [id], as).includes(p)));      // DaZ A36: kein gemeinsamer Lernweg (Übungen nur N1 und nur N2) → jeder Lernweg einer Übung
+        const all = lps.length === Object.keys(LA.profiles.LP).length;     // DaZ: alle Lernwege (N1/N2) statt fest 3
         fill(profil, (all ? [['', 'Kind wählt beim ersten Start']] : []).concat(lps.map(p => [p, LA.profiles.LP[p]])), first ? (cur.profil || '') : profil.value);
         const raw = { v: 1, app: m.id };
         if (modi.length) raw.modi = modi;

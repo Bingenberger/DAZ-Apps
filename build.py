@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 # übernommen aus lernapps@d87fb1d
-# DaZ: WEB-Adresse (Platzhalter), Größengrenzen 700 KB / 1 MB, Themenkisten aus gemeinsamer Logik (logik/inhalt); A33: Vorschaugrafiken aus assets/vorschau
+# DaZ: WEB-Adresse (Platzhalter), Größengrenzen 700 KB / 1 MB, Themenkisten aus gemeinsamer Logik (logik/inhalt); A33: Vorschaugrafiken aus assets/vorschau; A36: Demo-App z0 entfernt, Beispiele mit k2_schulsachen
 """Baut die Lernapps: je App eine eigenständige HTML-Datei (dist/<datei>.html), optional ein SCORM-1.2-Paket.
 
-    python3 build.py z0_demo            # eine App
-    python3 build.py z0_demo --scorm    # zusätzlich dist/scorm/<datei>_scorm.zip
+    python3 build.py k2_schulsachen            # eine App
+    python3 build.py k2_schulsachen --scorm    # zusätzlich dist/scorm/<datei>_scorm.zip
     python3 build.py --all [--scorm]    # alle Apps in apps/, dazu die Übersichtsseite dist/index.html
     python3 build.py --index            # nur die Übersichtsseite und die Sammel-ZIPs neu schreiben
     python3 build.py --handbuch         # Lehrerhandbuch (PDF, DOCX) nach dist/handbuch/, dann die Übersichtsseite (siehe handbuch.py)

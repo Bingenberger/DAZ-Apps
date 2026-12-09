@@ -1,5 +1,5 @@
 /* übernommen aus lernapps@d87fb1d */
-/* DaZ: Ziel-App z0_demo (DaZ), Lernwege N1/N2, Antworten über Bildknöpfe, ohne Pflicht-Einstellung (noch keine DaZ-App mit requiredSettings) */
+/* DaZ: Ziel-App k2_schulsachen (A36: vorher Demo-App z0), Lernwege N1/N2, Antworten über Bildknöpfe, ohne Pflicht-Einstellung (noch keine DaZ-App mit requiredSettings) */
 /* E2E-Test der LearningView-Anbindung mit nachgebautem LearningView-Fenster (Embed API).
    Das Elternfenster läuft unter https://learningview.org (über Playwright bedient, kein Netz), die App in einem
    iframe mit sandbox="allow-scripts" – wie hochgeladene Inhalte: kein localStorage, Origin "null".
@@ -16,7 +16,7 @@ const WEBKIT = process.argv.includes('--webkit');
 let fails = 0, checks = 0;
 const ok = (c, msg) => { checks++; if (!c) { fails++; console.log('  ✘ ' + msg); } };
 const eq = (a, b, msg) => ok(JSON.stringify(a) === JSON.stringify(b), msg + ' (erhalten: ' + JSON.stringify(a) + ', erwartet: ' + JSON.stringify(b) + ')');
-const FILES = { z0_demo: 'z0_demo.html' };
+const FILES = { k2_schulsachen: 'k2_schulsachen.html' };
 
 const HOST = `<!doctype html><html><head><meta charset="utf-8"><title>LV</title></head><body style="margin:0">
 <iframe id="f" sandbox="allow-scripts" style="width:1180px;height:760px;border:0"></iframe>
@@ -50,6 +50,14 @@ function appHtml(url) {
   const q = new URL(url).searchParams, file = FILES[q.get('app')];
   const lvObj = JSON.stringify({ mode: q.get('mode'), appTemplate: q.get('tpl') || '' }).replace(/</g, '\\u003c');
   return fs.readFileSync(path.join(DIST, file), 'utf8').replace('<head>', '<head><script>window.learningView = ' + lvObj + ';</script>');
+}
+
+/** DaZ A36: Ziel-App K2 – erst „Bildkarten entdecken“ (schaltet Phase 2 frei), dann „Hör genau“ starten */
+async function hoerenStarten(frame) {
+  await frame.locator('.btn-go').click();
+  await frame.locator('.top-btn[aria-label="Zurück"]').first().click();
+  await frame.locator('.mode-tile', { hasText: 'Hör genau' }).click();
+  await frame.locator('.btn-go').click();
 }
 
 async function playRound(frame) {
@@ -96,11 +104,11 @@ async function playRound(frame) {
   const hostLog = () => page.evaluate(() => JSON.parse(localStorage.getItem('log') || '[]'));
   const clearLog = () => page.evaluate(() => localStorage.removeItem('log'));
   const stored = (app, sid) => page.evaluate(([a, s]) => { const x = JSON.parse(localStorage.getItem('ans:' + a) || '{}')[s]; return x ? JSON.parse(x) : null; }, [app, sid]);
-  await page.goto(LV + 'host.html?app=z0_demo&mode=preview');       // gleiche Origin für localStorage des Elternfensters
+  await page.goto(LV + 'host.html?app=k2_schulsachen&mode=preview');       // gleiche Origin für localStorage des Elternfensters
   await page.evaluate(() => localStorage.clear());
 
   console.log('• Üben (student): erster Start, Lernweg, Runde, Speichern, Ergebnis');
-  let fr = await open('app=z0_demo&mode=student&sid=1');
+  let fr = await open('app=k2_schulsachen&mode=student&sid=1');
   eq(await fr.evaluate(() => LA.shell.screen), 'guestlp', 'erster Start: Lernweg wählen');
   eq(await fr.locator('.lp-tile').count(), 2, 'zwei Lernwege (N1, N2)');
   eq(await fr.locator('.top-btn.back, [aria-label="Zurück"]').count(), 0, 'kein Zurück zur Profilwahl');
@@ -110,37 +118,37 @@ async function playRound(frame) {
   await fr.waitForFunction(() => LA.shell.screen === 'home');
   eq(await fr.locator('.top-btn.gear, .top-btn.link, .top-btn.more, .top-btn.full').count(), 0, 'kein Zahnrad, kein QR-Code, keine Links zu anderen Apps');
   ok(!(await fr.locator('.screen.home').textContent()).includes('Hallo Ich'), 'Begrüßung ohne Namen');
-  await fr.locator('.btn-go').click();
+  await hoerenStarten(fr);
   ok(await playRound(fr), 'Runde durchgespielt');
   await page.waitForTimeout(800);
-  let st = await stored('z0_demo', '1');
-  ok(st && st.version === 1 && st.app === 'z0', 'Stand in LearningView gespeichert');
+  let st = await stored('k2_schulsachen', '1');
+  ok(st && st.version === 1 && st.app === 'k2', 'Stand in LearningView gespeichert');
   eq(st && [st.lp, st.pdata.rounds], ['F', 1], 'Lernweg und Runde im Stand');
   ok(st && st.pdata.log.length >= 5, 'Protokoll im Stand');
   const log1 = await hostLog();
   const scores = log1.filter(e => e.type === 'result').map(e => e.d.result.score.scaled);
   ok(scores.length === 1 && scores[0] >= 0 && scores[0] <= 1, 'ein Ergebnis gemeldet: ' + JSON.stringify(scores));
-  ok(log1.filter(e => e.type === 'saveAnswerData').length <= 8, 'Speichern gebündelt: ' + log1.filter(e => e.type === 'saveAnswerData').length + ' Aufträge');
+  ok(log1.filter(e => e.type === 'saveAnswerData').length <= 10,      /* A36: K2 mit Entdecken vor der Runde (Z0: 8) */ 'Speichern gebündelt: ' + log1.filter(e => e.type === 'saveAnswerData').length + ' Aufträge');
   const stars = await fr.evaluate(() => LA.shell.session.pdata.stars);
 
   console.log('• Wieder öffnen: Stand kommt aus LearningView');
-  fr = await open('app=z0_demo&mode=student&sid=1');
+  fr = await open('app=k2_schulsachen&mode=student&sid=1');
   eq(await fr.evaluate(() => LA.shell.screen), 'home', 'direkt der Startbildschirm');
   eq(await fr.evaluate(() => [LA.shell.session.lp, LA.shell.session.pdata.rounds, LA.shell.session.pdata.stars]), ['F', 1, stars], 'Lernweg, Runden, Sterne wieder da');
-  fr = await open('app=z0_demo&mode=student&sid=2');
+  fr = await open('app=k2_schulsachen&mode=student&sid=2');
   eq(await fr.evaluate(() => LA.shell.screen), 'guestlp', 'anderes Kind: eigener, leerer Stand');
   await fr.locator('.lp-tile[data-lp="S"]').click();
-  await fr.locator('.btn-go').click();
+  await hoerenStarten(fr);
   ok(await playRound(fr), 'Runde des zweiten Kindes');
   await page.waitForTimeout(800);
-  eq((await stored('z0_demo', '2') || {}).lp, 'S', 'Stand des zweiten Kindes');
+  eq((await stored('k2_schulsachen', '2') || {}).lp, 'S', 'Stand des zweiten Kindes');
 
   console.log('• Vorschau: üben ohne Speichern');
   await clearLog();
-  fr = await open('app=z0_demo&mode=preview&sid=7');
+  fr = await open('app=k2_schulsachen&mode=preview&sid=7');
   ok(['guestlp', 'home'].includes(await fr.evaluate(() => LA.shell.screen)), 'Vorschau startet');
   await fr.locator('.lp-tile[data-lp="S"]').click();
-  await fr.locator('.btn-go').click();
+  await hoerenStarten(fr);
   ok(await playRound(fr), 'Runde in der Vorschau');
   await page.waitForTimeout(700);
   const lp = await hostLog();
@@ -148,19 +156,19 @@ async function playRound(frame) {
 
   console.log('• Einzelne Schülerlösung (studentReview)');
   await clearLog();
-  fr = await open('app=z0_demo&mode=studentReview&sid=1');
+  fr = await open('app=k2_schulsachen&mode=studentReview&sid=1');
   await fr.waitForSelector('.lv-view .t-comp');
-  eq(await fr.locator('.lv-view .t-comp').count(), 3, 'alle drei Kompetenzen');
+  eq(await fr.locator('.lv-view .t-comp').count(), await fr.evaluate(() => LA.data.manifest.competences.length), 'alle Kompetenzen der App');
   ok(/N1 – Ankommen/.test(await fr.locator('.lv-view').textContent()), 'Lernweg genannt');
   eq(await fr.locator('.lv-view button:has-text("zurücksetzen")').count(), 0, 'nichts zum Zurücksetzen');
   await page.waitForTimeout(600);
   eq((await hostLog()).filter(e => ['saveAnswerData', 'result'].includes(e.type)).length, 0, 'nur lesen: nichts gespeichert, kein Ergebnis');
-  fr = await open('app=z0_demo&mode=studentReview&sid=9');
+  fr = await open('app=k2_schulsachen&mode=studentReview&sid=9');
   await fr.waitForSelector('.lv-view .t-note');
   ok(/noch nicht bearbeitet/.test(await fr.locator('.lv-view').textContent()), 'Kind ohne Stand');
 
   console.log('• Klassenübersicht (class)');
-  fr = await open('app=z0_demo&mode=class');
+  fr = await open('app=k2_schulsachen&mode=class');
   await fr.waitForFunction(() => /fragt nach/.test(document.querySelector('.lv-view').textContent));
   ok(true, 'Hinweis während der Freigabe');
   await fr.waitForSelector('.lv-view .t-class');
@@ -175,13 +183,13 @@ async function playRound(frame) {
   await fr.locator('.t-back').click();
   await fr.waitForSelector('.lv-view .t-class');
   ok(true, 'zurück zur Übersicht');
-  fr = await open('app=z0_demo&mode=class&consent=deny');
+  fr = await open('app=k2_schulsachen&mode=class&consent=deny');
   await fr.waitForSelector('.lv-view .t-warn');
   ok(/nicht freigegeben/.test(await fr.locator('.lv-view .t-warn').textContent()), 'Ablehnung wird erklärt');
   eq(await fr.locator('.lv-view .t-class').count(), 0, 'ohne Freigabe keine Tabelle');
 
   console.log('• Einstellungen (settings) und ihre Wirkung');
-  fr = await open('app=z0_demo&mode=settings');
+  fr = await open('app=k2_schulsachen&mode=settings');
   await fr.waitForSelector('.lv-view input[name="modus"]');
   await fr.locator('.lv-view input[name="modus"][value="artikel"]').check();
   await fr.selectOption('#lv-stufe', '2');
@@ -189,14 +197,14 @@ async function playRound(frame) {
   await fr.selectOption('#lv-profil', 'S');
   await fr.fill('#lv-runde', '4'); await fr.locator('#lv-runde').dispatchEvent('change');
   await fr.waitForFunction(() => /Gespeichert/.test(document.querySelector('.lv-status').textContent));
-  const tpl = JSON.parse(await page.evaluate(() => JSON.parse(localStorage.getItem('tpl:z0_demo'))));
-  eq(tpl, { version: 1, preset: { v: 1, app: 'z0', modi: ['artikel'], stufe: 2, stufeFest: true, profil: 'S', runde: 4 } }, 'Vorlage gespeichert');
+  const tpl = JSON.parse(await page.evaluate(() => JSON.parse(localStorage.getItem('tpl:k2_schulsachen'))));
+  eq(tpl, { version: 1, preset: { v: 1, app: 'k2', modi: ['artikel'], stufe: 2, stufeFest: true, profil: 'S', runde: 4 } }, 'Vorlage gespeichert');
   eq(await fr.evaluate(() => [...document.querySelectorAll('#lv-profil option')].map(o => o.value)), ['', 'F', 'S'], 'Lernweg auch offen lassbar');
-  fr = await open('app=z0_demo&mode=settings');
+  fr = await open('app=k2_schulsachen&mode=settings');
   await fr.waitForSelector('#lv-stufe');
   eq(await fr.evaluate(() => [document.querySelector('input[value="artikel"]').checked, document.querySelector('#lv-stufe').value, document.querySelector('#lv-profil').value, document.querySelector('#lv-runde').value]),
     [true, '2', 'S', '4'], 'Einstellungen beim erneuten Öffnen wieder da');
-  fr = await open('app=z0_demo&mode=student&sid=5');
+  fr = await open('app=k2_schulsachen&mode=student&sid=5');
   eq(await fr.evaluate(() => [LA.shell.screen, LA.shell.round && LA.shell.round.level, LA.shell.session.lp, LA.preset.active && LA.preset.active.runde]), ['round', 2, 'S', 4], 'Kind übt sofort mit der Vorgabe: Übung, Stufe 2, N2, 4 Aufgaben');
 
   console.log('• Sicherheit und Netz');

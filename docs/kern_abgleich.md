@@ -7,9 +7,9 @@ Diese Datei wird aus den Dateiköpfen erzeugt: `python3 tools/kern_abgleich.py`.
 
 | Datei | übernommen aus | DaZ-Änderung |
 |---|---|---|
-| `build.py` | lernapps@d87fb1d | WEB-Adresse (Platzhalter), Größengrenzen 700 KB / 1 MB, Themenkisten aus gemeinsamer Logik (logik/inhalt); A33: Vorschaugrafiken aus assets/vorschau |
+| `build.py` | lernapps@d87fb1d | WEB-Adresse (Platzhalter), Größengrenzen 700 KB / 1 MB, Themenkisten aus gemeinsamer Logik (logik/inhalt); A33: Vorschaugrafiken aus assets/vorschau; A36: Demo-App z0 entfernt, Beispiele mit k2_schulsachen |
 | `handbuch.py` | lernapps@d87fb1d | Grundlagen optional, Start-Links mit profil=n1\|n2 |
-| `test.sh` | lernapps@d87fb1d | zusätzlich Wortliste, Grammatik, Schreibcheck, Kursbaukasten-Bibliothek; Themenkisten (Manifest mit logik) mit gemeinsamer Kisten-Logik |
+| `test.sh` | lernapps@d87fb1d | zusätzlich Wortliste, Grammatik, Schreibcheck, Kursbaukasten-Bibliothek; Themenkisten (Manifest mit logik) mit gemeinsamer Kisten-Logik; A36: Standard-App k2_schulsachen (Demo-App z0 entfernt) |
 | `core/base.js` | lernapps@d87fb1d | Lernwege N1/N2 (LP_LIST, LP_LABEL, LP_SHORT) |
 | `core/baukasten/baukasten.css` | lernapps@d87fb1d | – |
 | `core/baukasten/lib.js` | lernapps@d87fb1d | Lernwege N1/N2 |
@@ -26,7 +26,7 @@ Diese Datei wird aus den Dateiköpfen erzeugt: `python3 tools/kern_abgleich.py`.
 | `core/learningview.js` | lernapps@d87fb1d | Lernwege N1/N2 |
 | `core/link.js` | lernapps@d87fb1d | Lernwege N1/N2, Link mit profil=n1\|n2; A35: abweichende Kiste als kiste= statt in der Vorgabe |
 | `core/log.js` | lernapps@d87fb1d | Weiter-üben-Verweise statt Heftverweisen, Wortliste je Kind (wortStats) und Zähler im CSV |
-| `core/lvui.js` | lernapps@d87fb1d | kein Forscher-Hinweis, „Kind wählt“ bei allen Lernwegen (2 statt 3) |
+| `core/lvui.js` | lernapps@d87fb1d | kein Forscher-Hinweis, „Kind wählt“ bei allen Lernwegen (2 statt 3); A36: Lernweg-Liste ohne gemeinsamen Lernweg der Übungen (sonst Absturz der Einstellungen) |
 | `core/numpad.js` | lernapps@d87fb1d | – |
 | `core/preset.js` | lernapps@d87fb1d | profil=n1\|n2, kein Fuchs |
 | `core/profiles.js` | lernapps@d87fb1d | Speicherschlüssel, Export-, Ergebnis- und Datenbanknamen ggs-daz; A35: Sitzungs-Einstellung aus kiste= (session, appSettings, useLinkKiste), nie gespeichert |
@@ -42,8 +42,8 @@ Diese Datei wird aus den Dateiköpfen erzeugt: `python3 tools/kern_abgleich.py`.
 | `tests/baukasten.test.js` | lernapps@d87fb1d | Lernwege N1/N2 (F/S) in der Test-App; Freischalt-Übung nur für N2 |
 | `tests/check_dist.py` | lernapps@d87fb1d | Größengrenzen 700 KB / 1 MB, Web-Adresse der DaZ-Apps |
 | `tests/core.test.js` | lernapps@d87fb1d | – |
-| `tests/e2e_baukasten.js` | lernapps@d87fb1d | Ziel-App z0_demo (Hör genau, Der/die/das), App-Einstellung Silben statt Pflicht-Verfahren, Lernwege N1/N2 |
-| `tests/e2e_learningview.js` | lernapps@d87fb1d | Ziel-App z0_demo (DaZ), Lernwege N1/N2, Antworten über Bildknöpfe, ohne Pflicht-Einstellung (noch keine DaZ-App mit requiredSettings) |
+| `tests/e2e_baukasten.js` | lernapps@d87fb1d | Ziel-App k2_schulsachen (Hör genau, Der/die/das; A36: vorher Demo-App z0), App-Einstellung Silben statt Pflicht-Verfahren, Lernwege N1/N2 |
+| `tests/e2e_learningview.js` | lernapps@d87fb1d | Ziel-App k2_schulsachen (A36: vorher Demo-App z0), Lernwege N1/N2, Antworten über Bildknöpfe, ohne Pflicht-Einstellung (noch keine DaZ-App mit requiredSettings) |
 | `tests/e2e_lib.js` | lernapps@d87fb1d | – |
 | `tests/learningview.test.js` | lernapps@d87fb1d | – |
 | `tests/preset.test.js` | lernapps@d87fb1d | – |
@@ -107,7 +107,6 @@ Diese Datei wird aus den Dateiköpfen erzeugt: `python3 tools/kern_abgleich.py`.
 | `tests/e2e_w7.js` | E2E-Test der Adjektiv-Werkstatt W7: node tests/e2e_w7.js [--shots] [--webkit] |
 | `tests/e2e_w8.js` | E2E-Test der Lese-Werkstatt W8: node tests/e2e_w8.js [--shots] [--webkit] |
 | `tests/e2e_w9.js` | E2E-Test der Schreib-Werkstatt W9: node tests/e2e_w9.js [--shots] [--webkit] |
-| `tests/e2e_z0_demo.js` | E2E-Test der Demo-App z0 (Hör genau, Der/die/das, Merkwort): node tests/e2e_z0_demo.js [--shots] [--webkit] |
 | `tests/grammatik.test.js` | Tests des Grammatik-Moduls (DAZ-LERNAPPS.md T3.2, T13.2): node tests/grammatik.test.js |
 | `tests/kiste_build_test.py` | Build der Themenkisten aus gemeinsamer Logik und Inhaltsdatei (DAZ-LERNAPPS.md T2, B1): python3 tests/kiste_build_test.py |
 | `tests/kisten.test.js` | Tests der Inhaltsdateien der Themenkisten (DAZ-LERNAPPS.md B1, B2, T3.2, T13.5): node tests/kisten.test.js |

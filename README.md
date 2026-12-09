@@ -24,7 +24,7 @@ Die Action `.github/workflows/pages.yml` baut bei jedem Push auf `main` alle App
 Fertig: Kern aus `lernapps@d87fb1d` mit DaZ-Anpassungen (Lernwege N1/N2, Speicherbereich `ggs-daz`, Regal mit Niveauwahl und den Bereichen Themen/Sprache),
 Wortliste `daten/woerter.json` (339 Einträge, Kisten K0–K7) mit Anlauttabelle, Grammatik- und Schreibprüfung, BildWort-Pipeline
 (350 Bilder geprüft und am 2026-12-05 freigegeben), Komponenten Wortkarte, Silben, Ziehen und Ablegen, Bildschirmtastatur, Satzstreifen,
-Demo-App `z0_demo` (siehe `apps/z0_demo/README.md`). Alle Tests: `./test.sh z0_demo --shots --webkit`, dazu `tests/e2e_learningview.js`,
+die Demo-App `z0_demo` wurde mit Auftrag 36 entfernt. Alle Tests einer App: `./test.sh k2_schulsachen --shots --webkit`, dazu `tests/e2e_learningview.js`,
 `tests/e2e_baukasten.js`, `tests/e2e_komponenten.js`, `tests/e2e_regal.js` (jeweils mit `--webkit`).
 
 ## Stand Auftrag 15 (2026-12-06)
