@@ -1,6 +1,6 @@
 /* übernommen aus lernapps@d87fb1d */
 /* DaZ: Lernwege N1/N2 */
-/* DaZ: Weiter-üben-Verweise statt Heftverweisen, Lernwege N1/N2, eigene Einstellungen der App (teacherSettings) */
+/* DaZ: Weiter-üben-Verweise statt Heftverweisen, Lernwege N1/N2, eigene Einstellungen der App (teacherSettings); A32: Knopf Vorlesen an/aus, Hinweis auf bessere iPad-Stimmen, gewählte Stimme */
 /* teacher.js – Lehrkraftbereich (T10).
    Zugang: Zahnrad 3 Sekunden gedrückt halten → kleine Rechenaufgabe (Kindersicherung, kein Passwortschutz).
    Reiter: Kinder · Auswertung · Klasse · Einstellungen · Daten */
@@ -226,12 +226,17 @@
       box.append(h('h3', { text: 'Runde' }), lockIf(h('div', { class: 't-row' }, num('Aufgaben je Runde – N1 Ankommen:', 'roundF', 3, 20), num('N2 Ausbauen:', 'roundS', 3, 20)), fixed('round')));
       box.append(h('h3', { text: 'Vorlesen und Ton' }),
         check('Vorlesen anbieten (Knopf mit Lautsprecher)', () => s.speech, v => { s.speech = v; }),
+        ...(LA.speech.muted ? [check('Auf diesem Gerät ist das Vorlesen ausgeschaltet (Knopf mit Sprechblase in der Kopfleiste, gilt für alle Apps)', () => LA.speech.muted, v => LA.speech.setMuted(v))] : []),      // DaZ A32
         check('Im F-Profil jede Aufgabe automatisch vorlesen', () => s.autoSpeakF, v => { s.autoSpeakF = v; }),
         check('Kinder der Klasse 1 automatisch im Nichtleser-Modus (alles wird vorgelesen, Knöpfe mit Symbolen; je Kind im Reiter „Kinder“ änderbar)', () => s.noreadK1, v => { s.noreadK1 = v; }),
         check('Sprachaufnahmen für Begründungen erlauben (bleiben auf diesem Gerät, werden nicht exportiert)', () => s.recordings, v => { s.recordings = v; }),
         check('Töne an (im Klassenraum besser aus; kein Ton bei falschen Antworten)', () => s.sound, v => { s.sound = v; }),
         ...(LA.speech.available ? [] : [h('p', { class: 't-mute', text: 'Die Vorlese-Knöpfe sind ausgeblendet, solange keine deutsche Stimme da ist.' })]));      // DaZ: append(null) zeigte „null“
       teacher.voiceWarning(box, true);
+      if (LA.speech.available) box.append(h('div', { class: 't-note t-voice-tip' },      // DaZ A32: blecherne Stimme auf dem iPad – bessere Stimme laden
+        h('p', {}, 'Gewählte Stimme: ', h('strong', { class: 't-voice-name', text: LA.speech.voice.name || LA.speech.voice.lang })),
+        h('p', { text: 'Klingt die Stimme blechern? Auf dem iPad: Einstellungen → Bedienungshilfen → Gesprochene Inhalte → Stimmen → Deutsch, dort eine bessere Stimme laden, z. B. „Anna (Erweitert)“ oder eine Premium-Stimme. Die App wählt danach von selbst die beste Stimme (Browser neu starten).' }),
+        h('p', { class: 't-mute', text: 'Kinder können das Vorlesen auf diesem Gerät mit dem Sprechblasen-Knopf oben ausschalten; im Nichtleser-Modus bleibt es an.' })));
       box.append(h('h3', { text: 'Bedienung' }), h('div', { class: 't-row' }, h('span', { text: 'Ziffernblock:' }),
         teacher.select([['right', 'rechts'], ['left', 'links (für Linkshänder)']], s.numpadSide, v => { s.numpadSide = v; save(); }, 'Seite des Ziffernblocks')));
       box.append(h('h3', { text: 'Übungen und Stufen' }),

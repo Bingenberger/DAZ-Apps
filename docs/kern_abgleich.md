@@ -34,8 +34,8 @@ Diese Datei wird aus den Dateiköpfen erzeugt: `python3 tools/kern_abgleich.py`.
 | `core/recorder.js` | lernapps@d87fb1d | Speicherschlüssel, Export-, Ergebnis- und Datenbanknamen ggs-daz; Beschriftung des Knopfs wählbar (meta.label, z. B. Nachsprechen) |
 | `core/rng.js` | lernapps@d87fb1d | – |
 | `core/scorm.js` | lernapps@d87fb1d | – |
-| `core/shell.js` | lernapps@d87fb1d | Lernwege N1/N2, Vorlesetempo nach Lernweg, Nichtleser blendet Übungen mit nichtleser:false aus, Beispiel zeigt eigene Eingaben gelöst, Modus darf die Runde verkleinern, Lernzyklus sperrt Übungen der nächsten Phase (über 12 Übungen nur das Schloss) |
-| `core/speech.js` | lernapps@d87fb1d | Vorlesetempo nach Lernweg, Silben langsam vorlesen, Rückruf am Ende der Äußerung (Leseansicht Satz für Satz) |
+| `core/shell.js` | lernapps@d87fb1d | Lernwege N1/N2, Vorlesetempo nach Lernweg, Nichtleser blendet Übungen mit nichtleser:false aus, Beispiel zeigt eigene Eingaben gelöst, Modus darf die Runde verkleinern, Lernzyklus sperrt Übungen der nächsten Phase (über 12 Übungen nur das Schloss); A32: Knopf Vorlesen an/aus in der Kopfleiste |
+| `core/speech.js` | lernapps@d87fb1d | Vorlesetempo nach Lernweg, Silben langsam vorlesen, Rückruf am Ende der Äußerung (Leseansicht Satz für Satz); |
 | `core/storage.js` | lernapps@d87fb1d | Speicherschlüssel, Export-, Ergebnis- und Datenbanknamen ggs-daz |
 | `core/teacher.js` | lernapps@d87fb1d | Lernwege N1/N2 |
 | `core/template.html` | lernapps@d87fb1d | – |
@@ -95,6 +95,7 @@ Diese Datei wird aus den Dateiköpfen erzeugt: `python3 tools/kern_abgleich.py`.
 | `tests/e2e_k9.js` | E2E-Test der Themenkiste K9 Wohnen: node tests/e2e_k9.js [--shots] [--webkit] |
 | `tests/e2e_komponenten.js` | E2E-Tests der DaZ-Komponenten auf der Testseite tests/lib/komponenten.html: node tests/e2e_komponenten.js [--shots] [--webkit] |
 | `tests/e2e_regal.js` | E2E-Test des DaZ-Regals (dist/index.html): Niveauwahl N1/N2, Bereiche Themen/Sprache, ausgegraute Apps, Lehrkraft-Tabelle ohne Heftspalte, |
+| `tests/e2e_vorlesen.js` | Knopf „Vorlesen an/aus“ in der Kopfleiste: node tests/e2e_vorlesen.js [--shots] [--webkit] |
 | `tests/e2e_w1.js` | E2E-Test der Artikel-Werkstatt W1: node tests/e2e_w1.js [--shots] [--webkit] |
 | `tests/e2e_w10.js` | E2E-Test der Werkstatt W10 Sprechen im Alltag: node tests/e2e_w10.js [--shots] [--webkit] |
 | `tests/e2e_w2.js` | E2E-Test der Mehrzahl-Werkstatt W2: node tests/e2e_w2.js [--shots] [--webkit] |

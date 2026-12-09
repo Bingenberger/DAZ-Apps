@@ -1,5 +1,5 @@
 /* übernommen aus lernapps@d87fb1d */
-/* DaZ: Lernwege N1/N2, Vorlesetempo nach Lernweg, Nichtleser blendet Übungen mit nichtleser:false aus, Beispiel zeigt eigene Eingaben gelöst, Modus darf die Runde verkleinern, Lernzyklus sperrt Übungen der nächsten Phase (über 12 Übungen nur das Schloss) */
+/* DaZ: Lernwege N1/N2, Vorlesetempo nach Lernweg, Nichtleser blendet Übungen mit nichtleser:false aus, Beispiel zeigt eigene Eingaben gelöst, Modus darf die Runde verkleinern, Lernzyklus sperrt Übungen der nächsten Phase (über 12 Übungen nur das Schloss); A32: Knopf Vorlesen an/aus in der Kopfleiste */
 /* shell.js – App-Rahmen: Kopfzeile, Profilwahl, Startbildschirm mit Modus-Kacheln, Rundenansicht, Ergebnisansicht.
    Eine App meldet sich mit LA.app = { modes: { <id>: { generate, check, render, applyHint?, praise?, label?, variant?, example? } }, tool? }
    und wird über LA.shell.start() gestartet (siehe build.py). */
@@ -27,6 +27,7 @@
       const s = LA.profiles.settings;
       LA.feedback.soundOn = !!s.sound;
       LA.speech.enabled = !!s.speech;
+      LA.speech.onvoices = () => { if (shell.screen && shell.header) shell.renderHeader(shell.headerOpts || {}); };      // DaZ A32
       LA.speech.init();
       LA.scorm.init();
 
@@ -126,6 +127,18 @@
       spk.classList.add('top-btn');
       right.append(spk);
       if (!shell.params.werkzeug) right.append(LA.iconBtn('help', t('top.help'), () => shell.onHelp(), 'top-btn help'));
+      LA.speech._apply();      // DaZ A32: Nichtleser-Modus kann gewechselt haben (Gerät „aus“ gilt dann nicht)
+      if (LA.speech.available && LA.speech.teacherOn && !shell.noread) {      // DaZ A32: Vorlesen auf diesem Gerät an/aus (für alle Apps); fehlt bei Nichtlesern und wenn die Lehrkraft es abgeschaltet hat
+        const on = !LA.speech.muted;
+        const rd = LA.iconBtn(on ? 'vorlesen-an' : 'vorlesen-aus', t(on ? 'top.read.on' : 'top.read.off'), () => {
+          LA.speech.setMuted(on);
+          if (!on) LA.speech.speak(t('top.read.said'));
+          if (shell.screen === 'home') shell.showHome(); else shell.renderHeader(opts);
+        }, 'top-btn vorlesen');
+        rd.setAttribute('aria-pressed', String(on));
+        rd.disabled = shell.screen === 'round';      // in der Runde nicht: die Aufgabenformen hängen von der Stimme ab
+        right.append(rd);
+      }
       const snd = LA.iconBtn(LA.feedback.soundOn ? 'sound-on' : 'sound-off', t(LA.feedback.soundOn ? 'top.sound.on' : 'top.sound.off'), () => {
         LA.feedback.soundOn = LA.profiles.settings.sound = !LA.feedback.soundOn;
         LA.profiles.save();

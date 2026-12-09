@@ -104,6 +104,7 @@
         speech.voice = pickVoice(synth.getVoices() || []);      // DaZ A32: beste Stimme statt der ersten Gerätestimme
         speech.available = !!speech.voice;
         speech._apply();
+        if (speech.onvoices) speech.onvoices();      // DaZ A32: Stimmen kommen in Chrome erst später – Kopfleiste (Knopf Vorlesen an/aus) neu zeichnen
       };
       find();
       if (synth.addEventListener) synth.addEventListener('voiceschanged', find);
