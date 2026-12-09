@@ -1,10 +1,10 @@
 #!/bin/bash
 # übernommen aus lernapps@d87fb1d
-# DaZ: zusätzlich Wortliste, Grammatik, Schreibcheck, Kursbaukasten-Bibliothek; Themenkisten (Manifest mit logik) mit gemeinsamer Kisten-Logik
-# Baut eine App und führt alle Tests aus:  ./test.sh [app] [--shots] [--webkit]     (Standard: z0_demo)
+# DaZ: zusätzlich Wortliste, Grammatik, Schreibcheck, Kursbaukasten-Bibliothek; Themenkisten (Manifest mit logik) mit gemeinsamer Kisten-Logik; A36: Standard-App k2_schulsachen (Demo-App z0 entfernt)
+# Baut eine App und führt alle Tests aus:  ./test.sh [app] [--shots] [--webkit]     (Standard: k2_schulsachen)
 # Umgebung: PW_PATH = Pfad zum playwright-Modul, CHROME_PATH = Chromium (optional).
 cd "$(dirname "$0")" || exit 1
-app=z0_demo; flags=()
+app=k2_schulsachen; flags=()
 for a in "$@"; do case "$a" in --*) flags+=("$a");; *) app="$a";; esac; done
 [ -f tests/env.local.sh ] && . tests/env.local.sh
 export PW_PATH=${PW_PATH:-playwright}

@@ -1,5 +1,5 @@
 /* übernommen aus lernapps@d87fb1d */
-/* DaZ: Ziel-App z0_demo (Hör genau, Der/die/das), App-Einstellung Silben statt Pflicht-Verfahren, Lernwege N1/N2 */
+/* DaZ: Ziel-App k2_schulsachen (Hör genau, Der/die/das; A36: vorher Demo-App z0), App-Einstellung Silben statt Pflicht-Verfahren, Lernwege N1/N2 */
 /* E2E-Test des Kursbaukastens dist/baukasten.html: Auswahl, Sperren, HTML, SCORM (mit nachgebauter Moodle-API), Link, file://.
    Aufruf: node tests/e2e_baukasten.js [--webkit] */
 'use strict';
@@ -47,19 +47,19 @@ async function playRound(frame) {
 
   console.log('• Auswahl und Sperren');
   ok(await page.locator('#apps button').count() >= 1, 'alle Apps in der Liste');
-  await page.fill('#q', 'Z0');
-  await page.locator('#apps button[data-app="z0"]').click();
+  await page.fill('#q', 'K2');
+  await page.locator('#apps button[data-app="k2"]').click();
   ok(await page.locator('#form').isVisible(), 'Formular nach der Wahl sichtbar');
   ok(await page.locator('#b-scorm').isDisabled(), 'ohne Übung gesperrt');
   await page.locator('#modes input[value="hoeren"]').check();
   ok(await page.locator('#b-scorm').isEnabled(), 'mit Übung frei (keine Pflicht-Einstellung)');
   await page.selectOption('#appset select[data-set="silben"]', 'farben');
-  eq(await page.$$eval('#stufe option', os => os.map(o => o.value)), ['', '1', '2', '3', '4'], 'Stufen der Übung „Hör genau“');
+  eq(await page.$$eval('#stufe option', os => os.map(o => o.value)), ['', '1', '2', '3', '4', '5'], 'Stufen der Übung „Hör genau“');
   await page.selectOption('#stufe', '3');
   await page.selectOption('#profil', 'S');
   await page.fill('#runde', '3'); await page.locator('#runde').dispatchEvent('change');
   const title = await page.inputValue('#titel');
-  ok(/^Z0 .+ – .+ \(ab Stufe 3\)$/.test(title), 'Titel vorbelegt: ' + title);
+  ok(/^K2 .+ – .+ \(ab Stufe 3\)$/.test(title), 'Titel vorbelegt: ' + title);
   eq(await page.$$eval('#profil option', os => os.map(o => o.value)), ['', 'F', 'S'], 'beide Lernwege und „Kind wählt“');
   await page.locator('#modes input[value="artikel"]').check();
   eq(await page.inputValue('#stufe'), '3', 'Stufe bleibt, wenn beide Übungen sie haben');
@@ -68,7 +68,7 @@ async function playRound(frame) {
 
   console.log('• HTML-Datei');
   let [dl] = await Promise.all([page.waitForEvent('download'), page.click('#b-html')]);
-  eq(dl.suggestedFilename(), 'z0_demo_hoeren_s3.html', 'Dateiname HTML');
+  eq(dl.suggestedFilename(), 'k2_schulsachen_hoeren_s3.html', 'Dateiname HTML');
   const htmlFile = path.join(TMP, 'set.html'); await dl.saveAs(htmlFile);
   const p2 = await ctx.newPage(); p2.on('pageerror', e => errors.push('HTML: ' + e.message));
   await p2.goto('file://' + htmlFile);
@@ -78,7 +78,7 @@ async function playRound(frame) {
   eq(await p2.evaluate(() => [LA.shell.round.modeId, LA.shell.round.level, LA.shell.round.size, LA.shell.lp]), ['hoeren', 3, 3, 'S'], 'Datei startet direkt in Übung, Stufe, Rundenlänge, Lernweg');
   eq(await p2.title(), title, 'Fenstertitel aus der Vorgabe');
   eq(await p2.evaluate(() => LA.profiles.settings.app.silben), 'farben', 'Silbendarstellung aus der Vorgabe');
-  eq(await p2.evaluate(() => localStorage.getItem('ggs-daz:v1:z0:profiles')), null, 'normaler Speicherbereich der App unberührt');
+  eq(await p2.evaluate(() => localStorage.getItem('ggs-daz:v1:k2:profiles')), null, 'normaler Speicherbereich der App unberührt');
   const weiter = await p2.evaluate(() => { const l = LA.shell.levels('hoeren').map(x => x.id).find(id => id > 3); if (l) { LA.shell.session.pdata.cur.hoeren = l; LA.shell.save(); } return l; });
   ok(weiter > 3, 'höhere Stufe verfügbar: ' + weiter);
   await p2.reload();
@@ -91,12 +91,12 @@ async function playRound(frame) {
   console.log('• SCORM-Paket mit Moodle-Attrappe');
   await page.fill('#abschluss', '1');
   [dl] = await Promise.all([page.waitForEvent('download'), page.click('#b-scorm')]);
-  eq(dl.suggestedFilename(), 'z0_demo_hoeren_s3_scorm.zip', 'Dateiname SCORM');
+  eq(dl.suggestedFilename(), 'k2_schulsachen_hoeren_s3_scorm.zip', 'Dateiname SCORM');
   const zipFile = path.join(TMP, 'set.zip'); await dl.saveAs(zipFile);
   const z = unzip(zipFile);
   eq(Object.keys(z).sort(), ['imsmanifest.xml', 'index.html'], 'Paket enthält genau zwei Dateien');
   ok(z['imsmanifest.xml'].includes('<title>' + title + '</title>'), 'Titel im imsmanifest.xml');
-  ok(/identifier="GGS-LERNAPP-Z0-[0-9a-f]{8}"/.test(z['imsmanifest.xml']), 'eigene Kennung je Vorgabe');
+  ok(/identifier="GGS-LERNAPP-K2-[0-9a-f]{8}"/.test(z['imsmanifest.xml']), 'eigene Kennung je Vorgabe');
   ok(z['index.html'].includes('LA_DATA.build.scorm = true;'), 'SCORM-Schalter gesetzt');
   const HOST = ORIGIN + '__lms/';
   await ctx.route(HOST + '**', r => {
@@ -121,7 +121,7 @@ async function playRound(frame) {
   console.log('• Link und Ausprobieren');
   await page.click('#b-link');
   const link = await page.inputValue('#link');
-  ok(link.startsWith(ORIGIN + 'z0_demo.html?vorgabe='), 'Link zeigt auf die App mit Vorgabe');
+  ok(link.startsWith(ORIGIN + 'k2_schulsachen.html?vorgabe='), 'Link zeigt auf die App mit Vorgabe');
   const [p4] = await Promise.all([ctx.waitForEvent('page'), page.click('#b-try')]);
   p4.on('pageerror', e => errors.push('Link: ' + e.message));
   await p4.waitForLoadState();
@@ -144,7 +144,7 @@ async function playRound(frame) {
   eq((await p5.evaluate(() => LA.shell.modes().map(m => m.id))).sort(), ['artikel', 'hoeren'], 'nur die gewählten Übungen auf dem Startbildschirm');
   eq(await p5.evaluate(() => [LA.shell.levels('artikel').map(l => l.id), LA.shell.levels('hoeren').map(l => l.id)]), [[2], [2]], 'Stufe festgehalten');
   await p5.evaluate(() => { LA.teacher.open ? LA.teacher.open() : null; });
-  const fixedInfo = await p5.evaluate(() => { const box = document.createElement('div'); LA.teacher.tab_einstellungen(box); return { note: !!box.querySelector('.t-preset'), modesLocked: [...box.querySelectorAll('.t-modes input')].every(i => i.disabled), verf: !!box.querySelector('.is-fixed select') }; });
+  const fixedInfo = await p5.evaluate(() => { const box = document.createElement('div'); LA.teacher.tab_einstellungen(box); return { note: !!box.querySelector('.t-preset'), modesLocked: [...box.querySelector('.t-modes').querySelectorAll('input')].every(i => i.disabled), verf: !!box.querySelector('.is-fixed select') }; });
   eq(fixedInfo, { note: true, modesLocked: true, verf: true }, 'Lehrkraftbereich zeigt Festgelegtes gesperrt');
   await p5.goto("about:blank");      /* WebKit hängt beim Schließen einer App-Seite – Seite nur verlassen */
 
@@ -152,12 +152,12 @@ async function playRound(frame) {
   const p6 = page;      /* Hauptseite wiederverwenden (WebKit: neue Seiten nach App-Seiten sehr langsam) */
   await p6.goto('file://' + path.join(DIST, 'baukasten.html'));
   ok(await p6.locator('#offline').isVisible(), 'Hinweis bei lokal geöffneter Seite');
-  await p6.evaluate(() => BK_UI.pick('z0'));
+  await p6.evaluate(() => BK_UI.pick('k2'));
   ok(await p6.locator('#b-html').isDisabled(), 'lokal keine Downloads');
 
   const p7 = page;      /* Hauptseite wiederverwenden (WebKit: neue Seiten nach App-Seiten sehr langsam) */
   await p7.setViewportSize({ width: 390, height: 844 });
-  await p7.goto(ORIGIN + 'baukasten.html?app=z0');
+  await p7.goto(ORIGIN + 'baukasten.html?app=k2');
   ok(await p7.locator('#form').isVisible(), '?app= wählt die App direkt');
   eq(await p7.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, 'kein waagerechtes Scrollen bei 390 px');
   const small = await p7.$$eval('button, select, input[type=checkbox]', els => els.filter(e => e.offsetParent && e.type !== 'checkbox' && e.getBoundingClientRect().height < 44).map(e => e.id || e.textContent.trim()));
