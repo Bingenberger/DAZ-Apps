@@ -13,7 +13,7 @@ const W1 = 'file://' + path.join(ROOT, 'dist', 'w1_artikel.html');
 const MOCK = voices => {
   window.spoken = [];
   window.SpeechSynthesisUtterance = function (text) { this.text = text; };
-  Object.defineProperty(window, 'speechSynthesis', { value: { getVoices: () => voices, speak: u => { window.spoken.push(u.text); if (u.onend) setTimeout(u.onend, 5); }, cancel() {}, addEventListener() {} } });
+  Object.defineProperty(window, 'speechSynthesis', { value: { getVoices: () => voices, speak: u => { window.spoken.push(u.text); if (u.onend) setTimeout(u.onend, 5); }, cancel() { window.spoken = []; }, addEventListener() {} } });
 };
 const IPAD = [
   { lang: 'de-DE', localService: true, name: 'Eddy (Deutsch (Deutschland))', voiceURI: 'com.apple.eloquence.de-DE.Eddy' },
@@ -65,8 +65,15 @@ main('vorlesen', async (browser, name) => {
   ok(await knopf(page).isEnabled(), 'Startseite: Knopf frei');
   await knopf(page).click();
   eq(await zustand(page), { an: true, aus: false, ls: null }, 'wieder an');
-  ok((await page.evaluate(() => window.spoken)).some(s => /Vorlesen ist an/.test(s)), 'Einschalten wird angesagt');
+  await page.waitForTimeout(100);
+  ok((await page.evaluate(() => window.spoken)).some(s => /Vorlesen ist an/.test(s)), 'Einschalten wird angesagt (nicht gleich wieder abgebrochen)');
+  eq(await page.evaluate(() => document.activeElement && document.activeElement.classList.contains('vorlesen')), true, 'Fokus bleibt auf dem Knopf');
   await shotAll(page, 'k2_start_vorlesen_an');
+
+  await page.goto(W1 + '?embed=1&profil=n2&modus=memory');
+  await page.waitForTimeout(300);
+  eq(await page.evaluate(() => LA.shell.screen), 'free', 'W1 Memory ist eine freie Übung');
+  ok(await knopf(page).isDisabled(), 'freie Übung: Knopf gesperrt (Hör-Knöpfe der Übung hängen von der Stimme ab)');
 
   section(name + ': Nichtleser');
   await page.evaluate(() => localStorage.setItem('daz.vorlesen', 'aus'));
@@ -106,6 +113,16 @@ main('vorlesen', async (browser, name) => {
     await page.goto(url);
     await page.waitForTimeout(150);
     ok(await page.evaluate(() => { const t = document.querySelector('header.top'); return t.scrollWidth <= t.clientWidth + 1 && [...t.querySelectorAll('button')].every(b => { const r = b.getBoundingClientRect(); return r.width === 0 || (r.right <= innerWidth + 1 && r.left >= -1); }); }), 'Kopfleiste 360 px ohne Überlauf: ' + (url.split('?')[1] || 'Profile'));
+  }
+  for (const app of [K2, W1]) {      // Gast mit Stufenwahl und Startseite mit Kinder-Chip: Zurück-Pfeil, Chip und alle Knöpfe ohne Überlappung
+    await page.goto(app);
+    await page.locator('.profile-tile').first().click();
+    for (let i = 0; i < 3 && !(await page.locator('.mode-tile').count()); i++) {
+      ok(await page.evaluate(() => { const bs = [...document.querySelectorAll('header.top button, header.top .chip')].filter(b => b.offsetWidth).map(b => b.getBoundingClientRect()); return bs.every((a, i) => bs.every((b, j) => j <= i || a.right <= b.left + 1 || b.right <= a.left + 1)) && document.querySelector('header.top').scrollWidth <= 361; }), 'Kopfleiste 360 px ohne Überlappung: ' + await page.evaluate(() => LA.shell.screen));
+      await page.locator('.screen button:visible').first().click();
+      await page.waitForTimeout(200);
+    }
+    ok(await page.evaluate(() => { const bs = [...document.querySelectorAll('header.top button, header.top .chip')].filter(b => b.offsetWidth).map(b => b.getBoundingClientRect()); return bs.length >= 5 && bs.every((a, i) => bs.every((b, j) => j <= i || a.right <= b.left + 1 || b.right <= a.left + 1)) && document.querySelector('header.top').scrollWidth <= 361; }), 'Kopfleiste 360 px ohne Überlappung: Startseite mit Kinder-Chip');
   }
   await page.setViewportSize({ width: 1024, height: 768 });
   ok(!page.errors.length, 'keine Fehler: ' + page.errors.join(' | '));

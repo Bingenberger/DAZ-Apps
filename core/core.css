@@ -366,7 +366,7 @@ html.layout-side{ font-size:clamp(20px, min(1.9vw, 2.6vh), 30px); }
 
 /* ---------- Einbettung ---------- */
 body.embed .top{ min-height:2.6rem; }
-@media (max-width:32rem){ .top .chip-name, .top-btn.full{ display:none; } .top{ gap:.2rem; padding-left:.3rem; padding-right:.3rem; } .top-right{ gap:0; } }   /* Handy hochkant: alle Knöpfe der Kopfzeile bleiben erreichbar; DaZ A32: Platz für den Knopf Vorlesen an/aus (Knöpfe bleiben 48 px) */
+@media (max-width:32rem){ .top .chip-name, .top-btn.full, .top-btn.link, .top-btn.more{ display:none; } .top{ gap:.2rem; padding-left:.3rem; padding-right:.3rem; } .top-right{ gap:0; } }   /* Handy hochkant: die Knöpfe für das Kind bleiben erreichbar; DaZ A32: Platz für den Knopf Vorlesen an/aus (Knöpfe bleiben 48 px; QR-Link und „Mehr dazu“ nur auf größeren Bildschirmen) */
 body.embed .top-title{ font-size:1rem; }
 
 /* ---------- Hochformat und schmale Fenster ---------- */

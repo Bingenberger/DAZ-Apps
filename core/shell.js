@@ -132,11 +132,12 @@
         const on = !LA.speech.muted;
         const rd = LA.iconBtn(on ? 'vorlesen-an' : 'vorlesen-aus', t(on ? 'top.read.on' : 'top.read.off'), () => {
           LA.speech.setMuted(on);
+          shell.renderHeader(opts);      // nur die Kopfleiste: ein neuer Bildschirm würde die Ansage abbrechen (setScreen → stop)
+          const nb = shell.header.querySelector('.top-btn.vorlesen'); if (nb) nb.focus();
           if (!on) LA.speech.speak(t('top.read.said'));
-          if (shell.screen === 'home') shell.showHome(); else shell.renderHeader(opts);
         }, 'top-btn vorlesen');
         rd.setAttribute('aria-pressed', String(on));
-        rd.disabled = shell.screen === 'round';      // in der Runde nicht: die Aufgabenformen hängen von der Stimme ab
+        rd.disabled = shell.screen === 'round' || shell.screen === 'free';      // in Runde und freier Übung nicht: Aufgabenformen und Hör-Knöpfe hängen von der Stimme ab
         right.append(rd);
       }
       const snd = LA.iconBtn(LA.feedback.soundOn ? 'sound-on' : 'sound-off', t(LA.feedback.soundOn ? 'top.sound.on' : 'top.sound.off'), () => {

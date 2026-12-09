@@ -75,12 +75,13 @@
     if (/\b(anna|petra|markus|yannick|helena|martin|viktor|google)\b/i.test(n)) return 1;
     return 0;
   }
-  /** DaZ A32: beste deutsche Stimme: de-DE vor anderen de-*, dann Güte, dann Gerätestimme (localService) vor Netzstimme. */
+  /** DaZ A32: beste deutsche Stimme: de-DE vor anderen de-*, dann Premium/Erweitert/Natural, dann Gerätestimme (localService) vor Netzstimme, dann Güte. */
   function pickVoice(voices) {
     const de = (voices || []).filter(v => /^de([-_]|$)/i.test(v.lang || ''));
     if (!de.length) return null;
-    const key = v => [/^de[-_]DE/i.test(v.lang) ? 1 : 0, voiceTier(v), v.localService ? 1 : 0];
-    return de.map((v, i) => ({ v, k: key(v), i })).sort((a, b) => b.k[0] - a.k[0] || b.k[1] - a.k[1] || b.k[2] - a.k[2] || a.i - b.i)[0].v;
+    // Premium/Erweitert/Natural zählen vor der Gerätestimme; darunter erst Gerätestimme (Netzstimmen wie „Google Deutsch“ brechen lange Sätze ab), dann Güte
+    const key = v => { const t = voiceTier(v); return [/^de[-_]DE/i.test(v.lang) ? 1 : 0, t >= 2 ? t : 0, v.localService ? 1 : 0, t]; };
+    return de.map((v, i) => ({ v, k: key(v), i })).sort((a, b) => b.k[0] - a.k[0] || b.k[1] - a.k[1] || b.k[2] - a.k[2] || b.k[3] - a.k[3] || a.i - b.i)[0].v;
   }
   const MUTE_KEY = 'daz.vorlesen';      // DaZ A32: ohne App-Präfix, gilt für alle Apps im selben Browser
 

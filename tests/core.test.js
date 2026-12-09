@@ -479,7 +479,8 @@ test('DaZ A32: beste deutsche Stimme wählen (Premium > Erweitert > Rest > Eloqu
   assert.strictEqual(pick([V('Anna (Erweitert)', 'de-AT'), V('Hedda', 'de-DE')]), 'Hedda', 'de-DE vor de-AT');
   assert.strictEqual(pick([V('Microsoft Katja Online (Natural)', 'de-DE', false), V('Microsoft Hedda', 'de-DE', true)]), 'Microsoft Katja Online (Natural)', 'Edge: Natural vor einfacher Stimme');
   assert.strictEqual(pick([V('Deutsch A', 'de-DE', false), V('Deutsch B', 'de-DE', true)]), 'Deutsch B', 'gleiche Güte: Gerätestimme vor Netzstimme');
-  assert.strictEqual(pick([V('Google Deutsch', 'de-DE', false), V('Deutsch B', 'de_DE', true)]), 'Google Deutsch', 'Chrome: Google-Stimme');
+  assert.strictEqual(pick([V('Google Deutsch', 'de-DE', false), V('Microsoft Hedda - German (Germany)', 'de-DE', true)]), 'Microsoft Hedda - German (Germany)', 'Chrome/Windows: Gerätestimme vor Google-Netzstimme (bricht lange Sätze ab)');
+  assert.strictEqual(pick([V('Google Deutsch', 'de-DE', false), V('Fremd', 'de-AT', true)]), 'Google Deutsch', 'Google-Stimme, wenn es keine de-DE-Gerätestimme gibt');
 });
 test('DaZ A32: Vorlesen auf dem Gerät aus (geräteweit, Nichtleser ausgenommen)', () => {
   const S = LA.speech, mem = {};
