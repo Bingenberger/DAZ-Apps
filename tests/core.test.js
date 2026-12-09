@@ -464,4 +464,42 @@ test('DaZ: Final – Aufstiegsangebot nur, wenn die Phase auf der nächsten Stuf
   const c = LA.engine.levelAdvice({ pdata: Object.assign({}, pd, { fertig: { hoer: [1] } }), manifest: man, modeId: 'merk', level: 1, lp: 'S', settings: set, locked: [], summary: { total: 8, pct: 1 }, params: { modus: 'merk' } });
   assert.strictEqual(c.up, 2, 'Vorgabe/Link hebt die Sperre auf');
 });
+test('DaZ A32: beste deutsche Stimme wählen (Premium > Erweitert > Rest > Eloquence)', () => {
+  const V = (name, lang, local, uri) => ({ name, lang, localService: local !== false, voiceURI: uri || name });
+  const pick = l => { const v = LA.speech.pickVoice(l); return v && v.name; };
+  assert.strictEqual(LA.speech.pickVoice([]), null);
+  assert.strictEqual(pick([V('Samantha', 'en-US')]), null, 'ohne deutsche Stimme keine Wahl');
+  const ios = [V('Eddy (Deutsch (Deutschland))', 'de-DE', true, 'com.apple.eloquence.de-DE.Eddy'), V('Shelley (Deutsch (Deutschland))', 'de-DE', true, 'com.apple.eloquence.de-DE.Shelley'),
+    V('Anna', 'de-DE', true, 'com.apple.voice.compact.de-DE.Anna'), V('Helena', 'de-DE', true, 'com.apple.voice.compact.de-DE.Helena')];
+  assert.strictEqual(pick(ios), 'Anna', 'iPad: Anna statt Eddy (Eloquence)');
+  assert.strictEqual(pick(ios.concat([V('Anna (Erweitert)', 'de-DE', true, 'com.apple.voice.enhanced.de-DE.Anna')])), 'Anna (Erweitert)');
+  assert.strictEqual(pick(ios.concat([V('Petra (Enhanced)', 'de-DE'), V('Martin (Premium)', 'de-DE', true, 'com.apple.voice.premium.de-DE.Martin')])), 'Martin (Premium)');
+  assert.strictEqual(pick([V('Eddy', 'de-DE', true, 'com.apple.eloquence.de-DE.Eddy'), V('Fremd', 'de-DE')]), 'Fremd', 'Eloquence nur als letzte Wahl');
+  assert.strictEqual(pick([V('Eddy', 'de-DE', true, 'com.apple.eloquence.de-DE.Eddy')]), 'Eddy', 'Eloquence besser als keine Stimme');
+  assert.strictEqual(pick([V('Anna (Erweitert)', 'de-AT'), V('Hedda', 'de-DE')]), 'Hedda', 'de-DE vor de-AT');
+  assert.strictEqual(pick([V('Microsoft Katja Online (Natural)', 'de-DE', false), V('Microsoft Hedda', 'de-DE', true)]), 'Microsoft Katja Online (Natural)', 'Edge: Natural vor einfacher Stimme');
+  assert.strictEqual(pick([V('Deutsch A', 'de-DE', false), V('Deutsch B', 'de-DE', true)]), 'Deutsch B', 'gleiche Güte: Gerätestimme vor Netzstimme');
+  assert.strictEqual(pick([V('Google Deutsch', 'de-DE', false), V('Microsoft Hedda - German (Germany)', 'de-DE', true)]), 'Microsoft Hedda - German (Germany)', 'Chrome/Windows: Gerätestimme vor Google-Netzstimme (bricht lange Sätze ab)');
+  assert.strictEqual(pick([V('Google Deutsch', 'de-DE', false), V('Fremd', 'de-AT', true)]), 'Google Deutsch', 'Google-Stimme, wenn es keine de-DE-Gerätestimme gibt');
+});
+test('DaZ A32: Vorlesen auf dem Gerät aus (geräteweit, Nichtleser ausgenommen)', () => {
+  const S = LA.speech, mem = {};
+  const ls = { getItem: k => (k in mem ? mem[k] : null), setItem: (k, v) => { mem[k] = String(v); }, removeItem: k => { delete mem[k]; } };
+  const old = globalThis.localStorage; globalThis.localStorage = ls;
+  try {
+    S.loadMuted(); assert.strictEqual(S.muted, false, 'Standard: an');
+    S.enabled = true; S.setMuted(true);
+    assert.strictEqual(mem['daz.vorlesen'], 'aus', 'geräteweiter Schlüssel ohne App-Präfix');
+    assert.strictEqual(S.enabled, false, 'ausgeschaltet → enabled false (Hörübungen fallen weg)');
+    assert.strictEqual(S.teacherOn, true, 'Einstellung der Lehrkraft bleibt');
+    S.muted = false; S.loadMuted(); assert.strictEqual(S.muted, true, 'nach Neuladen weiter aus');
+    LA.shell = { noread: true }; assert.strictEqual(S.enabled, true, 'Nichtleser: Vorlesen bleibt an'); delete LA.shell;
+    S.enabled = false; S.setMuted(false); assert.strictEqual(S.enabled, false, 'Lehrkraft aus → aus');
+    assert.ok(!('daz.vorlesen' in mem), 'wieder an → Schlüssel entfernt');
+    S.enabled = true; assert.strictEqual(S.enabled, true);
+    globalThis.localStorage = { getItem() { throw new Error('privat'); }, setItem() { throw new Error('privat'); }, removeItem() { throw new Error('privat'); } };
+    S.loadMuted(); assert.strictEqual(S.muted, false, 'Speicherfehler → an'); S.setMuted(true); assert.strictEqual(S.muted, true, 'gilt dann für diese Sitzung');
+    S.muted = false;
+  } finally { globalThis.localStorage = old; }
+});
 console.log(n + ' Tests bestanden (Kern).');
