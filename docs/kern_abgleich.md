@@ -7,7 +7,7 @@ Diese Datei wird aus den Dateiköpfen erzeugt: `python3 tools/kern_abgleich.py`.
 
 | Datei | übernommen aus | DaZ-Änderung |
 |---|---|---|
-| `build.py` | lernapps@d87fb1d | WEB-Adresse (Platzhalter), Größengrenzen 700 KB / 1 MB, Themenkisten aus gemeinsamer Logik (logik/inhalt); A33: Vorschaugrafiken aus assets/vorschau; A36: Demo-App z0 entfernt, Beispiele mit k2_schulsachen |
+| `build.py` | lernapps@d87fb1d | WEB-Adresse (Platzhalter), Größengrenzen 700 KB / 1 MB, Themenkisten aus gemeinsamer Logik (logik/inhalt); A33: Vorschaugrafiken aus assets/vorschau; A36: Demo-App z0 entfernt, Beispiele mit k2_schulsachen; A34: Vorschaugrafiken auch der Werkstätten |
 | `handbuch.py` | lernapps@d87fb1d | Grundlagen optional, Start-Links mit profil=n1\|n2 |
 | `test.sh` | lernapps@d87fb1d | zusätzlich Wortliste, Grammatik, Schreibcheck, Kursbaukasten-Bibliothek; Themenkisten (Manifest mit logik) mit gemeinsamer Kisten-Logik; A36: Standard-App k2_schulsachen (Demo-App z0 entfernt) |
 | `core/base.js` | lernapps@d87fb1d | Lernwege N1/N2 (LP_LIST, LP_LABEL, LP_SHORT) |
@@ -112,7 +112,7 @@ Diese Datei wird aus den Dateiköpfen erzeugt: `python3 tools/kern_abgleich.py`.
 | `tests/kisten.test.js` | Tests der Inhaltsdateien der Themenkisten (DAZ-LERNAPPS.md B1, B2, T3.2, T13.5): node tests/kisten.test.js |
 | `tests/ohne_browser.sh` | alle Tests ohne Browser (GitHub Actions, schneller Gesamtcheck): Kern, Wortliste, Grammatik, Kisten, Übungs-Tests jeder App, |
 | `tests/schreibcheck.test.js` | Tests der Schreibprüfung (DAZ-LERNAPPS.md D3.7, T13.3): node tests/schreibcheck.test.js |
-| `tests/vorschau_test.py` | Vorschaugrafiken der Themenkisten: python3 tests/vorschau_test.py |
+| `tests/vorschau_test.py` | Vorschaugrafiken der Themenkisten: python3 tests/vorschau_test.py; A34: auch Werkstätten W1–W10 (tools/vorschau_werkstaetten.py) |
 | `tests/woerter.test.js` | Tests der Wortliste und von core/woerter.js (DAZ-LERNAPPS.md B4, T13.1): node tests/woerter.test.js [--echt] |
 | `tools/bildwort_freigeben.py` | Freigabe der BildWort-Bilder nach Prüfung des Kontaktbogens (DAZ-LERNAPPS.md T3.3). |
 | `tools/bildwort_holen.py` | Bilder aus BildWort (symbole.urff.app, CC BY 4.0) für die Wortliste holen – nur in der Entwicklungsumgebung (DAZ-LERNAPPS.md T3.3). |
@@ -121,6 +121,7 @@ Diese Datei wird aus den Dateiköpfen erzeugt: `python3 tools/kern_abgleich.py`.
 | `tools/kiste_pruefen.js` | Prüfung der Inhaltsdatei einer Themenkiste (DAZ-LERNAPPS.md B1, B2, T13.5) – genutzt von tests/kisten.test.js und build.py (über node). |
 | `tools/kiste_texte.js` | Text- und Vorlese-Liste einer Themenkiste (DAZ-LERNAPPS.md T13.6), aufgerufen von build.py. |
 | `tools/vorschau_kisten.py` | Vorschaugrafiken der Themenkisten für die Übersicht (dist/index.html): |
+| `tools/vorschau_werkstaetten.py` | Vorschaugrafiken der Werkstätten W1–W10 für die Übersicht (dist/index.html): |
 | `tools/w9_lexikon.py` | erzeugt den Wortschatz-Block der Schreib-Werkstatt W9 (apps/w9_schreiben/data.js) aus daten/woerter.json. |
 | `tools/woerter_pruefen.js` | Prüfung eines Wortlisten-Eintrags (DAZ-LERNAPPS.md B4, T13.1) – genutzt von tests/woerter.test.js und build.py (über node). |
 

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # übernommen aus lernapps@d87fb1d
-# DaZ: WEB-Adresse (Platzhalter), Größengrenzen 700 KB / 1 MB, Themenkisten aus gemeinsamer Logik (logik/inhalt); A33: Vorschaugrafiken aus assets/vorschau; A36: Demo-App z0 entfernt, Beispiele mit k2_schulsachen
+# DaZ: WEB-Adresse (Platzhalter), Größengrenzen 700 KB / 1 MB, Themenkisten aus gemeinsamer Logik (logik/inhalt); A33: Vorschaugrafiken aus assets/vorschau; A36: Demo-App z0 entfernt, Beispiele mit k2_schulsachen; A34: Vorschaugrafiken auch der Werkstätten
 """Baut die Lernapps: je App eine eigenständige HTML-Datei (dist/<datei>.html), optional ein SCORM-1.2-Paket.
 
     python3 build.py k2_schulsachen            # eine App
@@ -410,7 +410,7 @@ def link_data(m: dict) -> list[dict]:
 
 def build_index() -> Path:
     """Übersichtsseite dist/index.html: alle gebauten Apps mit Filter, Start und Downloads (HTML, SCORM).
-    Vorschaubilder kommen aus dist/vorschau/ (DaZ: kopiert aus assets/vorschau, erzeugt mit tools/vorschau_kisten.py); ohne Bild zeigt die Karte das Kürzel.
+    Vorschaubilder kommen aus dist/vorschau/ (DaZ: kopiert aus assets/vorschau, erzeugt mit tools/vorschau_kisten.py bzw. A34 tools/vorschau_werkstaetten.py); ohne Bild zeigt die Karte das Kürzel.
     Die Handbuchtexte (apps/<app>/handbuch.md, handbuch/grundlagen.md) stehen bei jeder Karte zum Aufklappen."""
     import handbuch
     apps, htmls, zips = [], [], []
@@ -429,7 +429,7 @@ def build_index() -> Path:
             continue
         stem = Path(m["file"]).stem
         scorm, shot = DIST / "scorm" / f"{stem}_scorm.zip", DIST / "vorschau" / f"{stem}.jpg"
-        quelle = ASSETS / "vorschau" / f"{stem}.jpg"      # DaZ A33: freigegebene Vorschaugrafik (tools/vorschau_kisten.py) mitliefern
+        quelle = ASSETS / "vorschau" / f"{stem}.jpg"      # DaZ A33: freigegebene Vorschaugrafik (tools/vorschau_kisten.py, A34 vorschau_werkstaetten.py) mitliefern
         if quelle.exists():
             shot.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(quelle, shot)
