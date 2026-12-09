@@ -1,5 +1,5 @@
 /* übernommen aus lernapps@d87fb1d */
-/* DaZ: Speicherschlüssel, Export-, Ergebnis- und Datenbanknamen ggs-daz */
+/* DaZ: Speicherschlüssel, Export-, Ergebnis- und Datenbanknamen ggs-daz; A35: kiste=k0…k19 für Werkstätten (nur diese Sitzung) */
 /* DaZ: profil=n1|n2, kein Fuchs */
 /* embed.js – URL-Parameter, Einbettungsmodus, postMessage an das interaktive Heft (T11).
    Beispiel: a1_plaettchenfeld.html?profil=F&modus=blitz&stufe=4&runde=5&embed=1&lock=1 */
@@ -23,7 +23,8 @@
       seed: q.get('seed') || null,
       werkzeug: flag('werkzeug'),
       nichtleser: flag('nichtleser'),                                 // Q2: Nichtleser-Modus für diese Sitzung (z. B. Einbettung in Heften der Klasse 1)
-      klasse: int('klasse', 1, 4)
+      klasse: int('klasse', 1, 4),
+      kiste: /^k(1?\d)$/.test((q.get('kiste') || '').toLowerCase()) ? q.get('kiste').toLowerCase() : null      // DaZ A35
     };
   }
 

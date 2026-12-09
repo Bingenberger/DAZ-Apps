@@ -1,5 +1,5 @@
 /* übernommen aus lernapps@d87fb1d */
-/* DaZ: Lernwege N1/N2, Link mit profil=n1|n2 */
+/* DaZ: Lernwege N1/N2, Link mit profil=n1|n2; A35: abweichende Kiste als kiste= statt in der Vorgabe */
 /* link.js – Direktlink und QR-Code zu einer Übungsform (Knopf in der Kopfzeile).
    Der Link führt zur Online-Fassung: läuft die App selbst im Netz, auf deren Adresse; sonst (Datei, SCORM) auf LA.data.build.web.
    Parameter wie in embed.js: modus, stufe, profil, lock. Einstellungen der App, die von der Voreinstellung abweichen,
@@ -24,7 +24,10 @@
       if (o.level != null) q.set('stufe', String(o.level));
       if (o.lp) q.set('profil', { F: 'n1', S: 'n2' }[o.lp] || o.lp);       // DaZ: profil=n1|n2
       if (o.lock) q.set('lock', '1');
-      if (o.settings && Object.keys(o.settings).length) q.set('vorgabe', LA.preset.encode({ v: 1, app: LA.data.manifest.id, app_settings: o.settings }));
+      const sets = Object.assign({}, o.settings || {});
+      if (sets.kiste && sets.kiste !== 'alle') q.set('kiste', String(sets.kiste));      // DaZ A35
+      delete sets.kiste;
+      if (Object.keys(sets).length) q.set('vorgabe', LA.preset.encode({ v: 1, app: LA.data.manifest.id, app_settings: sets }));
       return link.base() + '?' + q.toString();
     },
     /** Lesbare Beschreibung, z. B. für die Beschriftung unter dem QR-Code */
@@ -80,11 +83,11 @@
       const levelRow = h('label', { class: 'link-row' }, h('span', { text: 'Stufe' }), levelSel);
       const warn = h('p', { class: 'link-note', hidden: link.online(), text: 'Ohne Webadresse funktioniert der Link nur auf diesem Gerät.' });
       // Einstellungen der App: Start mit den Einstellungen dieses Geräts
-      const cur = (LA.profiles && LA.profiles.settings && LA.profiles.settings.app) || {}, vals = {};
+      const cur = (LA.profiles && LA.profiles.root && LA.profiles.appSettings()) || {}, vals = {};      // DaZ A35: mit Link-Kiste
       for (const k of Object.keys(m.settings || {})) vals[k] = k in cur ? cur[k] : m.settings[k];
       const setRows = link.settingsForm(vals, () => draw());
       const setBox = setRows.length ? h('fieldset', { class: 'link-sets' }, h('legend', { text: 'Einstellungen der App' }), ...setRows,
-        h('p', { class: 'link-hint', text: 'Abweichungen von der Voreinstellung nimmt der Link mit. Der Lernstand wird dann getrennt von der normalen App gespeichert.' })) : null;
+        h('p', { class: 'link-hint', text: 'Abweichungen von der Voreinstellung nimmt der Link mit. Eine Kiste bleibt beim normalen Lernstand der Kinder; bei anderen Einstellungen wird der Lernstand getrennt gespeichert.' })) : null;
 
       function fill() {
         const mode = m.modes.find(x => x.id === st.modeId);

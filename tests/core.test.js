@@ -44,7 +44,7 @@ test('rng: mulberry32 ist reproduzierbar, Grenzen stimmen', () => {
 
 test('embed: URL-Parameter', () => {
   const p = LA.embed.parse('?profil=F&modus=blitz&stufe=4&runde=5&embed=1&lock=1&seed=abc');
-  assert.deepStrictEqual(p, { profil: 'F', modus: 'blitz', stufe: 4, runde: 5, embed: true, lock: true, seed: 'abc', werkzeug: false, nichtleser: false, klasse: null });
+  assert.deepStrictEqual(p, { profil: 'F', modus: 'blitz', stufe: 4, runde: 5, embed: true, lock: true, seed: 'abc', werkzeug: false, nichtleser: false, klasse: null, kiste: null });      // DaZ A35: kiste
   assert.deepStrictEqual([LA.embed.parse('?nichtleser=1&klasse=1').nichtleser, LA.embed.parse('?klasse=1').klasse, LA.embed.parse('?klasse=7').klasse], [true, 1, null]);
   assert.strictEqual(LA.embed.parse('?profil=fuchs').profil, null);   // DaZ: kein Fuchs
   assert.strictEqual(LA.embed.parse('?profil=x&runde=99&stufe=abc').profil, null);
@@ -501,5 +501,33 @@ test('DaZ A32: Vorlesen auf dem Gerät aus (geräteweit, Nichtleser ausgenommen)
     S.loadMuted(); assert.strictEqual(S.muted, false, 'Speicherfehler → an'); S.setMuted(true); assert.strictEqual(S.muted, true, 'gilt dann für diese Sitzung');
     S.muted = false;
   } finally { globalThis.localStorage = old; }
+});
+test('DaZ A35: Link-Zusatz kiste= (Sitzungs-Einstellung, nicht gespeichert)', () => {
+  assert.strictEqual(LA.embed.parse('?kiste=K4').kiste, 'k4');
+  assert.deepStrictEqual(['?kiste=k19', '?kiste=k20', '?kiste=k99', '?kiste=abc', ''].map(s => LA.embed.parse(s).kiste), ['k19', null, null, null, null]);
+  const m = { id: 'w9t', file: 'w9t.html', settings: { kiste: 'alle', silben: 'boegen' }, settingsInfo: { kiste: { label: 'Kiste', options: [['alle', 'alle'], ['k2', 'K2'], ['k4', 'K4']] } }, modes: [{ id: 'a' }] };
+  LA.data.manifest = m; LA.preset.active = null;
+  const mem = memBackend(); LA.storage.init('w9t', mem);
+  const P = LA.profiles; P.load();
+  assert.strictEqual(P.useLinkKiste(m, 'k4'), true);
+  assert.deepStrictEqual(P.appSettings(), { kiste: 'k4', silben: 'boegen' }, 'Link-Kiste gilt');
+  assert.strictEqual(P.settings.app.kiste, 'alle', 'gespeicherte Einstellung unverändert');
+  P.settings.app.silben = 'farben'; P.save();
+  assert.strictEqual(JSON.parse(mem.m[Object.keys(mem.m).find(k => /profiles/.test(k))]).settings.app.kiste, 'alle', 'Speichern nimmt die Link-Kiste nicht mit');
+  assert.deepStrictEqual(P.appSettings(), { kiste: 'k4', silben: 'farben' });
+  assert.strictEqual(P.useLinkKiste(m, 'k12'), false, 'keine Option dieser App → ignoriert');
+  assert.strictEqual(P.appSettings().kiste, 'alle');
+  assert.strictEqual(P.useLinkKiste({ id: 'k2', settings: {} }, 'k4'), false, 'App ohne Kisten-Einstellung');
+  assert.strictEqual(P.useLinkKiste(m, null), false);
+  LA.preset.active = { v: 1, app: 'w9t', app_settings: { kiste: 'k2' } };
+  assert.strictEqual(P.useLinkKiste(m, 'k4'), false, 'Kursbaukasten-Vorgabe legt die Kiste fest');
+  LA.preset.active = null; P.session = {};
+  core('link.js'); LA.data.build = { web: 'https://x.test/' };
+  const a = LA.link.address({ modeId: 'a', settings: { kiste: 'k4' } });
+  assert.ok(/[?&]kiste=k4(&|$)/.test(a) && !/vorgabe=/.test(a), 'nur Kiste: kiste= statt vorgabe: ' + a);
+  const b = LA.link.address({ modeId: 'a', settings: { kiste: 'k4', silben: 'farben' } });
+  assert.ok(/kiste=k4/.test(b) && /vorgabe=/.test(b), 'weitere Einstellung: beides');
+  assert.deepStrictEqual(LA.preset.parse(new URL(b).searchParams.get('vorgabe'), m).app_settings, { silben: 'farben' }, 'Kiste nicht doppelt in der Vorgabe');
+  LA.data.build = {};
 });
 console.log(n + ' Tests bestanden (Kern).');

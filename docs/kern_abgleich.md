@@ -18,26 +18,26 @@ Diese Datei wird aus den Dateiköpfen erzeugt: `python3 tools/kern_abgleich.py`.
 | `core/components/cover.css` | lernapps@d87fb1d | – |
 | `core/components/cover.js` | lernapps@d87fb1d | – |
 | `core/core.css` | lernapps@d87fb1d | ⓘ der Startseite ohne eigene Zeile (bei vielen Übungen neben der Eule), gesperrte Kacheln (Lernzyklus), viele Übungen: Schilder neben dem Titel |
-| `core/embed.js` | lernapps@d87fb1d | Speicherschlüssel, Export-, Ergebnis- und Datenbanknamen ggs-daz |
+| `core/embed.js` | lernapps@d87fb1d | Speicherschlüssel, Export-, Ergebnis- und Datenbanknamen ggs-daz; A35: kiste=k0…k19 für Werkstätten (nur diese Sitzung) |
 | `core/engine.js` | lernapps@d87fb1d | Zusatzdaten der Prüfung (check.data) im Protokoll, Stufen mit profiles je Lernweg, Lernzyklus (Phasen-Sperre, auch beim Aufstiegsangebot) |
 | `core/feedback.js` | lernapps@d87fb1d | nur Eule lila (N1) und grau (N2) |
 | `core/index_template.html` | lernapps@d87fb1d | Regal mit Niveauwahl N1/N2, Bereiche Themen/Sprache, Tabelle ohne Heftbezug, profil=n1\|n2 |
 | `core/inputs.js` | lernapps@d87fb1d | – |
 | `core/learningview.js` | lernapps@d87fb1d | Lernwege N1/N2 |
-| `core/link.js` | lernapps@d87fb1d | Lernwege N1/N2, Link mit profil=n1\|n2 |
+| `core/link.js` | lernapps@d87fb1d | Lernwege N1/N2, Link mit profil=n1\|n2; A35: abweichende Kiste als kiste= statt in der Vorgabe |
 | `core/log.js` | lernapps@d87fb1d | Weiter-üben-Verweise statt Heftverweisen, Wortliste je Kind (wortStats) und Zähler im CSV |
 | `core/lvui.js` | lernapps@d87fb1d | kein Forscher-Hinweis, „Kind wählt“ bei allen Lernwegen (2 statt 3) |
 | `core/numpad.js` | lernapps@d87fb1d | – |
 | `core/preset.js` | lernapps@d87fb1d | profil=n1\|n2, kein Fuchs |
-| `core/profiles.js` | lernapps@d87fb1d | Speicherschlüssel, Export-, Ergebnis- und Datenbanknamen ggs-daz |
+| `core/profiles.js` | lernapps@d87fb1d | Speicherschlüssel, Export-, Ergebnis- und Datenbanknamen ggs-daz; A35: Sitzungs-Einstellung aus kiste= (session, appSettings, useLinkKiste), nie gespeichert |
 | `core/qr.js` | lernapps@d87fb1d | – |
 | `core/recorder.js` | lernapps@d87fb1d | Speicherschlüssel, Export-, Ergebnis- und Datenbanknamen ggs-daz; Beschriftung des Knopfs wählbar (meta.label, z. B. Nachsprechen) |
 | `core/rng.js` | lernapps@d87fb1d | – |
 | `core/scorm.js` | lernapps@d87fb1d | – |
-| `core/shell.js` | lernapps@d87fb1d | Lernwege N1/N2, Vorlesetempo nach Lernweg, Nichtleser blendet Übungen mit nichtleser:false aus, Beispiel zeigt eigene Eingaben gelöst, Modus darf die Runde verkleinern, Lernzyklus sperrt Übungen der nächsten Phase (über 12 Übungen nur das Schloss); A32: Knopf Vorlesen an/aus in der Kopfleiste |
+| `core/shell.js` | lernapps@d87fb1d | Lernwege N1/N2, Vorlesetempo nach Lernweg, Nichtleser blendet Übungen mit nichtleser:false aus, Beispiel zeigt eigene Eingaben gelöst, Modus darf die Runde verkleinern, Lernzyklus sperrt Übungen der nächsten Phase (über 12 Übungen nur das Schloss); A32: Knopf Vorlesen an/aus in der Kopfleiste; A35: Link-Zusatz kiste= (profiles.useLinkKiste), Übungen sehen profiles.appSettings() |
 | `core/speech.js` | lernapps@d87fb1d | Vorlesetempo nach Lernweg, Silben langsam vorlesen, Rückruf am Ende der Äußerung (Leseansicht Satz für Satz); |
 | `core/storage.js` | lernapps@d87fb1d | Speicherschlüssel, Export-, Ergebnis- und Datenbanknamen ggs-daz |
-| `core/teacher.js` | lernapps@d87fb1d | Lernwege N1/N2 |
+| `core/teacher.js` | lernapps@d87fb1d | Lernwege N1/N2; A35: Hinweis auf Link-Kiste (kiste=) |
 | `core/template.html` | lernapps@d87fb1d | – |
 | `tests/baukasten.test.js` | lernapps@d87fb1d | Lernwege N1/N2 (F/S) in der Test-App; Freischalt-Übung nur für N2 |
 | `tests/check_dist.py` | lernapps@d87fb1d | Größengrenzen 700 KB / 1 MB, Web-Adresse der DaZ-Apps |
@@ -93,6 +93,7 @@ Diese Datei wird aus den Dateiköpfen erzeugt: `python3 tools/kern_abgleich.py`.
 | `tests/e2e_k7.js` | E2E-Test der Themenkiste K7 Essen und Trinken: node tests/e2e_k7.js [--shots] [--webkit] |
 | `tests/e2e_k8.js` | E2E-Test der Themenkiste K8 Küche und Mahlzeiten: node tests/e2e_k8.js [--shots] [--webkit] |
 | `tests/e2e_k9.js` | E2E-Test der Themenkiste K9 Wohnen: node tests/e2e_k9.js [--shots] [--webkit] |
+| `tests/e2e_kiste_link.js` | Link-Zusatz kiste= für Werkstätten: node tests/e2e_kiste_link.js [--shots] [--webkit] |
 | `tests/e2e_komponenten.js` | E2E-Tests der DaZ-Komponenten auf der Testseite tests/lib/komponenten.html: node tests/e2e_komponenten.js [--shots] [--webkit] |
 | `tests/e2e_regal.js` | E2E-Test des DaZ-Regals (dist/index.html): Niveauwahl N1/N2, Bereiche Themen/Sprache, ausgegraute Apps, Lehrkraft-Tabelle ohne Heftspalte, |
 | `tests/e2e_vorlesen.js` | Knopf „Vorlesen an/aus“ in der Kopfleiste: node tests/e2e_vorlesen.js [--shots] [--webkit] |
