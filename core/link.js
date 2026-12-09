@@ -34,7 +34,15 @@
     caption(o) {
       const m = LA.data.manifest, mode = m.modes.find(x => x.id === o.modeId) || {};
       const lv = LA.engine.levels(m, o.modeId).find(l => l.id === o.level);
-      return [m.title, mode.title, lv ? 'Stufe „' + lv.title + '“' : null, o.lp ? LP_SHORT[o.lp] : 'Lernweg frei wählbar', o.settings && Object.keys(o.settings).length ? 'mit eigenen Einstellungen' : null].filter(Boolean);
+      const sets = Object.assign({}, o.settings || {}), k = sets.kiste && sets.kiste !== 'alle' ? sets.kiste : null;      // DaZ A35: Kiste ausdrücklich nennen
+      delete sets.kiste;
+      const ko = k && ((((m.settingsInfo || {}).kiste || {}).options || []).find(x => x[0] === k));
+      return [m.title, mode.title, lv ? 'Stufe „' + lv.title + '“' : null, o.lp ? LP_SHORT[o.lp] : 'Lernweg frei wählbar', k ? 'Wörter aus ' + (ko ? ko[1] : k.toUpperCase()) : null, Object.keys(sets).length ? 'mit eigenen Einstellungen' : null].filter(Boolean);
+    },
+    /** Dateiname des QR-Bildes */
+    fileName(o) {
+      const s = o.settings || {}, k = s.kiste && s.kiste !== 'alle' ? s.kiste : null;
+      return ['qr', LA.data.manifest.id, o.modeId, o.level != null ? 'stufe' + o.level : null, o.lp || null, k, Object.keys(s).some(x => x !== 'kiste') ? 'einstellungen' : null].filter(Boolean).join('_') + '.png';
     },
     /** Einstellungen, die der Link mitnimmt: alles, was von der Voreinstellung abweicht, und Pflicht-Einstellungen */
     changed(vals) {
@@ -158,7 +166,7 @@
       lines.forEach((t, i) => { ctx.font = (i === 0 ? '700 ' : '') + '24px "Lernapps Schrift", sans-serif'; ctx.fillText(t, w / 2, (q.size + 2 * z) * cell + 30 + 34 * i, w - 20); });
       const a = document.createElement('a');
       a.href = c.toDataURL('image/png');
-      a.download = ['qr', LA.data.manifest.id, o.modeId, o.level != null ? 'stufe' + o.level : null, o.lp || null, o.settings && Object.keys(o.settings).length ? 'einstellungen' : null].filter(Boolean).join('_') + '.png';
+      a.download = link.fileName(o);      // DaZ A35: mit Kiste
       document.body.append(a); a.click(); a.remove();
     }
   };

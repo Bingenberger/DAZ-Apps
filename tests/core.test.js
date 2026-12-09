@@ -528,6 +528,10 @@ test('DaZ A35: Link-Zusatz kiste= (Sitzungs-Einstellung, nicht gespeichert)', ()
   const b = LA.link.address({ modeId: 'a', settings: { kiste: 'k4', silben: 'farben' } });
   assert.ok(/kiste=k4/.test(b) && /vorgabe=/.test(b), 'weitere Einstellung: beides');
   assert.deepStrictEqual(LA.preset.parse(new URL(b).searchParams.get('vorgabe'), m).app_settings, { silben: 'farben' }, 'Kiste nicht doppelt in der Vorgabe');
+  const cap = LA.link.caption({ modeId: 'a', settings: { kiste: 'k4' } });
+  assert.ok(cap.includes('Wörter aus K4') && !cap.includes('mit eigenen Einstellungen'), 'QR-Beschriftung nennt die Kiste: ' + cap.join(' | '));
+  assert.ok(LA.link.caption({ modeId: 'a', settings: { kiste: 'k4', silben: 'farben' } }).includes('mit eigenen Einstellungen'), 'weitere Einstellung weiter genannt');
+  assert.ok(/_k4(_|\.png)/.test(LA.link.fileName({ modeId: 'a', settings: { kiste: 'k4' } })), 'Dateiname mit Kiste');
   LA.data.build = {};
 });
 console.log(n + ' Tests bestanden (Kern).');
