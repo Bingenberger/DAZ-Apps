@@ -1,5 +1,5 @@
 /* DaZ: neu – E2E-Test des DaZ-Regals (dist/index.html): Niveauwahl N1/N2, Bereiche Themen/Sprache, ausgegraute Apps, Lehrkraft-Tabelle ohne Heftspalte,
-   Link-Generator mit profil=n1|n2. Baut in einer temporären Kopie des Projekts mit Attrappen-Apps aus tests/fixtures/regal
+   Link-Generator mit profil=n1|n2; A37: Vorlese-Knopf der Kachel neben dem Titel. Baut in einer temporären Kopie des Projekts mit Attrappen-Apps aus tests/fixtures/regal
    (k1 gebaut, k2 und w1 nur als Manifest). Aufruf: node tests/e2e_regal.js [--webkit] [--shots] */
 'use strict';
 const fs = require('fs');
@@ -45,6 +45,28 @@ main('regal', async (browser, name) => {
   await page.waitForFunction(() => { const i = document.querySelector('.k-tile[data-code="k1"] .k-pic img'); return i && i.complete; }, null, { timeout: 5000 }).catch(() => {});
   eq(await page.evaluate(() => { const i = document.querySelector('.k-tile[data-code="k1"] .k-pic img'); return i ? i.naturalWidth + '×' + i.naturalHeight : null; }), '512×384', 'Kachel k1 zeigt die Vorschaugrafik');
   ok(await page.locator('.k-tile[data-code="k2"] .k-pic img').count() === 0, 'nicht gebaute Kiste ohne Bild (Kürzel)');
+  const lage = code => page.evaluate(c => { const t = document.querySelector('.k-tile[data-code="' + c + '"]'); const r = e => e.getBoundingClientRect();      // DaZ A37
+    const p = r(t.querySelector('.k-pic')), b = r(t.querySelector('.k-say')), n = t.querySelector('.k-name'), nr = r(n);
+    const rg = document.createRange(); rg.selectNodeContents(n); const zeilen = [...rg.getClientRects()];
+    return { ueberBild: b.top < p.bottom - 1, nebenTitel: b.top < nr.bottom && b.bottom > nr.top, frei: zeilen.every(z => z.right <= b.left + 1 || z.top >= b.bottom - 1 || z.bottom <= b.top + 1), inKachel: b.right <= r(t).right && b.bottom <= r(t).bottom }; }, code);
+  for (const c of ['k1', 'k2', 'w1']) {
+    const l = await lage(c);
+    ok(!l.ueberBild && l.nebenTitel && l.frei && l.inKachel, 'Kachel ' + c + ': Vorlese-Knopf neben dem Titel, nicht über dem Bild (' + JSON.stringify(l) + ')');
+  }
+  await page.setViewportSize({ width: 375, height: 800 });      // DaZ A37: Handy – jedes Wort des Titels passt in die Kachel (kein Umbruch mitten im Wort), zu lange rutschen unter den Knopf
+  const zuBreit = await page.evaluate(() => [...document.querySelectorAll('.k-tile .k-name')].flatMap(n => {
+    const cs = getComputedStyle(n), platz = n.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    return n.textContent.split(/[\s-]+/).filter(Boolean).filter(w => { const m = document.createElement('span'); m.style.font = cs.font; m.style.whiteSpace = 'nowrap'; m.textContent = w + '-'; document.body.append(m); const b = m.getBoundingClientRect().width; m.remove(); return b > platz; });
+  }));
+  const gebrochen = await page.evaluate(() => [...document.querySelectorAll('.k-tile .k-name')].flatMap(n => {      // DaZ A37: passt ein Wort in die Kachel, steht es in einer Zeile (ohne Silbentrennung gemessen; Trennung mit Strich ist erlaubt)
+    n.style.hyphens = 'manual'; const platz = n.clientWidth - parseFloat(getComputedStyle(n).paddingLeft) - parseFloat(getComputedStyle(n).paddingRight);
+    const out = [...n.querySelectorAll('.k-w')].filter(w => { const rg = document.createRange(); rg.selectNodeContents(w);
+      return new Set([...rg.getClientRects()].map(r => Math.round(r.top))).size > 1 && w.scrollWidth <= platz; }).map(w => w.textContent);
+    n.style.hyphens = ''; return out; }));
+  ok(gebrochen.length === 0, 'Handy: kein Titelwort mitten im Wort umbrochen (' + (gebrochen.join(', ') || 'keins') + ')');
+  ok(zuBreit.length === 0, 'Handy: jedes Titelwort passt in die Kachel (' + (zuBreit.join(', ') || 'alle') + ')');
+  for (const c of ['k1', 'k2', 'w1']) { const l = await lage(c); ok(!l.ueberBild && l.frei && l.inKachel, 'Handy: Kachel ' + c + ' – Knopf nicht über Bild oder Text (' + JSON.stringify(l) + ')'); }
+  await page.setViewportSize({ width: 1024, height: 768 });
   await shot('kacheln');
   await page.reload();
   ok(await page.locator('#k-main').isVisible() && await page.locator('#k-pick').isHidden(), 'Niveau bleibt auf dem Gerät gemerkt');
