@@ -21,7 +21,7 @@ Diese Datei wird aus den Dateiköpfen erzeugt: `python3 tools/kern_abgleich.py`.
 | `core/embed.js` | lernapps@d87fb1d | Speicherschlüssel, Export-, Ergebnis- und Datenbanknamen ggs-daz; A35: kiste=k0…k19 für Werkstätten (nur diese Sitzung) |
 | `core/engine.js` | lernapps@d87fb1d | Zusatzdaten der Prüfung (check.data) im Protokoll, Stufen mit profiles je Lernweg, Lernzyklus (Phasen-Sperre, auch beim Aufstiegsangebot) |
 | `core/feedback.js` | lernapps@d87fb1d | nur Eule lila (N1) und grau (N2) |
-| `core/index_template.html` | lernapps@d87fb1d | Regal mit Niveauwahl N1/N2, Bereiche Themen/Sprache, Tabelle ohne Heftbezug, profil=n1\|n2 |
+| `core/index_template.html` | lernapps@d87fb1d | Regal mit Niveauwahl N1/N2, Bereiche Themen/Sprache, Tabelle ohne Heftbezug, profil=n1\|n2; A37: Vorlese-Knopf der Kachel neben dem Titel statt über der Vorschaugrafik |
 | `core/inputs.js` | lernapps@d87fb1d | – |
 | `core/learningview.js` | lernapps@d87fb1d | Lernwege N1/N2 |
 | `core/link.js` | lernapps@d87fb1d | Lernwege N1/N2, Link mit profil=n1\|n2; A35: abweichende Kiste als kiste= statt in der Vorgabe |

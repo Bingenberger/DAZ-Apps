@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- übernommen aus lernapps@d87fb1d -->
-<!-- DaZ: Regal mit Niveauwahl N1/N2, Bereiche Themen/Sprache, Tabelle ohne Heftbezug, profil=n1|n2 -->
+<!-- DaZ: Regal mit Niveauwahl N1/N2, Bereiche Themen/Sprache, Tabelle ohne Heftbezug, profil=n1|n2; A37: Vorlese-Knopf der Kachel neben dem Titel statt über der Vorschaugrafik -->
 <html lang="de">
 <head>
 <meta charset="utf-8">
@@ -180,13 +180,15 @@ details li small{ color:var(--mute); }
 .k-main{ flex:1; width:100%; padding-top:1.4rem; padding-bottom:3rem; }
 .k-pick{ width:100%; flex:1; }
 .k-grid{ list-style:none; display:grid; grid-template-columns:repeat(auto-fill, minmax(13rem, 1fr)); gap:1.1rem; }
-.k-tile{ position:relative; min-width:0; display:flex; flex-direction:column; background:#fff; border:2px solid var(--line); border-bottom:6px solid var(--c); border-radius:1rem; overflow:hidden; }
+.k-tile{ position:relative; container-type:inline-size; min-width:0; display:flex; flex-direction:column; background:#fff; border:2px solid var(--line); border-bottom:6px solid var(--c); border-radius:1rem; overflow:hidden; }
 .k-open{ display:flex; flex-direction:column; flex:1; text-decoration:none; color:inherit; }
 .k-pic{ position:relative; display:block; aspect-ratio:4 / 3; background:#eef1f4; overflow:hidden; }
 .k-pic img{ display:block; width:100%; height:100%; object-fit:cover; object-position:top center; }
 .k-pic .none{ position:absolute; inset:0; display:grid; place-items:center; font-size:3.5rem; font-weight:700; color:var(--c); opacity:.4; }
-.k-name{ display:block; padding:.6rem .8rem .8rem; overflow-wrap:anywhere; hyphens:auto; font-size:1.3rem; font-weight:700; line-height:1.2; }
-.k-tile .k-say{ position:absolute; right:.5rem; top:.5rem; box-shadow:0 .15rem .5rem rgba(0,0,0,.2); }
+.k-name{ display:flow-root; padding:.6rem .8rem .8rem; overflow-wrap:normal; hyphens:auto; font-size:1.3rem; font-weight:700; line-height:1.2; }
+.k-w{ display:inline-block; max-width:100%; overflow-wrap:anywhere; }      /* DaZ A37: Wort bricht nur, wenn es breiter als die ganze Kachel ist */
+.k-name::before{ content:""; float:right; width:3.3rem; height:3.3rem; }      /* DaZ A37: Platz für den Vorlese-Knopf; ein zu langes Wort rutscht darunter in die volle Breite */
+.k-tile .k-say{ position:absolute; right:.5rem; top:.5rem; top:calc(75cqi + .5rem); box-shadow:0 .15rem .5rem rgba(0,0,0,.2); }      /* DaZ A37: unter dem Bild (4:3, Breite = Kachel) neben dem Titel; ohne cqi wie bisher oben rechts */
 .k-tile.is-armed{ border-color:var(--c); box-shadow:0 0 0 4px var(--c); }
 .k-tile.is-missing{ opacity:.45; filter:grayscale(1); border-style:dashed; }
 .k-tile.is-missing .k-open{ cursor:not-allowed; }
@@ -258,7 +260,10 @@ details li small{ color:var(--mute); }
   .k-num{ width:5.4rem; height:5.4rem; font-size:2.8rem; }
   .k-grid{ grid-template-columns:repeat(auto-fill, minmax(min(9.5rem, 100%), 1fr)); gap:.8rem; }
   .k-head .wrap{ gap:.5rem; }
-  .k-name{ font-size:1.1rem; }
+  .k-name{ font-size:1rem; padding:.55rem .55rem .7rem; }
+  .k-name::before{ width:2.6rem; height:2.5rem; }
+  .k-tile .k-say{ right:.4rem; top:.4rem; top:calc(75cqi + .45rem); width:2.4rem; height:2.4rem; }
+  .k-tile .k-say svg{ width:1.35rem; height:1.35rem; }
   .lg-row{ grid-template-columns:1fr; }
 }
 @media print{ .filters, .bulk, .acts, .views{ display:none; } }
@@ -741,11 +746,13 @@ const DATA = __DATA__;
     $('k-secs').append(sec);
     return { a, sec, grid };
   });
+  const nameKids = t => t.split(/(\s+)/).flatMap(teil => /^\s+$/.test(teil) ? [teil]      // DaZ A37: jedes Wort ein Kästchen – passt es nicht neben den Knopf, rutscht es ganz darunter
+    : teil.split(/(?<=-)/).flatMap((w, i) => [i ? h('wbr') : null, h('span', { class: 'k-w', text: w })]).filter(Boolean));
   const kidTiles = DATA.apps.map(app => {
     const pic = h('span', { class: 'k-pic' }, app.shot ? h('img', { src: app.shot, alt: '', loading: 'lazy', width: 512, height: 384 }) : h('span', { class: 'none', text: app.code }));
     const open = app.present
-      ? h('a', { class: 'k-open', href: app.file, 'aria-label': app.title }, pic, h('span', { class: 'k-name', text: app.title }))
-      : h('div', { class: 'k-open', 'aria-disabled': 'true', role: 'link', 'aria-label': app.title + ' (kommt bald)' }, pic, h('span', { class: 'k-name', text: app.title }), h('span', { class: 'k-soon', text: 'kommt bald' }));
+      ? h('a', { class: 'k-open', href: app.file, 'aria-label': app.title }, pic, h('span', { class: 'k-name' }, ...nameKids(app.title)))
+      : h('div', { class: 'k-open', 'aria-disabled': 'true', role: 'link', 'aria-label': app.title + ' (kommt bald)' }, pic, h('span', { class: 'k-name' }, ...nameKids(app.title)), h('span', { class: 'k-soon', text: 'kommt bald' }));
     const sp = h('button', { type: 'button', class: 'k-say', 'aria-label': app.title + ' vorlesen', html: '__SPEAKER__' });
     const li = h('li', { class: 'k-tile' + (app.present ? '' : ' is-missing'), 'data-code': app.code.toLowerCase(), style: '--c:var(--k-' + app.kid + ')' }, open, sp);
     sp.addEventListener('click', () => say(app.present ? app.title : app.title + '. Diese App kommt bald.'));
