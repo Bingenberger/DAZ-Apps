@@ -12,4 +12,4 @@
 - [x] RED `tests/e2e_regal.js`: Der Knopf liegt nicht über dem Bild und nicht über dem Text, sondern neben dem Titel und innerhalb der Kachel. Auf dem Handy wird kein Wort mitten im Wort umbrochen.
 - [x] GREEN mit CSS und `nameKids`. Gegenproben: ohne Float bzw. ohne `.k-w` wird der Test rot.
 - [x] Regal-Test mit `--webkit --shots`; Sichtprüfung bei 1280, 820 und 375 px.
-- [ ] Gesamte Testsammlung, Review, Merge, Push.
+- [x] Gesamte Testsammlung, Review, Merge, Push.
